@@ -133,6 +133,7 @@
     html = html.replace(/(<meta property="og:description" content=")[^"]*(")/, function (_, a, b) { return a + esc(o.desc) + b; });
     html = html.replace(/(<meta property="og:url" content=")[^"]*(")/, function (_, a, b) { return a + o.url + b; });
     html = html.replace(/(<meta property="og:image" content=")[^"]*(")/, function (_, a, b) { return a + o.image + b; });
+    html = html.replace(/(<meta property="og:type" content=")[^"]*(")/, function (_, a, b) { return a + (o.type || 'website') + b; });
     html = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\n?/g, '');
     if (o.ld) html = html.replace('</head>', function () { return '<script type="application/ld+json">' + JSON.stringify(o.ld) + '</script>\n</head>'; });
     return html;
@@ -159,7 +160,9 @@
       '<div class="post-body">' + md(p.md, rel) + '</div>' +
       '<div class="post-cta"><h3>Want a plan made for you?</h3><p>Talk to our coaches for a simple plan that fits your body, food and routine.</p><div class="cta-row"><a href="' + rel + 'book/" class="btn btn-orange">Book Free Call</a><a href="' + rel + 'studio/" class="btn btn-light">Try Wellness Studio</a></div></div></article>';
     var html = fillHead(shell, { title: seoTitle(p.title), desc: seoDesc(p.excerpt || p.title), url: url, image: p.image ? SITE + p.image : SITE + 'img/logo-badge.webp',
-      ld: { '@context': 'https://schema.org', '@type': 'Article', headline: p.title, description: p.excerpt || '', datePublished: p.iso, author: { '@type': 'Organization', name: 'Vedika Health and Wellness' } } });
+      type: 'article',
+      ld: { '@context': 'https://schema.org', '@type': 'Article', headline: p.title, description: p.excerpt || '', image: p.image ? SITE + p.image : SITE + 'img/logo-badge.webp', datePublished: p.iso, dateModified: new Date().toISOString().slice(0, 10), mainEntityOfPage: url,
+        author: { '@type': 'Organization', name: 'Vedika Health and Wellness', url: SITE }, publisher: { '@type': 'Organization', name: 'Vedika Health and Wellness', logo: { '@type': 'ImageObject', url: SITE + 'img/logo-badge.webp' } } } });
     return fillMain(html, main);
   }
   function buildPage(shell, p) {

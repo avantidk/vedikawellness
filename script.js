@@ -33,16 +33,29 @@
   /* ---------- Menu ---------- */
   var btn = $('#menuBtn'), menu = $('#menu');
   function setMenu(open) {
+    var was = menu.classList.contains('open');
     menu.classList.toggle('open', open);
     btn.setAttribute('aria-expanded', open);
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     document.body.style.overflow = open ? 'hidden' : '';
+    if (open && !was) { var first = $('a', menu); if (first) setTimeout(function () { first.focus({ preventScroll: true }); }, 50); }
+    else if (!open && was && menu.contains(document.activeElement)) btn.focus();
   }
   btn.addEventListener('click', function () { setMenu(!menu.classList.contains('open')); });
   menu.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+  // tap outside the drawer closes it; going back to desktop width resets it
+  document.addEventListener('click', function (e) {
+    if (menu.classList.contains('open') && !menu.contains(e.target) && !btn.contains(e.target)) setMenu(false);
+  });
+  if (window.matchMedia) {
+    var mq = matchMedia('(min-width: 1181px)');
+    var onMq = function () { if (mq.matches) setMenu(false); };
+    if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq);
+  }
   var hdr = $('#siteHeader');
   function onScroll() { hdr.classList.toggle('scrolled', window.scrollY > 8); }
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.classList.contains('open')) setMenu(false); });
 
   /* ---------- Scroll reveal ---------- */
   var items = $$('.reveal');
@@ -215,13 +228,33 @@
     function r1(x) { return Math.round(x * 10) / 10; }
 
     // tabs (supports #health / #plate / #sheet)
-    function showTab(name) {
-      $$('#studioTabs .st-tab').forEach(function (x) { var on = x.dataset.tab === name; x.classList.toggle('active', on); x.setAttribute('aria-selected', on); });
+    var tabs = $$('#studioTabs .st-tab');
+    tabs.forEach(function (t) {
+      t.type = 'button'; t.id = 'tab-' + t.dataset.tab; t.setAttribute('aria-controls', 'pane-' + t.dataset.tab);
+      var p = $('#pane-' + t.dataset.tab); if (p) { p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', t.id); }
+    });
+    function showTab(name, focus) {
+      tabs.forEach(function (x) {
+        var on = x.dataset.tab === name; x.classList.toggle('active', on); x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1;
+        if (on && focus) x.focus();
+      });
       $$('.tabpane').forEach(function (p) { p.hidden = p.id !== 'pane-' + name; });
     }
-    $$('#studioTabs .st-tab').forEach(function (t) { t.addEventListener('click', function () { showTab(t.dataset.tab); }); });
-    var hashTab = location.hash.replace('#', '');
-    if (['health', 'plate', 'sheet'].indexOf(hashTab) >= 0) showTab(hashTab);
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () {
+        showTab(t.dataset.tab);
+        if (history.replaceState) history.replaceState(null, '', '#' + t.dataset.tab);
+      });
+      t.addEventListener('keydown', function (e) {
+        var n = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+        if (n === undefined) return;
+        e.preventDefault(); n = (n + tabs.length) % tabs.length; showTab(tabs[n].dataset.tab, true);
+      });
+    });
+    var activeTab = tabs.filter(function (x) { return x.classList.contains('active'); })[0];
+    showTab(activeTab ? activeTab.dataset.tab : 'plate');
+    function tabFromHash() { var h = location.hash.replace('#', ''); if (['health', 'plate', 'sheet'].indexOf(h) >= 0) showTab(h); }
+    tabFromHash(); window.addEventListener('hashchange', tabFromHash);
 
     function chips(el, list, cur, on) {
       el.innerHTML = '';
@@ -238,7 +271,7 @@
       e.preventDefault();
       var f = e.target.elements, msg = $('.form-msg', e.target);
       var w = +f.w.value, h = +f.h.value, a = +f.a.value, wc = +f.wc.value;
-      if (!(w >= 25 && h >= 100 && a >= 10)) { msg.textContent = tr('Please fill weight, height and age correctly.', 'कृपया वजन, ऊंचाई और उम्र सही भरें।'); return; }
+      if (!(w >= 25 && w <= 300 && h >= 100 && h <= 250 && a >= 10 && a <= 100)) { msg.textContent = tr('Please fill weight (25–300 kg), height (100–250 cm) and age (10–100) correctly.', 'कृपया वजन (25–300 kg), ऊंचाई (100–250 cm) और उम्र (10–100) सही भरें।'); return; }
       msg.textContent = '';
       var hm = h / 100, bmi = +(w / (hm * hm)).toFixed(1), tone, sEn, sHi;
       if (bmi < 18.5) { tone = 'warn'; sEn = 'Underweight'; sHi = 'कम वजन'; }
@@ -428,11 +461,20 @@
       $('#sheetTable tbody').innerHTML = list.map(function (f) {
         return '<tr><td><div class="fcell">' + art(f.id, 36) + '<div><b>' + bi(f.n, f.h) + (f.t.indexOf('caution') >= 0 ? ' <span class="st-tag limit">' + tr('limit', 'सीमित') + '</span>' : '') + '</b><small>' + bi(f.s, f.sh) + '</small></div></div></td><td class="k">' + f.k + '</td><td class="p">' + f.p + '</td><td class="c">' + f.cb + '</td><td class="f">' + f.f + '</td><td class="fi">' + f.fi + '</td></tr>';
       }).join('') || '<tr><td colspan="6" style="text-align:center;padding:2rem">' + bi('No foods found.', 'कोई भोजन नहीं मिला।') + '</td></tr>';
-      $$('#sheetTable th').forEach(function (th) { th.classList.remove('asc', 'desc'); if (th.dataset.sort === sSort) th.classList.add(sDir > 0 ? 'asc' : 'desc'); });
+      $$('#sheetTable th').forEach(function (th) {
+        th.classList.remove('asc', 'desc');
+        if (!th.dataset.sort) return;
+        var on = th.dataset.sort === sSort;
+        if (on) th.classList.add(sDir > 0 ? 'asc' : 'desc');
+        th.setAttribute('aria-sort', on ? (sDir > 0 ? 'ascending' : 'descending') : 'none');
+      });
       $('#sheetCount').innerHTML = bi('Showing ' + list.length + ' of ' + FOODS.length + ' foods', FOODS.length + ' में से ' + list.length + ' भोजन दिख रहे हैं');
     }
     $$('#sheetTable th[data-sort]').forEach(function (th) {
-      th.addEventListener('click', function () { if (sSort === th.dataset.sort) sDir = -sDir; else { sSort = th.dataset.sort; sDir = th.dataset.sort === 'n' ? 1 : -1; } renderSheet(); });
+      var sortBy = function () { if (sSort === th.dataset.sort) sDir = -sDir; else { sSort = th.dataset.sort; sDir = th.dataset.sort === 'n' ? 1 : -1; } renderSheet(); };
+      th.tabIndex = 0;
+      th.addEventListener('click', sortBy);
+      th.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sortBy(); } });
     });
     $('#sheetSearch').addEventListener('input', function (e) { sQ = e.target.value.trim().toLowerCase(); renderSheet(); });
 
@@ -459,8 +501,14 @@
     $('#actWa').addEventListener('click', function () { window.open('https://wa.me/?text=' + encodeURIComponent(summaryText()), '_blank', 'noopener'); });
     $('#actCopy').addEventListener('click', function () {
       var btn = this, txt = summaryText(), ok = function () { flash(btn, '✓ ' + tr('Copied', 'कॉपी हुआ')); };
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok);
-      else { var ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); ok(); } catch (e) { /* ignore */ } ta.remove(); }
+      var legacy = function () {
+        var ta = document.createElement('textarea'); ta.value = txt; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        var done = false; try { done = document.execCommand('copy'); } catch (e) { done = false; }
+        ta.remove(); flash(btn, done ? '✓ ' + tr('Copied', 'कॉपी हुआ') : tr('Copy failed', 'कॉपी नहीं हुआ'));
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, legacy);
+      else legacy();
     });
 
     renderFoods(); renderPlate(); renderSaved(); renderSheet();
