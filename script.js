@@ -544,5 +544,32 @@
     if (postBox.dataset.customPosts !== 'all') { while (postBox.children.length > limit) postBox.removeChild(postBox.lastChild); }
   });
 
+  /* ---- "Time is running" bar: live countdown to the end of today, and days left this year ---- */
+  (function () {
+    try { if (sessionStorage.getItem('vw-timebar') === 'x') return; } catch (e) {}
+    var anchor = document.querySelector('.topbar') || document.getElementById('siteHeader');
+    if (!anchor || document.querySelector('.timebar')) return;
+    var bar = document.createElement('div');
+    bar.className = 'timebar'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', 'Start today');
+    bar.innerHTML = '<div class="container timebar-in">' +
+      '<span><span class="tb-ico" aria-hidden="true">⏳</span> <span class="en">Time is running out. Today ends in</span><span class="hi" lang="hi">समय निकलता जा रहा है। आज खत्म होने में</span></span>' +
+      '<span class="tb-clock" id="tbClock" aria-hidden="true">--:--:--</span>' +
+      '<span class="tb-yr"><span class="en"><b id="tbDaysEn"></b> days left this year. Your health cannot wait.</span><span class="hi" lang="hi">इस साल के <b id="tbDaysHi"></b> दिन बचे हैं। सेहत इंतज़ार नहीं करती।</span></span>' +
+      '<a class="tb-cta" href="' + BASE + 'book/"><span class="en">Start today →</span><span class="hi" lang="hi">आज ही शुरू करें →</span></a>' +
+      '<button class="tb-x" type="button" aria-label="Close">×</button></div>';
+    anchor.parentNode.insertBefore(bar, anchor.nextSibling);
+    var clock = bar.querySelector('#tbClock');
+    function p(n) { return n < 10 ? '0' + n : '' + n; }
+    function tick() {
+      var n = new Date(), end = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1, 0, 0, 0);
+      var s = Math.max(0, Math.floor((end - n) / 1000));
+      clock.textContent = p(Math.floor(s / 3600)) + ':' + p(Math.floor(s % 3600 / 60)) + ':' + p(s % 60);
+      var left = Math.ceil((new Date(n.getFullYear() + 1, 0, 1) - n) / 86400000) - 1;
+      bar.querySelector('#tbDaysEn').textContent = left; bar.querySelector('#tbDaysHi').textContent = left;
+    }
+    tick(); setInterval(tick, 1000);
+    bar.querySelector('.tb-x').addEventListener('click', function () { bar.remove(); try { sessionStorage.setItem('vw-timebar', 'x'); } catch (e) {} });
+  })();
+
   var yr = $('#yr'); if (yr) yr.textContent = new Date().getFullYear();
 })();

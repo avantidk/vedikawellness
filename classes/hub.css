@@ -15,7 +15,7 @@
 .hc-cover{position:relative;aspect-ratio:16/10;background:linear-gradient(135deg,var(--mint-2),var(--mint));overflow:hidden}
 .hc-cover img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .hc-card:hover .hc-cover img{transform:scale(1.06)}
-.hc-ico{position:absolute;left:12px;bottom:-22px;width:50px;height:50px;border-radius:16px;background:var(--fill);color:#fff;display:grid;place-items:center;font-size:1.4rem;box-shadow:0 8px 18px rgba(0,0,0,.25);border:3px solid var(--card)}
+.hc-ico-old{position:absolute;left:12px;bottom:-22px;width:50px;height:50px;border-radius:16px;background:var(--fill);color:#fff;display:grid;place-items:center;font-size:1.4rem;box-shadow:0 8px 18px rgba(0,0,0,.25);border:3px solid var(--card)}
 .hc-ico i{font-style:normal}
 .hc-tag{position:absolute;right:10px;top:10px;background:rgba(255,255,255,.92);color:#1f2937;font-weight:800;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;padding:.25rem .7rem;border-radius:999px}
 .hc-body{padding:2rem 1.3rem 1.3rem;display:flex;flex-direction:column;gap:.45rem;flex:1}
@@ -35,3 +35,14 @@
 .hc-quick .hc-cover{aspect-ratio:3/2}
 .hc-soon{margin-top:2rem;text-align:center;color:var(--muted);font-weight:700}
 @media (prefers-reduced-motion:reduce){.hc-card:hover .hc-cover img{transform:none}}
+
+/* topic cover art: gradient + emoji that match the topic */
+.hc-art{position:absolute;inset:0;background:linear-gradient(135deg,var(--c1),var(--c2));display:grid;place-items:center;overflow:hidden}
+.hc-art::before{content:"";position:absolute;width:70%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.22);filter:blur(2px)}
+.hc-art b{position:relative;font-size:4.6rem;line-height:1;font-weight:400;filter:drop-shadow(0 8px 14px rgba(0,0,0,.25));transition:transform .4s}
+.hc-card:hover .hc-art b{transform:scale(1.12) rotate(-4deg)}
+.hc-art i{position:absolute;font-style:normal;font-size:1.7rem;opacity:.85;animation:hcFloat 6s ease-in-out infinite;filter:drop-shadow(0 4px 6px rgba(0,0,0,.2))}
+@keyframes hcFloat{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-9px) rotate(6deg)}}
+@media (prefers-reduced-motion:reduce){.hc-art i{animation:none}}
+.hc-home .hc-grid{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.hc-home .hc-badges,.hc-home .hc-prog{display:none}
