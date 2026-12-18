@@ -114,3 +114,19 @@
 .mv-act .mu.p{filter:drop-shadow(0 0 4px rgba(239,68,68,.9))}
 .mv-act .mu.hot{opacity:1;filter:drop-shadow(0 0 7px #fff)}
 .mv-key{font-size:.74rem;color:var(--st-muted);font-weight:700;margin-left:.4rem;align-self:center}
+
+/* ===== Tool switcher (all studio pages) and "More tools" cards ===== */
+.st-switch{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 1.4rem}
+.st-switch a{display:inline-flex;align-items:center;gap:.45rem;padding:.5rem .85rem;border-radius:99px;border:1px solid var(--st-line);background:var(--st-card);color:var(--st-ink);font:700 .84rem 'Nunito',sans-serif;text-decoration:none;transition:.15s}
+.st-switch a i{font-style:normal}
+.st-switch a:hover{border-color:var(--st-brand);color:var(--st-brand)}
+.st-switch a.on{background:var(--st-brand);border-color:var(--st-brand);color:#fff}
+:root[data-theme=dark] .st-switch a.on{color:#06281b}
+.st-more{margin-top:1.8rem}
+.st-more-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:.9rem}
+.st-more-card{display:grid;grid-template-columns:auto 1fr auto;gap:.8rem;align-items:center;padding:1rem;border:1px solid var(--st-line);border-radius:14px;background:var(--st-card);color:var(--st-ink);text-decoration:none;transition:.2s}
+.st-more-card:hover{border-color:var(--st-brand);transform:translateY(-2px);box-shadow:0 8px 22px rgba(16,40,24,.1)}
+.st-more-card>i{font-style:normal;font-size:2rem}
+.st-more-card b{display:block;font:600 1rem 'Poppins',sans-serif}
+.st-more-card small{color:var(--st-muted);font-size:.8rem;line-height:1.35;display:block}
+.st-more-card>span{color:var(--st-brand);font-weight:800}
