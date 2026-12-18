@@ -787,3 +787,9 @@ body.theme-dark .vf-fact em { color: #fbbf24; }
 .vf-pop { animation: vf-pop .7s .15s cubic-bezier(.3,1.6,.5,1); }
 @keyframes vf-pop { 0% { transform: scale(.96); } 60% { transform: scale(1.03); } 100% { transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) { .vf-wave, .vf-bub, .vf-glass::after { animation: none; } .vf-sp, #vf-jar-oil, .vf-pan-oil { transition: none; } }
+
+/* fats class: use the full stage on big screens */
+body.vf-fats .slide-container { max-width: min(1900px, 100%); }
+body.vf-fats #slide-content { overflow-x: hidden; }
+body.vf-fats .max-h-\[340px\] { max-height: 48vh; }
+body.vf-fats .max-w-4xl, body.vf-fats .vf-oil { max-width: 72rem; }

@@ -1459,7 +1459,7 @@ function renderSlide() {
 
     contentDiv.innerHTML = quiz ? VWQuiz.render() : buildSlideHTML(slide);
     contentDiv.scrollTop = 0;
-    if (!quiz && window.VW_EXTRA && VW_EXTRA._after) VW_EXTRA._after(slide);
+    if (window.VW_EXTRA && VW_EXTRA._after) VW_EXTRA._after(quiz ? null : slide);
     VWQuiz.recordView(currentSlide);
     updateNavigationUI();
     if (!EXPORTED && history.replaceState) { try { history.replaceState(null, '', location.pathname + location.search + '#' + (currentSlide + 1)); } catch (e) {} }

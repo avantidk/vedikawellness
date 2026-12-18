@@ -100,6 +100,29 @@
     W.revealNext = () => { const g = document.querySelector('.vf-glass:not(.gone)'); if (g) W.reveal(+g.dataset.i); };
     W.day = i => { W.days[i] = !W.days[i]; const n = Object.values(W.days).filter(Boolean).length; renderSlide(); if (n === 7) VWQuiz.celebrate(); };
 
+
+    /* ---------- fats class only: scale each slide up (or down) to fill the stage ---------- */
+    const FATS = typeof TOPIC !== 'undefined' && TOPIC.slug === 'fats';
+    if (FATS) document.body.classList.add('vf-fats');
+    function VWFit() {
+        const box = document.getElementById('slide-content');
+        if (!FATS || !box) return;
+        box.style.zoom = '';
+        const kids = [...box.children].filter(k => k.offsetParent !== null || k.getBoundingClientRect().height);
+        if (window.innerWidth < 1024 || typeof isEditMode !== 'undefined' && isEditMode || !kids.length || !slide_ok(kids)) return;
+        const cs = getComputedStyle(box), pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+        const avail = box.clientHeight - pad - 6;
+        const prev = box.style.justifyContent; box.style.justifyContent = 'flex-start';
+        const need = z => { box.style.zoom = z; const a = kids[0].getBoundingClientRect(), b = kids[kids.length - 1].getBoundingClientRect(); return (b.bottom - a.top) / z; };
+        let lo = 0.7, hi = 1.7;
+        for (let i = 0; i < 9; i++) { const m = (lo + hi) / 2; if (need(m) * m <= avail) lo = m; else hi = m; }
+        box.style.justifyContent = prev;
+        box.style.zoom = lo.toFixed(3);
+    }
+    const slide_ok = kids => kids.length;
+    let vfT; window.addEventListener('resize', () => { clearTimeout(vfT); vfT = setTimeout(() => { if (typeof renderSlide === 'function' && FATS) VWFit(); }, 150); });
+    window.VWFit = VWFit;
+
     /* ---------- slide renderers ---------- */
     window.VW_EXTRA = {
         'poll': (s, c) => `${head(s, c)}
@@ -206,7 +229,7 @@
                     <input id="vf-slider" type="range" min="0" max="12" value="${W.tsp}" aria-label="${T('चम्मच', 'Teaspoons')}" oninput="VWW.oil(this.value)" class="vf-range-in">
                     <button class="vf-step" aria-label="${T('ज़्यादा', 'More')}" onclick="VWW.oilStep(1)">+</button>
                 </div>
-                <div id="vf-oil-out" class="vf-out"></div>
+                <div id="vf-oil-out" class="vf-out">${W.oilOut()}</div>
             </div>`,
 
         'vf-cards': (s, c) => {
@@ -284,6 +307,8 @@
         },
 
         _after: function (slide) {
+            if (!slide) { VWFit(); return; }
+            setTimeout(VWFit, 0);
             if (slide.type === 'artery') W.artery(0);
             if (slide.type === 'oil-counter') requestAnimationFrame(() => requestAnimationFrame(() => { W.oilApply(false); W.setKind(W.kind); }));
             if (slide.type === 'lipid-checker') W.lipid();
