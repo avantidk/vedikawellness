@@ -1,0 +1,483 @@
+/* Wellness Studio tab 7: Workout Guide / Muscle Explorer.
+   A small articulated side-view figure (2-bone IK for arms and legs) is animated between key poses.
+   Targeted muscles glow on the body. Every move lists steps and common mistakes. */
+(function () {
+  'use strict';
+  var GROUND = 262, LT = 62, TH = 46, SH_ = 44, UA = 34, FA = 32, NECK = 22, HR = 12, FOOT = 15;
+  var NS = 'http://www.w3.org/2000/svg';
+  function bi(en, hi) { return '<span class="en">' + en + '</span><span class="hi" lang="hi">' + hi + '</span>'; }
+  function $(s, r) { return (r || document).querySelector(s); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  /* ------------------------------------------------------------------ data */
+  var MU = {
+    delts: ['Shoulders', 'कंधे'], traps: ['Upper back (traps)', 'ऊपरी पीठ'], chest: ['Chest', 'सीना'], abs: ['Abs', 'पेट की मांसपेशियां'], obl: ['Obliques', 'बगल का पेट'],
+    lats: ['Lats (mid back)', 'पीठ (लैट्स)'], lback: ['Lower back', 'कमर'], glutes: ['Glutes', 'कूल्हे'], quads: ['Thighs (quads)', 'जांघ (आगे)'], hams: ['Hamstrings', 'जांघ (पीछे)'],
+    calves: ['Calves', 'पिंडलियां'], biceps: ['Biceps', 'बाइसेप्स'], triceps: ['Triceps', 'ट्राइसेप्स'], fore: ['Forearms', 'कलाई और अग्रबाहु'], hipf: ['Hip flexors', 'कूल्हे के फ्लेक्सर']
+  };
+  var CATS = [['shoulders', '🏋️', 'Shoulders', 'कंधे'], ['core', '🧱', 'Core', 'कोर'], ['legs', '🦵', 'Legs', 'पैर'], ['biceps', '💪', 'Biceps', 'बाइसेप्स'], ['triceps', '🦾', 'Triceps', 'ट्राइसेप्स'], ['arms', '🤲', 'Arms & forearms', 'बाजू और कलाई'], ['back', '🧗', 'Back', 'पीठ'], ['yoga', '🧘', 'Yoga asanas', 'योगासन']];
+  var LV = [['Beginner', 'शुरुआती'], ['Medium', 'मध्यम'], ['Advanced', 'एडवांस']];
+
+  var ST = { h: [200, 164], t: 0, fa: [200, 254], ha: ['s', 8, 62] };
+  function F(o) { var r = {}, k; for (k in ST) r[k] = ST[k]; for (k in o) r[k] = o[k]; return r; }
+  var s = function (x, y) { return ['s', x, y]; }, hh = function (x, y) { return ['h', x, y]; }, gr = function (x) { return [x, 257]; };
+  var L = function (a, b) { return [a, b]; };
+
+  /* shared pose sets */
+  var HANG0 = { h: [210, 168], t: 0, ha: [210, 40], fa: [178, 226], kb: [1, .3], eb: [-1, 0] };
+  var HANG1 = { h: [205, 114], t: 0, ha: [210, 40], fa: [175, 172], kb: [1, .3], eb: [-1, .2], hd: 0 };
+  var PUSH0 = { h: [185, 215], t: 70, ha: gr(245), fa: [100, 246], ff: 75, eb: [-1, -.2], kb: [0, 1] };
+  var PUSH1 = { h: [183, 236], t: 77, ha: gr(245), fa: [96, 248], ff: 75, eb: [-1, -.4], kb: [0, 1] };
+  var CURL0 = F({ ha: s(8, 62) }), CURL1 = F({ ha: s(18, 2), eb: [-1, .2] });
+  var HINGE = { h: [168, 170], t: 80, fa: [196, 254], kb: [1, 0] };
+  var BENT = { h: [180, 170], t: 70, fa: [196, 254], kb: [1, 0] };
+  var LIE = { h: [230, 248], t: -90, fa: [275, 254], kb: [0, -1], ff: -10 };
+  var SEAT = { h: [185, 198], t: 5, fa: [240, 254], kb: [1, -.3] };
+  var PRONE = { h: [150, 248], t: 90, fa: [60, 248], ff: 170, kb: [0, -1], hd: 0 };
+
+  var EX = [
+    /* ================= SHOULDERS ================= */
+    { id: 'press', c: 'shoulders', n: L('Dumbbell shoulder press', 'डंबल शोल्डर प्रेस'), lv: 0, d: L('3 sets × 10', '3 सेट × 10'), p: ['delts'], s: ['triceps', 'traps'], pr: ['db'],
+      poses: [F({ ha: s(8, 0), eb: [0, 1], l: L('Start: dumbbells at shoulders', 'शुरू: डंबल कंधों पर') }), F({ ha: s(3, -64), eb: [-1, 0], l: L('Press straight up', 'सीधे ऊपर दबाएं') })],
+      st: [L('Stand tall, feet hip-width, dumbbells at shoulder height.', 'सीधे खड़े हों, पैर कमर जितने खुले, डंबल कंधे की ऊंचाई पर।'), L('Tighten your tummy and squeeze your glutes.', 'पेट कसें और कूल्हे टाइट रखें।'), L('Press up until arms are straight, without locking hard.', 'बाहें सीधी होने तक ऊपर दबाएं, ज़ोर से लॉक न करें।'), L('Lower slowly to the shoulders.', 'धीरे-धीरे कंधों तक वापस लाएं।')],
+      mk: [L('Arching the lower back and leaning back.', 'कमर को मोड़कर पीछे झुकना।'), L('Using leg push (momentum) to lift.', 'पैरों के झटके से वज़न उठाना।'), L('Lowering only half way.', 'आधा ही नीचे लाना।')],
+      wr: { n: L('Leaning back', 'पीछे झुकना'), poses: [F({ ha: s(8, 0), eb: [0, 1] }), F({ t: -17, h: [196, 164], ha: s(0, -62), eb: [-1, 0] })] } },
+    { id: 'arnold', c: 'shoulders', n: L('Arnold press', 'अर्नोल्ड प्रेस'), lv: 1, d: L('3 sets × 10', '3 सेट × 10'), p: ['delts'], s: ['triceps', 'chest'], pr: ['db'],
+      poses: [F({ ha: s(20, 20), eb: [0, 1], l: L('Start: palms facing you at chest', 'शुरू: हथेलियां अपनी ओर, सीने पर') }), F({ ha: s(3, -64), eb: [-1, 0], l: L('Rotate and press overhead', 'घुमाते हुए ऊपर दबाएं') })],
+      st: [L('Hold dumbbells at chest height, palms facing you, elbows in front.', 'डंबल सीने की ऊंचाई पर, हथेलियां अपनी ओर, कोहनी आगे।'), L('Press up while turning palms to face forward.', 'ऊपर दबाते हुए हथेलियां आगे की ओर घुमाएं।'), L('Finish with arms straight overhead.', 'बाहें सिर के ऊपर सीधी करें।'), L('Reverse the turn as you lower.', 'नीचे आते समय उल्टा घुमाएं।')],
+      mk: [L('Going too heavy and losing the smooth turn.', 'ज़्यादा वज़न से घुमाव बिगड़ना।'), L('Shrugging shoulders to the ears.', 'कंधे कानों तक उचकाना।')] },
+    { id: 'fraise', c: 'shoulders', n: L('Front raise', 'फ्रंट रेज़'), lv: 0, d: L('3 sets × 12', '3 सेट × 12'), p: ['delts'], s: ['chest', 'traps'], pr: ['db'],
+      poses: [F({ ha: s(8, 60), l: L('Arms down in front of thighs', 'बाहें जांघों के आगे नीचे') }), F({ ha: s(62, -6), eb: [0, -1], l: L('Raise to shoulder height', 'कंधे की ऊंचाई तक उठाएं') })],
+      st: [L('Stand tall with a dumbbell in each hand.', 'हर हाथ में डंबल लेकर सीधे खड़े हों।'), L('Raise both arms forward to shoulder height, elbows soft.', 'दोनों बाहें आगे कंधे की ऊंचाई तक उठाएं, कोहनी हल्की मुड़ी।'), L('Pause for one second.', 'एक सेकंड रुकें।'), L('Lower in three counts.', 'तीन गिनती में नीचे लाएं।')],
+      mk: [L('Swinging the body to lift.', 'शरीर झुलाकर उठाना।'), L('Lifting above shoulder height.', 'कंधे से ऊपर तक उठाना।')],
+      wr: { n: L('Swinging the body', 'शरीर झुलाना'), poses: [F({ ha: s(8, 60) }), F({ t: -14, h: [196, 164], ha: s(60, -30), eb: [0, -1] })] } },
+    { id: 'upright', c: 'shoulders', n: L('Upright row', 'अपराइट रो'), lv: 1, d: L('3 sets × 12', '3 सेट × 12'), p: ['delts', 'traps'], s: ['biceps'], pr: ['db'],
+      poses: [F({ ha: s(12, 62), l: L('Hang in front of thighs', 'जांघों के आगे लटकाएं') }), F({ ha: s(16, 10), eb: [-.2, -1], l: L('Elbows lead up to chest height', 'कोहनी आगे चलकर सीने तक') })],
+      st: [L('Hold dumbbells close in front of your thighs.', 'डंबल जांघों के पास सामने रखें।'), L('Pull straight up along the body, elbows higher than hands.', 'शरीर के पास से सीधे ऊपर खींचें, कोहनी हाथों से ऊंची।'), L('Stop at chest height.', 'सीने की ऊंचाई पर रुकें।'), L('Lower with control.', 'नियंत्रण से नीचे लाएं।')],
+      mk: [L('Pulling above the chest, which pinches the shoulder.', 'सीने से ऊपर खींचना, इससे कंधे में दबाव पड़ता है।'), L('Keeping the weight far from the body.', 'वज़न को शरीर से दूर रखना।')] },
+    { id: 'pike', c: 'shoulders', n: L('Pike push-up', 'पाइक पुश-अप'), lv: 2, d: L('3 sets × 8', '3 सेट × 8'), p: ['delts'], s: ['triceps', 'traps', 'chest'], pr: ['mat'],
+      poses: [{ h: [165, 164], t: 118, ha: gr(226), fa: [150, 252], eb: [-1, -.3], kb: [1, 0], l: L('Hips high, arms straight', 'कूल्हे ऊंचे, बाहें सीधी') }, { h: [175, 168], t: 136, ha: gr(226), fa: [150, 252], eb: [-1, -.3], kb: [1, 0], hd: 14, l: L('Lower the head between the hands', 'सिर को हाथों के बीच नीचे लाएं') }],
+      st: [L('Start in a downward-dog "V" with hips high.', 'ऊंचे कूल्हों के साथ उल्टे "V" में शुरू करें।'), L('Bend the elbows and lower the top of the head toward the floor.', 'कोहनी मोड़कर सिर के ऊपरी हिस्से को ज़मीन की ओर लाएं।'), L('Push the floor away to return.', 'ज़मीन को धकेलकर वापस आएं।')],
+      mk: [L('Letting the hips drop so it becomes a normal push-up.', 'कूल्हे गिराकर सामान्य पुश-अप बना देना।'), L('Flaring the elbows wide.', 'कोहनी बहुत बाहर फैलाना।')] },
+    { id: 'faceplull', c: 'shoulders', n: L('Face pull (band)', 'फेस पुल (बैंड)'), lv: 0, d: L('3 sets × 15', '3 सेट × 15'), p: ['delts', 'traps'], s: ['lats', 'biceps'], pr: [{ k: 'band', a: [300, 90] }],
+      poses: [F({ ha: s(66, -8), eb: [0, 1], l: L('Arms forward, band tight', 'बाहें आगे, बैंड कसा हुआ') }), F({ ha: s(14, -6), eb: [-.5, -1], l: L('Pull to face, elbows high', 'चेहरे तक खींचें, कोहनी ऊंची') })],
+      st: [L('Fix a band at head height and hold both ends with straight arms.', 'बैंड को सिर की ऊंचाई पर बांधें और दोनों सिरे सीधी बाहों से पकड़ें।'), L('Pull the hands toward your face, elbows high and wide.', 'हाथों को चेहरे की ओर खींचें, कोहनी ऊंची और चौड़ी।'), L('Squeeze the shoulder blades together.', 'कंधे की हड्डियों को पास लाएं।'), L('Return slowly.', 'धीरे-धीरे वापस जाएं।')],
+      mk: [L('Leaning back to cheat the pull.', 'पीछे झुककर खींचना।'), L('Pulling the hands to the chest, not the face.', 'हाथ सीने तक खींचना, चेहरे तक नहीं।')] },
+
+    /* ================= CORE ================= */
+    { id: 'plank', c: 'core', n: L('Plank', 'प्लैंक'), lv: 0, d: L('3 × 30 to 45 sec', '3 × 30 से 45 सेकंड'), p: ['abs'], s: ['delts', 'glutes', 'lback'], pr: ['mat'],
+      poses: [PUSH0, F2(PUSH0, { h: [185, 213], l: 0 })].map(function (p, i) { p.l = i ? L('Brace and squeeze glutes', 'पेट कसें और कूल्हे टाइट करें') : L('Straight line from head to heels', 'सिर से एड़ी तक सीधी रेखा'); return p; }),
+      st: [L('Hands under shoulders, body in one straight line.', 'हाथ कंधों के नीचे, शरीर एक सीधी रेखा में।'), L('Pull the belly button toward the spine.', 'नाभि को रीढ़ की ओर खींचें।'), L('Squeeze glutes, keep the neck long.', 'कूल्हे टाइट करें, गर्दन सीधी रखें।'), L('Breathe normally. Do not hold your breath.', 'सामान्य सांस लें, सांस न रोकें।')],
+      mk: [L('Hips sagging and straining the lower back.', 'कूल्हे लटकने से कमर पर ज़ोर पड़ता है।'), L('Hips piking up too high.', 'कूल्हे बहुत ऊपर उठाना।'), L('Looking forward and cranking the neck.', 'आगे देखकर गर्दन पर ज़ोर डालना।')],
+      wr: { n: L('Sagging hips', 'कूल्हे लटकना'), poses: [PUSH0, { h: [180, 238], t: 62, ha: gr(245), fa: [92, 248], ff: 75, eb: [-1, -.2], kb: [0, 1] }] } },
+    { id: 'crunch', c: 'core', n: L('Crunch', 'क्रंच'), lv: 0, d: L('3 sets × 15', '3 सेट × 15'), p: ['abs'], s: ['obl', 'hipf'], pr: ['mat'],
+      poses: [F2(LIE, { ha: s(-22, -10), eb: [0, -1], l: L('Lie back, knees bent', 'पीठ के बल, घुटने मुड़े') }), F2(LIE, { t: -50, hd: 20, ha: s(-8, -20), eb: [0, -1], l: L('Curl the shoulders up', 'कंधे ऊपर उठाएं') })],
+      st: [L('Lie on your back, knees bent, feet flat.', 'पीठ के बल लेटें, घुटने मुड़े, पैर ज़मीन पर।'), L('Hands lightly behind the head, elbows wide.', 'हाथ हल्के से सिर के पीछे, कोहनी चौड़ी।'), L('Curl the shoulders off the floor by using the abs.', 'पेट की ताकत से कंधे ज़मीन से उठाएं।'), L('Lower slowly. Keep the lower back on the floor.', 'धीरे नीचे आएं। कमर ज़मीन पर रखें।')],
+      mk: [L('Pulling on the neck with the hands.', 'हाथों से गर्दन खींचना।'), L('Coming all the way up, which uses the hip muscles.', 'पूरा ऊपर आ जाना, इससे कूल्हे की मांसपेशियां काम करती हैं।'), L('Moving too fast.', 'बहुत तेज़ करना।')] },
+    { id: 'legraise', c: 'core', n: L('Lying leg raise', 'लेग रेज़'), lv: 1, d: L('3 sets × 12', '3 सेट × 12'), p: ['abs', 'hipf'], s: ['quads'], pr: ['mat'],
+      poses: [F2(LIE, { fa: [318, 247], kb: [0, -1], ff: -80, ha: [205, 255], l: L('Legs straight, near the floor', 'पैर सीधे, ज़मीन के पास') }), F2(LIE, { fa: [238, 160], ff: -80, ha: [205, 255], kb: [0, -1], l: L('Raise legs to vertical', 'पैर सीधे ऊपर उठाएं') })],
+      st: [L('Lie on your back with hands under the hips.', 'पीठ के बल लेटें, हाथ कूल्हों के नीचे।'), L('Keep legs together and straight, raise them to the ceiling.', 'पैर जुड़े और सीधे रखकर छत की ओर उठाएं।'), L('Lower slowly but stop before the heels touch the floor.', 'धीरे नीचे लाएं, एड़ी ज़मीन छूने से पहले रुकें।')],
+      mk: [L('Letting the lower back arch off the floor.', 'कमर का ज़मीन से उठ जाना।'), L('Dropping the legs quickly.', 'पैर झटके से गिराना।')],
+      wr: { n: L('Back arches up', 'कमर ऊपर उठना'), poses: [F2(LIE, { fa: [318, 247], ff: -80, ha: [205, 255] }), F2(LIE, { h: [230, 244], t: -96, fa: [238, 160], ff: -80, ha: [205, 255], kb: [0, -1] })] } },
+    { id: 'climber', c: 'core', n: L('Mountain climber', 'माउंटेन क्लाइंबर'), lv: 1, d: L('3 × 30 sec', '3 × 30 सेकंड'), p: ['abs', 'hipf'], s: ['delts', 'quads'], pr: ['mat'], mode: 'pp',
+      poses: [F2(PUSH0, { fa2: [205, 236], kb: [0, 1], kb2: [1, -.5], l: L('Drive one knee in', 'एक घुटना अंदर लाएं') }), F2(PUSH0, { fa: [205, 236], fa2: [100, 246], ff2: 75, kb: [1, -.5], kb2: [0, 1], l: L('Switch legs fast', 'तेज़ी से पैर बदलें') })],
+      st: [L('Start in a high plank, hands under shoulders.', 'हाई प्लैंक में शुरू करें, हाथ कंधों के नीचे।'), L('Drive one knee toward the chest.', 'एक घुटना सीने की ओर लाएं।'), L('Switch legs like running on the spot.', 'जगह पर दौड़ने की तरह पैर बदलें।'), L('Keep hips level and shoulders over hands.', 'कूल्हे बराबर और कंधे हाथों के ऊपर रखें।')],
+      mk: [L('Hips bouncing up and down.', 'कूल्हे ऊपर-नीचे उछलना।'), L('Hands too far forward.', 'हाथ बहुत आगे रखना।')] },
+    { id: 'birddog', c: 'core', n: L('Bird-dog', 'बर्ड-डॉग'), lv: 0, d: L('3 sets × 8 per side', '3 सेट × 8 हर तरफ'), p: ['lback', 'glutes'], s: ['abs', 'delts'], pr: ['mat'],
+      poses: [{ h: [185, 208], t: 90, ha: gr(247), fa: [141, 254], ff: 100, kb: [1, .6], eb: [-1, 0], l: L('Tabletop: hands under shoulders', 'टेबलटॉप: हाथ कंधों के नीचे') }, { h: [185, 208], t: 90, ha: s(66, -6), ha2: gr(247), fa: [141, 254], fa2: [95, 206], ff2: 170, ff: 100, kb: [1, .6], kb2: [0, 1], eb: [-1, 0], l: L('Reach arm and opposite leg', 'एक हाथ और विपरीत पैर फैलाएं') }],
+      st: [L('Start on hands and knees, back flat like a table.', 'हाथों और घुटनों पर, पीठ टेबल की तरह सीधी।'), L('Reach one arm forward and the opposite leg back.', 'एक हाथ आगे और विपरीत पैर पीछे फैलाएं।'), L('Hold 2 seconds without twisting the hips.', 'कूल्हे घुमाए बिना 2 सेकंड रुकें।'), L('Return and switch sides.', 'वापस आएं और तरफ बदलें।')],
+      mk: [L('Lifting the leg too high and arching the back.', 'पैर बहुत ऊंचा उठाकर कमर मोड़ना।'), L('Rotating the hips open.', 'कूल्हे खोलकर घुमा देना।')] },
+    { id: 'deadbug', c: 'core', n: L('Dead bug', 'डेड बग'), lv: 0, d: L('3 sets × 8 per side', '3 सेट × 8 हर तरफ'), p: ['abs'], s: ['hipf', 'delts'], pr: ['mat'],
+      poses: [F2(LIE, { fa: [276, 205], kb: [0, -1], ha: s(0, -64), l: L('Knees over hips, arms up', 'घुटने कूल्हों पर, बाहें ऊपर') }), F2(LIE, { fa: [276, 205], fa2: [318, 244], ff2: -80, kb: [0, -1], ha: s(-60, -8), ha2: s(0, -64), l: L('Lower opposite arm and leg', 'विपरीत हाथ और पैर नीचे') })],
+      st: [L('Lie on your back, arms to the ceiling, knees over hips at 90 degrees.', 'पीठ के बल, बाहें छत की ओर, घुटने कूल्हों के ऊपर 90 डिग्री पर।'), L('Press the lower back into the floor.', 'कमर को ज़मीन में दबाएं।'), L('Slowly lower one arm overhead and the opposite leg straight.', 'धीरे एक हाथ सिर के पीछे और विपरीत पैर सीधा नीचे करें।'), L('Return and switch.', 'वापस आएं और बदलें।')],
+      mk: [L('Back arching away from the floor.', 'कमर ज़मीन से उठना।'), L('Moving fast instead of slowly.', 'धीरे की जगह तेज़ करना।')] },
+    { id: 'hollow', c: 'core', n: L('Hollow hold', 'हॉलो होल्ड'), lv: 2, d: L('3 × 20 sec', '3 × 20 सेकंड'), p: ['abs'], s: ['hipf', 'quads'], pr: ['mat'],
+      poses: [F2(LIE, { fa: [318, 247], ff: -80, ha: s(-60, -4), kb: [0, -1], l: L('Lie flat, arms overhead', 'सीधे लेटें, बाहें सिर के पीछे') }), F2(LIE, { t: -75, hd: 15, fa: [300, 200], ff: -60, ha: s(-60, -22), kb: [0, -1], l: L('Lift shoulders and legs, hold', 'कंधे और पैर उठाकर रोकें') })],
+      st: [L('Lie on your back, press the lower back down.', 'पीठ के बल लेटें, कमर ज़मीन में दबाएं।'), L('Lift shoulders and straight legs a few inches.', 'कंधे और सीधे पैर कुछ इंच उठाएं।'), L('Make a shallow banana shape and hold.', 'हल्के केले जैसा आकार बनाकर रुकें।')],
+      mk: [L('Lower back lifting off the floor.', 'कमर का उठना।'), L('Lifting the head and straining the neck.', 'सिर उठाकर गर्दन पर ज़ोर डालना।')] },
+
+    /* ================= LEGS ================= */
+    { id: 'squat', c: 'legs', n: L('Bodyweight squat', 'बॉडीवेट स्क्वाट'), lv: 0, d: L('3 sets × 15', '3 सेट × 15'), p: ['quads', 'glutes'], s: ['hams', 'calves', 'abs'], pr: [],
+      poses: [F({ ha: s(22, 18), eb: [0, 1], l: L('Stand, feet shoulder-width', 'सीधे खड़े, पैर कंधे जितने खुले') }), { h: [150, 214], t: 40, fa: [196, 254], kb: [1, 0], ha: s(46, 4), eb: [0, 1], l: L('Sit back and down', 'पीछे और नीचे बैठें') }],
+      st: [L('Feet shoulder-width, toes slightly out.', 'पैर कंधे जितने खुले, पंजे थोड़े बाहर।'), L('Push the hips back as if sitting on a chair.', 'कुर्सी पर बैठने की तरह कूल्हे पीछे ले जाएं।'), L('Go down until thighs are about parallel to the floor.', 'जांघें ज़मीन के लगभग समानांतर होने तक नीचे जाएं।'), L('Press through the whole foot to stand.', 'पूरे पंजे से दबाकर खड़े हों।')],
+      mk: [L('Heels lifting off the floor.', 'एड़ियां उठ जाना।'), L('Knees collapsing inward.', 'घुटने अंदर की ओर गिरना।'), L('Rounding the lower back.', 'कमर का गोल होना।')],
+      wr: { n: L('Heels lifting', 'एड़ियां उठना'), poses: [F({ ha: s(22, 18), eb: [0, 1] }), { h: [150, 206], t: 40, fa: [198, 245], ff: 65, kb: [1, 0], ha: s(46, 4), eb: [0, 1] }] } },
+    { id: 'lunge', c: 'legs', n: L('Forward lunge', 'लंज'), lv: 1, d: L('3 sets × 10 per leg', '3 सेट × 10 हर पैर'), p: ['quads', 'glutes'], s: ['hams', 'calves'], pr: [],
+      poses: [F({ ha: s(10, 56), fa2: [194, 254], l: L('Stand tall', 'सीधे खड़े') }), { h: [188, 208], t: 4, fa: [258, 254], fa2: [112, 244], ff2: 65, kb: [1, -.3], kb2: [0, 1], ha: s(8, 56), l: L('Step forward and lower', 'आगे कदम रखकर नीचे जाएं') }],
+      st: [L('Stand tall, hands on hips or by your sides.', 'सीधे खड़े, हाथ कमर पर या बगल में।'), L('Take a big step forward.', 'एक बड़ा कदम आगे बढ़ाएं।'), L('Lower until both knees are about 90 degrees.', 'दोनों घुटने लगभग 90 डिग्री होने तक नीचे जाएं।'), L('Push off the front foot to return.', 'आगे वाले पैर से धकेलकर वापस आएं।')],
+      mk: [L('Front knee going far past the toes.', 'आगे का घुटना पंजे से बहुत आगे जाना।'), L('Leaning the torso forward.', 'धड़ को आगे झुकाना।'), L('Short step that overloads the knee.', 'छोटा कदम जिससे घुटने पर ज़ोर पड़ता है।')] },
+    { id: 'bridge', c: 'legs', n: L('Glute bridge', 'ग्लूट ब्रिज'), lv: 0, d: L('3 sets × 15', '3 सेट × 15'), p: ['glutes', 'hams'], s: ['lback', 'abs'], pr: ['mat'],
+      poses: [F2(LIE, { ha: [205, 255], l: L('Lie back, feet flat', 'पीठ के बल, पैर ज़मीन पर') }), F2(LIE, { h: [222, 206], t: -130, ha: [205, 255], l: L('Lift hips, squeeze glutes', 'कूल्हे उठाएं, ग्लूट्स दबाएं') })],
+      st: [L('Lie on your back, knees bent, feet close to the hips.', 'पीठ के बल, घुटने मुड़े, पैर कूल्हों के पास।'), L('Press through the heels and lift the hips.', 'एड़ियों से दबाकर कूल्हे उठाएं।'), L('Squeeze the glutes at the top for 2 seconds.', 'ऊपर 2 सेकंड ग्लूट्स दबाएं।'), L('Lower slowly.', 'धीरे नीचे आएं।')],
+      mk: [L('Pushing up with the lower back, not the glutes.', 'कूल्हों की जगह कमर से ऊपर उठना।'), L('Feet too far away so hamstrings cramp.', 'पैर बहुत दूर रखने से हैमस्ट्रिंग में खिंचाव।')] },
+    { id: 'wallsit', c: 'legs', n: L('Wall sit', 'वॉल सिट'), lv: 1, d: L('3 × 30 sec', '3 × 30 सेकंड'), p: ['quads'], s: ['glutes', 'calves'], pr: [{ k: 'wall', x: 152 }],
+      poses: [F({ h: [172, 164], fa: [180, 254], ha: s(10, 58), l: L('Back flat on the wall', 'पीठ दीवार से सटी') }), { h: [172, 208], t: 0, fa: [220, 252], kb: [1, 0], ha: hh(46, -4), eb: [0, 1], l: L('Slide down to 90 degrees and hold', '90 डिग्री तक सरकें और रुकें') }],
+      st: [L('Stand with your back against a wall, feet a step ahead.', 'पीठ दीवार से लगाकर खड़े हों, पैर एक कदम आगे।'), L('Slide down until the knees are bent about 90 degrees.', 'घुटने लगभग 90 डिग्री मुड़ने तक नीचे सरकें।'), L('Keep the back flat and hold.', 'पीठ सीधी रखकर रुकें।')],
+      mk: [L('Knees going past the toes.', 'घुटने पंजों से आगे जाना।'), L('Resting the hands on the thighs, which takes the load off.', 'हाथ जांघों पर रखने से मेहनत कम हो जाती है।')] },
+    { id: 'calf', c: 'legs', n: L('Calf raise', 'काफ रेज़'), lv: 0, d: L('3 sets × 20', '3 सेट × 20'), p: ['calves'], s: ['quads'], pr: [],
+      poses: [F({ ha: s(8, 62), l: L('Feet flat', 'पैर ज़मीन पर') }), F({ h: [200, 153], fa: [200, 243], ff: 78, ha: s(8, 62), l: L('Rise high on the toes', 'पंजों पर ऊंचा उठें') })],
+      st: [L('Stand tall, feet hip-width. Hold a wall for balance if needed.', 'सीधे खड़े, पैर कमर जितने खुले। संतुलन के लिए दीवार पकड़ सकते हैं।'), L('Rise up on the toes as high as you can.', 'जितना हो सके पंजों पर ऊपर उठें।'), L('Pause and squeeze the calves.', 'रुककर पिंडलियां दबाएं।'), L('Lower slowly.', 'धीरे नीचे आएं।')],
+      mk: [L('Bouncing quickly.', 'झटके से करना।'), L('Rolling the ankles outward.', 'टखने बाहर की ओर मुड़ना।')] },
+    { id: 'rdl', c: 'legs', n: L('Romanian deadlift', 'रोमानियन डेडलिफ्ट'), lv: 1, d: L('3 sets × 10', '3 सेट × 10'), p: ['hams', 'glutes'], s: ['lback', 'fore'], pr: ['db'],
+      poses: [F({ ha: s(6, 62), l: L('Stand with weights at thighs', 'वज़न जांघों के पास') }), F2(HINGE, { ha: s(4, 62), eb: [-1, 0], l: L('Push hips back, flat back', 'कूल्हे पीछे, पीठ सीधी') })],
+      st: [L('Stand with dumbbells at the front of your thighs.', 'डंबल जांघों के आगे लेकर खड़े हों।'), L('Soften the knees and push the hips back.', 'घुटने हल्के मोड़ें और कूल्हे पीछे धकेलें।'), L('Slide the weights down the legs until you feel the hamstrings stretch.', 'वज़न को पैरों के साथ नीचे सरकाएं जब तक हैमस्ट्रिंग में खिंचाव न लगे।'), L('Squeeze the glutes to stand up.', 'ग्लूट्स दबाकर खड़े हों।')],
+      mk: [L('Rounding the back.', 'पीठ गोल करना।'), L('Bending the knees too much and squatting.', 'घुटने बहुत मोड़कर स्क्वाट बना देना।'), L('Weights drifting away from the legs.', 'वज़न पैरों से दूर हो जाना।')],
+      wr: { n: L('Squatting instead of hinging', 'हिंज की जगह स्क्वाट'), poses: [F({ ha: s(6, 62) }), { h: [162, 202], t: 55, fa: [196, 254], kb: [1, 0], ha: s(14, 62), eb: [-1, 0] }] } },
+    { id: 'stepup', c: 'legs', n: L('Step-up', 'स्टेप-अप'), lv: 0, d: L('3 sets × 10 per leg', '3 सेट × 10 हर पैर'), p: ['quads', 'glutes'], s: ['hams', 'calves'], pr: [{ k: 'box', x: 255, y: 220, w: 70, h: 42 }],
+      poses: [{ h: [225, 170], t: 6, fa: [268, 212], fa2: [195, 254], kb: [1, -.2], kb2: [1, 0], ha: s(8, 56), l: L('One foot on the step', 'एक पैर स्टेप पर') }, { h: [278, 124], t: 0, fa: [278, 212], fa2: [264, 204], kb: [1, 0], kb2: [1, -.2], ha: s(8, 56), l: L('Stand up fully on the step', 'स्टेप पर पूरे खड़े हों') }],
+      st: [L('Place one whole foot on a sturdy step or chair.', 'एक पूरा पैर मज़बूत स्टेप या कुर्सी पर रखें।'), L('Push through that heel and stand up tall.', 'उसी एड़ी से दबाकर पूरे खड़े हों।'), L('Step back down slowly with control.', 'नियंत्रण से धीरे नीचे उतरें।'), L('Finish all reps, then switch legs.', 'सारे रेप्स करके पैर बदलें।')],
+      mk: [L('Pushing off the back foot.', 'पीछे के पैर से धक्का देना।'), L('Using a step that is too high.', 'बहुत ऊंचा स्टेप चुनना।')] },
+
+    /* ================= BICEPS ================= */
+    { id: 'curl', c: 'biceps', n: L('Dumbbell curl', 'डंबल कर्ल'), lv: 0, d: L('3 sets × 12', '3 सेट × 12'), p: ['biceps'], s: ['fore'], pr: ['db'],
+      poses: [F({ ha: s(8, 62), l: L('Arms straight down', 'बाहें सीधी नीचे') }), F({ ha: s(18, 2), eb: [-1, .2], l: L('Curl up, elbows pinned', 'ऊपर कर्ल करें, कोहनी स्थिर') })],
+      st: [L('Stand tall with a dumbbell in each hand, palms forward.', 'हर हाथ में डंबल, हथेलियां आगे, सीधे खड़े हों।'), L('Keep the elbows pinned at your sides.', 'कोहनी बगल से चिपकाकर रखें।'), L('Curl the weight up to the shoulders.', 'वज़न को कंधों तक ऊपर लाएं।'), L('Lower slowly in three counts.', 'तीन गिनती में धीरे नीचे लाएं।')],
+      mk: [L('Swinging the body to lift the weight.', 'शरीर झुलाकर वज़न उठाना।'), L('Elbows drifting forward.', 'कोहनी आगे खिसकना।'), L('Dropping the weight quickly.', 'वज़न तेज़ी से गिराना।')],
+      wr: { n: L('Swinging the body', 'शरीर झुलाना'), poses: [F({ ha: s(8, 62) }), F({ t: -16, h: [195, 164], ha: s(36, -4), eb: [-1, .6] })] } },
+    { id: 'hammer', c: 'biceps', n: L('Hammer curl', 'हैमर कर्ल'), lv: 0, d: L('3 sets × 12', '3 सेट × 12'), p: ['biceps', 'fore'], s: [], pr: ['db'],
+      poses: [F({ ha: s(8, 62), l: L('Palms face your thighs', 'हथेलियां जांघों की ओर') }), F({ ha: s(18, 2), eb: [-1, .2], l: L('Curl with thumbs up', 'अंगूठा ऊपर रखकर कर्ल करें') })],
+      st: [L('Hold the dumbbells like hammers, palms facing each other.', 'डंबल को हथौड़े की तरह पकड़ें, हथेलियां आमने-सामने।'), L('Curl up without turning the wrists.', 'कलाई घुमाए बिना ऊपर लाएं।'), L('Lower with control.', 'नियंत्रण से नीचे लाएं।')],
+      mk: [L('Rocking the back.', 'पीठ को आगे-पीछे झुलाना।'), L('Letting the wrists bend.', 'कलाई मुड़ने देना।')] },
+    { id: 'conc', c: 'biceps', n: L('Concentration curl', 'कॉन्सन्ट्रेशन कर्ल'), lv: 1, d: L('3 sets × 10 per arm', '3 सेट × 10 हर बाजू'), p: ['biceps'], s: ['fore'], pr: ['db', { k: 'box', x: 150, y: 206, w: 70, h: 56 }],
+      poses: [{ h: [185, 198], t: 52, fa: [240, 254], kb: [1, -.3], ha: [255, 222], eb: [0, 1], l: L('Arm hangs, elbow on thigh', 'बाजू लटकी, कोहनी जांघ पर') }, { h: [185, 198], t: 52, fa: [240, 254], kb: [1, -.3], ha: [248, 160], eb: [0, 1], l: L('Curl to the shoulder', 'कंधे तक कर्ल') }],
+      st: [L('Sit on a bench, lean forward, rest the elbow on the inner thigh.', 'बेंच पर बैठें, आगे झुकें, कोहनी जांघ के अंदर टिकाएं।'), L('Curl the dumbbell toward the shoulder.', 'डंबल को कंधे की ओर कर्ल करें।'), L('Squeeze the biceps at the top.', 'ऊपर बाइसेप्स दबाएं।'), L('Lower fully and repeat, then switch arm.', 'पूरा नीचे लाकर दोहराएं, फिर बाजू बदलें।')],
+      mk: [L('Lifting the elbow off the thigh.', 'कोहनी जांघ से उठाना।'), L('Using the back to swing the weight.', 'पीठ से वज़न झुलाना।')] },
+    { id: 'chinup', c: 'biceps', n: L('Chin-up', 'चिन-अप'), lv: 2, d: L('3 sets × 5 to 8', '3 सेट × 5 से 8'), p: ['biceps', 'lats'], s: ['fore', 'delts'], pr: [{ k: 'bar', x: 130, y: 40, w: 160 }], pk: 1,
+      poses: [F2(HANG0, { l: L('Dead hang, arms straight', 'बाहें सीधी, लटके हुए') }), F2(HANG1, { hd: -4, l: L('Chin over the bar', 'ठोड़ी बार के ऊपर') })],
+      st: [L('Grip the bar shoulder-width with palms facing you.', 'हथेलियां अपनी ओर रखकर कंधे जितनी दूरी पर बार पकड़ें।'), L('Pull the elbows down toward your ribs.', 'कोहनी को पसलियों की ओर नीचे खींचें।'), L('Lift the chin over the bar.', 'ठोड़ी को बार के ऊपर ले जाएं।'), L('Lower fully with control.', 'नियंत्रण से पूरा नीचे आएं।')],
+      mk: [L('Kicking the legs to get momentum.', 'पैर चलाकर झटका लेना।'), L('Not going all the way down.', 'पूरा नीचे न आना।'), L('Shrugging the shoulders up to the ears.', 'कंधे कानों तक उचकाना।')] },
+    { id: 'bandcurl', c: 'biceps', n: L('Resistance-band curl', 'बैंड कर्ल'), lv: 0, d: L('3 sets × 15', '3 सेट × 15'), p: ['biceps'], s: ['fore'], pr: [{ k: 'band', a: [204, 258] }],
+      poses: [F({ ha: s(8, 62), l: L('Stand on the band', 'बैंड पर खड़े हों') }), F({ ha: s(18, 2), eb: [-1, .2], l: L('Curl against the band', 'बैंड के विरुद्ध कर्ल') })],
+      st: [L('Stand on the middle of the band and hold both ends.', 'बैंड के बीच पर खड़े हों और दोनों सिरे पकड़ें।'), L('Curl the hands up to the shoulders.', 'हाथों को कंधों तक कर्ल करें।'), L('Lower slowly, keeping the band tight.', 'बैंड कसा रखकर धीरे नीचे लाएं।')],
+      mk: [L('Letting the band snap down.', 'बैंड को झटके से छोड़ना।'), L('Leaning back to finish the rep.', 'रेप पूरा करने को पीछे झुकना।')] },
+
+    /* ================= TRICEPS ================= */
+    { id: 'dips', c: 'triceps', n: L('Chair dips', 'चेयर डिप्स'), lv: 1, d: L('3 sets × 10', '3 सेट × 10'), p: ['triceps'], s: ['delts', 'chest'], pr: [{ k: 'box', x: 118, y: 214, w: 58, h: 48 }],
+      poses: [{ h: [190, 208], t: -13, ha: [172, 216], fa: [255, 254], kb: [1, -.8], eb: [-1, .2], l: L('Arms straight, hips off the chair', 'बाहें सीधी, कूल्हे कुर्सी से दूर') }, { h: [192, 240], t: -12, ha: [172, 216], fa: [255, 254], kb: [1, -.8], eb: [-1, .3], l: L('Bend elbows to 90 degrees', 'कोहनी 90 डिग्री तक मोड़ें') }],
+      st: [L('Sit on the edge of a sturdy chair, hands beside the hips.', 'मज़बूत कुर्सी के किनारे बैठें, हाथ कूल्हों के पास।'), L('Slide the hips off and bend the knees.', 'कूल्हे आगे सरकाएं और घुटने मोड़ें।'), L('Bend the elbows straight back to 90 degrees.', 'कोहनी सीधे पीछे 90 डिग्री तक मोड़ें।'), L('Press up until the arms are straight.', 'बाहें सीधी होने तक ऊपर दबाएं।')],
+      mk: [L('Hips drifting far from the chair.', 'कूल्हे कुर्सी से बहुत दूर जाना।'), L('Going too deep, which strains the shoulders.', 'बहुत नीचे जाने से कंधों पर खिंचाव।'), L('Elbows flaring out.', 'कोहनी बाहर फैलना।')] },
+    { id: 'ohext', c: 'triceps', n: L('Overhead triceps extension', 'ओवरहेड ट्राइसेप्स एक्सटेंशन'), lv: 0, d: L('3 sets × 12', '3 सेट × 12'), p: ['triceps'], s: ['delts'], pr: ['db'],
+      poses: [F({ ha: s(-8, -6), eb: [0, -1], l: L('Weight behind the head', 'वज़न सिर के पीछे') }), F({ ha: s(3, -64), eb: [-1, 0], l: L('Extend straight overhead', 'ऊपर सीधा करें') })],
+      st: [L('Hold one dumbbell with both hands overhead.', 'दोनों हाथों से एक डंबल सिर के ऊपर पकड़ें।'), L('Bend the elbows to lower it behind the head.', 'कोहनी मोड़कर उसे सिर के पीछे लाएं।'), L('Straighten the arms to lift it back up.', 'बाहें सीधी करके वापस ऊपर उठाएं।'), L('Keep the elbows pointing forward.', 'कोहनी आगे की ओर रखें।')],
+      mk: [L('Elbows flaring wide.', 'कोहनी बाहर फैलना।'), L('Arching the lower back.', 'कमर मोड़ना।')] },
+    { id: 'kick', c: 'triceps', n: L('Triceps kickback', 'ट्राइसेप्स किकबैक'), lv: 0, d: L('3 sets × 12', '3 सेट × 12'), p: ['triceps'], s: ['delts', 'lback'], pr: ['db'],
+      poses: [F2(BENT, { ha: s(-32, 34), eb: [-.5, -1], l: L('Elbow high, forearm hangs', 'कोहनी ऊंची, अग्रबाहु लटकी') }), F2(BENT, { ha: s(-66, 6), eb: [-.5, -1], l: L('Straighten the arm back', 'बाजू पीछे सीधी करें') })],
+      st: [L('Hinge forward with a flat back and bring the elbow up beside the body.', 'पीठ सीधी रखकर आगे झुकें और कोहनी शरीर के पास ऊपर लाएं।'), L('Straighten the arm backward.', 'बाजू को पीछे की ओर सीधा करें।'), L('Squeeze the triceps, then bend slowly.', 'ट्राइसेप्स दबाएं, फिर धीरे मोड़ें।')],
+      mk: [L('Dropping the elbow so the weight swings.', 'कोहनी गिराने से वज़न झूलता है।'), L('Using a weight that is too heavy.', 'बहुत भारी वज़न लेना।')] },
+    { id: 'pushdown', c: 'triceps', n: L('Band pushdown', 'बैंड पुशडाउन'), lv: 0, d: L('3 sets × 15', '3 सेट × 15'), p: ['triceps'], s: ['fore'], pr: [{ k: 'band', a: [226, 8] }],
+      poses: [F({ ha: s(26, 24), eb: [-1, .5], l: L('Elbows at sides, hands at chest', 'कोहनी बगल में, हाथ सीने पर') }), F({ ha: s(10, 62), eb: [-1, .2], l: L('Push down, arms straight', 'नीचे दबाएं, बाहें सीधी') })],
+      st: [L('Anchor a band above head height and hold it near the chest.', 'बैंड को सिर से ऊपर बांधें और सीने के पास पकड़ें।'), L('Keep the elbows tucked at your sides.', 'कोहनी बगल से चिपकाकर रखें।'), L('Push the hands down until the arms are straight.', 'बाहें सीधी होने तक हाथ नीचे दबाएं।'), L('Return slowly.', 'धीरे वापस आएं।')],
+      mk: [L('Elbows moving forward and back.', 'कोहनी आगे-पीछे हिलना।'), L('Leaning over the band.', 'बैंड के ऊपर झुक जाना।')] },
+    { id: 'skull', c: 'triceps', n: L('Skull crusher', 'स्कल क्रशर'), lv: 2, d: L('3 sets × 10', '3 सेट × 10'), p: ['triceps'], s: ['delts'], pr: ['db', { k: 'box', x: 120, y: 232, w: 190, h: 30 }],
+      poses: [{ h: [260, 218], t: -90, fa: [305, 254], kb: [0, -1], ha: s(0, -64), eb: [-1, 0], l: L('Arms straight above the chest', 'बाहें सीने के ऊपर सीधी') }, { h: [260, 218], t: -90, fa: [305, 254], kb: [0, -1], ha: s(-32, -34), eb: [0, -1], l: L('Lower the weight to the forehead', 'वज़न को माथे तक नीचे लाएं') }],
+      st: [L('Lie on a bench holding a dumbbell above the chest.', 'बेंच पर लेटकर डंबल सीने के ऊपर पकड़ें।'), L('Bend only the elbows to lower the weight toward the forehead.', 'सिर्फ कोहनी मोड़कर वज़न माथे की ओर लाएं।'), L('Extend the arms to return.', 'बाहें सीधी करके वापस आएं।')],
+      mk: [L('Letting the elbows drift outward.', 'कोहनी बाहर की ओर जाना।'), L('Using a heavy weight near the face. Use a lighter one.', 'चेहरे के पास भारी वज़न। हल्का वज़न लें।')] },
+    { id: 'closepush', c: 'triceps', n: L('Close-grip push-up', 'क्लोज़-ग्रिप पुश-अप'), lv: 1, d: L('3 sets × 10', '3 सेट × 10'), p: ['triceps', 'chest'], s: ['delts', 'abs'], pr: ['mat'],
+      poses: [F2(PUSH0, { l: L('Hands under the chest, arms straight', 'हाथ सीने के नीचे, बाहें सीधी') }), F2(PUSH1, { l: L('Lower with elbows close to the body', 'कोहनी शरीर के पास रखकर नीचे') })],
+      st: [L('Plank position with hands close, under the chest.', 'प्लैंक में, हाथ पास-पास, सीने के नीचे।'), L('Lower with the elbows brushing the ribs.', 'कोहनी पसलियों को छूते हुए नीचे आएं।'), L('Push back up and straighten the arms.', 'वापस ऊपर दबाएं और बाहें सीधी करें।')],
+      mk: [L('Hips sagging.', 'कूल्हे लटकना।'), L('Elbows flaring wide, which turns it into a normal push-up.', 'कोहनी बाहर फैलने से यह सामान्य पुश-अप बन जाता है।')] },
+
+    /* ================= ARMS & FOREARMS ================= */
+    { id: 'revcurl', c: 'arms', n: L('Reverse curl', 'रिवर्स कर्ल'), lv: 1, d: L('3 sets × 12', '3 सेट × 12'), p: ['fore', 'biceps'], s: [], pr: ['db'],
+      poses: [F({ ha: s(8, 62), l: L('Palms face backward', 'हथेलियां पीछे की ओर') }), F({ ha: s(18, 2), eb: [-1, .2], l: L('Curl with an overhand grip', 'उल्टी पकड़ से कर्ल') })],
+      st: [L('Hold the weights with palms facing down.', 'हथेलियां नीचे रखकर वज़न पकड़ें।'), L('Curl up keeping the wrists straight.', 'कलाई सीधी रखकर ऊपर कर्ल करें।'), L('Lower slowly.', 'धीरे नीचे लाएं।')],
+      mk: [L('Wrists bending back.', 'कलाई पीछे मुड़ना।'), L('Going heavy and swinging.', 'भारी वज़न लेकर झूलना।')] },
+    { id: 'circles', c: 'arms', n: L('Arm circles', 'आर्म सर्कल'), lv: 0, d: L('2 × 20 each way', '2 × 20 हर दिशा'), p: ['delts'], s: ['triceps', 'fore'], pr: [], mode: 'seq',
+      poses: [F({ ha: s(62, 0), eb: [0, 1], l: L('Forward', 'आगे') }), F({ ha: s(0, -64), eb: [-1, 0], l: L('Up', 'ऊपर') }), F({ ha: s(-62, 0), eb: [0, -1], l: L('Back', 'पीछे') }), F({ ha: s(0, 64), eb: [-1, 0], l: L('Down', 'नीचे') })],
+      st: [L('Stand tall with arms straight out.', 'बाहें सीधी रखकर सीधे खड़े हों।'), L('Draw big smooth circles.', 'बड़े और धीमे गोले बनाएं।'), L('Do 20 forward, then 20 backward.', '20 आगे, फिर 20 पीछे करें।')],
+      mk: [L('Tiny fast circles with no range.', 'छोटे तेज़ गोले जिनमें पूरी गति नहीं होती।'), L('Shrugging the shoulders.', 'कंधे उचकाना।')] },
+    { id: 'farmer', c: 'arms', n: L("Farmer's carry", 'फार्मर्स कैरी'), lv: 0, d: L('3 × 30 steps', '3 × 30 कदम'), p: ['fore', 'traps'], s: ['abs', 'glutes'], pr: ['db'], mode: 'pp',
+      poses: [F({ ha: s(4, 62), fa: [222, 254], fa2: [176, 254], kb: [1, 0], kb2: [1, 0], l: L('Walk tall, heavy weights', 'सीधे चलें, भारी वज़न') }), F({ ha: s(4, 62), fa: [178, 254], fa2: [224, 254], kb: [1, 0], kb2: [1, 0], l: L('Step with short, steady strides', 'छोटे और स्थिर कदम') })],
+      st: [L('Pick up heavy dumbbells or bags, one in each hand.', 'दोनों हाथों में भारी डंबल या थैले उठाएं।'), L('Stand tall, shoulders back, grip tight.', 'सीधे खड़े, कंधे पीछे, पकड़ मज़बूत।'), L('Walk with small steady steps.', 'छोटे स्थिर कदमों से चलें।')],
+      mk: [L('Leaning to one side.', 'एक तरफ झुकना।'), L('Shrugging the shoulders toward the ears.', 'कंधे कानों की ओर उचकाना।')] },
+    { id: 'deadhang', c: 'arms', n: L('Dead hang', 'डेड हैंग'), lv: 1, d: L('3 × 20 to 30 sec', '3 × 20 से 30 सेकंड'), p: ['fore'], s: ['lats', 'delts'], pr: [{ k: 'bar', x: 130, y: 40, w: 160 }],
+      poses: [F2(HANG0, { l: L('Relaxed hang', 'ढीला लटकना') }), F2(HANG0, { h: [210, 164], t: 0, l: L('Pull the shoulders down gently', 'कंधों को हल्का नीचे खींचें') })],
+      st: [L('Hold a bar with an overhand grip, shoulder-width.', 'कंधे जितनी दूरी पर बार को ऊपर से पकड़ें।'), L('Let the body hang with arms straight.', 'बाहें सीधी रखकर लटकें।'), L('Keep a firm grip and breathe slowly.', 'पकड़ मज़बूत रखें और धीरे सांस लें।')],
+      mk: [L('Letting the shoulders shrug up to the ears.', 'कंधे कानों तक चढ़ने देना।'), L('Swinging the legs.', 'पैर झुलाना।')] },
+    { id: 'curlpress', c: 'arms', n: L('Curl and press', 'कर्ल और प्रेस'), lv: 1, d: L('3 sets × 10', '3 सेट × 10'), p: ['biceps', 'delts'], s: ['triceps', 'fore'], pr: ['db'], pk: 2,
+      poses: [F({ ha: s(8, 62), l: L('Arms down', 'बाहें नीचे') }), F({ ha: s(18, 2), eb: [-1, .2], l: L('Curl to the shoulders', 'कंधों तक कर्ल') }), F({ ha: s(3, -64), eb: [-1, 0], l: L('Press overhead', 'सिर के ऊपर प्रेस') })],
+      st: [L('Curl the dumbbells to the shoulders.', 'डंबल को कंधों तक कर्ल करें।'), L('Rotate and press them overhead.', 'घुमाकर सिर के ऊपर दबाएं।'), L('Lower back to the shoulders, then to the thighs.', 'पहले कंधों तक, फिर जांघों तक नीचे लाएं।')],
+      mk: [L('Using the legs to jerk the weight up.', 'पैरों के झटके से वज़न उठाना।'), L('Arching the back during the press.', 'प्रेस में कमर मोड़ना।')] },
+    { id: 'wallpush', c: 'arms', n: L('Wall push-up', 'वॉल पुश-अप'), lv: 0, d: L('3 sets × 15', '3 सेट × 15'), p: ['chest', 'triceps'], s: ['delts'], pr: [{ k: 'wallR', x: 300 }],
+      poses: [{ h: [210, 168], t: 12, ha: [296, 118], fa: [196, 254], kb: [1, 0], eb: [-1, .2], l: L('Arms straight against the wall', 'बाहें दीवार पर सीधी') }, { h: [222, 168], t: 22, ha: [296, 118], fa: [196, 254], kb: [1, 0], eb: [-1, .3], l: L('Bend elbows, chest toward the wall', 'कोहनी मोड़ें, सीना दीवार की ओर') }],
+      st: [L('Stand an arm and a half from the wall, hands at shoulder height.', 'दीवार से डेढ़ हाथ दूर खड़े हों, हाथ कंधे की ऊंचाई पर।'), L('Bend the elbows and bring the chest toward the wall.', 'कोहनी मोड़कर सीना दीवार की ओर लाएं।'), L('Push back to straight arms.', 'धकेलकर बाहें सीधी करें।')],
+      mk: [L('Sticking the hips out.', 'कूल्हे पीछे निकालना।'), L('Standing too close to the wall.', 'दीवार के बहुत पास खड़े होना।')] },
+
+    /* ================= BACK ================= */
+    { id: 'row', c: 'back', n: L('Bent-over row', 'बेंट-ओवर रो'), lv: 1, d: L('3 sets × 10', '3 सेट × 10'), p: ['lats', 'traps'], s: ['biceps', 'lback', 'delts'], pr: ['db'],
+      poses: [F2(BENT, { ha: s(6, 60), l: L('Hinge, arms hang', 'आगे झुकें, बाहें लटकी') }), F2(BENT, { ha: s(-18, 30), eb: [-1, -.5], l: L('Row elbows back, squeeze', 'कोहनी पीछे खींचें, पीठ दबाएं') })],
+      st: [L('Hinge forward from the hips, back flat, knees soft.', 'कूल्हों से आगे झुकें, पीठ सीधी, घुटने हल्के मुड़े।'), L('Pull the dumbbells to the lower ribs.', 'डंबल को निचली पसलियों तक खींचें।'), L('Squeeze the shoulder blades together.', 'कंधे की हड्डियों को पास लाएं।'), L('Lower with control.', 'नियंत्रण से नीचे लाएं।')],
+      mk: [L('Rounding the back.', 'पीठ गोल करना।'), L('Standing up as you pull.', 'खींचते समय ऊपर उठ जाना।'), L('Shrugging instead of pulling the elbows.', 'कोहनी खींचने की जगह कंधे उचकाना।')],
+      wr: { n: L('Rising up while pulling', 'खींचते समय ऊपर उठना'), poses: [F2(BENT, { ha: s(6, 60) }), F2(BENT, { t: 40, h: [190, 166], ha: s(-18, 30), eb: [-1, -.5] })] } },
+    { id: 'oarow', c: 'back', n: L('One-arm dumbbell row', 'वन-आर्म डंबल रो'), lv: 0, d: L('3 sets × 10 per arm', '3 सेट × 10 हर बाजू'), p: ['lats'], s: ['biceps', 'traps', 'lback'], pr: ['db', { k: 'box', x: 205, y: 214, w: 95, h: 48 }],
+      poses: [{ h: [160, 172], t: 80, ha: s(6, 56), ha2: [235, 210], fa: [170, 254], fa2: [150, 254], kb: [1, 0], eb: [-1, 0], l: L('Hand on the bench, arm hangs', 'हाथ बेंच पर, दूसरी बाजू लटकी') }, { h: [160, 172], t: 80, ha: s(-18, 30), ha2: [235, 210], fa: [170, 254], fa2: [150, 254], kb: [1, 0], eb: [-1, -.5], l: L('Row to the hip', 'कूल्हे तक खींचें') }],
+      st: [L('Place one hand and knee on a bench, back flat.', 'एक हाथ और घुटना बेंच पर रखें, पीठ सीधी।'), L('Pull the dumbbell to your hip with the elbow close.', 'कोहनी पास रखकर डंबल कूल्हे तक खींचें।'), L('Pause, then lower slowly.', 'रुककर धीरे नीचे लाएं।')],
+      mk: [L('Twisting the torso to lift.', 'धड़ घुमाकर उठाना।'), L('Pulling to the chest instead of the hip.', 'कूल्हे की जगह सीने तक खींचना।')] },
+    { id: 'superman', c: 'back', n: L('Superman', 'सुपरमैन'), lv: 0, d: L('3 sets × 12', '3 सेट × 12'), p: ['lback', 'glutes'], s: ['traps', 'hams'], pr: ['mat'],
+      poses: [F2(PRONE, { ha: [284, 250], eb: [-1, 0], l: L('Lie face down, arms forward', 'पेट के बल, बाहें आगे') }), F2(PRONE, { h: [150, 244], t: 68, hd: 8, fa: [62, 226], ha: [276, 214], eb: [-1, 0], l: L('Lift arms, chest and legs', 'बाहें, सीना और पैर उठाएं') })],
+      st: [L('Lie face down with arms stretched forward.', 'पेट के बल लेटें, बाहें आगे फैलाएं।'), L('Lift arms, chest and legs a few inches together.', 'बाहें, सीना और पैर साथ में कुछ इंच उठाएं।'), L('Hold for 2 seconds, then lower.', '2 सेकंड रुकें, फिर नीचे आएं।')],
+      mk: [L('Craning the neck up.', 'गर्दन को ऊपर तानना।'), L('Lifting too high and compressing the lower back.', 'बहुत ऊंचा उठाकर कमर दबाना।')] },
+    { id: 'pullup', c: 'back', n: L('Pull-up', 'पुल-अप'), lv: 2, d: L('3 sets × 5 to 8', '3 सेट × 5 से 8'), p: ['lats'], s: ['biceps', 'traps', 'fore'], pr: [{ k: 'bar', x: 130, y: 40, w: 160 }],
+      poses: [F2(HANG0, { l: L('Dead hang, shoulders engaged', 'बाहें सीधी, कंधे सक्रिय') }), F2(HANG1, { hd: -4, l: L('Pull the chest to the bar', 'सीना बार तक खींचें') })],
+      st: [L('Grip the bar slightly wider than the shoulders, palms away.', 'हथेलियां बाहर की ओर रखकर कंधों से थोड़ा चौड़ा बार पकड़ें।'), L('Pull the elbows down and back toward the hips.', 'कोहनी को नीचे और कूल्हों की ओर पीछे खींचें।'), L('Chin over the bar, chest up.', 'ठोड़ी बार के ऊपर, सीना ऊपर।'), L('Lower all the way with control.', 'नियंत्रण से पूरा नीचे आएं।')],
+      mk: [L('Half reps that never reach a full hang.', 'आधे रेप्स, पूरा हैंग न करना।'), L('Swinging and kicking.', 'झूलना और पैर चलाना।'), L('Craning the neck over the bar.', 'बार के ऊपर गर्दन तानना।')] },
+    { id: 'pulldown', c: 'back', n: L('Lat pulldown (band)', 'लैट पुलडाउन (बैंड)'), lv: 0, d: L('3 sets × 12', '3 सेट × 12'), p: ['lats'], s: ['biceps', 'traps'], pr: [{ k: 'band', a: [236, 6] }, { k: 'box', x: 140, y: 206, w: 62, h: 56 }],
+      poses: [F2(SEAT, { ha: s(10, -64), eb: [-1, 0], l: L('Arms overhead, band tight', 'बाहें ऊपर, बैंड कसा') }), F2(SEAT, { t: -10, ha: s(20, 12), eb: [-1, .5], l: L('Pull the bar to the chest', 'बार को सीने तक खींचें') })],
+      st: [L('Sit tall and hold the band overhead, a little wider than the shoulders.', 'सीधे बैठें और बैंड को कंधों से थोड़ा चौड़ा सिर के ऊपर पकड़ें।'), L('Pull the elbows down toward the ribs.', 'कोहनी को पसलियों की ओर खींचें।'), L('Squeeze the back, then return slowly.', 'पीठ दबाएं, फिर धीरे वापस जाएं।')],
+      mk: [L('Leaning back too far.', 'बहुत पीछे झुकना।'), L('Pulling with the arms only.', 'सिर्फ बाहों से खींचना।')] },
+    { id: 'goodmorning', c: 'back', n: L('Good morning', 'गुड मॉर्निंग'), lv: 1, d: L('3 sets × 12', '3 सेट × 12'), p: ['lback', 'hams'], s: ['glutes'], pr: [],
+      poses: [F({ ha: ['d', -8, 6], eb: [0, -1], l: L('Hands behind head', 'हाथ सिर के पीछे') }), F2(HINGE, { ha: ['d', -8, 6], eb: [0, -1], l: L('Hinge with a flat back', 'सीधी पीठ से आगे झुकें') })],
+      st: [L('Stand with feet hip-width, hands lightly behind the head.', 'पैर कमर जितने खुले, हाथ हल्के से सिर के पीछे।'), L('Push the hips back and bow forward, back flat.', 'कूल्हे पीछे धकेलकर पीठ सीधी रखते हुए आगे झुकें।'), L('Stop when the torso is near parallel to the floor.', 'धड़ ज़मीन के लगभग समानांतर होने पर रुकें।'), L('Drive the hips forward to stand.', 'कूल्हे आगे धकेलकर खड़े हों।')],
+      mk: [L('Rounding the upper back.', 'ऊपरी पीठ गोल करना।'), L('Locking the knees completely.', 'घुटने पूरी तरह लॉक करना।'), L('Going heavy before learning the form.', 'तरीका सीखने से पहले भारी वज़न लेना।')] },
+
+    /* ================= YOGA ================= */
+    { id: 'surya', c: 'yoga', n: L('Surya Namaskar (Sun salutation)', 'सूर्य नमस्कार'), lv: 1, d: L('5 to 12 rounds', '5 से 12 राउंड'), p: ['delts', 'quads', 'abs'], s: ['triceps', 'hams', 'lback', 'chest'], pr: ['mat'], mode: 'pp', pk: 3,
+      poses: [F({ ha: s(14, 12), eb: [0, 1], l: L('1. Pranamasana (prayer)', '1. प्रणामासन') }), F({ h: [208, 164], t: -16, ha: s(-6, -64), l: L('2. Hasta Uttanasana (arms up)', '2. हस्त उत्तानासन') }), { h: [178, 166], t: 140, fa: [200, 254], ha: gr(228), kb: [1, 0], eb: [-1, 0], l: L('3. Padahastasana (forward fold)', '3. पादहस्तासन') }, { h: [180, 225], t: 60, ha: gr(238), fa: [95, 243], ff: 65, fa2: [252, 254], kb: [0, 1], kb2: [1, -.4], eb: [-1, 0], l: L('4. Ashwa Sanchalanasana (lunge)', '4. अश्व संचालनासन') }, F2(PUSH0, { l: L('5. Plank', '5. फलकासन') }), F2(PUSH1, { l: L('6. Ashtanga Namaskara (low)', '6. अष्टांग नमस्कार') }), { h: [150, 247], t: 48, fa: [62, 250], ff: 170, ha: gr(204), kb: [0, -1], eb: [-1, 0], l: L('7. Bhujangasana (cobra)', '7. भुजंगासन') }, { h: [135, 168], t: 133, ha: gr(230), fa: [110, 254], kb: [1, 0], eb: [-1, 0], l: L('8. Adho Mukha Svanasana (down dog)', '8. अधोमुख श्वानासन') }],
+      st: [L('Flow through the poses with one breath per move: inhale up, exhale down.', 'हर मुद्रा के साथ एक सांस: सांस लेते ऊपर, छोड़ते नीचे।'), L('Step the right leg back for the lunge, then the left for plank.', 'लंज के लिए दायां पैर पीछे ले जाएं, फिर प्लैंक के लिए बायां।'), L('Return along the same path and repeat on the other leg.', 'उसी रास्ते लौटें और दूसरे पैर से दोहराएं।')],
+      mk: [L('Rushing without breath control.', 'सांस पर ध्यान दिए बिना जल्दी करना।'), L('Collapsing the lower back in the cobra.', 'भुजंगासन में कमर पर दबाव डालना।'), L('Bending the arms too much in plank.', 'प्लैंक में बाहें बहुत मोड़ना।')] },
+    { id: 'bhujang', c: 'yoga', n: L('Bhujangasana (Cobra)', 'भुजंगासन'), lv: 0, d: L('Hold 15 to 30 sec, 3 times', '15 से 30 सेकंड रोकें, 3 बार'), p: ['lback', 'chest'], s: ['abs', 'triceps', 'glutes'], pr: ['mat'],
+      poses: [F2(PRONE, { ha: [215, 255], eb: [-1, 0], l: L('Lie on the belly, palms by the chest', 'पेट के बल, हथेलियां सीने के पास') }), { h: [150, 247], t: 48, fa: [62, 250], ff: 170, ha: gr(204), kb: [0, -1], eb: [-1, 0], hd: 14, l: L('Lift the chest, hold and breathe', 'सीना उठाएं, रुकें और सांस लें') }],
+      st: [L('Lie on the belly, legs together, palms under the shoulders.', 'पेट के बल, पैर जुड़े, हथेलियां कंधों के नीचे।'), L('Inhale, lift the head and chest using the back muscles.', 'सांस लेते हुए पीठ की ताकत से सिर और सीना उठाएं।'), L('Keep the hips on the floor and shoulders away from the ears.', 'कूल्हे ज़मीन पर, कंधे कानों से दूर रखें।'), L('Exhale and lower slowly.', 'सांस छोड़ते धीरे नीचे आएं।')],
+      mk: [L('Pushing up with the arms and crunching the neck.', 'बाहों से ज़्यादा उठाकर गर्दन दबाना।'), L('Lifting the hips off the floor.', 'कूल्हे ज़मीन से उठाना।')] },
+    { id: 'downdog', c: 'yoga', n: L('Adho Mukha Svanasana (Downward dog)', 'अधोमुख श्वानासन'), lv: 0, d: L('Hold 20 to 30 sec, 3 times', '20 से 30 सेकंड रोकें, 3 बार'), p: ['hams', 'delts'], s: ['calves', 'lats', 'triceps'], pr: ['mat'],
+      poses: [{ h: [185, 208], t: 90, ha: gr(247), fa: [141, 254], ff: 100, kb: [1, .6], eb: [-1, 0], l: L('Start on hands and knees', 'हाथों और घुटनों पर शुरू') }, { h: [135, 168], t: 133, ha: gr(230), fa: [110, 254], kb: [1, 0], eb: [-1, 0], l: L('Lift the hips into an inverted V', 'कूल्हे उठाकर उल्टा V बनाएं') }],
+      st: [L('From hands and knees, tuck the toes and lift the hips up and back.', 'हाथों-घुटनों से, पंजे मोड़कर कूल्हे ऊपर और पीछे उठाएं।'), L('Press the floor away, lengthen the spine.', 'ज़मीन को धकेलें, रीढ़ लंबी करें।'), L('Heels reach toward the floor, knees can stay soft.', 'एड़ियां ज़मीन की ओर, घुटने हल्के मुड़े रह सकते हैं।')],
+      mk: [L('Rounding the back to straighten the legs.', 'पैर सीधे करने के लिए पीठ गोल करना।'), L('Hands too close to the feet.', 'हाथ पैरों के बहुत पास रखना।')] },
+    { id: 'utkat', c: 'yoga', n: L('Utkatasana (Chair pose)', 'उत्कटासन'), lv: 0, d: L('Hold 20 to 30 sec, 3 times', '20 से 30 सेकंड रोकें, 3 बार'), p: ['quads', 'glutes'], s: ['delts', 'lback', 'calves'], pr: [],
+      poses: [F({ ha: s(0, -64), eb: [-1, 0], l: L('Stand tall, arms up', 'सीधे खड़े, बाहें ऊपर') }), { h: [150, 208], t: 40, fa: [196, 254], kb: [1, 0], ha: s(41, -49), eb: [0, -1], l: L('Sit back like on a chair', 'कुर्सी की तरह पीछे बैठें') }],
+      st: [L('Stand with feet together and arms stretched up.', 'पैर जुड़े और बाहें ऊपर फैलाकर खड़े हों।'), L('Bend the knees and sit the hips back.', 'घुटने मोड़कर कूल्हे पीछे ले जाएं।'), L('Keep the chest lifted and weight in the heels.', 'सीना उठा और वज़न एड़ियों पर रखें।'), L('Hold and breathe slowly.', 'रुककर धीरे सांस लें।')],
+      mk: [L('Knees going far past the toes.', 'घुटने पंजों से बहुत आगे जाना।'), L('Arching the lower back.', 'कमर को मोड़ना।')] },
+    { id: 'vriksha', c: 'yoga', n: L('Vrikshasana (Tree pose)', 'वृक्षासन'), lv: 0, d: L('Hold 20 sec each leg', 'हर पैर पर 20 सेकंड'), p: ['quads', 'glutes'], s: ['calves', 'abs', 'delts'], pr: [],
+      poses: [F({ ha: s(14, 12), eb: [0, 1], l: L('Stand tall, hands at the heart', 'सीधे खड़े, हाथ हृदय पर') }), F({ fa: [200, 254], fa2: [198, 205], kb2: [1, -.3], ha: s(2, -64), eb: [-1, 0], l: L('Foot on the inner thigh, arms up', 'पैर जांघ पर, बाहें ऊपर') })],
+      st: [L('Stand tall and shift weight onto one foot.', 'सीधे खड़े होकर वज़न एक पैर पर डालें।'), L('Place the other foot on the inner thigh or calf, never on the knee.', 'दूसरा पैर अंदर की जांघ या पिंडली पर रखें, घुटने पर कभी नहीं।'), L('Raise the arms overhead and gaze at one point.', 'बाहें ऊपर उठाएं और एक बिंदु पर नज़र रखें।')],
+      mk: [L('Pressing the foot into the knee joint.', 'पैर को घुटने के जोड़ पर दबाना।'), L('Leaning the hips out to one side.', 'कूल्हे एक तरफ निकालना।')] },
+    { id: 'setu', c: 'yoga', n: L('Setu Bandhasana (Bridge pose)', 'सेतु बंधासन'), lv: 0, d: L('Hold 20 sec, 3 times', '20 सेकंड रोकें, 3 बार'), p: ['glutes', 'hams'], s: ['lback', 'quads', 'abs'], pr: ['mat'],
+      poses: [F2(LIE, { ha: [205, 255], l: L('Lie back, feet near the hips', 'पीठ के बल, पैर कूल्हों के पास') }), F2(LIE, { h: [222, 204], t: -132, ha: [210, 254], l: L('Lift the hips, roll the shoulders in', 'कूल्हे उठाएं, कंधे अंदर घुमाएं') })],
+      st: [L('Lie back, knees bent, feet hip-width, arms along the body.', 'पीठ के बल, घुटने मुड़े, पैर कमर जितने खुले, बाहें बगल में।'), L('Press the feet and lift the hips high.', 'पैरों से दबाकर कूल्हे ऊंचे उठाएं।'), L('Clasp the hands under the back and keep the chin off the chest.', 'हाथ पीठ के नीचे जोड़ें और ठोड़ी सीने से दूर रखें।'), L('Breathe, then roll down slowly.', 'सांस लें, फिर धीरे नीचे आएं।')],
+      mk: [L('Turning the head while lifted.', 'ऊपर उठे हुए सिर घुमाना।'), L('Letting the knees fall apart.', 'घुटने अलग गिरने देना।')] },
+    { id: 'navasana', c: 'yoga', n: L('Navasana (Boat pose)', 'नौकासन'), lv: 1, d: L('Hold 15 to 20 sec, 3 times', '15 से 20 सेकंड रोकें, 3 बार'), p: ['abs', 'hipf'], s: ['quads', 'lback'], pr: ['mat'],
+      poses: [{ h: [215, 244], t: 0, fa: [262, 254], kb: [0, -1], ha: s(40, 18), eb: [0, 1], l: L('Sit tall, knees bent', 'सीधे बैठें, घुटने मुड़े') }, { h: [215, 236], t: -25, fa: [284, 178], ff: -60, kb: [0, -1], ha: s(62, -10), eb: [0, 1], l: L('Lean back, lift legs into a V', 'पीछे झुकें, पैर उठाकर V बनाएं') }],
+      st: [L('Sit with knees bent, lean back slightly with a long spine.', 'घुटने मोड़कर बैठें, रीढ़ लंबी रखकर थोड़ा पीछे झुकें।'), L('Lift the feet until the shins are parallel to the floor.', 'पैर तब तक उठाएं जब तक पिंडलियां ज़मीन के समानांतर न हों।'), L('Reach the arms forward and straighten the legs if you can.', 'बाहें आगे फैलाएं और हो सके तो पैर सीधे करें।')],
+      mk: [L('Rounding the back.', 'पीठ गोल करना।'), L('Holding the breath.', 'सांस रोकना।')] },
+    { id: 'balasana', c: 'yoga', n: L('Balasana (Child pose)', 'बालासन'), lv: 0, d: L('Rest 30 to 60 sec', '30 से 60 सेकंड आराम'), p: ['lback'], s: ['glutes', 'lats'], pr: ['mat'],
+      poses: [{ h: [172, 232], t: 0, fa: [166, 255], ff: 180, kb: [1, .6], ha: hh(46, -2), eb: [0, 1], l: L('Sit back on the heels', 'एड़ियों पर बैठें') }, { h: [172, 232], t: 100, fa: [166, 255], ff: 180, kb: [1, .6], ha: gr(300), eb: [-1, 0], hd: 14, l: L('Fold forward, arms stretched out', 'आगे झुकें, बाहें फैली हुई') }],
+      st: [L('Kneel, big toes together, sit back toward the heels.', 'घुटनों पर बैठें, अंगूठे जुड़े, एड़ियों की ओर पीछे बैठें।'), L('Fold forward and rest the forehead on the mat.', 'आगे झुकें और माथा मैट पर टिकाएं।'), L('Stretch the arms ahead and breathe into the back.', 'बाहें आगे फैलाएं और पीठ में सांस लें।')],
+      mk: [L('Forcing the hips up off the heels.', 'कूल्हे एड़ियों से ज़बरदस्ती उठाना।'), L('Tensing the shoulders.', 'कंधे कसकर रखना।')] }
+  ];
+
+  /* F2: merge poses */
+  function F2(base, o) { var r = {}, k; for (k in base) r[k] = base[k]; for (k in o) r[k] = o[k]; return r; }
+
+  /* ------------------------------------------------------------------ figure maths */
+  function resolve(t, sh, hip, head) {
+    if (!t) return null;
+    if (t[0] === 's') return [sh[0] + t[1], sh[1] + t[2]];
+    if (t[0] === 'h') return [hip[0] + t[1], hip[1] + t[2]];
+    if (t[0] === 'd') return [head[0] + t[1], head[1] + t[2]];
+    return [t[0], t[1]];
+  }
+  function rad(d) { return d * Math.PI / 180; }
+  function keyframe(p) {
+    var hip = p.h, t = p.t || 0, hd = p.hd || 0;
+    var sh = [hip[0] + LT * Math.sin(rad(t)), hip[1] - LT * Math.cos(rad(t))];
+    var head = [sh[0] + NECK * Math.sin(rad(t + hd)), sh[1] - NECK * Math.cos(rad(t + hd))];
+    var ha = resolve(p.ha, sh, hip, head), ha2 = p.ha2 ? resolve(p.ha2, sh, hip, head) : [ha[0] - 5, ha[1] - 1];
+    var fa = resolve(p.fa, sh, hip, head), fa2 = p.fa2 ? resolve(p.fa2, sh, hip, head) : [fa[0] - 7, fa[1]];
+    return { h: hip.slice(), t: t, hd: hd, ha: ha, ha2: ha2, fa: fa, fa2: fa2, ff: p.ff == null ? 0 : p.ff, ff2: p.ff2 == null ? (p.ff == null ? 0 : p.ff) : p.ff2, eb: p.eb || [-1, .2], kb: p.kb || [1, 0], kb2: p.kb2 || p.kb || [1, 0] };
+  }
+  var NUM = ['t', 'hd', 'ff', 'ff2'], VEC = ['h', 'ha', 'ha2', 'fa', 'fa2'], HINT = ['eb', 'kb', 'kb2'];
+  function lerp(a, b, u) { return a + (b - a) * u; }
+  function mix(A, B, u) {
+    var r = {}; NUM.forEach(function (k) { r[k] = lerp(A[k], B[k], u); });
+    VEC.forEach(function (k) { r[k] = [lerp(A[k][0], B[k][0], u), lerp(A[k][1], B[k][1], u)]; });
+    HINT.forEach(function (k) { r[k] = u < .5 ? A[k] : B[k]; }); return r;
+  }
+  function ik(S, T, l1, l2, hint) {
+    var dx = T[0] - S[0], dy = T[1] - S[1], d = Math.sqrt(dx * dx + dy * dy) || .01;
+    var dd = Math.min(Math.max(d, Math.abs(l1 - l2) + .5), l1 + l2 - .01), ux = dx / d, uy = dy / d;
+    var a = (l1 * l1 - l2 * l2 + dd * dd) / (2 * dd), h = Math.sqrt(Math.max(0, l1 * l1 - a * a));
+    var px = -uy, py = ux; if (px * hint[0] + py * hint[1] < 0) { px = -px; py = -py; }
+    var E = [S[0] + a * ux + h * px, S[1] + a * uy + h * py];
+    var ex = E[0] - S[0], ey = E[1] - S[1], el = Math.sqrt(ex * ex + ey * ey) || 1, E2 = [S[0] + ex / el * l1, S[1] + ey / el * l1];
+    var fx = T[0] - E2[0], fy = T[1] - E2[1], fl = Math.sqrt(fx * fx + fy * fy) || 1, Tc = d > l1 + l2 ? [E2[0] + fx / fl * l2, E2[1] + fy / fl * l2] : T;
+    // keep the forearm length fixed too
+    var wx = Tc[0] - E2[0], wy = Tc[1] - E2[1], wl = Math.sqrt(wx * wx + wy * wy) || 1;
+    return [E2, [E2[0] + wx / wl * l2, E2[1] + wy / wl * l2]];
+  }
+  function solve(k) {
+    var rt = rad(k.t), sh = [k.h[0] + LT * Math.sin(rt), k.h[1] - LT * Math.cos(rt)];
+    var head = [sh[0] + NECK * Math.sin(rad(k.t + k.hd)), sh[1] - NECK * Math.cos(rad(k.t + k.hd))];
+    var arm = ik(sh, k.ha, UA, FA, k.eb), arm2 = ik(sh, k.ha2, UA, FA, k.eb);
+    var leg = ik(k.h, k.fa, TH, SH_, k.kb), leg2 = ik(k.h, k.fa2, TH, SH_, k.kb2);
+    return { hip: k.h, sh: sh, head: head, t: k.t, e: arm[0], w: arm[1], e2: arm2[0], w2: arm2[1], kn: leg[0], an: leg[1], kn2: leg2[0], an2: leg2[1], ff: k.ff, ff2: k.ff2 };
+  }
+
+  /* ------------------------------------------------------------------ drawing */
+  function line(a, b, w, c, extra) { return '<line x1="' + a[0].toFixed(1) + '" y1="' + a[1].toFixed(1) + '" x2="' + b[0].toFixed(1) + '" y2="' + b[1].toFixed(1) + '" stroke="' + c + '" stroke-width="' + w + '" stroke-linecap="round"' + (extra || '') + '/>'; }
+  function circ(p, r, f, extra) { return '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + r + '" fill="' + f + '"' + (extra || '') + '/>'; }
+  function pt(a, b, f) { return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]; }
+  function nrm(a, b, torso) { var dx = b[0] - a[0], dy = b[1] - a[1], l = Math.sqrt(dx * dx + dy * dy) || 1; dx /= l; dy /= l; return torso ? [-dy, dx] : [dy, -dx]; }
+  /* torso "front" normal from hip->shoulder direction (up), and the limb rule from proximal->distal */
+  function muscleShape(key, J) {
+    var tn = nrm(J.hip, J.sh, true), un = nrm(J.sh, J.e, false), fn = nrm(J.e, J.w, false), thn = nrm(J.hip, J.kn, false), shn = nrm(J.kn, J.an, false);
+    function seg(a, b, f0, f1, n, off, w) { var p0 = pt(a, b, f0), p1 = pt(a, b, f1); return { a: [p0[0] + n[0] * off, p0[1] + n[1] * off], b: [p1[0] + n[0] * off, p1[1] + n[1] * off], w: w }; }
+    switch (key) {
+      case 'delts': return { c: [J.sh[0] + tn[0] * 2, J.sh[1] + tn[1] * 2], r: 10.5 };
+      case 'chest': return seg(J.hip, J.sh, .62, .96, tn, 8, 13);
+      case 'abs': return seg(J.hip, J.sh, .06, .56, tn, 8, 12);
+      case 'obl': return seg(J.hip, J.sh, .12, .5, tn, 1, 9);
+      case 'lats': return seg(J.hip, J.sh, .38, .86, tn, -8, 12);
+      case 'traps': return seg(J.hip, J.sh, .84, 1.02, tn, -6, 12);
+      case 'lback': return seg(J.hip, J.sh, .04, .4, tn, -8, 12);
+      case 'glutes': return { c: [J.hip[0] - tn[0] * 7 + (J.kn[0] - J.hip[0]) * .1, J.hip[1] - tn[1] * 7 + (J.kn[1] - J.hip[1]) * .1], r: 11.5 };
+      case 'hipf': return seg(J.hip, J.kn, .02, .3, thn, 6, 10);
+      case 'quads': return seg(J.hip, J.kn, .14, .9, thn, 6, 11);
+      case 'hams': return seg(J.hip, J.kn, .14, .9, thn, -6, 11);
+      case 'calves': return seg(J.kn, J.an, .1, .62, shn, -5, 9);
+      case 'biceps': return seg(J.sh, J.e, .14, .86, un, 4.5, 8);
+      case 'triceps': return seg(J.sh, J.e, .14, .86, un, -4.5, 8);
+      case 'fore': return seg(J.e, J.w, .1, .92, fn, 0, 8);
+    }
+  }
+  function muscleSVG(key, J, cls, hot) {
+    var m = muscleShape(key, J); if (!m) return '';
+    var col = cls === 'p' ? '#ef4444' : '#f59e0b';
+    if (m.c) return '<circle class="mu ' + cls + (hot ? ' hot' : '') + '" cx="' + m.c[0].toFixed(1) + '" cy="' + m.c[1].toFixed(1) + '" r="' + m.r + '" fill="' + col + '"/>';
+    return '<line class="mu ' + cls + (hot ? ' hot' : '') + '" x1="' + m.a[0].toFixed(1) + '" y1="' + m.a[1].toFixed(1) + '" x2="' + m.b[0].toFixed(1) + '" y2="' + m.b[1].toFixed(1) + '" stroke="' + col + '" stroke-width="' + m.w + '" stroke-linecap="round"/>';
+  }
+  var SKIN = '#e7c3a0', BODY = '#7e9bbd', BODY2 = '#5f7d9e';
+  function foot(an, ff, c) { var e = [an[0] + FOOT * Math.cos(rad(ff)), an[1] + FOOT * Math.sin(rad(ff))]; return line(an, e, 8, c); }
+  function propsBack(pr, J, hands) {
+    var o = '';
+    (pr || []).forEach(function (p) {
+      if (typeof p === 'string') return;
+      if (p.k === 'box') o += '<rect x="' + p.x + '" y="' + p.y + '" width="' + p.w + '" height="' + p.h + '" rx="5" fill="#b08b5a" stroke="#8a6a3d" stroke-width="2"/>';
+      else if (p.k === 'wall') o += '<rect x="' + (p.x - 12) + '" y="20" width="12" height="' + (GROUND - 20) + '" fill="#cbd5e1"/><line x1="' + p.x + '" y1="20" x2="' + p.x + '" y2="' + GROUND + '" stroke="#94a3b8" stroke-width="2"/>';
+      else if (p.k === 'wallR') o += '<rect x="' + p.x + '" y="20" width="14" height="' + (GROUND - 20) + '" fill="#cbd5e1"/><line x1="' + p.x + '" y1="20" x2="' + p.x + '" y2="' + GROUND + '" stroke="#94a3b8" stroke-width="2"/>';
+      else if (p.k === 'bar') o += '<rect x="' + p.x + '" y="' + (p.y - 3) + '" width="' + p.w + '" height="6" rx="3" fill="#64748b"/><rect x="' + (p.x - 4) + '" y="' + (p.y - 3) + '" width="8" height="' + (GROUND - p.y + 3) + '" fill="#94a3b8"/><rect x="' + (p.x + p.w - 4) + '" y="' + (p.y - 3) + '" width="8" height="' + (GROUND - p.y + 3) + '" fill="#94a3b8"/>';
+    });
+    if ((pr || []).indexOf('mat') >= 0) o += '<rect x="40" y="' + (GROUND - 2) + '" width="340" height="9" rx="4" fill="#6bbf8a" opacity=".75"/>';
+    return o;
+  }
+  function propsFront(pr, J) {
+    var o = '';
+    (pr || []).forEach(function (p) {
+      if (p === 'db') {
+        [[J.w2, .75], [J.w, 1]].forEach(function (x) { o += '<g opacity="' + x[1] + '"><circle cx="' + x[0][0].toFixed(1) + '" cy="' + x[0][1].toFixed(1) + '" r="7.5" fill="#334155"/><circle cx="' + x[0][0].toFixed(1) + '" cy="' + x[0][1].toFixed(1) + '" r="3" fill="#94a3b8"/></g>'; });
+      } else if (p && p.k === 'band') {
+        var a = p.a, w = J.w; o += '<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + w[0].toFixed(1) + '" y2="' + w[1].toFixed(1) + '" stroke="#e11d48" stroke-width="3" stroke-dasharray="1 0"/><circle cx="' + a[0] + '" cy="' + a[1] + '" r="4" fill="#e11d48"/>';
+      }
+    });
+    return o;
+  }
+  function drawFigure(J, M, pr, hotKey) {
+    var o = '<rect x="0" y="' + GROUND + '" width="420" height="38" fill="rgba(70,110,70,.16)"/><line x1="0" y1="' + GROUND + '" x2="420" y2="' + GROUND + '" stroke="rgba(70,110,70,.5)" stroke-width="2"/>';
+    o += propsBack(pr, J);
+    /* far limbs */
+    o += foot(J.an2, J.ff2, BODY2) + line(J.kn2, J.an2, 11, BODY2) + line(J.hip, J.kn2, 15, BODY2);
+    o += line(J.sh, J.e2, 10, BODY2) + line(J.e2, J.w2, 8.5, BODY2) + circ(J.w2, 5, SKIN);
+    /* torso + head */
+    o += line(J.hip, J.sh, 27, BODY) + circ(J.sh, 13.5, BODY);
+    o += line(J.sh, J.head, 8, SKIN);
+    /* near leg */
+    o += foot(J.an, J.ff, '#9b4f4f') + line(J.kn, J.an, 12, BODY) + line(J.hip, J.kn, 16, BODY) + circ(J.kn, 6.5, BODY) + circ(J.hip, 9, BODY);
+    /* near arm */
+    o += line(J.sh, J.e, 11, BODY) + line(J.e, J.w, 9, BODY);
+    /* muscles (secondary first, primary on top) */
+    M.s.forEach(function (k) { o += muscleSVG(k, J, 's', hotKey === k); });
+    M.p.forEach(function (k) { o += muscleSVG(k, J, 'p', hotKey === k); });
+    o += circ(J.e, 5.5, BODY) + circ(J.w, 5.2, SKIN);
+    o += propsFront(pr, J);
+    /* head */
+    o += circ(J.head, HR, SKIN) + circ([J.head[0] + 6 * Math.cos(rad(J.t)), J.head[1] + 6 * Math.sin(rad(J.t))], 1.8, '#2b2b2b');
+    return o;
+  }
+
+  /* ------------------------------------------------------------------ player */
+  var state = { c: 'shoulders', id: 'press', playing: true, speed: 1, wrong: false, u: 0, hot: null, reps: 0, lastBucket: -1 };
+  var raf = 0, last = 0, keys = null, wkeys = null, cur = null;
+  function build(ex) { keys = ex.poses.map(keyframe); wkeys = ex.wr ? ex.wr.poses.map(keyframe) : null; }
+  function byId(id) { return EX.filter(function (e) { return e.id === id; })[0]; }
+  function uToPose(u, n, mode) { // u in [0, period): returns [floatIndex]
+    if (mode === 'seq') return u % n;
+    var per = 2 * (n - 1), x = u % per; return x <= n - 1 ? x : per - x;
+  }
+  function frame(ex, idx) {
+    var ks = state.wrong && wkeys ? wkeys : keys, i = Math.min(Math.floor(idx), ks.length - 1), f = idx - i, nx = ex.mode === 'seq' ? (i + 1) % ks.length : Math.min(i + 1, ks.length - 1);
+    var e = f < .5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2;
+    return mix(ks[i], ks[nx], e);
+  }
+  function holdMap(x) { /* pause a little at each key pose */ var i = Math.floor(x), f = x - i, h = .18; return i + Math.max(0, Math.min(1, (f - h / 2) / (1 - h))); }
+  function render() {
+    var ex = cur, stage = $('#mvSvg'); if (!ex || !stage) return;
+    var n = ex.poses.length, per = ex.mode === 'seq' ? n : 2 * (n - 1);
+    var pos = uToPose(state.u, n, ex.mode), idx = holdMap(pos);
+    if (ex.mode !== 'seq' && idx > n - 1) idx = n - 1;
+    var J = solve(frame(ex, idx)), pk = ex.pk == null ? n - 1 : ex.pk;
+    var act = Math.max(0, 1 - Math.abs(pos - pk) / 1);
+    var M = { p: ex.p, s: ex.s };
+    var svg = '<g class="mv-act" style="--act:' + (.35 + .6 * act).toFixed(2) + '">' + drawFigure(J, M, ex.pr, state.hot) + '</g>';
+    var el = $('#mvFig'); el.innerHTML = svg;
+    var near = Math.round(pos) % n, lab = (state.wrong && ex.wr && ex.wr.n) ? ex.wr.n : (ex.poses[near].l || ['', '']);
+    $('#mvPh').innerHTML = bi(esc(lab[0]), esc(lab[1]));
+    var bucket = Math.floor(state.u / per); if (bucket !== state.lastBucket) { state.lastBucket = bucket; state.reps = bucket; }
+    $('#mvRp').textContent = '× ' + (state.reps + 1);
+    var sl = $('#mvScrub'); if (sl && !sl.dataset.drag) sl.value = Math.round((state.u % per) / per * 1000);
+  }
+  function tick(ts) {
+    raf = requestAnimationFrame(tick);
+    var dt = Math.min(.05, (ts - last) / 1000 || 0); last = ts;
+    var root = $('#movesRoot'); if (!root || !root.offsetParent) return;
+    if (state.playing) { state.u += dt * state.speed * .9; render(); }
+  }
+  function setEx(id) {
+    cur = byId(id); state.id = id; state.u = 0; state.wrong = false; state.hot = null; state.lastBucket = -1; state.reps = 0; build(cur); paint();
+  }
+  function paintList() {
+    $('#mvList').innerHTML = EX.filter(function (e) { return e.c === state.c; }).map(function (e) {
+      return '<button type="button" class="mv-li' + (e.id === state.id ? ' on' : '') + '" data-id="' + e.id + '"><span>' + (CATS.filter(function (c) { return c[0] === e.c; })[0][1]) + '</span><span><b>' + bi(esc(e.n[0]), esc(e.n[1])) + '</b><small>' + bi(esc(e.d[0]), esc(e.d[1])) + '</small></span><span class="lv">' + bi(LV[e.lv][0], LV[e.lv][1]) + '</span></button>';
+    }).join('');
+    $('#mvCats').innerHTML = CATS.map(function (c) { return '<button type="button" class="st-chip' + (c[0] === state.c ? ' on' : '') + '" data-c="' + c[0] + '">' + c[1] + ' ' + bi(c[2], c[3]) + '</button>'; }).join('');
+  }
+  function paint() {
+    var ex = cur;
+    $('#mvTitle').innerHTML = '<div><h2>' + bi(esc(ex.n[0]), esc(ex.n[1])) + '</h2></div><span class="mv-dose">' + bi(esc(ex.d[0]), esc(ex.d[1])) + ' · ' + bi(LV[ex.lv][0], LV[ex.lv][1]) + '</span>';
+    $('#mvLeg').innerHTML = ex.p.map(function (k) { return '<button type="button" class="mv-m p" data-m="' + k + '"><i></i>' + bi(MU[k][0], MU[k][1]) + '</button>'; }).join('') + ex.s.map(function (k) { return '<button type="button" class="mv-m s" data-m="' + k + '"><i></i>' + bi(MU[k][0], MU[k][1]) + '</button>'; }).join('') +
+      '<span class="mv-key">' + bi('<b style="color:#ef4444">●</b> main muscle <b style="color:#f59e0b">●</b> helper muscle', '<b style="color:#ef4444">●</b> मुख्य मांसपेशी <b style="color:#f59e0b">●</b> सहायक') + '</span>';
+    $('#mvSteps').innerHTML = ex.st.map(function (x) { return '<li>' + bi(esc(x[0]), esc(x[1])) + '</li>'; }).join('');
+    $('#mvMist').innerHTML = ex.mk.map(function (x) { return '<li>' + bi(esc(x[0]), esc(x[1])) + '</li>'; }).join('');
+    var wb = $('#mvWrong'); wb.hidden = !ex.wr; $('#mvStage').classList.toggle('wrong', state.wrong);
+    wb.setAttribute('aria-pressed', state.wrong); wb.innerHTML = state.wrong ? bi('Show correct form', 'सही तरीका दिखाएं') : bi('Show the common mistake', 'आम गलती दिखाएं');
+    if (ex.wr) $('#mvBad').innerHTML = '✕ ' + bi(esc(ex.wr.n[0]), esc(ex.wr.n[1]));
+    paintList(); render();
+  }
+  function build_ui(root) {
+    root.innerHTML = '<div class="mv-wrap"><div class="mv-side"><section class="st-card"><div class="st-card-h"><h2>' + bi('Pick a muscle group', 'मांसपेशी समूह चुनें') + '</h2><p>' + bi('Tap an exercise to see the moving figure, the muscles it works, the steps and the common mistakes.', 'एक्सरसाइज़ चुनकर चलती आकृति, काम करने वाली मांसपेशियां, तरीका और आम गलतियां देखें।') + '</p></div><div class="mv-cats" id="mvCats"></div></section>' +
+      '<section class="st-card"><div class="mv-list" id="mvList"></div></section></div>' +
+      '<div class="st-card" id="mvMain"><div class="mv-title" id="mvTitle"></div>' +
+      '<div class="mv-stage" id="mvStage"><svg class="mv-svg" id="mvSvg" viewBox="30 24 370 262" role="img" aria-label="Animated exercise figure"><g id="mvFig"></g></svg><div class="mv-cap"><span class="ph" id="mvPh"></span><span class="rp" id="mvRp"></span></div><div class="mv-bad" id="mvBad"></div></div>' +
+      '<div class="mv-ctl"><button class="st-btn sm" type="button" id="mvPlay">' + bi('Pause', 'रोकें') + '</button><input type="range" id="mvScrub" min="0" max="1000" value="0" aria-label="Scrub through the movement"><button class="st-btn sm" type="button" id="mvSpd">1×</button><button class="st-btn sm" type="button" id="mvWrong" hidden></button></div>' +
+      '<div class="mv-leg" id="mvLeg"></div>' +
+      '<div class="mv-info"><div><h3>' + bi('How to do it', 'कैसे करें') + '</h3><ol id="mvSteps"></ol></div><div><h3>' + bi('Common mistakes', 'आम गलतियां') + '</h3><ul class="bad" id="mvMist"></ul></div></div>' +
+      '<p class="tl-note">' + bi('Figure is a simplified side view for learning. Start light, keep the movement slow, and stop if you feel sharp pain. Not medical advice.', 'आकृति सीखने के लिए सरल साइड-व्यू है। हल्के से शुरू करें, धीरे करें और तेज़ दर्द हो तो रुकें। यह चिकित्सीय सलाह नहीं है।') + '</p></div></div>';
+    root.addEventListener('click', function (e) {
+      var c = e.target.closest('[data-c]'); if (c) { state.c = c.dataset.c; var f = EX.filter(function (x) { return x.c === state.c; })[0]; setEx(f.id); return; }
+      var li = e.target.closest('.mv-li'); if (li) { setEx(li.dataset.id); return; }
+      var m = e.target.closest('[data-m]'); if (m) { state.hot = state.hot === m.dataset.m ? null : m.dataset.m; root.querySelectorAll('.mv-m').forEach(function (b) { b.classList.toggle('hot', b.dataset.m === state.hot); }); render(); return; }
+      if (e.target.closest('#mvPlay')) { state.playing = !state.playing; $('#mvPlay').innerHTML = state.playing ? bi('Pause', 'रोकें') : bi('Play', 'चलाएं'); return; }
+      if (e.target.closest('#mvSpd')) { state.speed = state.speed === 1 ? .5 : state.speed === .5 ? 1.6 : 1; $('#mvSpd').textContent = state.speed + '×'; return; }
+      if (e.target.closest('#mvWrong')) { state.wrong = !state.wrong; state.u = 0; paint(); }
+    });
+    var sl = $('#mvScrub');
+    sl.addEventListener('input', function () { var ex = cur, n = ex.poses.length, per = ex.mode === 'seq' ? n : 2 * (n - 1); sl.dataset.drag = '1'; state.playing = false; $('#mvPlay').innerHTML = bi('Play', 'चलाएं'); state.u = sl.value / 1000 * per; render(); });
+    sl.addEventListener('change', function () { delete sl.dataset.drag; });
+  }
+  function init() {
+    var root = $('#movesRoot'); if (!root) return;
+    build_ui(root); setEx('press');
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { state.playing = false; $('#mvPlay').innerHTML = bi('Play', 'चलाएं'); }
+    raf = requestAnimationFrame(tick);
+  }
+  window.VWMoves = { EX: EX, solve: solve, keyframe: keyframe, drawFigure: drawFigure, MU: MU };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();

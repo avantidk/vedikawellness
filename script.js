@@ -253,7 +253,7 @@
     });
     var activeTab = tabs.filter(function (x) { return x.classList.contains('active'); })[0];
     showTab(activeTab ? activeTab.dataset.tab : 'plate');
-    function tabFromHash() { var h = location.hash.replace('#', ''); if (['health', 'plate', 'sheet'].indexOf(h) >= 0) showTab(h); }
+    function tabFromHash() { var h = location.hash.replace('#', ''); if (tabs.some(function (x) { return x.dataset.tab === h; })) showTab(h); }
     tabFromHash(); window.addEventListener('hashchange', tabFromHash);
 
     function chips(el, list, cur, on) {
@@ -570,6 +570,9 @@
     tick(); setInterval(tick, 1000);
     bar.querySelector('.tb-x').addEventListener('click', function () { bar.remove(); try { sessionStorage.setItem('vw-timebar', 'x'); } catch (e) {} });
   })();
+
+  /* ---- ambient themes (leaves, clouds, sunlight ...) ---- */
+  (function () { var a = document.createElement('script'); a.src = BASE + 'ambient.js'; a.defer = true; document.head.appendChild(a); })();
 
   var yr = $('#yr'); if (yr) yr.textContent = new Date().getFullYear();
 })();
