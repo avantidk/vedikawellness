@@ -11,7 +11,7 @@ const VWInk = (function () {
     ];
     let prefs = { tool: 'pen', color: '#ef4444', size: 4 };
     try { Object.assign(prefs, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
-    let root, cv, fx, ctx, fctx, bar, active = false, W = 0, H = 0, dpr = 1;
+    let root, cv, fx, ctx, fctx, bar, handle, pinned = false, hideT = 0, active = false, W = 0, H = 0, dpr = 1;
     const store = {};            // slide index -> [strokes]
     const hist = {};             // slide index -> [actions]
     let cur = null, laser = [], raf = 0, penSeen = false, lastPt = null, eraserPos = null;
@@ -25,9 +25,13 @@ const VWInk = (function () {
         cv = document.createElement('canvas'); cv.className = 'vw-ink-cv';
         fx = document.createElement('canvas'); fx.className = 'vw-ink-fx';
         bar = document.createElement('div'); bar.className = 'vw-ink-bar'; bar.setAttribute('role', 'toolbar'); bar.setAttribute('aria-label', 'Annotation tools');
-        root.appendChild(cv); root.appendChild(fx); root.appendChild(bar); document.body.appendChild(root);
+        handle = document.createElement('button'); handle.type = 'button'; handle.className = 'vi-handle'; handle.setAttribute('aria-label', 'Show annotation tools'); handle.innerHTML = '<i class="fa-solid fa-chevron-left"></i>';
+        handle.addEventListener('click', () => setOpen(true, true));
+        root.appendChild(cv); root.appendChild(fx); root.appendChild(bar); root.appendChild(handle); document.body.appendChild(root);
         ctx = cv.getContext('2d'); fctx = fx.getContext('2d');
         drawBar();
+        bar.addEventListener('pointerenter', () => { barHover = true; clearTimeout(hideT); });
+        bar.addEventListener('pointerleave', () => { barHover = false; if (!pinned) hideT = setTimeout(() => setOpen(false), 700); });
         cv.addEventListener('pointerdown', down); cv.addEventListener('pointermove', move); cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
         cv.addEventListener('pointerleave', () => { eraserPos = null; });
         ['touchstart', 'touchmove', 'touchend'].forEach(t => cv.addEventListener(t, e => { e.stopPropagation(); e.preventDefault(); }, { passive: false }));
@@ -108,6 +112,7 @@ const VWInk = (function () {
         if (e.pointerType === 'pen') penSeen = true;
         if (penSeen && e.pointerType === 'touch') return;          // palm rejection once a stylus is used
         e.preventDefault(); cv.setPointerCapture(e.pointerId);
+        if (!pinned) setOpen(false); else if (root.classList.contains('open') && !barHover) { pinned = false; setOpen(false); }
         const p = pt(e); lastPt = p;
         if (prefs.tool === 'laser') { laser.push(Object.assign({ gap: true }, p)); loop(); return; }
         if (prefs.tool === 'eraser') { cur = { erase: true, removed: [] }; eraseAt(p); return; }
@@ -173,13 +178,28 @@ const VWInk = (function () {
         }
     }
 
+    /* ---- tool box: hidden at the right edge, slides in when the pointer goes there ---- */
+    function setOpen(on, pin) {
+        clearTimeout(hideT); if (!root) return; root.classList.toggle('open', on); if (pin) pinned = on;
+        if (on) hideT = setTimeout(() => { if (!pinned && !barHover) setOpen(false); }, 4500);
+    }
+    let barHover = false;
+    function edge(e) {
+        if (!active || !root) return;
+        const x = e.touches ? e.touches[0].clientX : e.clientX;
+        if (W - x < 64) setOpen(true);
+        else if (root.classList.contains('open') && !barHover && !pinned && W - x > 150) { clearTimeout(hideT); hideT = setTimeout(() => { if (!barHover) setOpen(false); }, 350); }
+    }
+    document.addEventListener('mousemove', edge);
+    document.addEventListener('pointermove', e => { if (e.pointerType === 'pen') edge(e); });
+
     /* ---- public ---- */
     function toggle(force) {
         if (!root) build();
         active = typeof force === 'boolean' ? force : !active;
         root.classList.toggle('on', active); document.body.classList.toggle('ink-on', active);
-        if (active) { drawBar(); size(); redraw(); updateCursor(); }
-        else { fctx.clearRect(0, 0, W, H); laser = []; }
+        if (active) { drawBar(); size(); redraw(); updateCursor(); pinned = false; setOpen(true); }
+        else { fctx.clearRect(0, 0, W, H); laser = []; root.classList.remove('open'); }
     }
     function onSlide() { if (!root) return; cur = null; redraw(); if (fctx) fctx.clearRect(0, 0, W, H); }
     return { toggle, onSlide, undo, isActive: () => active };
