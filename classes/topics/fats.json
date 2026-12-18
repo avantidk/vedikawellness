@@ -217,7 +217,8 @@
      "en": "Bad",
      "hi": "बुरा"
     }
-   }
+   },
+   "image": "../../img/fats/ghee.jpg"
   },
   {
    "type": "hero",
@@ -234,7 +235,7 @@
     "en": "The type and amount matter",
     "hi": "प्रकार और मात्रा मायने रखते हैं"
    },
-   "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=80",
+   "image": "../../img/fats/fat-sources.jpg",
    "cards": [
     {
      "icon": "fa-bolt",
@@ -272,7 +273,7 @@
    ]
   },
   {
-   "type": "functions-grid",
+   "type": "vf-cards",
    "arrangement": "default",
    "tag": {
     "en": "Types of Fat",
@@ -283,96 +284,236 @@
     "hi": "अच्छे और बुरे फैट"
    },
    "subtitle": {
-    "en": "Not all fats behave the same way in your body",
-    "hi": "शरीर में हर फैट एक जैसा काम नहीं करता"
+    "en": "Look at the three families. Same nutrient, very different effects.",
+    "hi": "तीन परिवार देखें। एक ही पोषक तत्व, असर बहुत अलग।"
    },
-   "items": [
+   "cards": [
     {
-     "icon": "fa-circle-check",
-     "color": "bg-emerald-100 text-emerald-700",
-     "title": {
-      "en": "Unsaturated: good",
-      "hi": "अनसैचुरेटेड: अच्छा"
+     "tone": "amber",
+     "emoji": "🧈",
+     "badge": {
+      "en": "Limit",
+      "hi": "सीमित लें"
      },
-     "desc": {
-      "en": "Nuts, seeds, fish, mustard and olive oil",
-      "hi": "मेवे, बीज, मछली, सरसों और जैतून तेल"
-     }
+     "title": {
+      "en": "Saturated fat",
+      "hi": "सैचुरेटेड फैट"
+     },
+     "text": {
+      "en": "Solid at room temperature. Too much raises LDL.",
+      "hi": "कमरे के तापमान पर जमा रहता है। ज़्यादा हो तो LDL बढ़ाता है।"
+     },
+     "images": [
+      "../../img/fats/ghee.jpg",
+      "../../img/fats/butter.jpg",
+      "../../img/fats/cheese.jpg"
+     ],
+     "chips": [
+      {
+       "en": "Ghee",
+       "hi": "घी"
+      },
+      {
+       "en": "Butter",
+       "hi": "मक्खन"
+      },
+      {
+       "en": "Cheese",
+       "hi": "पनीर/चीज़"
+      },
+      {
+       "en": "Palm oil",
+       "hi": "पाम तेल"
+      }
+     ]
     },
     {
-     "icon": "fa-triangle-exclamation",
-     "color": "bg-sky-100 text-sky-700",
-     "title": {
-      "en": "Saturated: limit",
-      "hi": "सैचुरेटेड: सीमित लें"
+     "tone": "emerald",
+     "emoji": "🫒",
+     "badge": {
+      "en": "Choose",
+      "hi": "चुनें"
      },
-     "desc": {
-      "en": "Ghee, butter, fatty meat, palm oil. Under 10% of daily calories",
-      "hi": "घी, मक्खन, चर्बी वाला मांस, पाम तेल। रोज़ की कैलोरी के 10% से कम"
-     }
+     "title": {
+      "en": "Unsaturated fat",
+      "hi": "अनसैचुरेटेड फैट"
+     },
+     "text": {
+      "en": "Liquid at room temperature. Good for the heart.",
+      "hi": "कमरे के तापमान पर तरल। दिल के लिए अच्छा।"
+     },
+     "images": [
+      "../../img/fats/olive-oil.jpg",
+      "../../img/fats/nuts.jpg",
+      "../../img/fats/avocado.jpg",
+      "../../img/fats/salmon.jpg"
+     ],
+     "chips": [
+      {
+       "en": "Nuts",
+       "hi": "मेवे"
+      },
+      {
+       "en": "Seeds",
+       "hi": "बीज"
+      },
+      {
+       "en": "Fish",
+       "hi": "मछली"
+      },
+      {
+       "en": "Mustard & olive oil",
+       "hi": "सरसों व जैतून तेल"
+      }
+     ]
     },
     {
-     "icon": "fa-ban",
-     "color": "bg-rose-100 text-rose-700",
-     "title": {
-      "en": "Trans fat: avoid",
-      "hi": "ट्रांस फैट: बचें"
+     "tone": "rose",
+     "emoji": "🍟",
+     "badge": {
+      "en": "Avoid",
+      "hi": "बचें"
      },
-     "desc": {
-      "en": "Vanaspati, some bakery and reused frying oil. Raises LDL, lowers HDL",
-      "hi": "वनस्पति, कुछ बेकरी आइटम, बार-बार गरम तेल। LDL बढ़ाता, HDL घटाता है"
-     }
+     "title": {
+      "en": "Trans fat",
+      "hi": "ट्रांस फैट"
+     },
+     "text": {
+      "en": "Made by hardening oil. Raises LDL and lowers HDL.",
+      "hi": "तेल को जमाकर बनता है। LDL बढ़ाता और HDL घटाता है।"
+     },
+     "images": [
+      "../../img/fats/fries.jpg",
+      "../../img/fats/donut.jpg",
+      "../../img/fats/biscuits.jpg"
+     ],
+     "chips": [
+      {
+       "en": "Vanaspati",
+       "hi": "वनस्पति"
+      },
+      {
+       "en": "Bakery items",
+       "hi": "बेकरी आइटम"
+      },
+      {
+       "en": "Reused frying oil",
+       "hi": "दोबारा गरम तेल"
+      }
+     ]
     }
-   ]
+   ],
+   "takeaway": {
+    "en": "Rule of thumb: more unsaturated, less saturated, zero trans.",
+    "hi": "सरल नियम: अनसैचुरेटेड ज़्यादा, सैचुरेटेड कम, ट्रांस बिल्कुल नहीं।"
+   }
   },
   {
-   "type": "split",
+   "type": "vf-cards",
    "arrangement": "default",
    "tag": {
-    "en": "Omega-3",
-    "hi": "ओमेगा-3"
+    "en": "Omega-3 and Omega-6",
+    "hi": "ओमेगा-3 और ओमेगा-6"
    },
    "title": {
-    "en": "Omega-3: essential and helpful",
-    "hi": "ओमेगा-3: ज़रूरी और फायदेमंद"
+    "en": "Omega-3 and omega-6: the essential pair",
+    "hi": "ओमेगा-3 और ओमेगा-6: ज़रूरी जोड़ी"
    },
    "subtitle": {
-    "en": "The body cannot make it",
-    "hi": "शरीर इसे खुद नहीं बनाता"
+    "en": "Your body cannot make either one. Food must supply them.",
+    "hi": "शरीर इन्हें खुद नहीं बनाता। भोजन से ही मिलते हैं।"
    },
-   "image": "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=900&q=80",
-   "points": [
+   "cards": [
     {
-     "icon": "fa-seedling",
-     "heading": {
-      "en": "ALA",
-      "hi": "ALA"
+     "tone": "sky",
+     "emoji": "🐟",
+     "badge": {
+      "en": "Omega-3",
+      "hi": "ओमेगा-3"
+     },
+     "title": {
+      "en": "Omega-3: calm and protect",
+      "hi": "ओमेगा-3: शांत करे, बचाए"
      },
      "text": {
-      "en": "Flax, chia, walnut",
-      "hi": "अलसी, चिया, अखरोट"
+      "en": "Lowers inflammation and triglycerides. Supports heart, brain and eyes. Plant ALA (flax, chia, walnut) converts only a little into EPA and DHA.",
+      "hi": "सूजन और ट्राइग्लिसराइड घटाता है। दिल, दिमाग, आँखों को सहारा देता है। पौधों का ALA (अलसी, चिया, अखरोट) बहुत कम EPA-DHA बनाता है।"
+     },
+     "images": [
+      "../../img/fats/salmon.jpg",
+      "../../img/fats/walnut.jpg"
+     ],
+     "sub": [
+      {
+       "head": {
+        "en": "EPA",
+        "hi": "EPA"
+       },
+       "text": {
+        "en": "From fatty fish or algae oil. Fights inflammation, helps the heart.",
+        "hi": "फैटी मछली या एल्गी ऑयल से। सूजन घटाता, दिल की मदद करता है।"
+       }
+      },
+      {
+       "head": {
+        "en": "DHA",
+        "hi": "DHA"
+       },
+       "text": {
+        "en": "From fatty fish or algae oil. Builds brain, eyes and baby’s development.",
+        "hi": "फैटी मछली या एल्गी ऑयल से। दिमाग, आँखें और शिशु का विकास बनाता है।"
+       }
+      }
+     ],
+     "fact": {
+      "en": "About 60% of the dry weight of your brain is fat, and DHA is one of its main building blocks.",
+      "hi": "आपके दिमाग के सूखे वज़न का लगभग 60% फैट है, और DHA उसका मुख्य हिस्सा है।"
      }
     },
     {
-     "icon": "fa-fish",
-     "heading": {
-      "en": "EPA and DHA",
-      "hi": "EPA और DHA"
+     "tone": "purple",
+     "emoji": "🌻",
+     "badge": {
+      "en": "Omega-6",
+      "hi": "ओमेगा-6"
+     },
+     "title": {
+      "en": "Omega-6: needed, in balance",
+      "hi": "ओमेगा-6: ज़रूरी, पर संतुलन में"
      },
      "text": {
-      "en": "Fatty fish or algae oil. The body converts very little ALA into these",
-      "hi": "फैटी मछली या एल्गी ऑयल। ALA से ये बहुत कम बनते हैं"
-     }
-    },
-    {
-     "icon": "fa-heart",
-     "heading": {
-      "en": "What it does",
-      "hi": "क्या करता है"
+      "en": "Builds skin and cell walls and sends immune signals.",
+      "hi": "त्वचा और कोशिका दीवार बनाता है, इम्यून संकेत देता है।"
      },
-     "text": {
-      "en": "Supports brain and eyes, lowers triglycerides",
-      "hi": "दिमाग और आँखों को सहारा, ट्राइग्लिसराइड घटाता है"
+     "images": [
+      "../../img/fats/sunflower.jpg",
+      "../../img/fats/nuts.jpg"
+     ],
+     "sub": [
+      {
+       "head": {
+        "en": "Sources",
+        "hi": "स्रोत"
+       },
+       "text": {
+        "en": "Sunflower, soybean and corn oil, nuts and seeds.",
+        "hi": "सूरजमुखी, सोयाबीन, मक्का तेल, मेवे और बीज।"
+       }
+      },
+      {
+       "head": {
+        "en": "Balance",
+        "hi": "संतुलन"
+       },
+       "text": {
+        "en": "Indian diets are often high in omega-6, low in omega-3. Rotate oils and add flax, chia, walnut or fish.",
+        "hi": "भारतीय भोजन में ओमेगा-6 अक्सर ज़्यादा, ओमेगा-3 कम। तेल बदलते रहें और अलसी, चिया, अखरोट या मछली जोड़ें।"
+       }
+      }
+     ],
+     "fact": {
+      "en": "Too much omega-6 compared with omega-3 can tip the body towards more inflammation. Balance matters more than either number.",
+      "hi": "ओमेगा-3 की तुलना में ओमेगा-6 बहुत ज़्यादा हो तो शरीर में सूजन की ओर झुकाव बढ़ सकता है। संतुलन सबसे ज़रूरी है।"
      }
     }
    ],
@@ -382,63 +523,7 @@
    }
   },
   {
-   "type": "split",
-   "arrangement": "default",
-   "tag": {
-    "en": "Omega-6",
-    "hi": "ओमेगा-6"
-   },
-   "title": {
-    "en": "Omega-6: needed, in balance",
-    "hi": "ओमेगा-6: ज़रूरी, पर संतुलन में"
-   },
-   "subtitle": {
-    "en": "Also essential",
-    "hi": "यह भी आवश्यक फैट है"
-   },
-   "image": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=900&q=80",
-   "points": [
-    {
-     "icon": "fa-cubes",
-     "heading": {
-      "en": "What it does",
-      "hi": "क्या करता है"
-     },
-     "text": {
-      "en": "Skin, cell walls, immune signals",
-      "hi": "त्वचा, कोशिका दीवार, इम्यून संकेत"
-     }
-    },
-    {
-     "icon": "fa-sun",
-     "heading": {
-      "en": "Sources",
-      "hi": "स्रोत"
-     },
-     "text": {
-      "en": "Sunflower, soybean, corn oil, nuts",
-      "hi": "सूरजमुखी, सोयाबीन, मक्का तेल, मेवे"
-     }
-    },
-    {
-     "icon": "fa-scale-balanced",
-     "heading": {
-      "en": "Balance",
-      "hi": "संतुलन"
-     },
-     "text": {
-      "en": "Indian diets are often high in omega-6 and low in omega-3",
-      "hi": "भारतीय भोजन में अक्सर ओमेगा-6 ज़्यादा और ओमेगा-3 कम"
-     }
-    }
-   ],
-   "takeaway": {
-    "en": "Add omega-3 foods and rotate oils",
-    "hi": "ओमेगा-3 वाले भोजन जोड़ें और तेल बदलते रहें"
-   }
-  },
-  {
-   "type": "split",
+   "type": "vf-cards",
    "arrangement": "default",
    "tag": {
     "en": "Cholesterol",
@@ -449,48 +534,102 @@
     "hi": "कोलेस्ट्रॉल: काम का, पर नज़र रखें"
    },
    "subtitle": {
-    "en": "Your liver makes most of it",
-    "hi": "ज़्यादातर लिवर बनाता है"
+    "en": "Your liver makes most of it. Useful, but watch the numbers.",
+    "hi": "ज़्यादातर लिवर बनाता है। काम का है, पर आँकड़ों पर नज़र रखें।"
    },
-   "image": "https://images.unsplash.com/photo-1506976785307-8732e854ad03?auto=format&fit=crop&w=900&q=80",
-   "points": [
+   "cards": [
     {
+     "tone": "sky",
+     "icon": "fa-droplet",
+     "badge": {
+      "en": "What",
+      "hi": "क्या है"
+     },
+     "title": {
+      "en": "What is cholesterol?",
+      "hi": "कोलेस्ट्रॉल क्या है?"
+     },
+     "text": {
+      "en": "A waxy, fat-like substance in your blood. The liver makes most of it, and animal foods add the rest.",
+      "hi": "खून में मौजूद मोम जैसा फैट। ज़्यादातर लिवर बनाता है, बाकी जानवरों से मिले भोजन से आता है।"
+     },
+     "fact": {
+      "en": "Plant foods like dal, fruit and nuts contain zero cholesterol. Only animal foods do.",
+      "hi": "दाल, फल और मेवे जैसे पौधों वाले भोजन में कोलेस्ट्रॉल शून्य होता है। सिर्फ जानवरों से मिले भोजन में होता है।"
+     }
+    },
+    {
+     "tone": "emerald",
      "icon": "fa-dna",
-     "heading": {
+     "badge": {
       "en": "Uses",
       "hi": "उपयोग"
      },
-     "text": {
-      "en": "Hormones, vitamin D, bile, cell walls",
-      "hi": "हार्मोन, विटामिन D, पित्त, कोशिका दीवार"
-     }
-    },
-    {
-     "icon": "fa-droplet",
-     "heading": {
-      "en": "Total cholesterol",
-      "hi": "कुल कोलेस्ट्रॉल"
+     "title": {
+      "en": "What is it used for?",
+      "hi": "यह किस काम आता है?"
      },
-     "text": {
-      "en": "Desirable: below 200 mg/dL",
-      "hi": "वांछित: 200 mg/dL से कम"
+     "sub": [
+      {
+       "head": {
+        "en": "Hormones",
+        "hi": "हार्मोन"
+       },
+       "text": {
+        "en": "Testosterone, oestrogen, cortisol",
+        "hi": "टेस्टोस्टेरोन, एस्ट्रोजन, कोर्टिसोल"
+       }
+      },
+      {
+       "head": {
+        "en": "Vitamin D",
+        "hi": "विटामिन D"
+       },
+       "text": {
+        "en": "Made in skin from cholesterol and sunlight",
+        "hi": "धूप और कोलेस्ट्रॉल से त्वचा में बनता है"
+       }
+      },
+      {
+       "head": {
+        "en": "Bile and cell walls",
+        "hi": "पित्त और कोशिका दीवार"
+       },
+       "text": {
+        "en": "Digests fat and keeps every cell strong",
+        "hi": "फैट पचाता है और हर कोशिका को मज़बूत रखता है"
+       }
+      }
+     ],
+     "fact": {
+      "en": "Every cell, especially the brain, needs cholesterol. The goal is balance, not zero.",
+      "hi": "हर कोशिका, खासकर दिमाग को कोलेस्ट्रॉल चाहिए। लक्ष्य संतुलन है, शून्य नहीं।"
      }
     },
     {
+     "tone": "rose",
      "icon": "fa-bowl-food",
-     "heading": {
-      "en": "What raises LDL",
-      "hi": "LDL क्या बढ़ाता है"
+     "badge": {
+      "en": "Watch",
+      "hi": "ध्यान दें"
+     },
+     "title": {
+      "en": "What pushes it up?",
+      "hi": "इसे क्या बढ़ाता है?"
      },
      "text": {
-      "en": "Saturated and trans fats, genetics, inactivity",
-      "hi": "सैचुरेटेड व ट्रांस फैट, आनुवंशिकता, निष्क्रियता"
+      "en": "Saturated and trans fats, inactivity, extra weight and genes. Total cholesterol: aim below 200 mg/dL.",
+      "hi": "सैचुरेटेड व ट्रांस फैट, निष्क्रियता, ज़्यादा वज़न और आनुवंशिकता। कुल कोलेस्ट्रॉल: 200 mg/dL से कम रखें।"
+     },
+     "fact": {
+      "en": "Some people inherit very high cholesterol even when slim and active. Only a blood test shows it.",
+      "hi": "कुछ लोगों को पतले और सक्रिय होने पर भी आनुवंशिक रूप से बहुत ज़्यादा कोलेस्ट्रॉल होता है। जाँच से ही पता चलता है।"
      }
     }
    ]
   },
   {
-   "type": "functions-grid",
+   "type": "vf-cards",
    "arrangement": "default",
    "tag": {
     "en": "Your Lipid Numbers",
@@ -504,41 +643,65 @@
     "en": "Common adult reference values; your doctor sets your target",
     "hi": "वयस्कों के सामान्य मानक; आपका लक्ष्य डॉक्टर तय करेंगे"
    },
-   "items": [
+   "cards": [
     {
+     "tone": "rose",
      "icon": "fa-road-barrier",
-     "color": "bg-rose-100 text-rose-700",
-     "title": {
-      "en": "LDL: \"bad\"",
-      "hi": "LDL: \"बुरा\""
+     "badge": {
+      "en": "LDL",
+      "hi": "LDL"
      },
-     "desc": {
-      "en": "Can build plaque in arteries. Optimal: below 100 mg/dL",
-      "hi": "धमनियों में प्लाक जमा सकता है। उत्तम: 100 mg/dL से कम"
+     "title": {
+      "en": "LDL: the “bad” one",
+      "hi": "LDL: “बुरा” वाला"
+     },
+     "text": {
+      "en": "Carries cholesterol from the liver to the body. Excess sticks to artery walls as plaque. Optimal: below 100 mg/dL.",
+      "hi": "लिवर से शरीर तक कोलेस्ट्रॉल ले जाता है। ज़्यादा हो तो धमनी की दीवार पर प्लाक बनाता है। उत्तम: 100 mg/dL से कम।"
+     },
+     "fact": {
+      "en": "Oats, beans and isabgol (soluble fibre), plus less saturated fat, are proven ways to bring LDL down.",
+      "hi": "ओट्स, बीन्स और इसबगोल (घुलनशील फाइबर) और कम सैचुरेटेड फैट से LDL घटाया जा सकता है।"
      }
     },
     {
+     "tone": "emerald",
      "icon": "fa-broom",
-     "color": "bg-emerald-100 text-emerald-700",
-     "title": {
-      "en": "HDL: \"good\"",
-      "hi": "HDL: \"अच्छा\""
+     "badge": {
+      "en": "HDL",
+      "hi": "HDL"
      },
-     "desc": {
-      "en": "Carries cholesterol back to the liver. Healthy: above 40 (men), 50 (women)",
-      "hi": "कोलेस्ट्रॉल वापस लिवर ले जाता है। स्वस्थ: 40 (पुरुष), 50 (महिला) से ऊपर"
+     "title": {
+      "en": "HDL: the “good” one",
+      "hi": "HDL: “अच्छा” वाला"
+     },
+     "text": {
+      "en": "Picks up extra cholesterol and carries it back to the liver. Healthy: above 40 (men) and 50 (women).",
+      "hi": "अतिरिक्त कोलेस्ट्रॉल उठाकर लिवर तक वापस ले जाता है। स्वस्थ: 40 (पुरुष) और 50 (महिला) से ऊपर।"
+     },
+     "fact": {
+      "en": "Daily exercise, quitting smoking and healthy fats like nuts and olive oil are the best natural ways to raise HDL.",
+      "hi": "रोज़ कसरत, धूम्रपान छोड़ना और मेवे-जैतून तेल जैसे अच्छे फैट HDL बढ़ाने के सबसे अच्छे तरीके हैं।"
      }
     },
     {
+     "tone": "amber",
      "icon": "fa-candy-cane",
-     "color": "bg-sky-100 text-sky-700",
-     "title": {
-      "en": "Triglycerides",
-      "hi": "ट्राइग्लिसराइड"
+     "badge": {
+      "en": "TG",
+      "hi": "TG"
      },
-     "desc": {
-      "en": "Stored energy in blood; sugar, refined carbs and alcohol raise it. Normal: below 150",
-      "hi": "खून में जमा ऊर्जा; चीनी, मैदा, शराब से बढ़ता है। सामान्य: 150 से कम"
+     "title": {
+      "en": "Triglycerides: stored energy",
+      "hi": "ट्राइग्लिसराइड: जमा ऊर्जा"
+     },
+     "text": {
+      "en": "Fat stored for later energy. Sugar, refined carbs, alcohol and extra calories raise it. Normal: below 150 mg/dL.",
+      "hi": "बाद की ऊर्जा के लिए जमा फैट। चीनी, मैदा, शराब और ज़्यादा कैलोरी इसे बढ़ाते हैं। सामान्य: 150 mg/dL से कम।"
+     },
+     "fact": {
+      "en": "Sugary drinks and alcohol can spike it within hours, which is why many labs ask you to fast before the test.",
+      "hi": "मीठे पेय और शराब कुछ घंटों में इसे बढ़ा सकते हैं, इसीलिए कई लैब टेस्ट से पहले उपवास कहते हैं।"
      }
     }
    ]
@@ -590,7 +753,7 @@
     "en": "Fat around the liver and other organs",
     "hi": "लिवर व अन्य अंगों के आसपास की चर्बी"
    },
-   "image": "https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?auto=format&fit=crop&w=900&q=80",
+   "image": "../../img/fats/visceral-fat.svg",
    "points": [
     {
      "icon": "fa-triangle-exclamation",
@@ -645,7 +808,8 @@
    "subtitle": {
     "en": "A tape measure tells you more than the scale",
     "hi": "टेप स्केल से ज़्यादा बताता है"
-   }
+   },
+   "image": "../../img/fats/waist-man.svg"
   },
   {
    "type": "oil-counter",
@@ -664,7 +828,7 @@
    }
   },
   {
-   "type": "swaps",
+   "type": "swaps-reveal",
    "arrangement": "default",
    "tag": {
     "en": "Smart Swaps",
@@ -675,8 +839,8 @@
     "hi": "इसकी जगह यह लें"
    },
    "subtitle": {
-    "en": "Small swaps cut bad fat without cutting taste",
-    "hi": "छोटे बदलाव, स्वाद वही, बुरा फैट कम"
+    "en": "Tap each frosted card to reveal the smart swap",
+    "hi": "हर धुंधले कार्ड पर टैप करें और स्मार्ट विकल्प देखें"
    },
    "swaps": [
     {
@@ -1057,7 +1221,7 @@
    ]
   },
   {
-   "type": "functions-grid",
+   "type": "vf-image-list",
    "arrangement": "default",
    "tag": {
     "en": "The Answer",
@@ -1096,7 +1260,8 @@
       "hi": "इसमें ज़्यादातर सैचुरेटेड फैट है। रोज़ के तेल में गिनें"
      }
     }
-   ]
+   ],
+   "image": "../../img/fats/ghee.jpg"
   },
   {
    "type": "challenge",
@@ -1162,7 +1327,7 @@
     "en": "Simple habits for a healthy heart",
     "hi": "स्वस्थ दिल के लिए आसान आदतें"
    },
-   "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=80",
+   "image": "../../img/fats/final.jpg",
    "rules": [
     {
      "num": "01",
@@ -1233,8 +1398,8 @@
     "hi": "धन्यवाद! आपका स्वस्थ जीवन अब शुरू होता है"
    },
    "motivation": {
-    "en": "Join Vedika Wellness and follow Coach Nikhil for simple, practical health habits.",
-    "hi": "वेदिका वेलनेस से जुड़ें और सरल, व्यावहारिक सेहत आदतों के लिए कोच निखिल को फ़ॉलो करें।"
+    "en": "Join Vedika Wellness for simple, practical health habits.",
+    "hi": "सरल, व्यावहारिक सेहत आदतों के लिए वेदिका वेलनेस से जुड़ें।"
    },
    "highlights": [
     {

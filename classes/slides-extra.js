@@ -20,6 +20,22 @@
     const numBox = (id, label, ph) => `<label class="block p-4 rounded-2xl accent-box border border-gray-300/70 shadow-sm"><span class="block text-sm font-extrabold contrast-card-title mb-1.5">${label}</span><input type="number" inputmode="decimal" id="${id}" placeholder="${ph || ''}" oninput="VWW.${id === 'vw-wv' ? 'waist' : 'lipid'}()" class="w-full p-2.5 rounded-xl border-2 border-gray-300 bg-white light-surface text-gray-900 font-bold text-lg"></label>`;
     const note = (hi, en) => `<p class="text-xs sm:text-sm muted-text font-semibold mt-2">${T(hi, en)}</p>`;
 
+    const TONES = { emerald: ['#10b981', '#047857'], amber: ['#f59e0b', '#b45309'], rose: ['#f43f5e', '#be123c'], sky: ['#0ea5e9', '#0369a1'], purple: ['#a855f7', '#7e22ce'], teal: ['#14b8a6', '#0f766e'] };
+    const L = o => (o && (o[currentLang] || o.en)) || '';
+    /* photo mosaic: 1 to 4 images fill one frame */
+    const mosaic = (imgs, ctx, path, alt) => {
+        const list = (Array.isArray(imgs) ? imgs : [imgs]).filter(Boolean).slice(0, 4);
+        const im = (u, i) => `<div class="vf-tile">${ctx.renderReplaceableImage(u, currentSlide, `${path}.${i}`, alt)}</div>`;
+        return `<div class="vf-mosaic vf-m${list.length}">${list.map(im).join('')}</div>`;
+    };
+    /* coloured range bar: segs = [[weight, colour, label], ...] */
+    const rangeBar = (title, segs, sub) => `
+        <div class="vf-range">
+            <div class="vf-range-title">${title}${sub ? `<span>${sub}</span>` : ''}</div>
+            <div class="vf-range-bar">${segs.map(g => `<div style="flex:${g[0]};background:${g[1]}"><b>${g[2]}</b></div>`).join('')}</div>
+        </div>`;
+    const G = '#15803d', Y = '#b45309', R = '#be123c';
+
     /* ---------- state helpers called from inline handlers ---------- */
     W.vote = k => { W[k]++; renderSlide(); };
     W.setSex = v => { W.sex = v; if (document.getElementById('vw-wv')) W.waist(); else W.lipid(); };
@@ -42,23 +58,58 @@
         pl.setAttribute('d', `M180 30Q300 ${30 + p} 420 30ZM180 190Q300 ${190 - p} 420 190Z`);
         msg.textContent = p < 40 ? T('खुली धमनी: खून आसानी से बहता है', 'Open artery: blood flows freely') : p < 100 ? T('प्लाक धमनी को संकरा कर रहा है', 'Plaque is narrowing the artery') : T('गंभीर रुकावट: हार्ट अटैक और स्ट्रोक का जोखिम', 'Severe narrowing: heart attack and stroke risk rises');
     };
+    W.kind = 'oil'; W.rev = {};
     W.oilOut = () => {
         const t = W.tsp;
-        return `<div class="text-4xl sm:text-5xl font-black primary-text text-center">${t} ${T('चम्मच', 'tsp')} = ${t * 40} kcal</div>
-            <p class="text-center text-3xl my-2">${'🥄'.repeat(t) || '—'}</p>
-            <p class="text-center font-bold muted-text">${(t * 4.5).toFixed(1)} g ${T('फैट • महीने में', 'fat • per month')}: ${(t * 150 / 1000).toFixed(1)} L ${T('(एक व्यक्ति)', '(one person)')}</p>
-            <p class="text-center text-sm font-extrabold mt-2 ${t > 5 ? 'text-rose-700 hi-rose' : 'text-emerald-700 hi-emerald'}">${t > 5 ? T('सुझाव: दिन में लगभग 3–5 चम्मच तक रखें', 'Tip: keep it around 3–5 tsp a day') : T('बढ़िया! यह सुझाई गई सीमा के भीतर है', 'Nice! This is inside the suggested range')}</p>`;
+        return `<div class="text-center"><span class="text-4xl sm:text-5xl font-black primary-text">${t} ${T('चम्मच', 'tsp')}</span> <span class="text-xl sm:text-2xl font-extrabold muted-text">= ${t * 40} kcal</span></div>
+            <p class="text-center font-bold muted-text">${(t * 4.5).toFixed(1)} g ${T('फैट', 'fat')} • ${(t / 3).toFixed(1)} ${T('बड़े चम्मच', 'tbsp')} • ${T('महीने में', 'per month')} ${(t * 150 / 1000).toFixed(1)} L ${T('(एक व्यक्ति)', '(one person)')}</p>
+            <p class="text-center text-sm sm:text-base font-extrabold mt-1 ${t > 5 ? 'text-rose-700 hi-rose' : 'text-emerald-700 hi-emerald'}">${t > 5 ? T('सुझाव: दिन में लगभग 3–5 चम्मच तक रखें', 'Tip: keep it around 3–5 tsp a day') : T('बढ़िया! यह सुझाई गई सीमा के भीतर है', 'Nice! This is inside the suggested range')}</p>`;
     };
-    W.oil = v => { W.tsp = +v; document.getElementById('vw-oil-out').innerHTML = W.oilOut(); };
+    W.oilApply = pour => {
+        const t = W.tsp, $ = id => document.getElementById(id);
+        const jar = $('vf-jar-oil'); if (!jar) return;
+        const y = 192 * (1 - t / 12);
+        jar.style.transform = `translateY(${y}px)`;
+        $('vf-pan-oil').style.transform = `scale(${Math.sqrt(t / 12).toFixed(3)})`;
+        $('vf-pan-sheen').style.opacity = t ? 1 : 0;
+        document.querySelectorAll('.vf-sp').forEach((e, i) => { e.classList.toggle('on', i < t); e.classList.toggle('over', i >= 5); });
+        $('vf-oil-out').innerHTML = W.oilOut();
+        const sl = $('vf-slider'); if (sl) sl.value = t;
+        const tl = $('vf-table-n'); if (tl) tl.textContent = t ? t + ' ' + T('चम्मच', 'tsp') : T('खाली मेज़', 'Empty table');
+        if (pour) {
+            const st = $('vf-stream'), svg = $('vf-jar-svg');
+            st.setAttribute('height', Math.max(8, 74 + y - 56));
+            svg.classList.remove('pour'); void svg.getBoundingClientRect(); svg.classList.add('pour');
+        }
+    };
+    W.oil = v => { const up = +v > W.tsp; W.tsp = +v; W.oilApply(up); };
+    W.oilStep = d => { const n = Math.max(0, Math.min(12, W.tsp + d)); if (n !== W.tsp) W.oil(n); };
+    W.setKind = k => {
+        W.kind = k;
+        const box = document.getElementById('vf-oil'); if (!box) return;
+        box.style.setProperty('--oil', k === 'ghee' ? '#f3cf6b' : '#f2a900');
+        box.querySelectorAll('[data-kind]').forEach(b => b.classList.toggle('on', b.dataset.kind === k));
+    };
+    W.reveal = i => {
+        W.rev[i] = true;
+        const g = document.querySelector(`.vf-glass[data-i="${i}"]`);
+        if (g) { g.classList.add('gone'); g.parentElement.classList.add('vf-pop'); g.disabled = true; }
+        const left = document.querySelectorAll('.vf-glass:not(.gone)').length, nb = document.getElementById('vf-next');
+        if (nb) { nb.disabled = !left; nb.innerHTML = left ? `👆 ${T('अगला दिखाएँ', 'Reveal next')} (${left})` : `✅ ${T('सब दिख गए', 'All revealed')}`; }
+    };
+    W.revealNext = () => { const g = document.querySelector('.vf-glass:not(.gone)'); if (g) W.reveal(+g.dataset.i); };
     W.day = i => { W.days[i] = !W.days[i]; const n = Object.values(W.days).filter(Boolean).length; renderSlide(); if (n === 7) VWQuiz.celebrate(); };
 
     /* ---------- slide renderers ---------- */
     window.VW_EXTRA = {
         'poll': (s, c) => `${head(s, c)}
             <p class="text-center font-bold muted-text mb-4 anim-item">${T('अभी वोट करें। जवाब अंत में।', 'Vote now. We answer at the end.')}</p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-3xl mx-auto w-full anim-item anim-delay-2">
+            <div class="${s.image ? 'grid grid-cols-1 lg:grid-cols-12 gap-6 items-center max-w-6xl' : 'max-w-3xl'} mx-auto w-full">
+                ${s.image ? `<div class="lg:col-span-5 anim-item anim-delay-1"><div class="vf-photo rounded-3xl overflow-hidden shadow-xl border-4 border-white/80 aspect-[4/3] w-full">${c.renderReplaceableImage(s.image, currentSlide, 'image', 'Desi ghee')}</div></div>` : ''}
+                <div class="${s.image ? 'lg:col-span-7' : ''} grid grid-cols-1 sm:grid-cols-2 gap-5 w-full anim-item anim-delay-2">
                 <button onclick="VWW.vote('yes')" class="p-8 rounded-3xl accent-box border-2 border-emerald-400 shadow-lg hover:-translate-y-1 transition text-center"><span class="block text-6xl mb-2 sym-float">${(s.optionA && s.optionA.emoji) || '👍'}</span><span class="block text-xl font-extrabold contrast-card-title">${s.optionA ? s.optionA.label[currentLang] : T('अच्छा', 'Good')}</span><span class="block text-4xl font-black primary-text mt-1">${W.yes}</span></button>
                 <button onclick="VWW.vote('no')" class="p-8 rounded-3xl accent-box border-2 border-rose-400 shadow-lg hover:-translate-y-1 transition text-center"><span class="block text-6xl mb-2 sym-float">${(s.optionB && s.optionB.emoji) || '👎'}</span><span class="block text-xl font-extrabold contrast-card-title">${s.optionB ? s.optionB.label[currentLang] : T('बुरा', 'Bad')}</span><span class="block text-4xl font-black text-rose-600 mt-1">${W.no}</span></button>
+                </div>
             </div>`,
 
         'artery': (s, c) => `${head(s, c)}
@@ -78,26 +129,141 @@
             </div>`,
 
         'lipid-checker': (s, c) => `${head(s, c)}
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 anim-item anim-delay-1">
+            <div class="vf-ranges anim-item anim-delay-1">
+                <p class="vf-ranges-h">${T('सामान्य और जोखिम सीमा (mg/dL)', 'Normal vs risk ranges (mg/dL)')}</p>
+                ${rangeBar(T('कुल कोलेस्ट्रॉल', 'Total cholesterol'), [[200, G, '<200 ' + T('सामान्य', 'Normal')], [40, Y, '200–239 ' + T('सीमा', 'Borderline')], [60, R, '240+ ' + T('अधिक', 'High')]])}
+                ${rangeBar('LDL', [[100, G, '<100 ' + T('उत्तम', 'Optimal')], [30, '#4d7c0f', '100–129'], [30, Y, '130–159 ' + T('सीमा', 'Borderline')], [40, R, '160+ ' + T('अधिक', 'High')]])}
+                ${rangeBar('HDL', [[40, R, '<40 ♂ / <50 ♀ ' + T('कम', 'Low')], [20, '#4d7c0f', T('ठीक', 'OK')], [40, G, '60+ ' + T('सुरक्षात्मक', 'Protective')]])}
+                ${rangeBar(T('ट्राइग्लिसराइड', 'Triglycerides'), [[150, G, '<150 ' + T('सामान्य', 'Normal')], [50, Y, '150–199 ' + T('सीमा', 'Borderline')], [50, R, '200+ ' + T('अधिक', 'High')]])}
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 anim-item anim-delay-2">
                 ${numBox('vw-ldl', 'LDL (mg/dL)', '100')}${numBox('vw-hdl', 'HDL (mg/dL)', '50')}${numBox('vw-tg', T('ट्राइग्लिसराइड (mg/dL)', 'Triglycerides (mg/dL)'), '150')}
                 <label class="block p-4 rounded-2xl accent-box border border-gray-300/70 shadow-sm"><span class="block text-sm font-extrabold contrast-card-title mb-1.5">${T('लिंग', 'Sex')}</span>${sexSelect()}</label>
             </div>
-            <div id="vw-res" class="mt-4 p-4 rounded-2xl accent-box border border-gray-300/70 shadow-sm space-y-1 anim-item anim-delay-2"></div>`,
+            <div id="vw-res" class="mt-4 p-4 rounded-2xl accent-box border border-gray-300/70 shadow-sm space-y-1 anim-item anim-delay-3"></div>`,
 
         'waist-check': (s, c) => `${head(s, c)}
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl anim-item anim-delay-1">
-                ${numBox('vw-wv', T('कमर (cm)', 'Waist (cm)'), '85')}
-                <label class="block p-4 rounded-2xl accent-box border border-gray-300/70 shadow-sm"><span class="block text-sm font-extrabold contrast-card-title mb-1.5">${T('लिंग', 'Sex')}</span>${sexSelect()}</label>
-            </div>
-            <div id="vw-res" class="mt-4 p-4 rounded-2xl accent-box border border-gray-300/70 shadow-sm max-w-2xl anim-item anim-delay-2"></div>
-            ${note('भारतीयों में जोखिम रेखा: पुरुष 90 cm, महिला 80 cm', 'Risk line for Indians: men 90 cm, women 80 cm')}`,
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+                <div class="anim-item anim-delay-1">
+                    <div class="vf-ranges">
+                        <p class="vf-ranges-h">${T('कमर: सामान्य और जोखिम सीमा (cm)', 'Waist: normal vs risk (cm)')}</p>
+                        ${rangeBar(T('पुरुष', 'Men'), [[90, G, '<90 ' + T('सामान्य', 'Normal')], [12, Y, '90–101 ' + T('जोखिम', 'Risk')], [20, R, '102+ ' + T('अधिक', 'High')]])}
+                        ${rangeBar(T('महिला', 'Women'), [[80, G, '<80 ' + T('सामान्य', 'Normal')], [8, Y, '80–87 ' + T('जोखिम', 'Risk')], [16, R, '88+ ' + T('अधिक', 'High')]])}
+                        <p class="text-xs muted-text font-semibold mt-1">${T('भारतीयों के लिए जोखिम रेखा: पुरुष 90, महिला 80। 102 / 88 से ऊपर जोखिम काफी अधिक।', 'Risk line for Indians: men 90, women 80. Above 102 / 88 the risk is much higher.')}</p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
+                        ${numBox('vw-wv', T('कमर (cm)', 'Waist (cm)'), '85')}
+                        <label class="block p-4 rounded-2xl accent-box border border-gray-300/70 shadow-sm"><span class="block text-sm font-extrabold contrast-card-title mb-1.5">${T('लिंग', 'Sex')}</span>${sexSelect()}</label>
+                    </div>
+                    <div id="vw-res" class="mt-3 p-4 rounded-2xl accent-box border border-gray-300/70 shadow-sm"></div>
+                </div>
+                <div class="anim-item anim-delay-2">
+                    <div class="vf-photo rounded-3xl overflow-hidden shadow-xl border-4 border-white/80 w-full h-full min-h-[260px] relative">
+                        ${s.image ? c.renderReplaceableImage(s.image, currentSlide, 'image', 'Man measuring his waist') : ''}
+                        <span class="vf-photo-cap">${T('टेप को नाभि के स्तर पर, सीधा रखें', 'Tape level with the navel, snug but not tight')}</span>
+                    </div>
+                </div>
+            </div>`,
 
         'oil-counter': (s, c) => `${head(s, c)}
-            <div class="max-w-2xl mx-auto w-full anim-item anim-delay-1">
-                <p class="text-center font-bold mb-2">${T('रोज़ का तेल-घी प्रति व्यक्ति चुनें', 'Slide to your daily oil and ghee per person')}</p>
-                <p class="text-center mb-4"><input type="range" min="0" max="12" value="${W.tsp}" aria-label="${T('चम्मच', 'Teaspoons')}" oninput="VWW.oil(this.value)" class="w-full max-w-md accent-amber-600 cursor-pointer"></p>
-                <div id="vw-oil-out" class="p-5 rounded-3xl accent-box border-2 border-gray-300/70 shadow-lg">${W.oilOut()}</div>
+            <div id="vf-oil" class="vf-oil max-w-5xl mx-auto w-full anim-item anim-delay-1" style="--oil:${W.kind === 'ghee' ? '#f3cf6b' : '#f2a900'}">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="vf-scene">
+                        <p class="vf-cap">${T('रसोई: जार और कढ़ाई', 'Kitchen: jar and pan')}</p>
+                        <div class="flex items-end justify-center gap-2 sm:gap-4">
+                            <svg id="vf-jar-svg" viewBox="0 0 230 300" class="vf-jar" role="img" aria-label="${T('तेल का जार', 'Oil jar')}">
+                                <defs><clipPath id="vf-jc"><rect x="44" y="74" width="132" height="192" rx="22"/></clipPath>
+                                <linearGradient id="vf-og" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--oil)"/><stop offset="1" stop-color="var(--oil)" stop-opacity=".78"/></linearGradient></defs>
+                                <rect x="40" y="70" width="140" height="200" rx="26" fill="rgba(255,255,255,.42)" stroke="#94a3b8" stroke-width="4"/>
+                                <g clip-path="url(#vf-jc)"><g id="vf-jar-oil" style="transform:translateY(192px)">
+                                    <rect x="40" y="76" width="140" height="210" fill="url(#vf-og)"/>
+                                    <g class="vf-wave"><path d="M-180 76q22-9 45 0t45 0t45 0t45 0t45 0t45 0t45 0t45 0t45 0t45 0V90h-405z" fill="var(--oil)"/></g>
+                                    <circle class="vf-bub" cx="80" cy="230" r="4" fill="#fff" opacity=".5"/><circle class="vf-bub b2" cx="130" cy="250" r="3" fill="#fff" opacity=".5"/>
+                                </g></g>
+                                <rect x="52" y="86" width="9" height="150" rx="4.5" fill="#fff" opacity=".4"/>
+                                <rect x="52" y="56" width="116" height="16" rx="7" fill="#94a3b8"/>
+                                ${[3, 6, 9, 12].map(k => `<path d="M168 ${74 + 192 * (1 - k / 12)}h12" stroke="#475569" stroke-width="2.4"/><text x="186" y="${78 + 192 * (1 - k / 12)}" font-size="13" font-weight="800" fill="#475569">${k}</text>`).join('')}
+                                <rect id="vf-stream" class="vf-stream" x="107" y="56" width="6" height="40" rx="3" fill="var(--oil)"/>
+                                <g class="vf-spoonwrap"><g id="vf-spoon" class="vf-spoon"><g transform="translate(110 38) rotate(-127) scale(.62) translate(-20 -22)"><path d="M17 40h6l1.5 62a4.5 4.5 0 0 1-9 0z" fill="#cbd5e1" stroke="#64748b" stroke-width="1.6"/><ellipse cx="20" cy="22" rx="15" ry="20" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/><ellipse cx="20" cy="24" rx="11" ry="15" fill="var(--oil)"/><ellipse cx="15" cy="17" rx="3.2" ry="5.5" fill="#fff" opacity=".55"/></g></g></g>
+                            </svg>
+                            <svg viewBox="0 0 290 200" class="vf-pan" role="img" aria-label="${T('कढ़ाई में तेल', 'Oil in a pan')}">
+                                <rect x="176" y="88" width="108" height="24" rx="12" fill="#1e293b"/>
+                                <circle cx="100" cy="100" r="92" fill="#475569"/><circle cx="100" cy="100" r="82" fill="#1e293b"/><circle cx="100" cy="100" r="76" fill="#0f172a"/>
+                                <circle id="vf-pan-oil" class="vf-pan-oil" cx="100" cy="100" r="72" fill="var(--oil)" opacity=".92"/>
+                                <g id="vf-pan-sheen" class="vf-pan-sheen"><ellipse cx="78" cy="78" rx="26" ry="12" fill="#fff" opacity=".45" transform="rotate(-35 78 78)"/></g>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="vf-table">
+                        <p class="vf-cap" style="color:#fde68a">${T('मेज़ पर आपके चम्मच', 'Your spoons on the table')} <b id="vf-table-n" style="color:#fff"></b></p>
+                        <div class="vf-spoons">${Array.from({ length: 12 }, (_, i) => `<div class="vf-sp ${i < W.tsp ? 'on' : ''}" style="--i:${i}"><svg viewBox="0 0 40 110" class="vf-spoon-svg" aria-hidden="true"><path d="M17 40h6l1.5 62a4.5 4.5 0 0 1-9 0z" fill="#cbd5e1" stroke="#64748b" stroke-width="1.6"/><ellipse cx="20" cy="22" rx="15" ry="20" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/><ellipse cx="20" cy="24" rx="11" ry="15" fill="var(--oil)"/><ellipse cx="15" cy="17" rx="3.2" ry="5.5" fill="#fff" opacity=".55"/></svg><small>${i + 1}</small></div>`).join('')}</div>
+                        <p class="vf-cap" style="color:#fde68a;margin-top:6px">${T('हरे किनारे = 5 चम्मच तक (सुझाई सीमा)', 'Green rim = up to 5 tsp (suggested limit)')}</p>
+                    </div>
+                </div>
+                <div class="vf-ctl">
+                    <div class="vf-kind"><button data-kind="oil" class="${W.kind === 'oil' ? 'on' : ''}" onclick="VWW.setKind('oil')">🫒 ${T('तेल', 'Oil')}</button><button data-kind="ghee" class="${W.kind === 'ghee' ? 'on' : ''}" onclick="VWW.setKind('ghee')">🧈 ${T('घी', 'Ghee')}</button></div>
+                    <button class="vf-step" aria-label="${T('कम', 'Less')}" onclick="VWW.oilStep(-1)">−</button>
+                    <input id="vf-slider" type="range" min="0" max="12" value="${W.tsp}" aria-label="${T('चम्मच', 'Teaspoons')}" oninput="VWW.oil(this.value)" class="vf-range-in">
+                    <button class="vf-step" aria-label="${T('ज़्यादा', 'More')}" onclick="VWW.oilStep(1)">+</button>
+                </div>
+                <div id="vf-oil-out" class="vf-out"></div>
             </div>`,
+
+        'vf-cards': (s, c) => {
+            const n = s.cards.length, ed = c.editable;
+            const cols = n === 2 ? 'md:grid-cols-2' : n === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2 xl:grid-cols-4';
+            return `${head(s, c)}
+            <div class="vf-n${n} grid grid-cols-1 ${cols} gap-4 sm:gap-5 anim-item anim-delay-1">
+                ${s.cards.map((k, i) => {
+                    const tn = TONES[k.tone] || TONES.emerald;
+                    const media = (k.images || k.image) ? `<div class="vf-card-img">${mosaic(k.images || k.image, c, `cards.${i}.${k.images ? 'images' : 'image'}`, L(k.title))}${k.badge ? `<span class="vf-badge" style="background:${tn[1]}">${k.emoji ? k.emoji + ' ' : ''}${L(k.badge)}</span>` : ''}</div>`
+                        : `<div class="vf-card-icon" style="background:linear-gradient(135deg,${tn[0]},${tn[1]})"><i class="fa-solid ${k.icon || 'fa-circle'} ${getSmartIconClass(k.icon || '')}"></i><span>${k.badge ? L(k.badge) : ''}</span></div>`;
+                    return `<div class="vf-card accent-box" style="--tone:${tn[0]};--tone-d:${tn[1]}">
+                        ${media}
+                        <div class="vf-card-body">
+                            <h3 ${ed(`cards.${i}.title.${currentLang}`)} class="vf-card-title" style="color:${tn[1]}">${k.emoji && !k.images && !k.image ? k.emoji + ' ' : ''}${L(k.title)}</h3>
+                            ${k.text ? `<p ${ed(`cards.${i}.text.${currentLang}`)} class="vf-card-text">${L(k.text)}</p>` : ''}
+                            ${(k.sub || []).map((x, j) => `<div class="vf-sub" style="border-color:${tn[0]}"><b ${ed(`cards.${i}.sub.${j}.head.${currentLang}`)} style="color:${tn[1]}">${L(x.head)}</b><span ${ed(`cards.${i}.sub.${j}.text.${currentLang}`)}>${L(x.text)}</span></div>`).join('')}
+                            ${k.chips ? `<div class="vf-chips">${k.chips.map(x => `<span style="border-color:${tn[0]}">${L(x)}</span>`).join('')}</div>` : ''}
+                            ${k.fact ? `<div class="vf-fact"><i class="fa-solid fa-lightbulb"></i><div><em>${T('क्या आप जानते हैं?', 'Did you know?')}</em><span ${ed(`cards.${i}.fact.${currentLang}`)}>${L(k.fact)}</span></div></div>` : ''}
+                        </div>
+                    </div>`;
+                }).join('')}
+            </div>
+            ${s.takeaway ? `<div class="mt-4 p-3.5 sm:p-4 rounded-2xl primary-bg text-white text-sm sm:text-base lg:text-[17px] font-bold shadow-md flex items-center gap-3 anim-item anim-delay-3"><i class="fa-solid fa-lightbulb text-amber-300 text-xl shrink-0"></i><span ${ed(`takeaway.${currentLang}`)}>${L(s.takeaway)}</span></div>` : ''}`;
+        },
+
+        'vf-image-list': (s, c) => `${head(s, c)}
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div class="lg:col-span-5 anim-item anim-delay-1"><div class="vf-photo rounded-3xl overflow-hidden shadow-xl border-4 border-white/80 aspect-[4/3] w-full">${c.renderReplaceableImage(s.image, currentSlide, 'image', 'Desi ghee')}</div></div>
+                <div class="lg:col-span-7 space-y-4 anim-item anim-delay-2">
+                    ${s.items.map((item, idx) => `<div class="p-5 rounded-2xl accent-box border border-gray-300/70 shadow-sm flex items-start gap-4">
+                        <div class="w-14 h-14 rounded-2xl ${item.color} flex items-center justify-center text-2xl shrink-0 shadow-sm ${getSmartIconClass(item.icon)}"><i class="fa-solid ${item.icon}"></i></div>
+                        <div class="flex-grow"><h3 ${c.editable(`items.${idx}.title.${currentLang}`)} class="font-extrabold text-base sm:text-lg lg:text-xl mb-1 contrast-card-title">${L(item.title)}</h3>
+                        <p ${c.editable(`items.${idx}.desc.${currentLang}`)} class="text-sm sm:text-base muted-text leading-relaxed font-medium">${L(item.desc)}</p></div></div>`).join('')}
+                </div>
+            </div>`,
+
+        'swaps-reveal': (s, c) => {
+            const left = s.swaps.filter((_, i) => !W.rev[i]).length;
+            return `${head(s, c)}
+            <div class="flex justify-end mb-2 anim-item"><button id="vf-next" onclick="VWW.revealNext()" ${left ? '' : 'disabled'} class="vf-btn">${left ? `👆 ${T('अगला दिखाएँ', 'Reveal next')} (${left})` : `✅ ${T('सब दिख गए', 'All revealed')}`}</button></div>
+            <div class="space-y-3 anim-item anim-delay-2">
+                ${s.swaps.map((x, i) => `
+                <div class="grid grid-cols-1 sm:grid-cols-11 gap-3 items-center p-3 rounded-2xl accent-box border border-gray-200/60 shadow-sm">
+                    <div class="sm:col-span-5 flex items-center gap-3 bg-red-50 text-red-900 p-2.5 rounded-xl border border-red-200 anim-bg-breathe">
+                        <div class="w-14 h-14 rounded-lg shrink-0 bg-white/80 flex items-center justify-center text-3xl">${x.badEmoji || '🍽️'}</div>
+                        <div class="flex items-center gap-2.5">${renderLoopingCrossSVG()}<span class="font-semibold text-xs sm:text-sm">${L(x.bad)}</span></div>
+                    </div>
+                    <div class="sm:col-span-1 text-center secondary-text text-xl"><span class="hidden sm:inline"><i class="fa-solid fa-arrow-right-long sym-nudge-right"></i></span><span class="sm:hidden"><i class="fa-solid fa-arrow-down sym-float"></i></span></div>
+                    <div class="vf-good sm:col-span-5 relative overflow-hidden flex items-center gap-3 bg-emerald-50 text-emerald-900 p-2.5 rounded-xl border border-emerald-200 ${W.rev[i] ? 'vf-pop' : ''}">
+                        <div class="w-14 h-14 rounded-lg shrink-0 bg-white/80 flex items-center justify-center text-3xl">${x.goodEmoji || '🍽️'}</div>
+                        <div class="flex items-center gap-2.5">${renderLoopingTickSVG()}<span class="font-bold text-xs sm:text-sm">${L(x.good)}</span></div>
+                        <button class="vf-glass ${W.rev[i] ? 'gone' : ''}" data-i="${i}" ${W.rev[i] ? 'disabled' : ''} onclick="VWW.reveal(${i})" aria-label="${T('दिखाने के लिए टैप करें', 'Tap to reveal')}"><span><i class="fa-solid fa-hand-pointer"></i> ${T('दिखाने के लिए टैप करें', 'Tap to reveal')}</span></button>
+                    </div>
+                </div>`).join('')}
+            </div>`;
+        },
 
         'challenge': (s, c) => {
             const days = s.days || [];
@@ -119,6 +285,7 @@
 
         _after: function (slide) {
             if (slide.type === 'artery') W.artery(0);
+            if (slide.type === 'oil-counter') requestAnimationFrame(() => requestAnimationFrame(() => { W.oilApply(false); W.setKind(W.kind); }));
             if (slide.type === 'lipid-checker') W.lipid();
             if (slide.type === 'challenge' && window.qrcode) {
                 const box = document.getElementById('vw-qr');

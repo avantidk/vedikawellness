@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" font-family="Poppins,Segoe UI,Arial,sans-serif">
+<defs>
+<radialGradient id="bg" cx=".5" cy=".4" r=".8"><stop offset="0" stop-color="#ecfdf5"/><stop offset="1" stop-color="#d1fae5"/></radialGradient>
+<radialGradient id="vf" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#fcd34d"/><stop offset="1" stop-color="#f59e0b"/></radialGradient>
+<linearGradient id="liv" x1="0" x2="1"><stop offset="0" stop-color="#9a3412"/><stop offset="1" stop-color="#7c2d12"/></linearGradient>
+<linearGradient id="art" x1="0" x2="1"><stop offset="0" stop-color="#b91c1c"/><stop offset=".5" stop-color="#ef4444"/><stop offset="1" stop-color="#b91c1c"/></linearGradient>
+</defs>
+<rect width="800" height="600" rx="28" fill="url(#bg)"/>
+<text x="235" y="40" text-anchor="middle" font-size="22" font-weight="800" fill="#065f46">Belly cross-section · पेट का कटाव</text>
+<!-- body -->
+<ellipse cx="235" cy="285" rx="205" ry="170" fill="#fcd9b6" stroke="#b9794a" stroke-width="4"/>
+<ellipse cx="235" cy="285" rx="190" ry="155" fill="#fde68a" stroke="#eab308" stroke-width="2"/>
+<ellipse cx="235" cy="285" rx="165" ry="130" fill="#b4534a" stroke="#7f1d1d" stroke-width="3"/>
+<ellipse cx="235" cy="285" rx="150" ry="115" fill="url(#vf)"/>
+<!-- visceral fat texture -->
+<g fill="#fbbf24" stroke="#d97706" stroke-width="1.5" opacity=".9">
+<circle cx="150" cy="215" r="16"/><circle cx="175" cy="190" r="14"/><circle cx="300" cy="195" r="15"/><circle cx="325" cy="225" r="17"/><circle cx="130" cy="290" r="15"/><circle cx="345" cy="290" r="14"/><circle cx="170" cy="355" r="15"/><circle cx="300" cy="360" r="16"/><circle cx="235" cy="215" r="13"/><circle cx="235" cy="335" r="14"/>
+</g>
+<!-- organs -->
+<path d="M110 245c-6-38 30-62 78-60 36 2 50 22 40 52-8 26-40 36-76 34-26-1-38-8-42-26z" fill="url(#liv)" stroke="#431407" stroke-width="2.5"/>
+<ellipse cx="320" cy="250" rx="42" ry="30" fill="#fb7185" stroke="#9f1239" stroke-width="2.5" transform="rotate(-20 320 250)"/>
+<g fill="#f9a8d4" stroke="#be185d" stroke-width="2.2"><circle cx="215" cy="285" r="26"/><circle cx="262" cy="292" r="26"/><circle cx="238" cy="325" r="24"/><circle cx="195" cy="330" r="20"/><circle cx="283" cy="335" r="20"/></g>
+<g fill="none" stroke="#be185d" stroke-width="2"><path d="M200 280c10 8 22 8 30 0M247 290c10 8 22 8 32 0M222 325c10 8 22 8 30 0"/></g>
+<path d="M150 330c-18 10-14 36 4 38 14 2 20-14 16-26-3-10-12-16-20-12z" fill="#7f1d1d" stroke="#450a0a" stroke-width="2"/>
+<path d="M320 330c18 10 14 36-4 38-14 2-20-14-16-26 3-10 12-16 20-12z" fill="#7f1d1d" stroke="#450a0a" stroke-width="2"/>
+<!-- spine + aorta -->
+<g fill="#f5f5f4" stroke="#78716c" stroke-width="2.5"><circle cx="235" cy="392" r="22"/><circle cx="235" cy="392" r="9" fill="#d6d3d1"/><ellipse cx="203" cy="376" rx="11" ry="7"/><ellipse cx="267" cy="376" rx="11" ry="7"/></g>
+<circle cx="238" cy="352" r="9" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/>
+<!-- labels -->
+<g>
+<rect x="105" y="58" width="260" height="42" rx="21" fill="#b45309"/>
+<text x="235" y="76" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">VISCERAL FAT · विसरल फैट</text>
+<text x="235" y="92" text-anchor="middle" font-size="11.5" font-weight="600" fill="#fef3c7">orange: hidden deep inside the belly</text>
+<path d="M235 100V196" stroke="#b45309" stroke-width="3"/><circle cx="235" cy="198" r="5" fill="#b45309"/>
+</g>
+<g font-size="13" font-weight="800">
+<text x="150" y="226" fill="#fff" font-size="14" text-anchor="middle">Liver</text>
+<text x="322" y="254" fill="#fff" font-size="12" text-anchor="middle">Stomach</text>
+<text x="238" y="312" fill="#831843" font-size="12" text-anchor="middle">Gut</text>
+<text x="235" y="438" fill="#78716c" font-size="11" text-anchor="middle">Spine</text>
+</g>
+<g font-size="12.5" font-weight="800" fill="#854d0e">
+<path d="M64 342l-24 40" stroke="#854d0e" stroke-width="2"/>
+<text x="14" y="400">Under-skin fat (safer)</text><text x="14" y="416">त्वचा के नीचे की चर्बी</text>
+</g>
+<text x="235" y="548" text-anchor="middle" font-size="12.5" fill="#065f46" font-weight="700">Simplified illustration. Visceral fat wraps the liver and gut.</text>
+<!-- artery inset -->
+<rect x="480" y="62" width="296" height="470" rx="22" fill="#fff" stroke="#fca5a5" stroke-width="3"/>
+<text x="628" y="88" text-anchor="middle" font-size="17" font-weight="800" fill="#9f1239">Fat in the arteries · धमनी में फैट</text>
+<g>
+<path d="M548 120V460" stroke="#b91c1c" stroke-width="22"/><path d="M708 120V460" stroke="#b91c1c" stroke-width="22"/>
+<rect x="559" y="120" width="138" height="340" fill="#fecaca"/>
+<!-- plaque -->
+<path d="M559 215c40 12 38 56 0 70c-8 0-12-4-12-8V219c0-4 4-8 12-4z" fill="#eab308" stroke="#a16207" stroke-width="2.5"/>
+<path d="M697 255c-44 10-46 52-4 66c10 0 14-6 14-10V259c0-4-4-8-10-4z" fill="#eab308" stroke="#a16207" stroke-width="2.5"/>
+<path d="M559 365c32 8 30 44 0 52V365z" fill="#eab308" stroke="#a16207" stroke-width="2.5"/>
+<g fill="#facc15"><circle cx="572" cy="238" r="5"/><circle cx="690" cy="278" r="5"/></g>
+<g fill="#dc2626" stroke="#7f1d1d" stroke-width="1.5"><ellipse cx="628" cy="150" rx="13" ry="8"/><ellipse cx="655" cy="185" rx="12" ry="7"/><ellipse cx="610" cy="200" rx="12" ry="7"/><ellipse cx="632" cy="248" rx="9" ry="6"/><ellipse cx="622" cy="300" rx="9" ry="6"/><ellipse cx="640" cy="392" rx="12" ry="7"/><ellipse cx="615" cy="438" rx="12" ry="7"/></g>
+<path d="M628 120v18M628 462v14" stroke="#b91c1c" stroke-width="3"/>
+</g>
+<text x="500" y="262" font-size="12" font-weight="800" fill="#854d0e" transform="rotate(-90 500 262)">PLAQUE · प्लाक</text>
+<text x="628" y="486" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7f1d1d">Narrow lane = high BP, heart attack risk</text>
+</svg>

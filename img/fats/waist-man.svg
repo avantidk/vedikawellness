@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" font-family="Poppins,Segoe UI,Arial,sans-serif">
+<defs>
+<linearGradient id="wbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dcfce7"/><stop offset="1" stop-color="#bae6fd"/></linearGradient>
+<radialGradient id="belly" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#0ea5e9"/></radialGradient>
+</defs>
+<rect width="800" height="600" rx="28" fill="url(#wbg)"/>
+<circle cx="110" cy="110" r="70" fill="#fff" opacity=".35"/><circle cx="700" cy="90" r="46" fill="#fff" opacity=".3"/>
+<ellipse cx="400" cy="566" rx="190" ry="18" fill="#0f172a" opacity=".16"/>
+<!-- legs -->
+<rect x="322" y="410" width="72" height="140" rx="22" fill="#1e3a8a"/><rect x="406" y="410" width="72" height="140" rx="22" fill="#1e3a8a"/>
+<ellipse cx="350" cy="554" rx="48" ry="17" fill="#1f2937"/><ellipse cx="450" cy="554" rx="48" ry="17" fill="#1f2937"/>
+<!-- body -->
+<ellipse cx="400" cy="345" rx="148" ry="122" fill="url(#belly)" stroke="#0369a1" stroke-width="4"/>
+<path d="M300 230q100-40 200 0" fill="none" stroke="#0369a1" stroke-width="3" opacity=".5"/>
+<ellipse cx="365" cy="300" rx="34" ry="46" fill="#fff" opacity=".18" transform="rotate(20 365 300)"/>
+<!-- neck, head -->
+<rect x="372" y="196" width="56" height="40" rx="14" fill="#e8a574"/>
+<circle cx="400" cy="145" r="62" fill="#f2b98d" stroke="#c98558" stroke-width="3"/>
+<path d="M342 135c-4-48 30-66 62-66 40 0 66 24 56 68-10-28-30-38-58-38-24 0-46 10-60 36z" fill="#1f2937"/>
+<circle cx="340" cy="150" r="11" fill="#f2b98d" stroke="#c98558" stroke-width="3"/><circle cx="460" cy="150" r="11" fill="#f2b98d" stroke="#c98558" stroke-width="3"/>
+<circle cx="378" cy="146" r="6" fill="#1f2937"/><circle cx="422" cy="146" r="6" fill="#1f2937"/>
+<path d="M382 172q18 16 36 0" fill="none" stroke="#7c2d12" stroke-width="4.5" stroke-linecap="round"/>
+<ellipse cx="364" cy="166" rx="9" ry="5" fill="#fb7185" opacity=".5"/><ellipse cx="436" cy="166" rx="9" ry="5" fill="#fb7185" opacity=".5"/>
+<!-- arms -->
+<line x1="288" y1="250" x2="246" y2="318" stroke="#0ea5e9" stroke-width="48" stroke-linecap="round"/>
+<line x1="512" y1="250" x2="554" y2="318" stroke="#0ea5e9" stroke-width="48" stroke-linecap="round"/>
+<line x1="246" y1="322" x2="338" y2="372" stroke="#f2b98d" stroke-width="34" stroke-linecap="round"/>
+<line x1="554" y1="322" x2="462" y2="372" stroke="#f2b98d" stroke-width="34" stroke-linecap="round"/>
+<!-- tape -->
+<path d="M262 366Q400 408 538 366" fill="none" stroke="#facc15" stroke-width="20" stroke-linecap="round"/>
+<path d="M262 366Q400 408 538 366" fill="none" stroke="#713f12" stroke-width="10" stroke-dasharray="1.6 9"/>
+<circle cx="340" cy="378" r="20" fill="#f2b98d" stroke="#c98558" stroke-width="3"/><circle cx="460" cy="378" r="20" fill="#f2b98d" stroke="#c98558" stroke-width="3"/>
+<rect x="330" y="362" width="22" height="30" rx="5" fill="#facc15" stroke="#a16207" stroke-width="2.5"/>
+<!-- labels -->
+<g>
+<path d="M538 372Q600 372 610 330" fill="none" stroke="#be123c" stroke-width="3.5" stroke-dasharray="7 5"/>
+<rect x="560" y="226" width="206" height="104" rx="20" fill="#fff" stroke="#be123c" stroke-width="4"/>
+<text x="663" y="262" text-anchor="middle" font-size="17" font-weight="700" fill="#475569">Waist measure</text>
+<text x="663" y="304" text-anchor="middle" font-size="36" font-weight="900" fill="#be123c">102 cm</text>
+<rect x="56" y="244" width="206" height="86" rx="20" fill="#fff" stroke="#15803d" stroke-width="4"/>
+<text x="159" y="276" text-anchor="middle" font-size="15" font-weight="700" fill="#475569">Risk line (men)</text>
+<text x="159" y="312" text-anchor="middle" font-size="30" font-weight="900" fill="#15803d">90 cm</text>
+</g>
+<rect x="150" y="12" width="500" height="40" rx="20" fill="#065f46"/>
+<text x="400" y="38" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">Measure at the navel, tape snug, breathe out</text>
+</svg>
