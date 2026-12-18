@@ -290,7 +290,7 @@
   function mix(A, B, u) {
     var r = {}; NUM.forEach(function (k) { r[k] = lerp(A[k], B[k], u); });
     VEC.forEach(function (k) { r[k] = [lerp(A[k][0], B[k][0], u), lerp(A[k][1], B[k][1], u)]; });
-    HINT.forEach(function (k) { r[k] = u < .5 ? A[k] : B[k]; }); return r;
+    HINT.forEach(function (k) { r[k] = [lerp(A[k][0], B[k][0], u), lerp(A[k][1], B[k][1], u)]; }); return r;
   }
   function ik(S, T, l1, l2, hint) {
     var dx = T[0] - S[0], dy = T[1] - S[1], d = Math.sqrt(dx * dx + dy * dy) || .01;
@@ -317,26 +317,73 @@
   function circ(p, r, f, extra) { return '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + r + '" fill="' + f + '"' + (extra || '') + '/>'; }
   function pt(a, b, f) { return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]; }
   function nrm(a, b, torso) { var dx = b[0] - a[0], dy = b[1] - a[1], l = Math.sqrt(dx * dx + dy * dy) || 1; dx /= l; dy /= l; return torso ? [-dy, dx] : [dy, -dx]; }
-  /* torso "front" normal from hip->shoulder direction (up), and the limb rule from proximal->distal */
+  function f1(n) { return n.toFixed(1); }
+
+  /* colours: skin, clothes, shoes (the "far" side is a shade darker for depth) */
+  var SKIN = '#cf9a72', SKIN_F = '#a97752', TOP = '#2f7a35', TOP_F = '#245f2a', SHORTS = '#2e3d5c', SHORTS_F = '#222e46',
+    HAIR = '#2a1d16', SHOE = '#f4f6f8', SHOE_F = '#c9d1da', SOLE = '#3b4757', OL = '#3d2818';
+  /* limb thickness profiles [position along bone 0..1, radius] */
+  var P_SHORTS = [[0, 10.2], [1, 8.4]], P_UA = [[0, 6.3], [.28, 6], [1, 4.3]], P_FA = [[0, 4.5], [.25, 4.7], [1, 3.2]], P_TH = [[0, 9], [.4, 7.9], [1, 5.6]], P_SH = [[0, 5.7], [.3, 5.5], [1, 3.5]];
+  var BK = [[0, 10], [.12, 12.5], [.35, 9], [.62, 11], [.85, 11.5], [1, 6.5]], FR = [[0, 10.5], [.2, 11], [.4, 10.5], [.62, 13], [.82, 13.5], [1, 6.5]];
+
+  /* smooth closed path through points (Catmull-Rom converted to Bezier) */
+  function smooth(pts) {
+    var n = pts.length, d = 'M' + f1(pts[0][0]) + ' ' + f1(pts[0][1]);
+    for (var i = 0; i < n; i++) {
+      var p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n];
+      d += 'C' + f1(p1[0] + (p2[0] - p0[0]) / 6) + ' ' + f1(p1[1] + (p2[1] - p0[1]) / 6) + ' ' + f1(p2[0] - (p3[0] - p1[0]) / 6) + ' ' + f1(p2[1] - (p3[1] - p1[1]) / 6) + ' ' + f1(p2[0]) + ' ' + f1(p2[1]);
+    }
+    return '<path d="' + d + 'Z" fill="FILL"/>';
+  }
+  function shape(pts, fill) { return smooth(pts).replace('FILL', fill); }
+  function tab(T, t) { for (var i = 1; i < T.length; i++) if (t <= T[i][0]) { var q = T[i - 1], w = (t - q[0]) / ((T[i][0] - q[0]) || 1); return q[1] + (T[i][1] - q[1]) * w; } return T[T.length - 1][1]; }
+  /* a tapered limb segment from a to b (portion t0..t1), optionally flat-ended (for clothing) */
+  function tube(a, b, prof, fill, t0, t1, flat, grow, k) {
+    var dx = b[0] - a[0], dy = b[1] - a[1], l = Math.sqrt(dx * dx + dy * dy) || 1, ux = dx / l, uy = dy / l, px = -uy, py = ux, L = [], R = [], ts = [t0];
+    k = k || 1; grow = grow || 0;
+    prof.forEach(function (q) { if (q[0] > t0 + .001 && q[0] < t1 - .001) ts.push(q[0]); }); ts.push(t1);
+    ts.forEach(function (t) { var r = tab(prof, t) * k + grow, c = [a[0] + dx * t, a[1] + dy * t]; L.push([c[0] + px * r, c[1] + py * r]); R.push([c[0] - px * r, c[1] - py * r]); });
+    var r0 = tab(prof, t0) * k + grow, r1 = tab(prof, t1) * k + grow, A = [a[0] + dx * t0, a[1] + dy * t0], B = [a[0] + dx * t1, a[1] + dy * t1], pts = L;
+    if (!flat) pts = pts.concat([[B[0] + ux * r1 * .85, B[1] + uy * r1 * .85]]);
+    pts = pts.concat(R.reverse());
+    if (!flat) pts = pts.concat([[A[0] - ux * r0 * .85, A[1] - uy * r0 * .85]]);
+    return shape(pts, fill);
+  }
+  /* several parts drawn as one limb: a soft dark outline first, then the colours */
+  function limb(parts, k) {
+    var ol = '', fl = '';
+    parts.forEach(function (p) { var t0 = p[4] || 0, t1 = p[5] == null ? 1 : p[5]; ol += tube(p[0], p[1], p[2], OL, t0, t1, p[6], 1, k); fl += tube(p[0], p[1], p[2], p[3], t0, t1, p[6], 0, k); });
+    return '<g opacity=".55">' + ol + '</g>' + fl;
+  }
+  function torsoSide(J, t0, t1, grow, fill) {
+    var tn = nrm(J.hip, J.sh, true), ts = [t0];
+    BK.forEach(function (q) { if (q[0] > t0 + .01 && q[0] < t1 - .01) ts.push(q[0]); }); ts.push(t1);
+    function P(t, off) { return [J.hip[0] + (J.sh[0] - J.hip[0]) * t + tn[0] * off, J.hip[1] + (J.sh[1] - J.hip[1]) * t + tn[1] * off]; }
+    var pts = []; ts.forEach(function (t) { pts.push(P(t, -(tab(BK, t) + grow))); });
+    for (var i = ts.length - 1; i >= 0; i--) pts.push(P(ts[i], tab(FR, ts[i]) + grow));
+    return shape(pts, fill);
+  }
+
+  /* muscle highlight shapes for the SIDE view */
   function muscleShape(key, J) {
     var tn = nrm(J.hip, J.sh, true), un = nrm(J.sh, J.e, false), fn = nrm(J.e, J.w, false), thn = nrm(J.hip, J.kn, false), shn = nrm(J.kn, J.an, false);
     function seg(a, b, f0, f1, n, off, w) { var p0 = pt(a, b, f0), p1 = pt(a, b, f1); return { a: [p0[0] + n[0] * off, p0[1] + n[1] * off], b: [p1[0] + n[0] * off, p1[1] + n[1] * off], w: w }; }
     switch (key) {
-      case 'delts': return { c: [J.sh[0] + tn[0] * 2, J.sh[1] + tn[1] * 2], r: 10.5 };
-      case 'chest': return seg(J.hip, J.sh, .62, .96, tn, 8, 13);
-      case 'abs': return seg(J.hip, J.sh, .06, .56, tn, 8, 12);
+      case 'delts': return { c: [J.sh[0] + tn[0] * 2, J.sh[1] + tn[1] * 2], r: 9.5 };
+      case 'chest': return seg(J.hip, J.sh, .62, .94, tn, 8, 12);
+      case 'abs': return seg(J.hip, J.sh, .08, .56, tn, 8, 11);
       case 'obl': return seg(J.hip, J.sh, .12, .5, tn, 1, 9);
-      case 'lats': return seg(J.hip, J.sh, .38, .86, tn, -8, 12);
-      case 'traps': return seg(J.hip, J.sh, .84, 1.02, tn, -6, 12);
-      case 'lback': return seg(J.hip, J.sh, .04, .4, tn, -8, 12);
-      case 'glutes': return { c: [J.hip[0] - tn[0] * 7 + (J.kn[0] - J.hip[0]) * .1, J.hip[1] - tn[1] * 7 + (J.kn[1] - J.hip[1]) * .1], r: 11.5 };
-      case 'hipf': return seg(J.hip, J.kn, .02, .3, thn, 6, 10);
-      case 'quads': return seg(J.hip, J.kn, .14, .9, thn, 6, 11);
-      case 'hams': return seg(J.hip, J.kn, .14, .9, thn, -6, 11);
-      case 'calves': return seg(J.kn, J.an, .1, .62, shn, -5, 9);
-      case 'biceps': return seg(J.sh, J.e, .14, .86, un, 4.5, 8);
-      case 'triceps': return seg(J.sh, J.e, .14, .86, un, -4.5, 8);
-      case 'fore': return seg(J.e, J.w, .1, .92, fn, 0, 8);
+      case 'lats': return seg(J.hip, J.sh, .38, .86, tn, -8, 11);
+      case 'traps': return seg(J.hip, J.sh, .84, 1.0, tn, -5, 10);
+      case 'lback': return seg(J.hip, J.sh, .06, .4, tn, -8, 10);
+      case 'glutes': return { c: [J.hip[0] - tn[0] * 7 + (J.kn[0] - J.hip[0]) * .1, J.hip[1] - tn[1] * 7 + (J.kn[1] - J.hip[1]) * .1], r: 10.5 };
+      case 'hipf': return seg(J.hip, J.kn, .02, .3, thn, 5, 9);
+      case 'quads': return seg(J.hip, J.kn, .14, .9, thn, 4.5, 9);
+      case 'hams': return seg(J.hip, J.kn, .14, .9, thn, -4.5, 9);
+      case 'calves': return seg(J.kn, J.an, .1, .62, shn, -4, 8);
+      case 'biceps': return seg(J.sh, J.e, .14, .86, un, 3.4, 6.5);
+      case 'triceps': return seg(J.sh, J.e, .14, .86, un, -3.4, 6.5);
+      case 'fore': return seg(J.e, J.w, .1, .92, fn, 0, 6.5);
     }
   }
   function muscleSVG(key, J, cls, hot) {
@@ -345,9 +392,24 @@
     if (m.c) return '<circle class="mu ' + cls + (hot ? ' hot' : '') + '" cx="' + m.c[0].toFixed(1) + '" cy="' + m.c[1].toFixed(1) + '" r="' + m.r + '" fill="' + col + '"/>';
     return '<line class="mu ' + cls + (hot ? ' hot' : '') + '" x1="' + m.a[0].toFixed(1) + '" y1="' + m.a[1].toFixed(1) + '" x2="' + m.b[0].toFixed(1) + '" y2="' + m.b[1].toFixed(1) + '" stroke="' + col + '" stroke-width="' + m.w + '" stroke-linecap="round"/>';
   }
-  var SKIN = '#e7c3a0', BODY = '#7e9bbd', BODY2 = '#5f7d9e';
-  function foot(an, ff, c) { var e = [an[0] + FOOT * Math.cos(rad(ff)), an[1] + FOOT * Math.sin(rad(ff))]; return line(an, e, 8, c); }
-  function propsBack(pr, J, hands) {
+
+  function shoeSide(an, ff, far) {
+    var d = [Math.cos(rad(ff)), Math.sin(rad(ff))], heel = [an[0] - d[0] * 4, an[1] - d[1] * 4], toe = [an[0] + d[0] * FOOT, an[1] + d[1] * FOOT], pn = [-d[1] * 3.7, d[0] * 3.7];
+    return limb([[heel, toe, [[0, 4.2], [.6, 4.4], [1, 3.1]], far ? SHOE_F : SHOE, 0, 1]]) + line([heel[0] + pn[0], heel[1] + pn[1]], [toe[0] + pn[0], toe[1] + pn[1]], 2.4, SOLE);
+  }
+  function headSide(J) {
+    var H = J.head, u = nrm(J.sh, H, false); u = [-u[0], -u[1]]; /* nrm(...,false) gives [dy,-dx]; rebuild plain direction */
+    var dx = H[0] - J.sh[0], dy = H[1] - J.sh[1], l = Math.sqrt(dx * dx + dy * dy) || 1; u = [dx / l, dy / l];
+    var f = [-u[1], u[0]];
+    function P(th, r) { var c = Math.cos(rad(th)), s_ = Math.sin(rad(th)); return [H[0] + r * (c * f[0] + s_ * u[0]), H[1] + r * (c * f[1] + s_ * u[1])]; }
+    var hair = []; for (var th = 28; th <= 228; th += 25) hair.push(P(th, HR + .9));
+    var o = circ(H, HR + 1, OL, ' opacity=".55"') + circ(H, HR, SKIN);
+    o += circ(P(0, HR + 1.2), 2.4, SKIN) + circ(P(-6, HR + 1.3), 2.2, SKIN); /* nose */
+    o += '<path d="M' + hair.map(function (p) { return f1(p[0]) + ' ' + f1(p[1]); }).join('L') + 'Z" fill="' + HAIR + '"/>';
+    o += circ(P(200, HR * .3), 2.6, SKIN_F) + circ(P(24, HR * .6), 1.5, '#241913') + line(P(34, HR * .72), P(15, HR * .74), 1.1, HAIR); /* ear, eye, brow */
+    return o;
+  }
+  function propsBack(pr, J) {
     var o = '';
     (pr || []).forEach(function (p) {
       if (typeof p === 'string') return;
@@ -359,37 +421,124 @@
     if ((pr || []).indexOf('mat') >= 0) o += '<rect x="40" y="' + (GROUND - 2) + '" width="340" height="9" rx="4" fill="#6bbf8a" opacity=".75"/>';
     return o;
   }
+  function dbSide(c, op) { return '<g opacity="' + op + '"><rect x="' + f1(c[0] - 2.2) + '" y="' + f1(c[1] - 10) + '" width="4.4" height="20" rx="2" fill="#475569"/><rect x="' + f1(c[0] - 4.8) + '" y="' + f1(c[1] - 7) + '" width="9.6" height="14" rx="2.5" fill="#1e293b"/></g>'; }
   function propsFront(pr, J) {
     var o = '';
     (pr || []).forEach(function (p) {
-      if (p === 'db') {
-        [[J.w2, .75], [J.w, 1]].forEach(function (x) { o += '<g opacity="' + x[1] + '"><circle cx="' + x[0][0].toFixed(1) + '" cy="' + x[0][1].toFixed(1) + '" r="7.5" fill="#334155"/><circle cx="' + x[0][0].toFixed(1) + '" cy="' + x[0][1].toFixed(1) + '" r="3" fill="#94a3b8"/></g>'; });
-      } else if (p && p.k === 'band') {
-        var a = p.a, w = J.w; o += '<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + w[0].toFixed(1) + '" y2="' + w[1].toFixed(1) + '" stroke="#e11d48" stroke-width="3" stroke-dasharray="1 0"/><circle cx="' + a[0] + '" cy="' + a[1] + '" r="4" fill="#e11d48"/>';
-      }
+      if (p === 'db') o += dbSide(J.w2, .8) + dbSide(J.w, 1);
+      else if (p && p.k === 'band') { var a = p.a, w = J.w; o += '<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + w[0].toFixed(1) + '" y2="' + w[1].toFixed(1) + '" stroke="#e11d48" stroke-width="3"/><circle cx="' + a[0] + '" cy="' + a[1] + '" r="4" fill="#e11d48"/>'; }
     });
     return o;
   }
+  function groundSvg(x, w) { return '<rect x="' + x + '" y="' + GROUND + '" width="' + w + '" height="38" fill="rgba(70,110,70,.16)"/><line x1="' + x + '" y1="' + GROUND + '" x2="' + (x + w) + '" y2="' + GROUND + '" stroke="rgba(70,110,70,.5)" stroke-width="2"/>'; }
+
+  /* SIDE view */
   function drawFigure(J, M, pr, hotKey) {
-    var o = '<rect x="0" y="' + GROUND + '" width="420" height="38" fill="rgba(70,110,70,.16)"/><line x1="0" y1="' + GROUND + '" x2="420" y2="' + GROUND + '" stroke="rgba(70,110,70,.5)" stroke-width="2"/>';
-    o += propsBack(pr, J);
-    /* far limbs */
-    o += foot(J.an2, J.ff2, BODY2) + line(J.kn2, J.an2, 11, BODY2) + line(J.hip, J.kn2, 15, BODY2);
-    o += line(J.sh, J.e2, 10, BODY2) + line(J.e2, J.w2, 8.5, BODY2) + circ(J.w2, 5, SKIN);
-    /* torso + head */
-    o += line(J.hip, J.sh, 27, BODY) + circ(J.sh, 13.5, BODY);
-    o += line(J.sh, J.head, 8, SKIN);
+    var o = groundSvg(0, 420) + propsBack(pr, J);
+    /* far leg and arm (darker) */
+    o += limb([[J.hip, J.kn2, P_TH, SKIN_F], [J.kn2, J.an2, P_SH, SKIN_F], [J.hip, J.kn2, P_SHORTS, SHORTS_F, 0, .5, true]]) + shoeSide(J.an2, J.ff2, true);
+    o += limb([[J.sh, J.e2, P_UA, SKIN_F], [J.e2, J.w2, P_FA, SKIN_F]]) + circ(J.w2, 4.4, SKIN_F);
+    /* torso: skin, shorts waistband, tank top */
+    o += '<g opacity=".55">' + torsoSide(J, -.04, 1.02, 1, OL) + '</g>' + torsoSide(J, -.04, 1.02, 0, SKIN) + torsoSide(J, -.04, .2, .5, SHORTS) + torsoSide(J, .17, .99, .6, TOP);
+    /* neck */
+    o += line(J.sh, [J.head[0] - (J.head[0] - J.sh[0]) * .25, J.head[1] - (J.head[1] - J.sh[1]) * .25], 8, SKIN);
     /* near leg */
-    o += foot(J.an, J.ff, '#9b4f4f') + line(J.kn, J.an, 12, BODY) + line(J.hip, J.kn, 16, BODY) + circ(J.kn, 6.5, BODY) + circ(J.hip, 9, BODY);
+    o += limb([[J.hip, J.kn, P_TH, SKIN], [J.kn, J.an, P_SH, SKIN], [J.hip, J.kn, P_SHORTS, SHORTS, 0, .5, true]]) + shoeSide(J.an, J.ff, false);
     /* near arm */
-    o += line(J.sh, J.e, 11, BODY) + line(J.e, J.w, 9, BODY);
+    o += limb([[J.sh, J.e, P_UA, SKIN], [J.e, J.w, P_FA, SKIN]]) + circ(J.w, 5.2, OL, ' opacity=".55"') + circ(J.w, 4.4, SKIN);
     /* muscles (secondary first, primary on top) */
     M.s.forEach(function (k) { o += muscleSVG(k, J, 's', hotKey === k); });
     M.p.forEach(function (k) { o += muscleSVG(k, J, 'p', hotKey === k); });
-    o += circ(J.e, 5.5, BODY) + circ(J.w, 5.2, SKIN);
-    o += propsFront(pr, J);
-    /* head */
-    o += circ(J.head, HR, SKIN) + circ([J.head[0] + 6 * Math.cos(rad(J.t)), J.head[1] + 6 * Math.sin(rad(J.t))], 1.8, '#2b2b2b');
+    o += propsFront(pr, J) + headSide(J);
+    return o;
+  }
+
+  /* ---- FRONT view: the same pose seen from the front (the side-view depth is dropped, lateral positions are added) ---- */
+  var SW = 18, HWD = 9.5, CX = 100;
+  function dsc(x) { return Math.max(.82, Math.min(1.25, 1 + (x - 200) * .0016)); }
+  function frontGeom(J, pr) {
+    var hasBar = (pr || []).some(function (p) { return p && p.k === 'bar'; });
+    function sd(sign, e, w, kn, an) {
+      var sc = dsc(J.sh[0]), up = w[1] < J.sh[1] - 20, wl = hasBar ? SW + 11 : (up ? SW : SW + 4), el = hasBar ? SW + 6 : SW + 3;
+      return {
+        out: sign > 0 ? -1 : 1,
+        sh: [CX - sign * SW * sc, J.sh[1]], e: [CX - sign * el * dsc(e[0]), e[1]], w: [CX - sign * wl * dsc(w[0]), w[1]],
+        hip: [CX - sign * HWD * dsc(J.hip[0]), J.hip[1]], kn: [CX - sign * (HWD + 1.5) * dsc(kn[0]), kn[1]], an: [CX - sign * (HWD + 2.5) * dsc(an[0]), an[1]],
+        dA: (J.sh[0] + e[0] + w[0]) / 3 + 4, dL: (J.hip[0] + kn[0] + an[0]) / 3
+      };
+    }
+    return { n: sd(1, J.e, J.w, J.kn, J.an), f: sd(-1, J.e2, J.w2, J.kn2, J.an2), Ts: [CX, J.sh[1]], Th: [CX, J.hip[1]], Td: (J.sh[0] + J.hip[0]) / 2, Hd: J.head[0] + 6 };
+  }
+  var FW = [[0, HWD + 3], [.15, HWD + 3.6], [.4, 12], [.7, SW - 1], [.93, SW + .5], [1, 7]];
+  function torsoFront(G, t0, t1, grow, fill) {
+    var sc = dsc(G.Td), ts = [t0]; FW.forEach(function (q) { if (q[0] > t0 + .01 && q[0] < t1 - .01) ts.push(q[0]); }); ts.push(t1);
+    function P(t, off) { return [CX + off * sc, G.Th[1] + (G.Ts[1] - G.Th[1]) * t]; }
+    var pts = []; ts.forEach(function (t) { pts.push(P(t, -(tab(FW, t) + grow))); });
+    for (var i = ts.length - 1; i >= 0; i--) pts.push(P(ts[i], tab(FW, ts[i]) + grow));
+    return shape(pts, fill);
+  }
+  function headFront(J, G) {
+    var H = [CX, J.head[1]], dx = J.head[0] - J.sh[0], dy = J.head[1] - J.sh[1], l = Math.sqrt(dx * dx + dy * dy) || 1, u = [dx / l, dy / l], fx = -u[1], fy = u[0], sc = dsc(G.Hd), r = HR * sc;
+    var o = circ(H, r + 1, OL, ' opacity=".55"') + circ([H[0] - r, H[1] + 1], 2.6, SKIN_F) + circ([H[0] + r, H[1] + 1], 2.6, SKIN_F) + circ(H, r, SKIN);
+    if (fx < -.2) return o + circ(H, r + .4, HAIR);
+    var fr = Math.max(H[1] - r * .9, Math.min(H[1] + r * .35, H[1] - r * .62 + fy * r * .9));
+    o += '<path d="M' + f1(H[0] - r - .4) + ' ' + f1(H[1] + 1) + 'A' + f1(r + .4) + ' ' + f1(r + .4) + ' 0 0 1 ' + f1(H[0] + r + .4) + ' ' + f1(H[1] + 1) + 'Q' + f1(H[0]) + ' ' + f1(fr - r * .25) + ' ' + f1(H[0] - r - .4) + ' ' + f1(H[1] + 1) + 'Z" fill="' + HAIR + '"/>';
+    if (fx > .15) { var ey = H[1] + 1 + fy * r * .55; o += circ([H[0] - r * .38, ey], 1.4 * Math.min(1, fx + .3), '#241913') + circ([H[0] + r * .38, ey], 1.4 * Math.min(1, fx + .3), '#241913') + line([H[0], ey + 2], [H[0], ey + 4.4], 1.3, SKIN_F) + line([H[0] - r * .25, ey + r * .55], [H[0] + r * .25, ey + r * .55], 1.1, '#8a4b3a'); }
+    return o;
+  }
+  function shoeFront(an, ff, far) {
+    var k = Math.abs(Math.cos(rad(ff))), c = [an[0], an[1] + 3 + (1 - k) * 2];
+    return '<ellipse cx="' + f1(c[0]) + '" cy="' + f1(c[1]) + '" rx="5.6" ry="' + f1(3.6 + (1 - k) * 2) + '" fill="' + (far ? SHOE_F : SHOE) + '" stroke="' + OL + '" stroke-opacity=".5" stroke-width=".9"/>';
+  }
+  function fseg(a, b, w, cls, hot, col) { return '<line class="mu ' + cls + (hot ? ' hot' : '') + '" x1="' + f1(a[0]) + '" y1="' + f1(a[1]) + '" x2="' + f1(b[0]) + '" y2="' + f1(b[1]) + '" stroke="' + col + '" stroke-width="' + w + '" stroke-linecap="round"/>'; }
+  function muscleFront(key, G, cls, hot) {
+    var col = cls === 'p' ? '#ef4444' : '#f59e0b', o = '', sc = dsc(G.Td);
+    function T(t, off) { return [CX + off * sc, G.Th[1] + (G.Ts[1] - G.Th[1]) * t]; }
+    function both(f) { [-1, 1].forEach(f); }
+    function limbSeg(a, b, t0, t1, off, out, w) { var p0 = pt(a, b, t0), p1 = pt(a, b, t1); return fseg([p0[0] + out * off, p0[1]], [p1[0] + out * off, p1[1]], w, cls, hot, col); }
+    function eachSide(f) { [G.n, G.f].forEach(f); }
+    switch (key) {
+      case 'delts': eachSide(function (S) { o += '<circle class="mu ' + cls + (hot ? ' hot' : '') + '" cx="' + f1(S.sh[0]) + '" cy="' + f1(S.sh[1] + 2) + '" r="8" fill="' + col + '"/>'; }); break;
+      case 'chest': both(function (s_) { o += fseg(T(.66, s_ * 6.5), T(.9, s_ * 6.5), 11, cls, hot, col); }); break;
+      case 'abs': both(function (s_) { o += fseg(T(.14, s_ * 3.2), T(.56, s_ * 3.2), 6, cls, hot, col); }); break;
+      case 'obl': both(function (s_) { o += fseg(T(.16, s_ * 10.5), T(.52, s_ * 10.5), 5, cls, hot, col); }); break;
+      case 'lats': both(function (s_) { o += fseg(T(.5, s_ * 13), T(.84, s_ * 13.5), 4.5, cls, hot, col); }); break;
+      case 'lback': both(function (s_) { o += fseg(T(.12, s_ * 11), T(.4, s_ * 10.5), 4, cls, hot, col); }); break;
+      case 'traps': both(function (s_) { o += fseg(T(1, s_ * 3), T(.97, s_ * 11.5), 6, cls, hot, col); }); break;
+      case 'glutes': both(function (s_) { o += '<circle class="mu ' + cls + (hot ? ' hot' : '') + '" cx="' + f1(CX + s_ * (HWD + 4) * sc) + '" cy="' + f1(G.Th[1] + 3) + '" r="6.5" fill="' + col + '"/>'; }); break;
+      case 'hipf': eachSide(function (S) { o += limbSeg(S.hip, S.kn, .02, .3, 0, 1, 7); }); break;
+      case 'quads': eachSide(function (S) { o += limbSeg(S.hip, S.kn, .14, .9, 0, 1, 9.5); }); break;
+      case 'hams': eachSide(function (S) { o += limbSeg(S.hip, S.kn, .14, .9, 4.5, S.out, 4); }); break;
+      case 'calves': eachSide(function (S) { o += limbSeg(S.kn, S.an, .1, .62, 2.5, S.out, 6); }); break;
+      case 'biceps': eachSide(function (S) { o += limbSeg(S.sh, S.e, .14, .86, 0, 1, 6.5); }); break;
+      case 'triceps': eachSide(function (S) { o += limbSeg(S.sh, S.e, .14, .86, 3.4, S.out, 4); }); break;
+      case 'fore': eachSide(function (S) { o += limbSeg(S.e, S.w, .1, .92, 0, 1, 6); }); break;
+    }
+    return o;
+  }
+  function dbFront(w, op) { return '<g opacity="' + op + '"><rect x="' + f1(w[0] - 9) + '" y="' + f1(w[1] - 2) + '" width="18" height="4" rx="2" fill="#475569"/><rect x="' + f1(w[0] - 10) + '" y="' + f1(w[1] - 6) + '" width="5" height="12" rx="2" fill="#1e293b"/><rect x="' + f1(w[0] + 5) + '" y="' + f1(w[1] - 6) + '" width="5" height="12" rx="2" fill="#1e293b"/></g>'; }
+  function drawFront(J, M, pr, hotKey) {
+    var G = frontGeom(J, pr), o = groundSvg(0, 200), items = [];
+    (pr || []).forEach(function (p) {
+      if (p === 'mat') o += '<rect x="30" y="' + (GROUND - 2) + '" width="140" height="9" rx="4" fill="#6bbf8a" opacity=".75"/>';
+      else if (p && p.k === 'box') o += '<rect x="' + (CX - 44) + '" y="' + p.y + '" width="88" height="' + p.h + '" rx="5" fill="#b08b5a" stroke="#8a6a3d" stroke-width="2"/>';
+      else if (p && p.k === 'wall') o += '<rect x="0" y="20" width="200" height="' + (GROUND - 20) + '" fill="#cbd5e1" opacity=".55"/>';
+      else if (p && p.k === 'bar') o += '<rect x="' + (CX - 58) + '" y="' + (p.y - 3) + '" width="116" height="6" rx="3" fill="#64748b"/><rect x="' + (CX - 62) + '" y="' + (p.y - 3) + '" width="8" height="' + (GROUND - p.y + 3) + '" fill="#94a3b8"/><rect x="' + (CX + 54) + '" y="' + (p.y - 3) + '" width="8" height="' + (GROUND - p.y + 3) + '" fill="#94a3b8"/>';
+    });
+    var db = (pr || []).indexOf('db') >= 0;
+    function leg(S, far) {
+      return limb([[S.hip, S.kn, P_TH, far ? SKIN_F : SKIN], [S.kn, S.an, P_SH, far ? SKIN_F : SKIN], [S.hip, S.kn, P_SHORTS, far ? SHORTS_F : SHORTS, 0, .5, true]]) + shoeFront(S.an, far ? J.ff2 : J.ff, far);
+    }
+    function arm(S, far) {
+      return limb([[S.sh, S.e, P_UA, far ? SKIN_F : SKIN], [S.e, S.w, P_FA, far ? SKIN_F : SKIN]]) + circ(S.w, 5.2, OL, ' opacity=".55"') + circ(S.w, 4.4, far ? SKIN_F : SKIN) + (db ? dbFront(S.w, far ? .8 : 1) : '');
+    }
+    var tor = '<g opacity=".55">' + torsoFront(G, -.04, 1.02, 1, OL) + '</g>' + torsoFront(G, -.04, 1.02, 0, SKIN) + torsoFront(G, -.04, .2, .5, SHORTS) + torsoFront(G, .17, .99, .6, TOP) + line(G.Ts, [CX, J.head[1] + 4], 8, SKIN);
+    items.push({ d: G.Td, s: tor }, { d: G.n.dL, s: leg(G.n, false) }, { d: G.f.dL, s: leg(G.f, true) }, { d: G.n.dA, s: arm(G.n, false) }, { d: G.f.dA, s: arm(G.f, true) }, { d: G.Hd, s: headFront(J, G) });
+    items.sort(function (a, b) { return a.d - b.d; });
+    items.forEach(function (it) { o += it.s; });
+    M.s.forEach(function (k) { o += muscleFront(k, G, 's', hotKey === k); });
+    M.p.forEach(function (k) { o += muscleFront(k, G, 'p', hotKey === k); });
+    (pr || []).forEach(function (p) { if (p && p.k === 'band') o += '<line x1="' + f1(CX) + '" y1="' + p.a[1] + '" x2="' + f1(G.n.w[0]) + '" y2="' + f1(G.n.w[1]) + '" stroke="#e11d48" stroke-width="2.5"/><line x1="' + f1(CX) + '" y1="' + p.a[1] + '" x2="' + f1(G.f.w[0]) + '" y2="' + f1(G.f.w[1]) + '" stroke="#e11d48" stroke-width="2.5"/>'; });
     return o;
   }
 
@@ -404,10 +553,10 @@
   }
   function frame(ex, idx) {
     var ks = state.wrong && wkeys ? wkeys : keys, i = Math.min(Math.floor(idx), ks.length - 1), f = idx - i, nx = ex.mode === 'seq' ? (i + 1) % ks.length : Math.min(i + 1, ks.length - 1);
-    var e = f < .5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2;
+    var e = f * f * f * (f * (6 * f - 15) + 10);
     return mix(ks[i], ks[nx], e);
   }
-  function holdMap(x) { /* pause a little at each key pose */ var i = Math.floor(x), f = x - i, h = .18; return i + Math.max(0, Math.min(1, (f - h / 2) / (1 - h))); }
+  function holdMap(x) { /* pause a little at each key pose */ var i = Math.floor(x), f = x - i, h = .36; return i + Math.max(0, Math.min(1, (f - h / 2) / (1 - h))); }
   function render() {
     var ex = cur, stage = $('#mvSvg'); if (!ex || !stage) return;
     var n = ex.poses.length, per = ex.mode === 'seq' ? n : 2 * (n - 1);
@@ -417,7 +566,8 @@
     var act = Math.max(0, 1 - Math.abs(pos - pk) / 1);
     var M = { p: ex.p, s: ex.s };
     var svg = '<g class="mv-act" style="--act:' + (.35 + .6 * act).toFixed(2) + '">' + drawFigure(J, M, ex.pr, state.hot) + '</g>';
-    var el = $('#mvFig'); el.innerHTML = svg;
+    $('#mvFig').innerHTML = svg;
+    $('#mvFigF').innerHTML = '<g class="mv-act" style="--act:' + (.35 + .6 * act).toFixed(2) + '">' + drawFront(J, M, ex.pr, state.hot) + '</g>';
     var near = Math.round(pos) % n, lab = (state.wrong && ex.wr && ex.wr.n) ? ex.wr.n : (ex.poses[near].l || ['', '']);
     $('#mvPh').innerHTML = bi(esc(lab[0]), esc(lab[1]));
     var bucket = Math.floor(state.u / per); if (bucket !== state.lastBucket) { state.lastBucket = bucket; state.reps = bucket; }
@@ -428,7 +578,7 @@
     raf = requestAnimationFrame(tick);
     var dt = Math.min(.05, (ts - last) / 1000 || 0); last = ts;
     var root = $('#movesRoot'); if (!root || !root.offsetParent) return;
-    if (state.playing) { state.u += dt * state.speed * .9; render(); }
+    if (state.playing) { state.u += dt * state.speed * .3; render(); }
   }
   function setEx(id) {
     cur = byId(id); state.id = id; state.u = 0; state.wrong = false; state.hot = null; state.lastBucket = -1; state.reps = 0; build(cur); paint();
@@ -455,11 +605,11 @@
     root.innerHTML = '<div class="mv-wrap"><div class="mv-side"><section class="st-card"><div class="st-card-h"><h2>' + bi('Pick a muscle group', 'मांसपेशी समूह चुनें') + '</h2><p>' + bi('Tap an exercise to see the moving figure, the muscles it works, the steps and the common mistakes.', 'एक्सरसाइज़ चुनकर चलती आकृति, काम करने वाली मांसपेशियां, तरीका और आम गलतियां देखें।') + '</p></div><div class="mv-cats" id="mvCats"></div></section>' +
       '<section class="st-card"><div class="mv-list" id="mvList"></div></section></div>' +
       '<div class="st-card" id="mvMain"><div class="mv-title" id="mvTitle"></div>' +
-      '<div class="mv-stage" id="mvStage"><svg class="mv-svg" id="mvSvg" viewBox="30 24 370 262" role="img" aria-label="Animated exercise figure"><g id="mvFig"></g></svg><div class="mv-cap"><span class="ph" id="mvPh"></span><span class="rp" id="mvRp"></span></div><div class="mv-bad" id="mvBad"></div></div>' +
+      '<div class="mv-stage" id="mvStage"><div class="mv-views"><div class="mv-v"><svg class="mv-svg" id="mvSvg" viewBox="30 24 370 262" role="img" aria-label="Animated exercise figure, side view"><g id="mvFig"></g></svg><span class="mv-vl">' + bi('Side view', 'साइड व्यू') + '</span></div><div class="mv-v"><svg class="mv-svg" id="mvSvgF" viewBox="0 24 200 262" role="img" aria-label="Animated exercise figure, front view"><g id="mvFigF"></g></svg><span class="mv-vl">' + bi('Front view', 'फ्रंट व्यू') + '</span></div></div><div class="mv-cap"><span class="ph" id="mvPh"></span><span class="rp" id="mvRp"></span></div><div class="mv-bad" id="mvBad"></div></div>' +
       '<div class="mv-ctl"><button class="st-btn sm" type="button" id="mvPlay">' + bi('Pause', 'रोकें') + '</button><input type="range" id="mvScrub" min="0" max="1000" value="0" aria-label="Scrub through the movement"><button class="st-btn sm" type="button" id="mvSpd">1×</button><button class="st-btn sm" type="button" id="mvWrong" hidden></button></div>' +
       '<div class="mv-leg" id="mvLeg"></div>' +
       '<div class="mv-info"><div><h3>' + bi('How to do it', 'कैसे करें') + '</h3><ol id="mvSteps"></ol></div><div><h3>' + bi('Common mistakes', 'आम गलतियां') + '</h3><ul class="bad" id="mvMist"></ul></div></div>' +
-      '<p class="tl-note">' + bi('Figure is a simplified side view for learning. Start light, keep the movement slow, and stop if you feel sharp pain. Not medical advice.', 'आकृति सीखने के लिए सरल साइड-व्यू है। हल्के से शुरू करें, धीरे करें और तेज़ दर्द हो तो रुकें। यह चिकित्सीय सलाह नहीं है।') + '</p></div></div>';
+      '<p class="tl-note">' + bi('Figures are simplified side and front views for learning. Start light, keep the movement slow, and stop if you feel sharp pain. Not medical advice.', 'आकृतियां सीखने के लिए सरल साइड और फ्रंट व्यू हैं। हल्के से शुरू करें, धीरे करें और तेज़ दर्द हो तो रुकें। यह चिकित्सीय सलाह नहीं है।') + '</p></div></div>';
     root.addEventListener('click', function (e) {
       var c = e.target.closest('[data-c]'); if (c) { state.c = c.dataset.c; var f = EX.filter(function (x) { return x.c === state.c; })[0]; setEx(f.id); return; }
       var li = e.target.closest('.mv-li'); if (li) { setEx(li.dataset.id); return; }
@@ -474,10 +624,13 @@
   }
   function init() {
     var root = $('#movesRoot'); if (!root) return;
+    var st = document.createElement('style');
+    st.textContent = '.mv-views{display:grid;grid-template-columns:370fr 200fr}.mv-v{position:relative;min-width:0}.mv-v+.mv-v{box-shadow:inset 1px 0 0 rgba(60,90,60,.25)}.mv-vl{position:absolute;left:.6rem;bottom:.45rem;font:800 .66rem Nunito,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#3f5a47;background:rgba(255,255,255,.78);padding:.12rem .55rem;border-radius:99px}:root[data-theme=dark] .mv-vl{background:rgba(0,0,0,.5);color:#d6e8d9}.mv-cap{flex-wrap:wrap;max-width:62%}@media(max-width:560px){.mv-cap{font-size:.7rem}.mv-vl{font-size:.58rem;left:.4rem}}';
+    document.head.appendChild(st);
     build_ui(root); setEx('press');
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { state.playing = false; $('#mvPlay').innerHTML = bi('Play', 'चलाएं'); }
     raf = requestAnimationFrame(tick);
   }
-  window.VWMoves = { EX: EX, solve: solve, keyframe: keyframe, drawFigure: drawFigure, MU: MU };
+  window.VWMoves = { EX: EX, solve: solve, keyframe: keyframe, drawFigure: drawFigure, drawFront: drawFront, MU: MU };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
