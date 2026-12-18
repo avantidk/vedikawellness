@@ -198,7 +198,7 @@ function main() {
   buildTailwind();
   const v = {
     V_TAILWIND: hash(C('tailwind.css')), V_CSS: hash(C('classes.css')), V_ENGINE: hash(C('engine.js')), V_EXTRA: hash(C('slides-extra.js')),
-    V_QUIZ: hash(C('quiz.js')), V_ARTICLE: hash(C('article.js')), V_EXPORT: hash(C('export.js')), V_HUBCSS: hash(C('hub.css')), V_HUBJS: hash(C('hub.js'))
+    V_QUIZ: hash(C('quiz.js')), V_ARTICLE: hash(C('article.js')), V_ANNOTATE: hash(C('annotate.js')), V_EXPORT: hash(C('export.js')), V_HUBCSS: hash(C('hub.css')), V_HUBJS: hash(C('hub.js'))
   };
   topics.forEach((t, i) => write(C(`${t.slug}/index.html`), topicPage(t, i, topics, v)));
   write(C('index.html'), hubPage(topics, legacy, v));

@@ -1408,17 +1408,26 @@ function enterPresentMode() {
     if (isEditMode) toggleEditMode();
     document.getElementById('theme-drawer').classList.add('hidden');
     document.body.classList.add('present-mode');
+    document.addEventListener('mousemove', presentFootHover);
+    document.addEventListener('touchstart', presentFootHover, { passive: true });
     if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
     if (window.bgMotionEngine) setTimeout(() => window.bgMotionEngine.resize(), 150);
     showToast(currentLang === 'hi' ? 'प्रेज़ेंट मोड • बाहर निकलने के लिए Esc दबाएँ' : 'Present Mode Active • Press Esc to exit');
 }
+function presentFootHover(e) {
+    const p = e.touches ? e.touches[0] : e;
+    const near = window.innerHeight - p.clientY < 90;
+    document.body.classList.toggle('show-foot', near);
+}
 function exitPresentMode() {
-    document.body.classList.remove('present-mode');
+    document.body.classList.remove('present-mode', 'show-foot');
+    document.removeEventListener('mousemove', presentFootHover);
+    document.removeEventListener('touchstart', presentFootHover);
     if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
     if (window.bgMotionEngine) setTimeout(() => window.bgMotionEngine.resize(), 150);
 }
 document.addEventListener('fullscreenchange', () => {
-    if (!document.fullscreenElement) document.body.classList.remove('present-mode');
+    if (!document.fullscreenElement && document.body.classList.contains('present-mode')) exitPresentMode();
     if (window.bgMotionEngine) setTimeout(() => window.bgMotionEngine.resize(), 150);
 });
 
@@ -1454,6 +1463,7 @@ function renderSlide() {
     VWQuiz.recordView(currentSlide);
     updateNavigationUI();
     if (!EXPORTED && history.replaceState) { try { history.replaceState(null, '', location.pathname + location.search + '#' + (currentSlide + 1)); } catch (e) {} }
+    if (window.VWInk) VWInk.onSlide();
 }
 
 function renderArticle() {

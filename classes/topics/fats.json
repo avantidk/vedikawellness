@@ -128,36 +128,6 @@
    ]
   },
   {
-   "type": "coach-results",
-   "arrangement": "default",
-   "tag": {
-    "hi": "कोच परिचय और परिणाम • Coach Intro",
-    "en": "Intro of Coach & Results"
-   },
-   "heading": {
-    "hi": "Intro of Coach",
-    "en": "Intro of Coach"
-   },
-   "coachName": "Nikhil Kamboj",
-   "credentials": [
-    "Certified Fitness Trainer (NASM)",
-    "M.Sc. Physics",
-    "M.A. Public Adm."
-   ],
-   "story": {
-    "hi": "सही पोषण, पर्याप्त प्रोटीन और अनुशासित जीवनशैली से मैंने स्वयं 24 किलो वजन कम किया और मसल स्ट्रेंथ बढ़ाई।",
-    "en": "Lost 24 kg naturally while preserving muscle strength through right nutrition, optimal protein, and daily habits."
-   },
-   "beforeImg": "https://placehold.co/500x680/0ea5e9/ffffff?text=2025+%E2%80%A2+108+kg%0A(Click+Change+Photo)",
-   "beforeLabel": "2025 • 108 kg",
-   "afterImg": "https://placehold.co/500x680/10b981/ffffff?text=2026+%E2%80%A2+84+kg%0A(Click+Change+Photo)",
-   "afterLabel": "2026 • 84 kg",
-   "disclaimerNote": {
-    "hi": "*नोट: प्रत्येक व्यक्ति का शरीर अलग होता है, इसलिए व्यक्तिगत परिणाम भिन्न हो सकते हैं (Individual results may vary)।",
-    "en": "*Note: Individual results may vary depending on body type, consistency, and lifestyle."
-   }
-  },
-  {
    "type": "disclaimer",
    "arrangement": "default",
    "tag": {

@@ -14,7 +14,7 @@
    "hi": "मैक्रोन्यूट्रिएंट्स"
   },
   "minutes": 15,
-  "slides": 22,
+  "slides": 21,
   "quiz": 5,
   "url": "/classes/protein/"
  },
@@ -33,7 +33,7 @@
    "hi": "मैक्रोन्यूट्रिएंट्स"
   },
   "minutes": 10,
-  "slides": 14,
+  "slides": 13,
   "quiz": 5,
   "url": "/classes/carbohydrates/"
  },
@@ -52,7 +52,7 @@
    "hi": "मैक्रोन्यूट्रिएंट्स"
   },
   "minutes": 14,
-  "slides": 22,
+  "slides": 21,
   "quiz": 5,
   "url": "/classes/fats/"
  }

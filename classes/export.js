@@ -31,8 +31,8 @@ const VWExport = (function () {
         showToast(T('HTML फ़ाइल बन रही है…', 'Building your HTML page…'));
         try {
             const b = assetBase();
-            const [tw, own, fa, eng, extra, quiz, art, qr] = await Promise.all(
-                ['tailwind.css', 'classes.css', 'vendor/fa/all.min.css', 'engine.js', 'slides-extra.js', 'quiz.js', 'article.js', 'vendor/qrcode.js'].map(f => getText(b + f)));
+            const [tw, own, fa, eng, extra, quiz, art, ink, qr] = await Promise.all(
+                ['tailwind.css', 'classes.css', 'vendor/fa/all.min.css', 'engine.js', 'slides-extra.js', 'quiz.js', 'article.js', 'annotate.js', 'vendor/qrcode.js'].map(f => getText(b + f)));
             const faCss = fa.replace(/url\((\.\.\/webfonts\/[^)]+)\)/g, (m, p) => `url(${b}vendor/fa/${p.replace('../', '')})`);
             const state = {
                 slidesData, currentTheme, currentBgAnim, bgFxOpacity, bgFxSpeed, currentLang, fxEnabled,
@@ -55,7 +55,7 @@ const VWExport = (function () {
             head.appendChild(style);
             const cfg = { exported: true, base: b, topic, state };
             const boot = `<script>window.VW_CLASS=${safeScript(JSON.stringify(cfg))};<\/script>`;
-            const scripts = [qr, eng, extra, quiz, art].map(s => `<script>${safeScript(s)}<\/script>`).join('\n');
+            const scripts = [qr, eng, extra, quiz, art, ink].map(s => `<script>${safeScript(s)}<\/script>`).join('\n');
             const html = '<!DOCTYPE html>\n<html lang="' + currentLang + '">' + head.parentNode.innerHTML.replace('</body>', '') + boot + '\n' + scripts + '\n</body></html>';
             download(new Blob([html], { type: 'text/html;charset=utf-8' }), fileName('html'));
             showToast(T('HTML पेज डाउनलोड हो गया!', 'HTML page downloaded!'));

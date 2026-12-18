@@ -71,6 +71,11 @@
                     <span class="hidden sm:inline">Layout</span>
                 </button>
 
+                <button type="button" onclick="VWInk.toggle()" id="ink-btn" class="no-export flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl font-semibold text-xs bg-rose-50 text-rose-700 hover:bg-rose-100 transition shadow-sm border border-rose-100" title="Write or draw on the slide">
+                    <i class="fa-solid fa-pen-nib"></i>
+                    <span class="hidden md:inline" id="ink-btn-text">Annotate</span>
+                </button>
+
                 <button onclick="toggleLanguage()" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl font-semibold text-xs bg-amber-100 text-amber-900 hover:bg-amber-200 transition shadow-sm border border-amber-300" title="Switch Language / भाषा बदलें">
                     <i class="fa-solid fa-language text-sm"></i>
                     <span id="lang-btn-text">हिंदी</span>
@@ -337,9 +342,6 @@
                 <span id="slide-tag" class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider accent-box primary-text">Slide 1</span>
                 <div class="flex items-center gap-2">
                     <div id="slide-top-right" class="hidden sm:flex items-center gap-2 text-xs font-semibold muted-text"></div>
-                    <button id="exit-present-btn" onclick="exitPresentMode()" class="items-center gap-1.5 px-3 py-1 rounded-full bg-gray-900/80 text-white hover:bg-black text-xs font-bold shadow transition">
-                        <i class="fa-solid fa-compress"></i> Exit Present
-                    </button>
                 </div>
             </div>
 
@@ -369,6 +371,12 @@
         </div>
     </footer>
 
+    <!-- Present-mode controls: only a small exit button (and pen) stay visible -->
+    <div class="present-ctl no-export">
+        <button type="button" onclick="VWInk.toggle()" class="present-pen" title="Annotate" aria-label="Annotate"><i class="fa-solid fa-pen"></i></button>
+        <button type="button" id="exit-present-btn" onclick="exitPresentMode()" title="Exit (Esc)" aria-label="Exit present mode"><i class="fa-solid fa-compress"></i><span>Exit</span></button>
+    </div>
+
     <!-- Toast Notification -->
     <div id="toast" role="status" class="fixed bottom-20 left-1/2 transform -translate-x-1/2 bg-gray-900 text-white px-5 py-2.5 rounded-full text-sm font-medium shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 z-50">Message</div>
 
@@ -378,6 +386,7 @@
 <script src="../slides-extra.js?v={{V_EXTRA}}"></script>
 <script src="../quiz.js?v={{V_QUIZ}}"></script>
 <script src="../article.js?v={{V_ARTICLE}}"></script>
+<script src="../annotate.js?v={{V_ANNOTATE}}"></script>
 <script src="../export.js?v={{V_EXPORT}}"></script>
 </body>
 </html>
