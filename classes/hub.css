@@ -1,0 +1,37 @@
+/* Health Classes index page (uses the site's own variables from ../style.css) */
+.hc-tools{display:flex;flex-wrap:wrap;gap:.8rem 1rem;align-items:center;justify-content:space-between;margin-bottom:1.6rem}
+.hc-search{position:relative;flex:1 1 280px;max-width:460px}
+.hc-search input{width:100%;font:inherit;padding:.8rem 1rem .8rem 2.8rem;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.hc-search input:focus{outline:none;border-color:var(--green)}
+.hc-search svg{position:absolute;left:1rem;top:50%;transform:translateY(-50%);width:20px;height:20px;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round}
+.hc-chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.hc-chips button{font:inherit;font-weight:700;font-size:.9rem;padding:.45rem 1rem;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;transition:.2s}
+.hc-chips button:hover{border-color:var(--green)}
+.hc-chips button[aria-pressed=true]{background:var(--fill);border-color:var(--fill);color:#fff}
+.hc-count{color:var(--muted);font-weight:700;font-size:.95rem;margin-bottom:1rem}
+.hc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.4rem}
+.hc-card{display:flex;flex-direction:column;padding:0;overflow:hidden;text-decoration:none;position:relative}
+.hc-card[hidden]{display:none}
+.hc-cover{position:relative;aspect-ratio:16/10;background:linear-gradient(135deg,var(--mint-2),var(--mint));overflow:hidden}
+.hc-cover img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.hc-card:hover .hc-cover img{transform:scale(1.06)}
+.hc-ico{position:absolute;left:12px;bottom:-22px;width:50px;height:50px;border-radius:16px;background:var(--fill);color:#fff;display:grid;place-items:center;font-size:1.4rem;box-shadow:0 8px 18px rgba(0,0,0,.25);border:3px solid var(--card)}
+.hc-ico i{font-style:normal}
+.hc-tag{position:absolute;right:10px;top:10px;background:rgba(255,255,255,.92);color:#1f2937;font-weight:800;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;padding:.25rem .7rem;border-radius:999px}
+.hc-body{padding:2rem 1.3rem 1.3rem;display:flex;flex-direction:column;gap:.45rem;flex:1}
+.hc-meta{display:flex;flex-wrap:wrap;gap:.35rem .8rem;color:var(--muted);font-size:.85rem;font-weight:700}
+.hc-body h3{font-size:1.15rem}
+.hc-body p{color:var(--muted);font-size:.93rem}
+.hc-badges{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:auto;padding-top:.6rem}
+.hc-badges span{font-size:.74rem;font-weight:800;padding:.2rem .65rem;border-radius:999px;background:var(--mint-2);color:var(--head)}
+.hc-prog{height:6px;border-radius:99px;background:var(--mint-2);overflow:hidden;margin-top:.6rem}
+.hc-prog i{display:block;height:100%;width:0;background:var(--green-l);border-radius:99px;transition:width .6s}
+.hc-done{position:absolute;left:10px;top:10px;background:#16a34a;color:#fff;font-weight:800;font-size:.75rem;padding:.25rem .7rem;border-radius:999px;display:none}
+.hc-card.is-done .hc-done{display:inline-block}
+.hc-empty{text-align:center;color:var(--muted);padding:2rem 0;display:none}
+.hc-quick{margin-top:3.4rem}
+.hc-quick h2{font-size:1.5rem;margin-bottom:1rem}
+.hc-quick .hc-grid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.hc-quick .hc-cover{aspect-ratio:3/2}
+.hc-soon{margin-top:2rem;text-align:center;color:var(--muted);font-weight:700}
+@media (prefers-reduced-motion:reduce){.hc-card:hover .hc-cover img{transform:none}}

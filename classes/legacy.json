@@ -1,0 +1,92 @@
+[
+ {
+  "slug": "carbs-protein-fat-fibre-myths",
+  "href": "../blog/carbs-protein-fat-fibre-myths/",
+  "image": "../img/hero-thali.webp",
+  "category": {
+   "en": "Food Basics",
+   "hi": "भोजन के मूल नियम"
+  },
+  "minutes": 4,
+  "title": {
+   "en": "Carbs, Protein, Fat & Fibre: Simple Truths vs Common Myths",
+   "hi": "कार्ब्स, प्रोटीन, फैट और फाइबर: आम गलतफहमियां और सरल सच्चाई"
+  },
+  "summary": {
+   "en": "Should you stop eating roti and rice? Does ghee always make you fat? Let us clear the biggest food myths in plain language.",
+   "hi": "क्या रोटी-चावल छोड़ना ज़रूरी है? क्या घी से हमेशा मोटापा बढ़ता है? आइए रोज़ के खाने से जुड़ी गलतफहमियों को आसान भाषा में समझें।"
+  }
+ },
+ {
+  "slug": "why-water-changes-weight-and-energy",
+  "href": "../blog/why-water-changes-weight-and-energy/",
+  "image": "../img/blog-hydration.webp",
+  "category": {
+   "en": "Daily Habits",
+   "hi": "रोज़ की आदतें"
+  },
+  "minutes": 3,
+  "title": {
+   "en": "Why Drinking Enough Water Changes Your Weight & Energy",
+   "hi": "सही मात्रा में पानी पीने से वजन और ऊर्जा पर क्या असर पड़ता है"
+  },
+  "summary": {
+   "en": "Half the time we feel hungry in the afternoon, our body is simply thirsty. Learn how much water your body actually needs.",
+   "hi": "दोपहर में कई बार हमें भूख नहीं, बल्कि प्यास लगी होती है। जानें आपके वजन के हिसाब से आपको रोज़ कितना पानी पीना चाहिए।"
+  }
+ },
+ {
+  "slug": "why-muscles-matter-for-everyone",
+  "href": "../blog/why-muscles-matter-for-everyone/",
+  "image": "../img/blog-protein.webp",
+  "category": {
+   "en": "Strength & Metabolism",
+   "hi": "मांसपेशियां और मेटाबॉलिज़्म"
+  },
+  "minutes": 4,
+  "title": {
+   "en": "Why Muscles Matter More Than Just Looking Fit",
+   "hi": "मांसपेशियों (मसल) की मजबूती हर उम्र में क्यों ज़रूरी है"
+  },
+  "summary": {
+   "en": "Strong muscles protect your knees, back, and blood sugar — and help your body burn more calories even while resting.",
+   "hi": "मज़बूत मांसपेशियां आपके घुटनों, कमर और ब्लड शुगर की रक्षा करती हैं — और आराम करते समय भी ज़्यादा कैलोरी बर्न करती हैं।"
+  }
+ },
+ {
+  "slug": "best-simple-ways-to-lose-weight",
+  "href": "../blog/best-simple-ways-to-lose-weight/",
+  "image": "../img/hero-nutrition.webp",
+  "category": {
+   "en": "Weight Management",
+   "hi": "वजन प्रबंधन"
+  },
+  "minutes": 5,
+  "title": {
+   "en": "The Best, Simplest Ways to Lose Weight Without Starving",
+   "hi": "बिना भूखे रहे वजन कम करने के सबसे आसान और कारगर तरीके"
+  },
+  "summary": {
+   "en": "Forget fancy foreign diets. Real fat loss comes from 80% everyday Indian nutrition and 20% simple daily movement.",
+   "hi": "महंगी विदेशी डाइट भूल जाइए। असली और टिकाऊ फैट लॉस 80% सही भारतीय भोजन और 20% रोज़ की सक्रियता से होता है।"
+  }
+ },
+ {
+  "slug": "daily-food-habits-bp-sugar-thyroid",
+  "href": "../blog/daily-food-habits-bp-sugar-thyroid/",
+  "image": "../img/hero-thali.webp",
+  "category": {
+   "en": "Lifestyle Support",
+   "hi": "जीवनशैली सहायता"
+  },
+  "minutes": 4,
+  "title": {
+   "en": "Everyday Food Habits for People Managing BP, Sugar & Thyroid",
+   "hi": "BP, शुगर और थायराइड में मददगार रोज़ की आसान खान-पान आदतें"
+  },
+  "summary": {
+   "en": "While you always follow your doctor for medicines, smart food swaps at home can help you feel lighter, calmer, and more energetic.",
+   "hi": "दवाइयों के लिए हमेशा अपने डॉक्टर की सलाह मानें — साथ ही घर के खाने में छोटे बदलाव आपको ज़्यादा हल्का और ऊर्जावान महसूस करा सकते हैं।"
+  }
+ }
+]
