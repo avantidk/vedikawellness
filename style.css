@@ -876,7 +876,9 @@ td.p{color:#12804a;font-weight:700}td.c{color:#b45f06;font-weight:700}td.f{color
 }
 @media (prefers-reduced-motion:reduce){.dd-panel,.dd-toggle svg{transition:none!important}}
 /* highlighted links: on hover / when the dropdown is open, drop the shine (it clips text to the background, which the hover fill replaces) */
-.menu a[href$="studio/"]:hover,.menu a[href$="classes/"]:hover,.nav-dd.open > a{-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:currentColor;color:var(--green);animation:none}
-.menu .dd-all{background-image:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:currentColor;animation:none}
-.menu .dd-all::after{display:none}
-@media (min-width:1181px){.nav-dd.open > a{background:var(--mint)}}
+.menu a[href$="studio/"]:hover,.menu a[href$="classes/"]:hover,.menu .nav-dd.open > a[href$="studio/"]{background-image:none;background-color:var(--mint);-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:currentColor;color:var(--green);animation:none}
+.menu a.dd-all[href$="studio/"]{background-image:none;background-color:var(--mint);-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:currentColor;color:var(--green);animation:none}
+.menu a.dd-all[href$="studio/"]:hover{background-color:var(--mint-2)}
+.menu a.dd-all[href$="studio/"]::after{display:none}
+@media (hover:none){.menu a[href$="studio/"]:hover:not(.dd-all),.menu a[href$="classes/"]:hover{background-color:transparent}}
+@media (max-width:1180px){.menu a.dd-all[href$="studio/"]{width:auto;box-sizing:border-box}}
