@@ -587,6 +587,7 @@
       parts.push('For general awareness only – not medical advice.\n' + location.href.split('#')[0]);
       return parts.join('\n\n');
     }
+    window.VWShareText = summaryText;
     on('#actPrint', 'click', function () { setTimeout(function () { window.print(); }, 60); });
     on('#actDownload', 'click', function () {
       var blob = new Blob([summaryText()], { type: 'text/plain;charset=utf-8' }), a = document.createElement('a');
@@ -615,16 +616,17 @@
   document.querySelectorAll('.st-share').forEach(function (box) {
     var btn = box.querySelector('.sh-btn'), menu = box.querySelector('.sh-menu');
     if (!btn || !menu) return;
-    var nat = menu.querySelector('[data-act="native"]');
+    var nat = menu.querySelector('[data-net="more"]'), soc = menu.querySelector('.sh-soc'), socBtn = menu.querySelector('[data-act="social"]');
     if (nat && navigator.share) nat.hidden = false;
-    function items() { return [].slice.call(menu.querySelectorAll('.sh-item')).filter(function (x) { return !x.hidden; }); }
+    function items() { return [].slice.call(menu.querySelectorAll('.sh-item, .sh-net')).filter(function (x) { return !x.hidden && !x.closest('[hidden]'); }); }
+    function showSoc(on) { if (!soc) return; soc.hidden = !on; socBtn.setAttribute('aria-expanded', on); }
     function open(focusFirst) {
       menu.hidden = false; btn.setAttribute('aria-expanded', 'true'); box.classList.add('open');
       if (focusFirst) { var f = items()[0]; if (f) f.focus(); }
     }
     function close(back) {
       if (menu.hidden) return;
-      menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); box.classList.remove('open');
+      menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); box.classList.remove('open'); showSoc(false);
       if (back) btn.focus();
     }
     btn.addEventListener('click', function () { if (menu.hidden) open(false); else close(false); });
@@ -632,8 +634,8 @@
     menu.addEventListener('keydown', function (e) {
       var list = items(), i = list.indexOf(document.activeElement);
       if (e.key === 'Escape') { e.preventDefault(); close(true); }
-      else if (e.key === 'ArrowDown') { e.preventDefault(); list[(i + 1) % list.length].focus(); }
-      else if (e.key === 'ArrowUp') { e.preventDefault(); list[(i - 1 + list.length) % list.length].focus(); }
+      else if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); list[(i + 1) % list.length].focus(); }
+      else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); list[(i - 1 + list.length) % list.length].focus(); }
       else if (e.key === 'Tab') close(false);
     });
     document.addEventListener('click', function (e) { if (!box.contains(e.target)) close(false); });
@@ -652,14 +654,31 @@
       };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { done(true); }, legacy); else legacy();
     }
+    /* text to share: the page's own summary when it has one (Health Check, Thali), else the page name and link */
+    function shareText() { return typeof window.VWShareText === 'function' ? window.VWShareText() : page() + ' | Vedika Wellness\n' + url(); }
+    var NETS = {
+      wa: function (t) { return 'https://wa.me/?text=' + encodeURIComponent(t); },
+      fb: function () { return 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url()); },
+      x: function () { return 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(page() + ' | Vedika Wellness') + '&url=' + encodeURIComponent(url()); },
+      li: function () { return 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(url()); },
+      tg: function (t) { return 'https://t.me/share/url?url=' + encodeURIComponent(url()) + '&text=' + encodeURIComponent(t); },
+      mail: function (t) { return 'mailto:?subject=' + encodeURIComponent(page() + ' | Vedika Wellness') + '&body=' + encodeURIComponent(t); }
+    };
     menu.addEventListener('click', function (e) {
+      var n = e.target.closest('.sh-net');
+      if (n) {
+        var k = n.getAttribute('data-net'), t = shareText(); close(false);
+        if (k === 'more') navigator.share({ title: page(), text: t, url: url() }).catch(function () {});
+        else if (k === 'mail') location.href = NETS.mail(t);
+        else if (NETS[k]) window.open(NETS[k](t), '_blank', 'noopener');
+        return;
+      }
       var it = e.target.closest('.sh-item'); if (!it) return;
+      if (it.getAttribute('data-act') === 'social') { showSoc(soc.hidden); if (!soc.hidden) { var f = soc.querySelector('.sh-net'); if (f) f.focus(); } return; }
       var act = it.getAttribute('data-act');
       if (it.id === 'actCopy' || act === 'copy-link') { if (act === 'copy-link') copyText(url(), function (ok) { note(it, ok ? '✓ ' + tr('Link copied', 'लिंक कॉपी हुआ') : tr('Copy failed', 'कॉपी नहीं हुआ')); }); setTimeout(function () { close(false); }, 1100); return; }
       close(false);
       if (act === 'print') setTimeout(function () { window.print(); }, 60);
-      else if (act === 'wa-link') window.open('https://wa.me/?text=' + encodeURIComponent(page() + ' | Vedika Wellness ' + url()), '_blank', 'noopener');
-      else if (act === 'native') navigator.share({ title: page(), text: page() + ' | Vedika Wellness', url: url() }).catch(function () {});
     });
   });
 

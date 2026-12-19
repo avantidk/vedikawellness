@@ -266,6 +266,23 @@
   ];
 
   /* F2: merge poses */
+  /* 3D arm details per exercise (pose by pose): h3 = hand [forward, down, outward] from the shoulder, e3 = elbow direction, pn = palm facing */
+  var PRESS_UP = { h3: [3, -64, 7], e3: [0, -.2, 1], pn: [1, 0, 0] }, PRAYER = { h3: [13, 13, -16.2], pn: [0, 0, -1], e3: [0, 1, .8] };
+  var P3 = {
+    press: [{ h3: [4, -21, 25], e3: [.15, 1, 1], pn: [1, 0, 0] }, PRESS_UP], arnold: [{ h3: [14, -12, 3], e3: [.6, 1, .15], pn: [-1, 0, 0] }, PRESS_UP],
+    curlpress: [{ pn: [1, 0, 0] }, { pn: [-1, -1, 0] }, PRESS_UP], fraise: [{ pn: [-1, 0, 0] }, { pn: [0, 1, 0] }],
+    upright: [{ pn: [-1, 0, 0], h3: [12, 60, -4] }, { pn: [-1, 0, 0], h3: [10, 8, -3], e3: [-.1, -1, 1.1] }],
+    faceplull: [{ pn: [0, 1, 0], e3: [0, 1, 1] }, { pn: [1, 0, 0], h3: [14, -8, 9], e3: [-.3, -.4, 1] }],
+    curl: [{ pn: [1, 0, 0] }, { pn: [-1, -1, 0] }], conc: [{ pn: [1, 0, 0] }, { pn: [-1, -1, 0] }], bandcurl: [{ pn: [1, 0, 0] }, { pn: [-1, -1, 0] }],
+    revcurl: [{ pn: [-1, 0, 0] }, { pn: [1, 1, 0] }],
+    pulldown: [{ h3: [8, -60, 21], e3: [0, 0, 1], pn: [1, 0, 0] }, { h3: [16, 10, 12], e3: [-.2, 1, 1], pn: [1, 0, 0] }],
+    pullup: [{ pn: [1, 0, 0] }, { pn: [1, 0, 0], e3: [0, 1, 1] }], chinup: [{ pn: [-1, 0, 0], hz: -3 }, { pn: [-1, 0, 0], hz: -3 }], deadhang: [{ pn: [1, 0, 0] }, { pn: [1, 0, 0] }],
+    ohext: [{ h3: [-7, -8, -10], e3: [.25, -1, .25], pn: [0, 0, -1] }, { h3: [3, -64, -12], e3: [.2, -1, .2], pn: [0, 0, -1] }],
+    vriksha: [PRAYER, { h3: [3, -64, -15.5], pn: [0, 0, -1], e3: [0, 0, 1] }], surya: [PRAYER],
+    utkat: [{ h3: [2, -64, 0], pn: [0, 0, -1] }, { pn: [0, 0, -1], hz: 0 }],
+    wallpush: [{ hf: [0, -1, 0], pn: [1, 0, 0], ez: .9 }, { hf: [0, -1, 0], pn: [1, 0, 0], ez: 1.1 }],
+    row: [{ pn: [0, 0, -1] }, { pn: [0, 0, -1] }], oarow: [{ pn: [0, 0, -1] }, { pn: [0, 0, -1] }]
+  };
   function F2(base, o) { var r = {}, k; for (k in base) r[k] = base[k]; for (k in o) r[k] = o[k]; return r; }
 
   /* ------------------------------------------------------------------ figure maths */
@@ -283,14 +300,23 @@
     var head = [sh[0] + NECK * Math.sin(rad(t + hd)), sh[1] - NECK * Math.cos(rad(t + hd))];
     var ha = resolve(p.ha, sh, hip, head), ha2 = p.ha2 ? resolve(p.ha2, sh, hip, head) : [ha[0] - 5, ha[1] - 1];
     var fa = resolve(p.fa, sh, hip, head), fa2 = p.fa2 ? resolve(p.fa2, sh, hip, head) : [fa[0] - 7, fa[1]];
-    return { h: hip.slice(), t: t, hd: hd, ha: ha, ha2: ha2, fa: fa, fa2: fa2, ff: p.ff == null ? 0 : p.ff, ff2: p.ff2 == null ? (p.ff == null ? 0 : p.ff) : p.ff2, eb: p.eb || [-1, .2], kb: p.kb || [1, 0], kb2: p.kb2 || p.kb || [1, 0] };
+    var eb = p.eb || [-1, .2];
+    /* 3D only: hand target with a sideways part (h3 = [forward, down, outward] from the shoulder), elbow direction (e3) and palm facing (pn).
+       Left and right stay mirror images unless a pose gives the far side its own values (ha2, h3b, e3b, pnb). */
+    var dz0 = p.hz != null ? p.hz : (ha[1] < sh[1] - 20 ? 1.5 : 4.5);
+    var h3 = p.h3 ? [sh[0] + p.h3[0], sh[1] + p.h3[1], p.h3[2]] : [ha[0], ha[1], dz0];
+    var h3b = p.h3b ? [sh[0] + p.h3b[0], sh[1] + p.h3b[1], p.h3b[2]] : p.h3 ? h3.slice() : p.ha2 ? [ha2[0], ha2[1], dz0] : h3.slice();
+    var e3 = p.e3 ? p.e3.concat([1]) : [eb[0], eb[1], p.ez == null ? .22 : p.ez, 0], pn = p.pn || [0, 0, -1]; /* 4th value: 1 = use e3 as a 3D direction as given */
+    return { h: hip.slice(), t: t, hd: hd, ha: ha, ha2: ha2, fa: fa, fa2: fa2, fa2b: p.fa2 ? fa2 : fa.slice(), ff: p.ff == null ? 0 : p.ff, ff2: p.ff2 == null ? (p.ff == null ? 0 : p.ff) : p.ff2, eb: eb, kb: p.kb || [1, 0], kb2: p.kb2 || p.kb || [1, 0],
+      h3: h3, h3b: h3b, e3: e3, e3b: p.e3b ? p.e3b.concat([1]) : e3.slice(), pn: pn, pnb: p.pnb || pn.slice(), hf: p.hf || [0, 0, 0] };
   }
-  var NUM = ['t', 'hd', 'ff', 'ff2'], VEC = ['h', 'ha', 'ha2', 'fa', 'fa2'], HINT = ['eb', 'kb', 'kb2'];
+  var NUM = ['t', 'hd', 'ff', 'ff2'], VEC = ['h', 'ha', 'ha2', 'fa', 'fa2', 'fa2b'], HINT = ['eb', 'kb', 'kb2'], V3 = ['h3', 'h3b', 'e3', 'e3b', 'pn', 'pnb', 'hf'];
   function lerp(a, b, u) { return a + (b - a) * u; }
   function mix(A, B, u) {
     var r = {}; NUM.forEach(function (k) { r[k] = lerp(A[k], B[k], u); });
     VEC.forEach(function (k) { r[k] = [lerp(A[k][0], B[k][0], u), lerp(A[k][1], B[k][1], u)]; });
-    HINT.forEach(function (k) { r[k] = [lerp(A[k][0], B[k][0], u), lerp(A[k][1], B[k][1], u)]; }); return r;
+    HINT.forEach(function (k) { r[k] = [lerp(A[k][0], B[k][0], u), lerp(A[k][1], B[k][1], u)]; });
+    V3.forEach(function (k) { r[k] = A[k].map(function (v, i) { return lerp(v, B[k][i], u); }); }); return r;
   }
   function ik(S, T, l1, l2, hint) {
     var dx = T[0] - S[0], dy = T[1] - S[1], d = Math.sqrt(dx * dx + dy * dy) || .01;
@@ -308,8 +334,9 @@
     var rt = rad(k.t), sh = [k.h[0] + LT * Math.sin(rt), k.h[1] - LT * Math.cos(rt)];
     var head = [sh[0] + NECK * Math.sin(rad(k.t + k.hd)), sh[1] - NECK * Math.cos(rad(k.t + k.hd))];
     var arm = ik(sh, k.ha, UA, FA, k.eb), arm2 = ik(sh, k.ha2, UA, FA, k.eb);
-    var leg = ik(k.h, k.fa, TH, SH_, k.kb), leg2 = ik(k.h, k.fa2, TH, SH_, k.kb2);
-    return { hip: k.h, sh: sh, head: head, t: k.t, e: arm[0], w: arm[1], e2: arm2[0], w2: arm2[1], kn: leg[0], an: leg[1], kn2: leg2[0], an2: leg2[1], ff: k.ff, ff2: k.ff2 };
+    var leg = ik(k.h, k.fa, TH, SH_, k.kb), leg2 = ik(k.h, k.fa2, TH, SH_, k.kb2), leg2b = ik(k.h, k.fa2b, TH, SH_, k.kb2);
+    return { hip: k.h, sh: sh, head: head, t: k.t, e: arm[0], w: arm[1], e2: arm2[0], w2: arm2[1], kn: leg[0], an: leg[1], kn2: leg2[0], an2: leg2[1], kn2b: leg2b[0], an2b: leg2b[1], ff: k.ff, ff2: k.ff2,
+      h3: k.h3, h3b: k.h3b, e3: k.e3, e3b: k.e3b, pn: k.pn, pnb: k.pnb, hf: k.hf };
   }
 
   /* ------------------------------------------------------------------ drawing */
@@ -574,7 +601,7 @@
     var shw = new T3.Mesh(new T3.PlaneGeometry(900, 900), new T3.ShadowMaterial({ opacity: .28 })); shw.rotation.x = -Math.PI / 2; shw.position.set(210, 0, 0); shw.receiveShadow = true; scene.add(shw);
     var cams = [new T3.PerspectiveCamera(16.6, 370 / 262, 100, 3000), new T3.PerspectiveCamera(16.6, 200 / 262, 100, 3000)];
     function M(col, rough) { return new T3.MeshStandardMaterial({ color: col, roughness: rough == null ? .62 : rough, metalness: 0 }); }
-    var mat = { skin: M(0xeac7a2, .42), skinF: M(0xeac7a2, .42), joint: M(0xe0b88f, .38), lip: M(0xcf9f80, .5), brow: M(0x5a3d2b, .7), white: M(0xf4efe9, .4), eye: M(0x3a2618, .35), top: M(0x2f5bc4, .88), shorts: M(0x7a7e86, .9), trim: M(0xf2f2f0, .6), hair: M(0x2a1d16, .9), shoe: M(0xf6f7f9, .5), sole: M(0x3a62c9, .6), mid: M(0xe4e7ec, .55), dark: M(0x241913, .6), steel: M(0x475569, .4), plate: M(0x1e293b, .5), prop: M(0xb08b5a, .8), wall: M(0xcbd5e1, .9), pole: new T3.MeshStandardMaterial({ color: 0x94a3b8, roughness: .5, transparent: true, opacity: .35 }), mat: M(0x6bbf8a, .9), band: M(0xe11d48, .6) };
+    var mat = { skin: M(0xc98e69, .55), skinF: M(0xc98e69, .55), lip: M(0xa8644f, .5), brow: M(0x1f1510, .9), white: M(0xf1ece6, .35), eye: M(0x2b1a10, .25), top: M(0x2f5bc4, .88), shorts: M(0x7a7e86, .9), trim: M(0xf2f2f0, .6), hair: M(0x1c1410, .95), shoe: M(0xf6f7f9, .5), sole: M(0x3a62c9, .6), mid: M(0xe4e7ec, .55), dark: M(0x241913, .6), steel: M(0x475569, .4), plate: M(0x1e293b, .5), prop: M(0xb08b5a, .8), wall: M(0xcbd5e1, .9), pole: new T3.MeshStandardMaterial({ color: 0x94a3b8, roughness: .5, transparent: true, opacity: .35 }), mat: M(0x6bbf8a, .9), band: M(0xe11d48, .6) };
     mat.shorts.side = T3.DoubleSide; mat.top.side = T3.DoubleSide;
     function lathe(prof, t0, t1, k, seg) {
       var pts = [new T3.Vector2(0, t0)], ts = [t0]; prof.forEach(function (q) { if (q[0] > t0 + .001 && q[0] < t1 - .001) ts.push(q[0]); }); ts.push(t1);
@@ -585,58 +612,67 @@
     var sph = new T3.SphereGeometry(1, 20, 14);
     function ball(rad, m, sx, sy, sz) { var o = mesh(sph, m); o.userData.r = rad; o.scale.set(sx || rad, sy || rad, sz || rad); return o; }
     var G = { fig: {} }, F_ = G.fig;
-    /* anatomical limb profiles (radius along the bone, 0 = top joint); 3D only, the flat drawing keeps its own */
-    var A_TH = [[0, 9.6], [.12, 9.9], [.45, 8.6], [.8, 6.4], [.93, 5], [1, 4.2]], A_SH = [[0, 4.3], [.08, 5], [.3, 5.6], [.55, 4.7], [.85, 3.4], [.95, 2.9], [1, 2.6]];
-    var A_UA = [[0, 5.6], [.25, 5.1], [.55, 4.9], [.85, 4], [.95, 3.4], [1, 3]], A_FA = [[0, 3.2], [.1, 4], [.22, 4.4], [.5, 3.7], [.85, 2.9], [.95, 2.4], [1, 2.1]];
-    var cap = new T3.SphereGeometry(1, 28, 20);
-    /* limb meshes for near (n) and far (f) sides */
+    /* a fit adult: radius along each bone (0 = top joint). Thigh, shin, upper arm and forearm. */
+    var A_TH = [[0, 9.4], [.14, 9.7], [.5, 8.3], [.8, 6.5], [.95, 5.2], [1, 5]], A_SH = [[0, 5], [.1, 5.3], [.28, 5.7], [.55, 4.6], [.85, 3.3], [1, 3.1]];
+    var A_UA = [[0, 6.3], [.2, 5.8], [.48, 5.6], [.78, 4.6], [.93, 4], [1, 3.8]], A_FA = [[0, 3.9], [.14, 4.6], [.36, 4.3], [.7, 3.2], [.92, 2.6], [1, 2.5]];
+    var cap = new T3.SphereGeometry(1, 28, 20), fin = new T3.SphereGeometry(1, 12, 8);
+    function part(m) { var o = mesh(cap, m); return o; }
     ['n', 'f'].forEach(function (s_) {
-      var sm = mat.skin;
-      F_[s_] = {
-        th: mesh(lathe(A_TH, -.02, 1, 1, 28), sm), sh: mesh(lathe(A_SH, 0, 1, 1, 24), sm), ua: mesh(lathe(A_UA, -.04, 1, 1, 24), sm), fa: mesh(lathe(A_FA, 0, 1, 1, 22), sm),
-        shorts: mesh(lathe([[0, 10.2], [.6, 9.6], [1, 9.4]], -.12, 1, 1, 28), mat.shorts), trim: mesh(lathe([[0, 9.85], [1, 9.85]], .86, 1, 1, 28), mat.trim), hip: ball(7.6, mat.shorts),
-        /* mannequin ball joints, a shade darker so they read as separate parts */
-        kn: ball(5.6, mat.joint), an: ball(3.6, mat.joint), sho: ball(7.1, mat.top), el: ball(4.4, mat.joint), wr: ball(2.9, mat.joint),
-        sleeve: mesh(lathe([[0, 7], [.5, 6.6], [1, 6.2]], -.1, .44, 1, 26), mat.top), mid: ball(1, mat.mid, 11.3, 1.5, 5.4),
-        /* muscle bellies that give the limbs a real silhouette */
-        calf: ball(1, sm), delt: ball(1, mat.top), quad: ball(1, sm),
-        hand: ball(1, sm), thumb: ball(1, sm),
-        shoe: ball(1, mat.shoe, 11, 4.8, 5.2), sole: ball(1, mat.sole, 11.5, .95, 5.5)
+      var sm = mat.skin, f = {
+        th: mesh(lathe(A_TH, -.02, 1, 1, 30), sm), sh: mesh(lathe(A_SH, 0, 1, 1, 26), sm), ua: mesh(lathe(A_UA, -.04, 1, 1, 26), sm), fa: mesh(lathe(A_FA, 0, 1, 1, 24), sm),
+        shorts: mesh(lathe([[0, 10.6], [.6, 10], [1, 9.8]], -.12, 1, 1, 30), mat.shorts), trim: mesh(lathe([[0, 10.15], [1, 10.15]], .86, 1, 1, 30), mat.trim), hip: ball(7.8, mat.shorts),
+        kn: ball(5.1, sm), an: ball(3.2, sm), sho: ball(7.4, mat.top), el: ball(3.9, sm), wr: ball(2.55, sm),
+        sleeve: mesh(lathe([[0, 7.5], [.5, 7.1], [1, 6.8]], -.1, .42, 1, 28), mat.top),
+        /* muscle bellies give an athletic outline */
+        calf: part(sm), quad: part(sm), vmo: part(sm), bic: part(sm), fore: part(sm), delt: part(mat.top),
+        /* trainers: upper, toe box, midsole, outsole stripe */
+        shoe: ball(1, mat.shoe), toe: ball(1, mat.shoe), mid: ball(1, mat.mid), sole: ball(1, mat.sole),
+        palm: part(sm), fing: [], thumb: []
       };
-      [F_[s_].calf, F_[s_].delt, F_[s_].quad, F_[s_].hand].forEach(function (o) { o.geometry = cap; });
+      for (var i = 0; i < 8; i++) { var o = mesh(fin, sm); f.fing.push(o); }
+      for (var j = 0; j < 2; j++) f.thumb.push(mesh(fin, sm));
+      F_[s_] = f;
     });
-    /* torso: elliptical-ish cross sections (chest in front, shoulder blades behind, waist, hips) */
-    var T_W = [[-.16, 16.4], [-.04, 17.6], [.08, 16.2], [.2, 13.6], [.36, 11.8], [.55, 12.4], [.76, 15.2], [.9, 16.6], [.96, 14.5], [1, 6.2]];
-    var T_F = [[-.16, 6.6], [0, 7.4], [.18, 7.6], [.38, 7], [.6, 8.6], [.76, 9], [.9, 7.2], [1, 4.6]];
-    var T_B = [[-.16, 8.6], [-.02, 10.2], [.12, 8.8], [.36, 6.4], [.58, 7.6], [.8, 8.2], [.94, 7], [1, 4.6]];
+    /* torso cross-sections: half-width (sideways), front depth (chest, belly) and back depth (glutes, lower back, shoulder blades) */
+    var T_W = [[-.16, 15.4], [-.04, 16], [.08, 15], [.28, 13], [.48, 13.6], [.68, 15.8], [.82, 17.2], [.92, 17.6], [.97, 12.4], [1, 6.4]];
+    var T_F = [[-.16, 7], [0, 7.6], [.2, 7.1], [.42, 7.4], [.6, 8.6], [.74, 10], [.86, 9.4], [.95, 6.6], [1, 4.8]];
+    var T_B = [[-.16, 9], [-.02, 10.6], [.15, 8.2], [.36, 6.6], [.6, 8], [.8, 8.8], [.92, 7.6], [1, 4.8]];
     /* the bundled three.js build has no BufferGeometry, so reshape an open cylinder's vertices instead */
     function torsoGeo(t0, t1, grow, rings, segs) {
-      var R = rings || 34, S = segs || 40, g = new T3.CylinderGeometry(1, 1, 1, S, R, true), P = g.attributes.position, iy, ix, k = 0;
+      var R = rings || 36, S = segs || 44, g = new T3.CylinderGeometry(1, 1, 1, S, R, true), P = g.attributes.position, iy, ix, k = 0;
       for (iy = 0; iy <= R; iy++) {
         var t = t1 - (t1 - t0) * iy / R, w = tab(T_W, t) + grow, f = tab(T_F, t) + grow, b = tab(T_B, t) + grow;
         for (ix = 0; ix <= S; ix++, k++) {
-          var th = ix / S * Math.PI * 2, c = Math.sin(th), sn = Math.cos(th), e = .82; /* <1 = squarer than an ellipse, like a real ribcage */
+          var th = ix / S * Math.PI * 2, c = Math.sin(th), sn = Math.cos(th), e = .84; /* <1 = squarer than an ellipse, like a real ribcage */
           P.setXYZ(k, (c >= 0 ? f : b) * Math.sign(c) * Math.pow(Math.abs(c), e), t, w * Math.sign(sn) * Math.pow(Math.abs(sn), e));
         }
       }
       P.needsUpdate = true; g.computeVertexNormals(); g.computeBoundingSphere(); return g;
     }
     F_.torso = mesh(torsoGeo(-.16, 1, 0), mat.skin);
-    F_.shirt = mesh(torsoGeo(.03, .975, 1.05), mat.top);
+    F_.shirt = mesh(torsoGeo(.02, .975, 1), mat.top);
     F_.band = mesh(torsoGeo(-.17, .12, .8, 14), mat.shorts);
-    F_.neck = mesh(lathe([[0, 5.2], [.35, 4.5], [1, 4.3]], 0, 1, 1, 20), mat.skin);
+    F_.crotch = ball(1, mat.shorts);
+    F_.neck = mesh(lathe([[0, 5.6], [.35, 4.9], [1, 4.6]], 0, 1, 1, 22), mat.skin);
     var head = new T3.Group(); scene.add(head); F_.head = head;
-    function hp(g, m, x, y, z, sx, sy, sz) { var o = new T3.Mesh(g, m); o.position.set(x, y, z); o.scale.set(sx, sy, sz); o.castShadow = true; head.add(o); return o; }
-    /* head: skull, jaw, nose, ears, eyes, brows, hair */
-    hp(cap, mat.skin, 0, .6, 0, HR * .98, HR * 1.06, HR * .86);
-    hp(cap, mat.skin, 2.6, -4.6, 0, HR * .62, HR * .52, HR * .64);
-    hp(cap, mat.skin, HR - .2, -1.2, 0, 1.6, 2.4, 1.3);
-    hp(cap, mat.lip, HR * .76, -6.2, 0, .5, .32, 2.3);
+    function hp(g, m, x, y, z, sx, sy, sz, rz) { var o = new T3.Mesh(g, m); o.position.set(x, y, z); o.scale.set(sx, sy, sz); if (rz) o.rotation.z = rz; o.castShadow = true; head.add(o); return o; }
+    /* head (x = forward, y = up): skull, jaw and chin, cheekbones, nose, lips, ears, eyes, brows, short hair */
+    hp(cap, mat.skin, -.4, 1, 0, HR * .97, HR * 1.04, HR * .82);
+    hp(cap, mat.skin, 3.2, -4.4, 0, HR * .6, HR * .5, HR * .62);
+    hp(cap, mat.skin, 6.4, -8.2, 0, 3.4, 2.6, 3.6);
+    hp(cap, mat.skin, HR * .62, -1.4, 0, 2.2, 1.8, HR * .62);
+    hp(cap, mat.skin, HR * .92, -1.2, 0, 1.5, 2.6, 1.25, -.25);
+    hp(cap, mat.lip, HR * .78, -5.3, 0, .75, .45, 2.2);
+    hp(cap, mat.lip, HR * .76, -6.2, 0, .7, .5, 2);
     [-1, 1].forEach(function (z) {
-      hp(cap, mat.skin, -1.2, -.6, z * HR * .86, 1.5, 2.5, 1);
-      hp(cap, mat.eye, HR * .8, 1.4, z * 3.8, .9, 1.25, .95);
-      hp(cap, mat.brow, HR * .86, 3.9, z * 4, .35, .26, 1.7);
+      hp(cap, mat.skin, -1.4, -.4, z * HR * .82, 1.5, 2.7, .9);
+      hp(cap, mat.white, HR * .7, 1.5, z * 3.8, 1, .78, 1.4);
+      hp(cap, mat.eye, HR * .79, 1.5, z * 3.8, .45, .6, .62);
+      hp(cap, mat.brow, HR * .82, 3.7, z * 3.9, .55, .45, 2.1, .1);
     });
+    /* short hair: a cap set back from the forehead, clearly larger than the skull so the two never flicker */
+    hp(cap, mat.hair, -2.6, 3.2, 0, HR * 1.02, HR * .98, HR * .9);
+    hp(cap, mat.hair, -6.4, -1, 0, 6.6, 8, HR * .84);
     G.props = new T3.Group(); scene.add(G.props); G.mus = new T3.Group(); scene.add(G.mus);
     var yaw = [0, 0], pitch = [.06, .06], I = { v: new T3.Vector3(), a: new T3.Vector3(), b: new T3.Vector3(), q: new T3.Quaternion(), Y: new T3.Vector3(0, 1, 0), mx: new T3.Matrix4(), x: new T3.Vector3(), y: new T3.Vector3(), z: new T3.Vector3() };
     g3 = { r: r, cv: cv, scene: scene, cams: cams, mat: mat, G: G, yaw: yaw, pitch: pitch, spin: false, T: T3, sph: sph, I: I, exId: null, w: 0, h: 0, lathe: lathe, mesh: mesh, ball: ball };
@@ -703,49 +739,93 @@
     function lerpV(a, b, t) { return new T.Vector3().lerpVectors(a, b, t); }
     function place(o, A, B) { I.a.subVectors(B, A); var l = I.a.length() || .01; I.a.divideScalar(l); o.position.copy(A); o.quaternion.setFromUnitVectors(I.Y, I.a); o.scale.set(1, l, 1); }
     function at(o, P) { o.position.copy(P); }
-    function sideJ(sg, e, w, kn, an, ff, key) {
-      var up = w[1] < J.sh[1] - 20, zw = hasBar ? SW + 10 : (up ? SW - 3 : SW + 2);
-      return { sg: sg, key: key, sh: W(J.sh, sg * (SW - 3)), e: W(e, sg * (SW + 1)), w: W(w, sg * zw), hip: W(J.hip, sg * HWD), kn: W(kn, sg * (HWD + 2.5)), an: W(an, sg * (HWD + 4.5)), ff: ff };
+    var ZS = 17.5, grip = (ex.pr || []).some(function (p) { return p === 'db' || (p && (p.k === 'bar' || p.k === 'band')); });
+    /* two-bone IK in 3D: the elbow goes toward the pole direction P */
+    function ik3(S, Tg, l1, l2, P) {
+      var d = new T.Vector3().subVectors(Tg, S), dist = d.length() || .01, u = d.clone().divideScalar(dist);
+      var dd = Math.min(Math.max(dist, Math.abs(l1 - l2) + .5), l1 + l2 - .01), a = (l1 * l1 - l2 * l2 + dd * dd) / (2 * dd), h = Math.sqrt(Math.max(0, l1 * l1 - a * a));
+      var pp = P.clone().addScaledVector(u, -P.dot(u)); if (pp.lengthSq() < 1e-6) pp.set(-u.y, u.x, 0); pp.normalize();
+      var E = S.clone().addScaledVector(u, a).addScaledVector(pp, h), Wd = new T.Vector3().subVectors(Tg, E).normalize();
+      return [E, E.clone().addScaledVector(Wd, l2)];
     }
-    var S = { n: sideJ(1, J.e, J.w, J.kn, J.an, J.ff, 'n'), f: sideJ(-1, J.e2, J.w2, J.kn2, J.an2, J.ff2, 'f') };
+    function sideJ(sg, A3, E3, PN, kn, an, ff, key) {
+      var Sh = W(J.sh, sg * ZS), dz = A3[2] + (hasBar ? 9 : 0), Tg = new T.Vector3(A3[0], GROUND - A3[1], sg * (ZS + dz));
+      /* elbow direction: as in the side view (perpendicular to shoulder->hand, on the hinted side) plus a little outward; or a full 3D direction */
+      var dx = Tg.x - Sh.x, dy = Tg.y - Sh.y, dl = Math.sqrt(dx * dx + dy * dy) || 1, px = -dy / dl, py = dx / dl;
+      if (px * E3[0] - py * E3[1] < 0) { px = -px; py = -py; }
+      var raw = E3[3] || 0, P = new T.Vector3(px, py, sg * E3[2]).multiplyScalar(1 - raw).add(new T.Vector3(E3[0], -E3[1], sg * E3[2]).normalize().multiplyScalar(raw));
+      var arm = ik3(Sh, Tg, UA, FA, P);
+      return { sg: sg, key: key, sh: Sh, e: arm[0], w: arm[1], pn: new T.Vector3(PN[0], -PN[1], sg * PN[2]), hip: W(J.hip, sg * HWD), kn: W(kn, sg * (HWD + 1.2)), an: W(an, sg * (HWD + 2.2)), ff: ff };
+    }
+    var S = { n: sideJ(1, J.h3, J.e3, J.pn, J.kn, J.an, J.ff, 'n'), f: sideJ(-1, J.h3b, J.e3b, J.pnb, J.kn2b, J.an2b, J.ff2, 'f') };
     ['n', 'f'].forEach(function (k) {
       var s_ = S[k], f = F_[k];
       place(f.th, s_.hip, s_.kn); place(f.sh, s_.kn, s_.an); place(f.ua, s_.sh, s_.e); place(f.fa, s_.e, s_.w);
       place(f.shorts, s_.hip, lerpV(s_.hip, s_.kn, .5)); place(f.trim, s_.hip, lerpV(s_.hip, s_.kn, .5)); place(f.sleeve, s_.sh, s_.e);
       at(f.hip, s_.hip); at(f.kn, s_.kn); at(f.an, s_.an); at(f.sho, s_.sh); at(f.el, s_.e); at(f.wr, s_.w);
-      var d = [Math.cos(rad(s_.ff)), -Math.sin(rad(s_.ff))], ang = Math.atan2(d[1], d[0]);
-      f.shoe.position.set(s_.an.x + d[0] * 7, s_.an.y + d[1] * 7 - 3.6, s_.an.z); f.shoe.rotation.set(0, 0, ang);
-      f.mid.position.set(s_.an.x + d[0] * 7 + d[1] * 3, s_.an.y + d[1] * 7 - 3.6 - d[0] * 3, s_.an.z); f.mid.rotation.set(0, 0, ang);
-      f.sole.position.set(s_.an.x + d[0] * 7 + d[1] * 4.4, s_.an.y + d[1] * 7 - 3.6 - d[0] * 4.4, s_.an.z); f.sole.rotation.set(0, 0, ang);
     });
     /* torso, neck, head */
     var hip = W(J.hip, 0), sh = W(J.sh, 0), hd = W(J.head, 0), ty = new T.Vector3().subVectors(sh, hip), tl = ty.length() || 1; ty.divideScalar(tl);
     var tn = new T.Vector3(ty.y, -ty.x, 0), tz = new T.Vector3().crossVectors(tn, ty);
     [F_.torso, F_.shirt, F_.band].forEach(function (o) { I.mx.makeBasis(tn, ty, tz); o.quaternion.setFromRotationMatrix(I.mx); o.position.copy(hip); o.scale.y = tl; });
     place(F_.neck, lerpV(hip, sh, .97), lerpV(sh, hd, .72));
-    /* muscle bellies and hands: ellipsoids aligned to the bones */
-    function ell(o, C, dir, along, rw, rd) {
-      I.y.copy(dir).normalize(); I.x.crossVectors(I.y, I.v.set(0, 0, 1)); if (I.x.lengthSq() < 1e-4) I.x.set(1, 0, 0); I.x.normalize(); I.z.crossVectors(I.x, I.y);
+    F_.crotch.position.copy(hip).addScaledVector(ty, -7); F_.crotch.quaternion.copy(F_.torso.quaternion); F_.crotch.scale.set(7.4, 7, 9.5);
+    /* ellipsoid aligned to a direction: along = half-length, rw/rd = half-widths */
+    function ell(o, C, dir, along, rw, rd, side) {
+      I.y.copy(dir).normalize(); I.x.copy(side || I.v.set(0, 0, 1)).addScaledVector(I.y, -I.x.dot(I.y));
+      if (I.x.lengthSq() < 1e-4) { I.x.crossVectors(I.y, I.v.set(0, 0, 1)); if (I.x.lengthSq() < 1e-4) I.x.set(1, 0, 0); }
+      I.x.normalize(); I.z.crossVectors(I.x, I.y);
       I.mx.makeBasis(I.x, I.y, I.z); o.quaternion.setFromRotationMatrix(I.mx); o.position.copy(C); o.scale.set(rd, along, rw);
     }
-    function perp(a, b, want) { var d = new T.Vector3().subVectors(b, a).normalize(), n = new T.Vector3(-d.y, d.x, 0); if (n.dot(want) < 0) n.negate(); return n; }
+    function perp(a, b, want) { var d = new T.Vector3().subVectors(b, a).normalize(), n = want.clone().addScaledVector(d, -want.dot(d)); return n.lengthSq() < 1e-6 ? new T.Vector3(-d.y, d.x, 0) : n.normalize(); }
+    var faceDir = new T.Vector3(Math.sign(J.head[0] - J.hip[0]) || 1, 0, 0);
     ['n', 'f'].forEach(function (k) {
       var s_ = S[k], f = F_[k], mid = lerpV(s_.hip, s_.an, .5), jut = new T.Vector3().subVectors(s_.kn, mid); jut.z = 0;
       var kneeFront = jut.length() > 1.5 ? jut.normalize() : tn.clone();
       var legBack = perp(s_.kn, s_.an, kneeFront.clone().negate()), thighFront = perp(s_.hip, s_.kn, kneeFront);
-      ell(f.calf, lerpV(s_.kn, s_.an, .3).addScaledVector(legBack, 1.9), new T.Vector3().subVectors(s_.an, s_.kn), 10, 4.6, 4.2);
-      ell(f.quad, lerpV(s_.hip, s_.kn, .6).addScaledVector(thighFront, 1.6), new T.Vector3().subVectors(s_.kn, s_.hip), 14, 7.4, 6.6);
-      var ua = new T.Vector3().subVectors(s_.e, s_.sh);
-      ell(f.delt, lerpV(s_.sh, s_.e, .1).add(I.v.set(0, 0, s_.sg * .8)), ua, 8.2, 6.6, 6.4);
-      var fd = new T.Vector3().subVectors(s_.w, s_.e).normalize(), side = perp(s_.e, s_.w, tn);
-      ell(f.hand, s_.w.clone().addScaledVector(fd, 3.3), fd, 3.7, 3.9, 2.7);
-      ell(f.thumb, s_.w.clone().addScaledVector(fd, 2).addScaledVector(side, 2.4), fd, 2.2, 1.1, 1.2);
+      var shin = new T.Vector3().subVectors(s_.an, s_.kn), thigh = new T.Vector3().subVectors(s_.kn, s_.hip), lat = new T.Vector3(0, 0, s_.sg);
+      ell(f.calf, lerpV(s_.kn, s_.an, .3).addScaledVector(legBack, 2.1), shin, 10.5, 4.6, 4, lat);
+      ell(f.quad, lerpV(s_.hip, s_.kn, .55).addScaledVector(thighFront, 1.8), thigh, 15, 7.6, 6.6, lat);
+      ell(f.vmo, lerpV(s_.hip, s_.kn, .84).addScaledVector(thighFront, 1.2).addScaledVector(lat, -2.2), thigh, 5.2, 4.2, 4.6, lat);
+      /* arm: deltoid cap (under the sleeve), biceps belly toward the elbow crease, forearm muscle near the elbow */
+      var ua = new T.Vector3().subVectors(s_.e, s_.sh), fd = new T.Vector3().subVectors(s_.w, s_.e).normalize();
+      var bend = perp(s_.sh, s_.e, fd); /* elbow crease side */
+      ell(f.delt, lerpV(s_.sh, s_.e, .1).addScaledVector(lat, .9), ua, 8.6, 7.4, 7.2);
+      ell(f.bic, lerpV(s_.sh, s_.e, .56).addScaledVector(bend, 1.6), ua, 8.6, 4.4, 4.2);
+      ell(f.fore, lerpV(s_.e, s_.w, .24).addScaledVector(bend, .8), fd, 7, 4.5, 4.1);
+      /* hand: palm, four two-part fingers and a thumb. Flat on the floor in push-ups, curled into a fist round a handle. */
+      var along = fd.clone(), nrm = s_.pn.clone();
+      var onFloor = s_.w.y < 7, hfv = new T.Vector3(J.hf[0], -J.hf[1], s_.sg * J.hf[2]);
+      if (hfv.lengthSq() > .1) { along.copy(hfv).normalize(); }
+      else if (onFloor) { along.copy(faceDir); nrm.set(0, -1, 0); }
+      nrm.addScaledVector(along, -nrm.dot(along)); if (nrm.lengthSq() < 1e-4) nrm.set(0, 0, -s_.sg).addScaledVector(along, -along.z * -s_.sg); nrm.normalize();
+      var across = new T.Vector3().crossVectors(nrm, along).normalize(), thumbDir = across.clone().multiplyScalar(-s_.sg);
+      var g_ = grip && !onFloor, curl = g_ ? 1.45 : .28, pc = s_.w.clone().addScaledVector(along, 4.3).addScaledVector(nrm, onFloor ? -.6 : 0);
+      ell(f.palm, pc, along, 4.7, 4.1, 1.7, nrm);
+      var offs = [-2.85, -.95, .95, 2.85], lens = [6.4, 7.4, 7, 5.6];
+      offs.forEach(function (o_, i) {
+        var off = -s_.sg * o_, base = pc.clone().addScaledVector(along, 4.2).addScaledVector(across, off), L1 = lens[i] * .55, L2 = lens[i] * .5;
+        var d1 = along.clone().multiplyScalar(Math.cos(curl * .7)).addScaledVector(nrm, Math.sin(curl * .7)), d2 = along.clone().multiplyScalar(Math.cos(curl * 1.7)).addScaledVector(nrm, Math.sin(curl * 1.7));
+        ell(f.fing[i * 2], base.clone().addScaledVector(d1, L1 / 2), d1, L1 / 2 + .5, .95, .85, nrm);
+        var tip = base.clone().addScaledVector(d1, L1);
+        ell(f.fing[i * 2 + 1], tip.addScaledVector(d2, L2 / 2), d2, L2 / 2 + .45, .85, .75, nrm);
+      });
+      var tb = pc.clone().addScaledVector(along, -1.6).addScaledVector(thumbDir, 3.4), t1 = along.clone().multiplyScalar(.75).addScaledVector(thumbDir, .55).addScaledVector(nrm, g_ ? .7 : .25).normalize();
+      ell(f.thumb[0], tb.clone().addScaledVector(t1, 2), t1, 2.4, 1.25, 1.1, nrm);
+      var t2 = along.clone().multiplyScalar(g_ ? .5 : .95).addScaledVector(nrm, g_ ? .85 : .15).normalize();
+      ell(f.thumb[1], tb.clone().addScaledVector(t1, 4).addScaledVector(t2, 1.7), t2, 2, 1.05, .95, nrm);
+      s_.grip = pc.clone().addScaledVector(nrm, g_ ? 1.6 : 0).addScaledVector(along, 2); s_.across = across;
+      /* trainers: heel-to-toe along the foot angle */
+      var dd = new T.Vector3(Math.cos(rad(s_.ff)), -Math.sin(rad(s_.ff)), 0), up = new T.Vector3(-dd.y, dd.x, 0), C0 = s_.an.clone().addScaledVector(dd, 5.6).addScaledVector(up, -3.4);
+      ell(f.shoe, C0, dd, 9.6, 5, 4.4, up); ell(f.toe, C0.clone().addScaledVector(dd, 6.2).addScaledVector(up, -.9), dd, 4.6, 4.6, 3, up);
+      ell(f.mid, C0.clone().addScaledVector(up, -3.3).addScaledVector(dd, 1.2), dd, 11.6, 5.3, 1.3, up);
+      ell(f.sole, C0.clone().addScaledVector(up, -4.4).addScaledVector(dd, 1.2), dd, 11.7, 5.35, .5, up);
     });
     var hu = new T.Vector3().subVectors(hd, sh).normalize(), hf = new T.Vector3(hu.y, -hu.x, 0), hz = new T.Vector3().crossVectors(hf, hu);
     I.mx.makeBasis(hf, hu, hz); F_.head.quaternion.setFromRotationMatrix(I.mx); F_.head.position.copy(hd);
     /* props that follow the hands */
-    var dbs = g3.dyn.db; if (dbs.length) { dbs[0].position.copy(S.n.w); dbs[1].position.copy(S.f.w); }
-    g3.dyn.band.forEach(function (b, i) { var A = new T.Vector3(g3.dyn.bandA[0], GROUND - g3.dyn.bandA[1], 0); place(b, A, i ? S.f.w : S.n.w); });
+    var dbs = g3.dyn.db; if (dbs.length) [S.n, S.f].forEach(function (s_, i) { dbs[i].position.copy(s_.grip); dbs[i].quaternion.setFromUnitVectors(I.v.set(0, 0, 1), s_.across); });
+    g3.dyn.band.forEach(function (b, i) { var A = new T.Vector3(g3.dyn.bandA[0], GROUND - g3.dyn.bandA[1], 0), Hn = (i ? S.f : S.n).grip; place(b, A, Hn); b.position.lerpVectors(A, Hn, .5); }); /* the cylinder is centred, so sit it between the anchor and the hand */
     /* muscles */
     function dep(t) { return tab(FW, t) * .72; }
     function Pt(t, front, lat) { return new T.Vector3(hip.x + (sh.x - hip.x) * t + tn.x * front, hip.y + (sh.y - hip.y) * t + tn.y * front, lat); }
@@ -794,7 +874,11 @@
   /* ------------------------------------------------------------------ player */
   var state = { c: 'shoulders', id: 'press', playing: true, speed: 1, wrong: false, u: 0, hot: null, reps: 0, lastBucket: -1 };
   var raf = 0, last = 0, keys = null, wkeys = null, cur = null;
-  function build(ex) { keys = ex.poses.map(keyframe); wkeys = ex.wr ? ex.wr.poses.map(keyframe) : null; }
+  function build(ex) { apply3(ex); keys = ex.poses.map(keyframe); wkeys = ex.wr ? ex.wr.poses.map(keyframe) : null; }
+  function apply3(ex) {
+    var add = P3[ex.id]; if (!add || ex._3) return; ex._3 = 1;
+    [ex.poses, ex.wr && ex.wr.poses].forEach(function (ps) { if (ps) ps.forEach(function (p, i) { var a = add[i]; if (a) for (var k in a) if (p[k] == null) p[k] = a[k]; }); });
+  }
   function byId(id) { return EX.filter(function (e) { return e.id === id; })[0]; }
   function uToPose(u, n, mode) { // u in [0, period): returns [floatIndex]
     if (mode === 'seq') return u % n;
@@ -830,6 +914,7 @@
     var dt = Math.min(.05, (ts - last) / 1000 || 0); last = ts;
     var root = $('#movesRoot'); if (!root || !root.offsetParent) return;
     if (g3 && g3.spin) { g3.yaw[0] += dt * .7; g3.yaw[1] += dt * .7; setLabels(); }
+    pvTick(dt);
     if (state.playing) state.u += dt * state.speed * .3;
     if (state.playing || (g3 && g3.spin)) render();
   }
@@ -854,8 +939,135 @@
     if (ex.wr) $('#mvBad').innerHTML = '✕ ' + bi(esc(ex.wr.n[0]), esc(ex.wr.n[1]));
     paintList(); render();
   }
+
+  /* ------------------------------------------------------------------ weekly plan
+     Each item: [exercise id, sets, reps (0 for a timed hold), seconds per set, per side?, rest seconds]. */
+  var PLAN = [
+    { d: L('Monday', 'सोमवार'), s: L('Mon', 'सोम'), f: L('Shoulders and triceps', 'कंधे और ट्राइसेप्स'), x: [['press', 3, 10], ['fraise', 3, 12], ['wallpush', 3, 15], ['dips', 3, 10], ['ohext', 3, 12], ['plank', 3, 0, 30]] },
+    { d: L('Tuesday', 'मंगलवार'), s: L('Tue', 'मंगल'), f: L('Legs and glutes', 'पैर और कूल्हे'), x: [['squat', 3, 15], ['lunge', 3, 10, 0, 1], ['bridge', 3, 15], ['wallsit', 3, 0, 30], ['calf', 3, 20], ['stepup', 3, 10, 0, 1]] },
+    { d: L('Wednesday', 'बुधवार'), s: L('Wed', 'बुध'), f: L('Yoga and mobility', 'योग और लचीलापन'), x: [['surya', 5, 0, 45, 0, 15], ['bhujang', 3, 0, 20, 0, 20], ['downdog', 3, 0, 30, 0, 20], ['vriksha', 2, 0, 20, 1, 15], ['setu', 3, 0, 20, 0, 20], ['balasana', 1, 0, 60]] },
+    { d: L('Thursday', 'गुरुवार'), s: L('Thu', 'गुरु'), f: L('Back and biceps', 'पीठ और बाइसेप्स'), x: [['row', 3, 10], ['oarow', 3, 10, 0, 1], ['pulldown', 3, 12], ['superman', 3, 12], ['curl', 3, 12], ['hammer', 3, 12]] },
+    { d: L('Friday', 'शुक्रवार'), s: L('Fri', 'शुक्र'), f: L('Core', 'कोर (पेट)'), x: [['plank', 3, 0, 30], ['crunch', 3, 15], ['deadbug', 3, 8, 0, 1], ['birddog', 3, 8, 0, 1], ['legraise', 3, 12], ['climber', 3, 0, 30]] },
+    { d: L('Saturday', 'शनिवार'), s: L('Sat', 'शनि'), f: L('Full body', 'पूरा शरीर'), x: [['squat', 3, 15], ['curlpress', 3, 10], ['row', 3, 10], ['rdl', 3, 10], ['closepush', 3, 8], ['climber', 3, 0, 30]] },
+    { d: L('Sunday', 'रविवार'), s: L('Sun', 'रवि'), f: L('Active rest', 'हल्का आराम'), rest: 1, x: [['circles', 2, 20, 0, 0, 20], ['setu', 2, 0, 20, 0, 20], ['balasana', 1, 0, 60]] }
+  ];
+  var REP_SEC = 3, WARM = 300, COOL = 300, SWITCH = 60;
+  function item(a) { return { id: a[0], sets: a[1], reps: a[2], sec: a[3] || 0, side: !!a[4], rest: a[5] || 45 }; }
+  function workSec(it) { return it.reps ? it.reps * REP_SEC * (it.side ? 2 : 1) : it.sec * (it.side ? 2 : 1); }
+  function dayStats(day) {
+    var its = day.x.map(item), sets = 0, t = WARM + COOL;
+    its.forEach(function (it, i) { sets += it.sets; t += it.sets * workSec(it) + (it.sets - 1) * it.rest + (i ? SWITCH : 0); });
+    return { n: its.length, sets: sets, min: Math.round(t / 60), its: its };
+  }
+  function doseTxt(it) {
+    var per = it.side ? (it.id === 'vriksha' ? ['each leg', 'हर पैर'] : ['each side', 'हर तरफ़']) : null;
+    var en = it.sets + (it.reps ? ' × ' + it.reps : ' × ' + it.sec + ' sec') + (per ? ' ' + per[0] : ''), hi = it.sets + (it.reps ? ' × ' + it.reps : ' × ' + it.sec + ' सेकंड') + (per ? ' ' + per[1] : '');
+    return [en, hi];
+  }
+  function mmss(t) { t = Math.max(0, Math.ceil(t)); return (t >= 600 ? '' : '0') + Math.floor(t / 60) + ':' + ('0' + t % 60).slice(-2); }
+  var plan = { day: (new Date().getDay() + 6) % 7 };
+  function paintPlan() {
+    var box = $('#wkBox'); if (!box) return;
+    var today = (new Date().getDay() + 6) % 7, D = PLAN[plan.day], st = dayStats(D);
+    $('#wkDays').innerHTML = PLAN.map(function (d, i) {
+      return '<button type="button" role="tab" class="wk-d' + (i === plan.day ? ' on' : '') + (d.rest ? ' rest' : '') + '" data-day="' + i + '" aria-selected="' + (i === plan.day) + '"><b>' + bi(d.s[0], d.s[1]) + '</b><small>' + bi(esc(d.f[0]), esc(d.f[1])) + '</small>' + (i === today ? '<em>' + bi('Today', 'आज') + '</em>' : '') + '</button>';
+    }).join('');
+    box.innerHTML = '<div class="wk-top"><div><h3>' + bi(D.d[0], D.d[1]) + ' · ' + bi(esc(D.f[0]), esc(D.f[1])) + '</h3></div></div>' +
+      '<div class="wk-stats">' +
+      '<div><b>' + st.n + '</b><span>' + bi('exercises', 'एक्सरसाइज़') + '</span></div>' +
+      '<div><b>' + st.sets + '</b><span>' + bi('sets in total', 'कुल सेट') + '</span></div>' +
+      '<div><b>~' + st.min + '</b><span>' + bi('minutes', 'मिनट') + '</span></div>' +
+      '<div><b>' + (D.rest ? bi('Easy', 'हल्का') : bi('Moderate', 'मध्यम')) + '</b><span>' + bi('effort', 'मेहनत') + '</span></div></div>' +
+      '<ol class="wk-list">' + st.its.map(function (it, i) {
+        var e = byId(it.id), dz = doseTxt(it);
+        return '<li><span class="wk-n">' + (i + 1) + '</span><span class="wk-t"><b>' + bi(esc(e.n[0]), esc(e.n[1])) + '</b><small>' + bi(dz[0], dz[1]) + ' · ' + bi('rest ' + it.rest + ' sec', 'आराम ' + it.rest + ' सेकंड') + '</small></span><button type="button" class="st-btn sm wk-watch" data-watch="' + it.id + '">' + bi('Watch', 'देखें') + '</button></li>';
+      }).join('') + '</ol>' +
+      '<p class="wk-note">' + (D.rest ? bi('Also take a 30-minute brisk walk today. ', 'आज 30 मिनट तेज़ चाल से भी टहलें। ') : '') + bi('The time includes 5 minutes of warm-up and 5 minutes of cool-down stretches, about ' + REP_SEC + ' seconds per rep, and the rests.', 'समय में 5 मिनट वार्म-अप, 5 मिनट कूल-डाउन स्ट्रेच, हर रेप के लगभग ' + REP_SEC + ' सेकंड और आराम शामिल है।') + '</p>';
+  }
+
+  /* ------------------------------------------------------------------ present mode: only the day, the exercise and the moving figure */
+  var pv = { on: false, ph: [], i: 0, left: 0, run: true, el: 0, sound: true, home: null };
+  function phases(day) {
+    var st = dayStats(day), P = [{ k: 'warm', dur: 20, x: 0 }];
+    st.its.forEach(function (it, i) {
+      if (i) P.push({ k: 'switch', dur: 20, x: i });
+      for (var j = 0; j < it.sets; j++) { P.push({ k: 'work', dur: workSec(it), x: i, set: j }); if (j < it.sets - 1) P.push({ k: 'rest', dur: it.rest, x: i, set: j + 1 }); }
+    });
+    P.push({ k: 'done', dur: 0, x: st.its.length - 1 }); return { P: P, st: st };
+  }
+  var ac = null;
+  function beep(f, d) {
+    if (!pv.sound) return;
+    try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); var o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = f; o.connect(g); g.connect(ac.destination); g.gain.setValueAtTime(.12, ac.currentTime); g.gain.exponentialRampToValueAtTime(.001, ac.currentTime + d); o.start(); o.stop(ac.currentTime + d); } catch (e) { }
+  }
+  function pvGo(i) {
+    var P = pv.ph; pv.i = Math.max(0, Math.min(P.length - 1, i)); var q = P[pv.i], it = pv.st.its[q.x];
+    pv.left = q.dur;
+    if (!cur || cur.id !== it.id) { state.c = byId(it.id).c; setEx(it.id); }
+    var ex = cur, n = ex.poses.length, per = ex.mode === 'seq' ? n : 2 * (n - 1);
+    state.speed = it.reps ? per / (.3 * REP_SEC) : 1;
+    state.playing = q.k === 'work' || q.k === 'warm' || q.k === 'switch';
+    if (q.k === 'work') { state.u = 0; state.lastBucket = -1; state.reps = 0; }
+    $('#mvPlay').innerHTML = state.playing ? bi('Pause', 'रोकें') : bi('Play', 'चलाएं');
+    pvPaint(); render();
+  }
+  function pvPaint() {
+    var q = pv.ph[pv.i], it = pv.st.its[q.x], e = byId(it.id), dz = doseTxt(it), D = PLAN[plan.day];
+    var lab = { warm: ['Get ready', 'तैयार हो जाएं'], switch: ['Rest · next exercise', 'आराम · अगली एक्सरसाइज़'], rest: ['Rest', 'आराम'], done: ['Workout complete!', 'वर्कआउट पूरा!'] }[q.k];
+    var phase = q.k === 'work' ? bi('Set ' + (q.set + 1) + ' of ' + it.sets, 'सेट ' + (q.set + 1) + ' / ' + it.sets) + (it.reps ? ' · ' + bi(it.reps + (it.side ? ' each side' : ' reps'), it.reps + (it.side ? ' हर तरफ़' : ' रेप')) : '') : bi(lab[0], lab[1]);
+    $('#pvDay').innerHTML = '<b>' + bi(D.d[0], D.d[1]) + '</b> · ' + bi(esc(D.f[0]), esc(D.f[1]));
+    $('#pvStats').innerHTML = bi(pv.st.n + ' exercises · ' + pv.st.sets + ' sets · about ' + pv.st.min + ' min', pv.st.n + ' एक्सरसाइज़ · ' + pv.st.sets + ' सेट · लगभग ' + pv.st.min + ' मिनट');
+    $('#pvK').innerHTML = bi('Exercise ' + (q.x + 1) + ' of ' + pv.st.n, 'एक्सरसाइज़ ' + (q.x + 1) + ' / ' + pv.st.n);
+    $('#pvName').innerHTML = bi(esc(e.n[0]), esc(e.n[1]));
+    $('#pvDose').innerHTML = bi(dz[0], dz[1]);
+    var ph = $('#pvPhase'); ph.innerHTML = phase; ph.className = 'pv-phase ' + q.k;
+    $('#pvTip').innerHTML = q.k === 'done' ? bi('Great work. Cool down with 5 minutes of gentle stretching and drink some water.', 'बहुत बढ़िया। 5 मिनट हल्की स्ट्रेचिंग करें और पानी पिएं।') : bi(esc(e.st[0][0]), esc(e.st[0][1]));
+    var nx = pv.st.its[q.x + 1]; $('#pvNext').innerHTML = nx ? bi('Next: ', 'अगली: ') + bi(esc(byId(nx.id).n[0]), esc(byId(nx.id).n[1])) : bi('Last exercise', 'आख़िरी एक्सरसाइज़');
+    $('#pvList').innerHTML = pv.st.its.map(function (x, i) { return '<li class="' + (i < q.x || q.k === 'done' ? 'dn' : i === q.x ? 'on' : '') + '">' + bi(esc(byId(x.id).n[0]), esc(byId(x.id).n[1])) + '</li>'; }).join('');
+    $('#pvRun').innerHTML = pv.run ? bi('Pause', 'रोकें') : bi('Resume', 'जारी रखें');
+    pvTime();
+  }
+  function pvTime() {
+    var q = pv.ph[pv.i]; $('#pvTime').textContent = q.k === 'done' ? '✓' : mmss(pv.left);
+    var tot = 0, done = 0; pv.ph.forEach(function (p, i) { tot += p.dur; if (i < pv.i) done += p.dur; }); done += (pv.ph[pv.i].dur - pv.left);
+    $('#pvBar').style.width = (tot ? done / tot * 100 : 100).toFixed(1) + '%';
+    $('#pvEl').textContent = mmss(pv.el);
+  }
+  function pvTick(dt) {
+    if (!pv.on || !pv.run) return; var q = pv.ph[pv.i]; if (q.k === 'done') return;
+    pv.el += dt; var before = Math.ceil(pv.left); pv.left -= dt; var now = Math.ceil(pv.left);
+    if (now !== before && now <= 3 && now > 0) beep(660, .12);
+    if (pv.left <= 0) { beep(990, .3); pvGo(pv.i + 1); } else pvTime();
+  }
+  function present() {
+    var ov = $('#pv'), stage = $('#mvStage'); if (!ov || !stage) return;
+    var r = phases(PLAN[plan.day]); pv.ph = r.P; pv.st = r.st; pv.on = true; pv.run = true; pv.el = 0;
+    pv.home = document.createComment('stage'); stage.parentNode.insertBefore(pv.home, stage); $('#pvStage').appendChild(stage);
+    ov.hidden = false; document.documentElement.classList.add('pv-lock');
+    if (ov.requestFullscreen) ov.requestFullscreen().catch(function () { });
+    pvGo(0); $('#pvRun').focus();
+  }
+  function unpresent() {
+    if (!pv.on) return; pv.on = false; var ov = $('#pv'), stage = $('#mvStage');
+    if (pv.home && stage) { pv.home.parentNode.insertBefore(stage, pv.home); pv.home.remove(); }
+    ov.hidden = true; document.documentElement.classList.remove('pv-lock'); state.speed = 1; $('#mvSpd').textContent = '1×';
+    if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function () { });
+    render(); var b = $('#wkPresent'); if (b) b.focus();
+  }
+  function planUI() {
+    return '<section class="st-card wk" aria-labelledby="wkH"><div class="wk-h"><div><h2 id="wkH">' + bi('Weekly workout plan', 'साप्ताहिक वर्कआउट प्लान') + '</h2><p>' + bi('A simple home plan for every day of the week. Pick a day to see what to do, then press Present to follow along with the trainer.', 'हफ़्ते के हर दिन का आसान घरेलू प्लान। दिन चुनें, फिर ट्रेनर के साथ करने के लिए प्रेज़ेंट दबाएं।') + '</p></div>' +
+      '<button type="button" class="st-btn primary wk-present" id="wkPresent"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="m10 8 5 2.5-5 2.5zM8 21h8M12 17v4"/></svg><span>' + bi('Present', 'प्रेज़ेंट') + '</span></button></div>' +
+      '<div class="wk-days" id="wkDays" role="tablist" aria-label="Day of the week"></div><div id="wkBox"></div></section>' +
+      '<div class="pv" id="pv" role="dialog" aria-modal="true" aria-label="Workout presentation" hidden>' +
+      '<div class="pv-top"><div class="pv-day" id="pvDay"></div><div class="pv-stats" id="pvStats"></div><div class="pv-el"><span>' + bi('Time', 'समय') + '</span> <b id="pvEl">0:00</b></div>' +
+      '<button type="button" class="pv-snd" id="pvSnd" aria-pressed="true" title="Sound">🔊</button><button type="button" class="pv-x" id="pvX" aria-label="Exit presentation">✕</button></div>' +
+      '<div class="pv-prog"><i id="pvBar"></i></div>' +
+      '<div class="pv-main"><div class="pv-stage" id="pvStage"></div><aside class="pv-side"><div class="pv-k" id="pvK"></div><h2 class="pv-name" id="pvName"></h2><div class="pv-dose" id="pvDose"></div>' +
+      '<div class="pv-phase" id="pvPhase"></div><div class="pv-time" id="pvTime" aria-live="polite"></div><p class="pv-tip" id="pvTip"></p><div class="pv-next" id="pvNext"></div><ol class="pv-list" id="pvList"></ol></aside></div>' +
+      '<div class="pv-ctl"><button type="button" class="st-btn" id="pvPrev">⏮ ' + bi('Back', 'पीछे') + '</button><button type="button" class="st-btn primary" id="pvRun"></button><button type="button" class="st-btn" id="pvNextB">' + bi('Skip', 'आगे') + ' ⏭</button></div></div>';
+  }
   function build_ui(root) {
-    root.innerHTML = '<div class="mv-wrap"><div class="mv-side"><section class="st-card"><div class="st-card-h"><h2>' + bi('Pick a muscle group', 'मांसपेशी समूह चुनें') + '</h2><p>' + bi('Tap an exercise to see the moving figure, the muscles it works, the steps and the common mistakes.', 'एक्सरसाइज़ चुनकर चलती आकृति, काम करने वाली मांसपेशियां, तरीका और आम गलतियां देखें।') + '</p></div><div class="mv-cats" id="mvCats"></div></section>' +
+    root.innerHTML = planUI() + '<div class="mv-wrap"><div class="mv-side"><section class="st-card"><div class="st-card-h"><h2>' + bi('Pick a muscle group', 'मांसपेशी समूह चुनें') + '</h2><p>' + bi('Tap an exercise to see the moving figure, the muscles it works, the steps and the common mistakes.', 'एक्सरसाइज़ चुनकर चलती आकृति, काम करने वाली मांसपेशियां, तरीका और आम गलतियां देखें।') + '</p></div><div class="mv-cats" id="mvCats"></div></section>' +
       '<section class="st-card"><div class="mv-list" id="mvList"></div></section></div>' +
       '<div class="st-card" id="mvMain"><div class="mv-title" id="mvTitle"></div>' +
       '<div class="mv-stage" id="mvStage"><div class="mv-views"><div class="mv-v"><svg class="mv-svg" id="mvSvg" viewBox="30 24 370 262" role="img" aria-label="Animated exercise figure, side view"><g id="mvFig"></g></svg><span class="mv-vl">' + bi('Side view', 'साइड व्यू') + '</span></div><div class="mv-v"><svg class="mv-svg" id="mvSvgF" viewBox="0 24 200 262" role="img" aria-label="Animated exercise figure, front view"><g id="mvFigF"></g></svg><span class="mv-vl">' + bi('Front view', 'फ्रंट व्यू') + '</span></div></div><div class="mv-cap"><span class="ph" id="mvPh"></span><span class="rp" id="mvRp"></span></div><div class="mv-bad" id="mvBad"></div></div>' +
@@ -864,6 +1076,14 @@
       '<div class="mv-info"><div><h3>' + bi('How to do it', 'कैसे करें') + '</h3><ol id="mvSteps"></ol></div><div><h3>' + bi('Common mistakes', 'आम गलतियां') + '</h3><ul class="bad" id="mvMist"></ul></div></div>' +
       '<p class="tl-note">' + bi('Figures are simplified 3D models for learning: drag a view left or right to turn it, up or down to tilt it, press 360° spin to see every side, tap a label to flip, double-tap to reset. Start light, keep the movement slow, and stop if you feel sharp pain. Not medical advice.', 'आकृतियां सीखने के लिए सरल 3D मॉडल हैं: व्यू को बाएं-दाएं खींचकर घुमाएं, ऊपर-नीचे खींचकर झुकाएं, हर तरफ़ देखने के लिए 360° दबाएं, उलटने के लिए लेबल दबाएं, रीसेट के लिए डबल-टैप करें। हल्के से शुरू करें, धीरे करें और तेज़ दर्द हो तो रुकें। यह चिकित्सीय सलाह नहीं है।') + '</p></div></div>';
     root.addEventListener('click', function (e) {
+      var dy = e.target.closest('[data-day]'); if (dy) { plan.day = +dy.dataset.day; paintPlan(); return; }
+      var wt = e.target.closest('[data-watch]'); if (wt) { state.c = byId(wt.dataset.watch).c; setEx(wt.dataset.watch); var mm = $('#mvMain'); if (mm) mm.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+      if (e.target.closest('#wkPresent')) { present(); return; }
+      if (e.target.closest('#pvX')) { unpresent(); return; }
+      if (e.target.closest('#pvRun')) { if (pv.ph[pv.i].k === 'done') { pvGo(0); pv.el = 0; } else pv.run = !pv.run; pvPaint(); return; }
+      if (e.target.closest('#pvPrev')) { pvGo(pv.i - 1); return; }
+      if (e.target.closest('#pvNextB')) { pvGo(pv.i + 1); return; }
+      if (e.target.closest('#pvSnd')) { pv.sound = !pv.sound; var sb = $('#pvSnd'); sb.textContent = pv.sound ? '🔊' : '🔇'; sb.setAttribute('aria-pressed', pv.sound); return; }
       var c = e.target.closest('[data-c]'); if (c) { state.c = c.dataset.c; var f = EX.filter(function (x) { return x.c === state.c; })[0]; setEx(f.id); return; }
       var li = e.target.closest('.mv-li'); if (li) { setEx(li.dataset.id); return; }
       var m = e.target.closest('[data-m]'); if (m) { state.hot = state.hot === m.dataset.m ? null : m.dataset.m; root.querySelectorAll('.mv-m').forEach(function (b) { b.classList.toggle('hot', b.dataset.m === state.hot); }); render(); return; }
@@ -872,6 +1092,14 @@
       if (e.target.closest('#mvSpin')) { setSpin(!(g3 && g3.spin)); return; }
       if (e.target.closest('#mvWrong')) { state.wrong = !state.wrong; state.u = 0; paint(); }
     });
+    document.addEventListener('keydown', function (e) {
+      if (!pv.on) return;
+      if (e.key === 'Escape') { e.preventDefault(); unpresent(); }
+      else if (e.key === ' ' && !e.target.closest('button')) { e.preventDefault(); pv.run = !pv.run; pvPaint(); }
+      else if (e.key === 'ArrowRight') pvGo(pv.i + 1); else if (e.key === 'ArrowLeft') pvGo(pv.i - 1);
+    });
+    document.addEventListener('fullscreenchange', function () { if (pv.on && !document.fullscreenElement) { /* keep presenting in the page; Esc again closes */ } render(); });
+    window.addEventListener('resize', function () { render(); });
     var sl = $('#mvScrub');
     sl.addEventListener('input', function () { var ex = cur, n = ex.poses.length, per = ex.mode === 'seq' ? n : 2 * (n - 1); sl.dataset.drag = '1'; state.playing = false; $('#mvPlay').innerHTML = bi('Play', 'चलाएं'); state.u = sl.value / 1000 * per; render(); });
     sl.addEventListener('change', function () { delete sl.dataset.drag; });
@@ -881,7 +1109,7 @@
     var st = document.createElement('style');
     st.textContent = '.mv-views{display:grid;grid-template-columns:370fr 200fr}.mv-v{position:relative;min-width:0}.mv-v+.mv-v{box-shadow:inset 1px 0 0 rgba(60,90,60,.25)}.mv-vl{position:absolute;left:.6rem;bottom:.45rem;font:800 .66rem Nunito,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#3f5a47;background:rgba(255,255,255,.78);padding:.12rem .55rem;border-radius:99px}:root[data-theme=dark] .mv-vl{background:rgba(0,0,0,.5);color:#d6e8d9}.mv-views{position:relative}.mv-3dc{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}.is3d .mv-svg{visibility:hidden}.is3d .mv-v{cursor:grab;touch-action:pan-y;user-select:none}.is3d .mv-v.drag{cursor:grabbing}.is3d .mv-vl{cursor:pointer;z-index:2}.mv-cap{flex-wrap:wrap;max-width:62%}@media(max-width:560px){.mv-cap{font-size:.7rem}.mv-vl{font-size:.58rem;left:.4rem}}';
     document.head.appendChild(st);
-    build_ui(root); setEx('press');
+    build_ui(root); setEx('press'); paintPlan();
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { state.playing = false; $('#mvPlay').innerHTML = bi('Play', 'चलाएं'); }
     raf = requestAnimationFrame(tick);
     load3D();

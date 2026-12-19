@@ -996,3 +996,15 @@ td.p{color:#12804a;font-weight:700}td.c{color:#b45f06;font-weight:700}td.f{color
   .st-tools{display:flex!important;width:auto}
   .sh-menu{width:min(290px,calc(100vw - 2rem))}
 }
+/* social networks inside the Share menu */
+.sh-soc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.3rem;margin:.15rem .2rem .3rem;padding:.55rem .3rem .2rem;border-top:1px solid var(--st-line,#e3e8e4)}
+.sh-soc[hidden]{display:none}
+.sh-net{display:flex;flex-direction:column;align-items:center;gap:.3rem;padding:.4rem .1rem;border:0;border-radius:10px;background:none;color:var(--st-ink,#1d2b24);font:700 .7rem/1.1 'Nunito',sans-serif;cursor:pointer}
+.sh-net[hidden]{display:none}
+.sh-net:hover,.sh-net:focus-visible{background:color-mix(in srgb,#0d7a4c 9%,transparent);outline:none}
+.sh-net i{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--nc);color:#fff;font-style:normal}
+.sh-net i b{font:800 1rem/1 Arial,sans-serif}
+.sh-net i .ic{width:19px;height:19px;padding:0;background:none;color:#fff}
+.n-wa{--nc:#25d366}.n-fb{--nc:#1877f2}.n-x{--nc:#111}.n-li{--nc:#0a66c2}.n-tg{--nc:#229ed9}.n-mail{--nc:#6b7280}.n-more{--nc:#0d7a4c}
+.sh-item[data-act="social"] .ic{background:color-mix(in srgb,#7c3aed 13%,transparent);color:#6d28d9}
+.sh-item[aria-expanded="true"]{background:color-mix(in srgb,#0d7a4c 7%,transparent)}

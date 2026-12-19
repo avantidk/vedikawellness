@@ -214,10 +214,6 @@
             </div>
             <p id="export-intro" class="text-xs text-gray-600 mb-3 leading-relaxed">Keep it, print it or present it offline. Everything is created on your device in your current language.</p>
             <div class="space-y-2.5">
-                <button onclick="VWExport.shareWA()" class="w-full flex items-center gap-3 p-3.5 rounded-2xl border-2 border-gray-200 hover:border-emerald-500 hover:bg-emerald-50 text-left transition">
-                    <span class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl shrink-0"><i class="fa-brands fa-whatsapp"></i></span>
-                    <span><span class="block font-extrabold text-sm" id="ex-wa">WhatsApp</span><span class="block text-[11px] text-gray-500" id="ex-wa-d">Send the link to this class</span></span>
-                </button>
                 <button onclick="VWExport.copyLink(this)" class="w-full flex items-center gap-3 p-3.5 rounded-2xl border-2 border-gray-200 hover:border-teal-500 hover:bg-teal-50 text-left transition">
                     <span class="w-11 h-11 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center text-xl shrink-0"><i class="fa-solid fa-link"></i></span>
                     <span><span class="block font-extrabold text-sm" id="ex-link">Copy link</span><span class="block text-[11px] text-gray-500" id="ex-link-d">Paste it anywhere you like</span></span>
@@ -238,6 +234,19 @@
                     <span class="w-11 h-11 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center text-xl shrink-0"><i class="fa-brands fa-html5"></i></span>
                     <span><span class="block font-extrabold text-sm" id="ex-html">Web page (.html)</span><span class="block text-[11px] text-gray-500" id="ex-html-d">One file, fully interactive, share on WhatsApp or email</span></span>
                 </button>
+                <button onclick="VWExport.toggleSocial(this)" aria-expanded="false" aria-controls="ex-soc" class="w-full flex items-center gap-3 p-3.5 rounded-2xl border-2 border-gray-200 hover:border-violet-500 hover:bg-violet-50 text-left transition">
+                    <span class="w-11 h-11 rounded-xl bg-violet-100 text-violet-700 flex items-center justify-center text-xl shrink-0"><i class="fa-solid fa-share-nodes"></i></span>
+                    <span><span class="block font-extrabold text-sm" id="ex-soc-t">Share on Social Media</span><span class="block text-[11px] text-gray-500" id="ex-soc-d">WhatsApp, Facebook, X, LinkedIn and more</span></span>
+                </button>
+                <div id="ex-soc" hidden class="grid grid-cols-4 gap-1 pt-1">
+                    <button onclick="VWExport.shareTo('wa')" data-net="wa" class="flex flex-col items-center gap-1 p-1.5 rounded-xl hover:bg-gray-100 text-[11px] font-bold text-gray-700"><span class="w-10 h-10 rounded-full bg-[#25d366] text-white flex items-center justify-center text-lg"><i class="fa-brands fa-whatsapp"></i></span>WhatsApp</button>
+                    <button onclick="VWExport.shareTo('fb')" data-net="fb" class="flex flex-col items-center gap-1 p-1.5 rounded-xl hover:bg-gray-100 text-[11px] font-bold text-gray-700"><span class="w-10 h-10 rounded-full bg-[#1877f2] text-white flex items-center justify-center text-lg"><i class="fa-brands fa-facebook-f"></i></span>Facebook</button>
+                    <button onclick="VWExport.shareTo('x')" data-net="x" class="flex flex-col items-center gap-1 p-1.5 rounded-xl hover:bg-gray-100 text-[11px] font-bold text-gray-700"><span class="w-10 h-10 rounded-full bg-gray-900 text-white flex items-center justify-center text-lg"><i class="fa-brands fa-x-twitter"></i></span>X</button>
+                    <button onclick="VWExport.shareTo('li')" data-net="li" class="flex flex-col items-center gap-1 p-1.5 rounded-xl hover:bg-gray-100 text-[11px] font-bold text-gray-700"><span class="w-10 h-10 rounded-full bg-[#0a66c2] text-white flex items-center justify-center text-lg"><i class="fa-brands fa-linkedin-in"></i></span>LinkedIn</button>
+                    <button onclick="VWExport.shareTo('tg')" data-net="tg" class="flex flex-col items-center gap-1 p-1.5 rounded-xl hover:bg-gray-100 text-[11px] font-bold text-gray-700"><span class="w-10 h-10 rounded-full bg-[#229ed9] text-white flex items-center justify-center text-lg"><i class="fa-brands fa-telegram"></i></span>Telegram</button>
+                    <button onclick="VWExport.shareTo('mail')" data-net="mail" class="flex flex-col items-center gap-1 p-1.5 rounded-xl hover:bg-gray-100 text-[11px] font-bold text-gray-700"><span class="w-10 h-10 rounded-full bg-gray-500 text-white flex items-center justify-center text-lg"><i class="fa-solid fa-envelope"></i></span>Email</button>
+                    <button onclick="VWExport.shareTo('more')" data-net="more" hidden class="flex flex-col items-center gap-1 p-1.5 rounded-xl hover:bg-gray-100 text-[11px] font-bold text-gray-700"><span class="w-10 h-10 rounded-full bg-emerald-700 text-white flex items-center justify-center text-lg"><i class="fa-solid fa-ellipsis"></i></span>More</button>
+                </div>
             </div>
         </div>
     </div>

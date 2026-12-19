@@ -25,9 +25,18 @@ const VWExport = (function () {
     function openModal() { $id('export-modal').classList.remove('hidden'); }
     function closeModal() { $id('export-modal').classList.add('hidden'); }
     function pageUrl() { return location.href.split('#')[0]; }
-    function shareWA() {
-        const t = (document.title || '').split('|')[0].trim();
-        window.open('https://wa.me/?text=' + encodeURIComponent(t + ' | Vedika Wellness ' + pageUrl()), '_blank', 'noopener');
+    function pageName() { return (document.title || '').split('|')[0].trim(); }
+    function toggleSocial(btn) {
+        const g = $id('ex-soc'); if (!g) return; g.hidden = !g.hidden; btn.setAttribute('aria-expanded', String(!g.hidden));
+        const m = g.querySelector('[data-net="more"]'); if (m && navigator.share) m.hidden = false;
+    }
+    function shareTo(net) {
+        const u = pageUrl(), t = pageName() + ' | Vedika Wellness', e = encodeURIComponent;
+        const L = { wa: 'https://wa.me/?text=' + e(t + ' ' + u), fb: 'https://www.facebook.com/sharer/sharer.php?u=' + e(u), x: 'https://twitter.com/intent/tweet?text=' + e(t) + '&url=' + e(u),
+            li: 'https://www.linkedin.com/sharing/share-offsite/?url=' + e(u), tg: 'https://t.me/share/url?url=' + e(u) + '&text=' + e(t), mail: 'mailto:?subject=' + e(t) + '&body=' + e(t + '\n' + u) };
+        if (net === 'more') { if (navigator.share) navigator.share({ title: t, url: u }).catch(() => {}); }
+        else if (net === 'mail') location.href = L.mail;
+        else if (L[net]) window.open(L[net], '_blank', 'noopener');
         closeModal();
     }
     function copyLink(btn) {
@@ -239,5 +248,5 @@ const VWExport = (function () {
     }
     function CLASS_LABEL() { return (TOPIC.category ? L2(TOPIC.category).toUpperCase() + '  •  ' : '') + 'HEALTH CLASS'; }
 
-    return { openModal, closeModal, shareWA, copyLink, exportHTML, exportPDF, exportPPTX };
+    return { openModal, closeModal, toggleSocial, shareTo, copyLink, exportHTML, exportPDF, exportPPTX };
 })();

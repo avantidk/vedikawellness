@@ -103,6 +103,9 @@ const ICO = {
   print: '<use href="#i-print"/>', download: '<use href="#i-download"/>', copy: '<use href="#i-copy"/>',
   link: '<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>',
   wa: '<path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.5c.3 2.6 2.6 5.3 5.5 6l1.3-1.3-1.8-1-1 .8c-1-.4-2-1.4-2.5-2.5l.8-1-1-1.8z"/>',
+  social: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>',
+  tg: '<path d="m21 4-18 7 6 2 2 6 3-4 5 4z"/><path d="m9 13 9-7"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
   more: '<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>'
 };
 function shareMenu(full) {
@@ -111,17 +114,20 @@ function shareMenu(full) {
     item('id="actPrint"', 'print', 'Print / PDF', 'प्रिंट / PDF', 'Print or save as PDF', 'प्रिंट करें या PDF सेव करें'),
     item('id="actDownload"', 'download', 'Download', 'डाउनलोड', 'Save your summary as a file', 'अपना सारांश फ़ाइल में सेव करें'),
     item('id="actCopy"', 'copy', 'Copy data', 'डेटा कॉपी करें', 'Copy your results as text', 'अपने नतीजे टेक्स्ट में कॉपी करें'),
-    item('id="actWa"', 'wa', 'WhatsApp', 'व्हाट्सएप', 'Send your results on WhatsApp', 'नतीजे व्हाट्सएप पर भेजें')
   ] : [
     item('data-act="print"', 'print', 'Print / PDF', 'प्रिंट / PDF', 'Print or save as PDF', 'प्रिंट करें या PDF सेव करें'),
     item('data-act="copy-link"', 'link', 'Copy link', 'लिंक कॉपी करें', 'Copy this page link', 'इस पेज का लिंक कॉपी करें'),
-    item('data-act="wa-link"', 'wa', 'WhatsApp', 'व्हाट्सएप', 'Send this tool on WhatsApp', 'यह टूल व्हाट्सएप पर भेजें')
   ];
-  items.push(item('data-act="native" hidden', 'more', 'More apps', 'और ऐप्स', 'Share with any app on your phone', 'फ़ोन के किसी भी ऐप से शेयर करें'));
+  items.push(item('data-act="social" aria-expanded="false" aria-controls="shSoc"', 'social', 'Share on Social Media', 'सोशल मीडिया पर शेयर', 'WhatsApp, Facebook, X, LinkedIn and more', 'व्हाट्सएप, फ़ेसबुक, X, लिंक्डइन और भी'));
+  const net = (k, label, glyph) => `<button type="button" class="sh-net n-${k}" data-net="${k}" role="menuitem"${k === 'more' ? ' hidden' : ''}><i aria-hidden="true">${glyph}</i><span>${label}</span></button>`;
+  const soc = `<div class="sh-soc" id="shSoc" hidden>
+        ${net('wa', 'WhatsApp', SVG(ICO.wa))}${net('fb', 'Facebook', '<b>f</b>')}${net('x', 'X', '<b>𝕏</b>')}${net('li', 'LinkedIn', '<b>in</b>')}${net('tg', 'Telegram', SVG(ICO.tg))}${net('mail', 'Email', SVG(ICO.mail))}${net('more', 'More', SVG(ICO.more))}
+      </div>`;
   return `<div class="st-tools"><div class="st-share">
     <button type="button" class="st-btn primary sh-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="shareMenu"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg><span>${bi('Share', 'शेयर')}</span><svg class="ic sh-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
     <div class="sh-menu" id="shareMenu" role="menu" hidden>
       ${items.join('\n      ')}
+      ${soc}
     </div>
   </div></div>`;
 }
