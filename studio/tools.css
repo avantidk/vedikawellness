@@ -130,3 +130,10 @@
 .st-more-card b{display:block;font:600 1rem 'Poppins',sans-serif}
 .st-more-card small{color:var(--st-muted);font-size:.8rem;line-height:1.35;display:block}
 .st-more-card>span{color:var(--st-brand);font-weight:800}
+
+/* tool switcher: line icons + back link to the hub */
+.st-switch .sw-ic{display:grid;place-items:center;width:22px;height:22px;border-radius:7px;color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent)}
+.st-switch .sw-ic svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.st-switch a.on .sw-ic{background:rgba(255,255,255,.22);color:inherit}
+.st-switch a.sw-home{background:var(--st-soft);border-color:transparent;color:var(--st-brand)}
+.st-pane > .st-cols{margin-top:0}

@@ -1,0 +1,16 @@
+<div class="st-cols st-cols-health">
+  <form class="st-card st-form" id="healthForm" novalidate>
+    <div class="st-card-h"><h2><span class="en">Your details</span><span class="hi" lang="hi">आपकी जानकारी</span></h2><p><span class="en">Fields marked * are needed. Nothing is saved or sent.</span><span class="hi" lang="hi">* वाले फील्ड ज़रूरी हैं। कुछ भी सेव या भेजा नहीं जाता।</span></p></div>
+    <div class="st-grid2">
+      <label class="st-f"><span class="en">Weight (kg) *</span><span class="hi" lang="hi">वजन (kg) *</span><input name="w" type="number" inputmode="decimal" min="25" max="300" step="0.1" required placeholder="e.g. 72"></label>
+      <label class="st-f"><span class="en">Height (cm) *</span><span class="hi" lang="hi">ऊंचाई (cm) *</span><input name="h" type="number" inputmode="decimal" min="100" max="250" required placeholder="e.g. 168"></label>
+      <label class="st-f"><span class="en">Age *</span><span class="hi" lang="hi">उम्र *</span><input name="a" type="number" inputmode="numeric" min="10" max="100" required placeholder="e.g. 35"></label>
+      <label class="st-f"><span class="en">Gender *</span><span class="hi" lang="hi">लिंग *</span><select name="g"><option value="male">Male / पुरुष</option><option value="female">Female / महिला</option></select></label>
+    </div>
+    <label class="st-f"><span class="en">Daily activity *</span><span class="hi" lang="hi">रोज़ की गतिविधि *</span><select name="l"><option value="1.2">Mostly sitting / ज़्यादातर बैठे रहना</option><option value="1.375" selected>Light walking / हल्की चहलकदमी</option><option value="1.55">Moderate activity / मध्यम गतिविधि</option><option value="1.725">Very active / बहुत सक्रिय</option></select></label>
+    <label class="st-f"><span class="en">Waist (cm) – optional</span><span class="hi" lang="hi">कमर (cm) – वैकल्पिक</span><input name="wc" type="number" inputmode="decimal" min="40" max="200" placeholder="e.g. 92"></label>
+    <button class="st-btn primary lg block" type="submit"><span class="en">Check my numbers</span><span class="hi" lang="hi">मेरे नंबर देखें</span></button>
+    <p class="st-msg form-msg" role="status"></p>
+  </form>
+  <div id="healthOut" class="st-out"><div class="st-empty"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg><p><span class="en">Fill in your details to see your BMI, BMR, ideal weight, daily calories, water and protein.</span><span class="hi" lang="hi">अपनी जानकारी भरें और BMI, BMR, आदर्श वजन, रोज़ की कैलोरी, पानी और प्रोटीन देखें।</span></p></div></div>
+</div>
