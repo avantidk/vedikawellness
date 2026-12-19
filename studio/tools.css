@@ -262,3 +262,19 @@ html.pv-lock,html.pv-lock body{overflow:hidden}
 @media(max-width:700px){.in-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.in-stage{gap:.15rem;padding:.7rem .2rem .5rem}.in-arrow{font-size:1.3rem}.in-svg{height:min(46vh,330px)}.in-tabs button{padding:.4rem .7rem}}
 .in-stage{align-items:start}.in-arrow{align-self:center}
 @media(max-width:700px){.in-tabs{flex:1 1 100%;flex-wrap:nowrap}.in-tabs button{flex:1 1 0;min-width:0}.in-tabs button small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}}
+/* What's Inside: compact */
+.in-tabs button{padding:.35rem .75rem;border-radius:12px}.in-tabs button b{font-size:.95rem}.in-tabs button small{font-size:.7rem}
+.in-cols{display:grid;gap:1rem;grid-template-columns:minmax(0,1fr)}
+@media(min-width:1000px){.in-cols{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);align-items:start}}
+.in-cols .st-card{padding:.9rem 1rem}.in-cols .st-card-h{margin-bottom:.3rem}.in-cols .st-card-h h2{font-size:1.1rem}.in-cols .st-card-h p{font-size:.8rem;margin:.15rem 0 0}
+.in-row{padding:.38rem 0;gap:.55rem;grid-template-columns:12px minmax(0,1fr) auto}
+.in-row>i{width:12px;height:12px;margin-top:.28rem}
+.in-row b{font-size:.9rem}.in-row small{font-size:.74rem;line-height:1.35}
+.in-row>span b{font-size:.92rem}.in-row>span small{font-size:.7rem}
+.in-tiny{font-size:.76rem}
+.in-label{font-size:.85rem;padding:.55rem .7rem}.in-codes{font-size:.78rem}
+@media(max-width:700px){.in-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem}.in-tabs button{padding:.3rem .5rem}.in-tabs button b{font-size:.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.in-tabs button small{font-size:.62rem}}
+.in-stage{grid-template-columns:minmax(0,140fr) auto minmax(0,250fr)}
+.in-tg{font:700 7.4px Nunito,sans-serif;fill:#3d5566}.in-tgn{font-weight:800;fill:#1f3442}
+:root[data-theme=dark] .in-tg{fill:#b9c9d2}:root[data-theme=dark] .in-tgn{fill:#e6eef2}
+@media(max-width:700px){.in-stage{grid-template-columns:minmax(0,140fr) minmax(0,250fr);gap:0}.in-arrow{display:none}.in-svg{height:auto;width:100%;max-height:none}.in-tg{font-size:9.4px}.in-fig figcaption{font-size:.8rem}}
