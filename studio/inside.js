@@ -14,6 +14,7 @@
     coke: {
       name: ['Coke', 'कोक'], kind: ['Carbonated soft drink', 'कार्बोनेटेड सॉफ्ट ड्रिंक'], packs: [250, 300, 750], def: 300,
       look: { liquid: '#3a1c10', liquid2: '#5b2a14', label: '#d4202a', labelInk: '#fff', cap: '#c8102e', fizz: true },
+      src: [['Coca-Cola India, official product page','https://www.coca-cola.com/in/en/brands/coca-cola/products-coca-cola']],
       label: 'Carbonated water, sugar, acidity regulator (338), caffeine, colour (150d), natural flavouring substances',
       labelHi: 'कार्बोनेटेड पानी, चीनी, अम्लता नियामक (338), कैफ़ीन, रंग (150d), प्राकृतिक फ्लेवरिंग पदार्थ',
       kcal: 44, sugar: 10.6, added: 10.6,
@@ -30,6 +31,8 @@
     frooti: {
       name: ['Frooti', 'फ्रूटी'], kind: ['Mango drink (not juice)', 'मैंगो ड्रिंक (जूस नहीं)'], packs: [160, 300, 600], def: 300,
       look: { liquid: '#f6a21a', liquid2: '#fbbf3c', label: '#2f9e44', labelInk: '#fff', cap: '#f08c00', fizz: false },
+      src: [['Open Food Facts, India pack','https://world.openfoodfacts.org/product/8902579100025/frooti-mango-drink-parle-international'],['Zepto listing','https://www.zepto.com/pn/frooti-mango-fruit-juice/pvid/80c00d69-d2b9-45f6-aac9-2771dc94683f']],
+      note: ['Not verified: the official Parle Agro page has no ingredient list or nutrition table. A Zepto listing for the 1.8 L pack shows 62.9 kcal, 15.6 g sugar and 14.2 g added sugar per 100 ml; one Instamart listing shows 26.5% mango pulp. Check your pack.', 'जांचा नहीं जा सका: आधिकारिक Parle Agro पेज पर सामग्री सूची या पोषण तालिका नहीं है। 1.8 L पैक की Zepto लिस्टिंग में प्रति 100 ml 62.9 kcal, 15.6 g चीनी और 14.2 g ऊपर से मिलाई चीनी है; एक Instamart लिस्टिंग में 26.5% आम का गूदा है। अपना पैक देखें।'],
       label: 'Water, sugar, mango pulp (19.5%), acidity regulator (330), antioxidant (300), preservative (211), added flavours',
       labelHi: 'पानी, चीनी, आम का गूदा (19.5%), अम्लता नियामक (330), एंटीऑक्सिडेंट (300), प्रिज़र्वेटिव (211), मिलाए गए फ्लेवर',
       kcal: 65, sugar: 15.5, added: 13.3,
@@ -46,6 +49,8 @@
     thums: {
       name: ['Thums Up', 'थम्स अप'], kind: ['Strong cola', 'तेज़ कोला'], packs: [250, 300, 750], def: 300,
       look: { liquid: '#2a140b', liquid2: '#4a2212', label: '#1d3f8f', labelInk: '#fff', cap: '#1d3f8f', fizz: true },
+      src: [['Coca-Cola India, official product page','https://www.coca-cola.com/in/en/brands/thums-up/products-thums-up']],
+      note: ['The official page lists caffeine but gives no amount; the caffeine shown is a typical value.', 'आधिकारिक पेज पर कैफ़ीन लिखा है पर मात्रा नहीं; दिखाई गई कैफ़ीन सामान्य मात्रा है।'],
       label: 'Carbonated water, sugar, acidity regulator (338), caffeine, permitted natural colour (150d), added flavours (natural, nature-identical and artificial cola flavouring substances)',
       labelHi: 'कार्बोनेटेड पानी, चीनी, अम्लता नियामक (338), कैफ़ीन, अनुमत प्राकृतिक रंग (150d), मिलाए गए फ्लेवर (प्राकृतिक, प्रकृति-समान और कृत्रिम कोला फ्लेवरिंग पदार्थ)',
       kcal: 42, sugar: 10.4, added: 10.4,
@@ -62,6 +67,7 @@
     sprite: {
       name: ['Sprite', 'स्प्राइट'], kind: ['Lemon-lime soda', 'नींबू-लाइम सोडा'], packs: [250, 300, 750], def: 300,
       look: { liquid: '#dcefc9', liquid2: '#eaf6dd', label: '#00843d', labelInk: '#fff', cap: '#00843d', fizz: true },
+      src: [['Coca-Cola India, official product page','https://www.coca-cola.com/in/en/brands/sprite/products']],
       label: 'Carbonated water, sugar, acidity regulators (330, 331(iii)), preservative (211), flavours (natural flavouring substances)',
       labelHi: 'कार्बोनेटेड पानी, चीनी, अम्लता नियामक (330, 331(iii)), प्रिज़र्वेटिव (211), फ्लेवर (प्राकृतिक फ्लेवरिंग पदार्थ)',
       kcal: 49, sugar: 11.7, added: 11.7,
@@ -78,6 +84,7 @@
     maaza: {
       name: ['Maaza', 'माज़ा'], kind: ['Mango drink (not juice)', 'मैंगो ड्रिंक (जूस नहीं)'], packs: [135, 250, 600], def: 250,
       look: { liquid: '#ee8a0c', liquid2: '#f7a823', label: '#f5c518', labelInk: '#1b5e20', cap: '#2b8a3e', fizz: false },
+      src: [['Coca-Cola India, official page','https://www.coca-cola.com/in/en/brands/maaza']],
       label: 'Water, mango pulp (18.8%; 14% of the pulp is Alphonso), cane sugar, acidity regulators (330, 331(iii)), antioxidant (vitamin C), preservative (202), colour (110), mango flavours (natural, nature-identical and artificial flavouring substances)',
       labelHi: 'पानी, आम का गूदा (18.8%; गूदे का 14% अल्फांसो), गन्ने की चीनी, अम्लता नियामक (330, 331(iii)), एंटीऑक्सिडेंट (विटामिन C), प्रिज़र्वेटिव (202), रंग (110), आम के फ्लेवर (प्राकृतिक, प्रकृति-समान और कृत्रिम फ्लेवरिंग पदार्थ)',
       kcal: 63, sugar: 14.9, added: 13.3,
@@ -96,6 +103,8 @@
     real: {
       name: ['Real Fruit Power', 'रियल फ्रूट पावर'], kind: ['Mixed fruit juice drink', 'मिक्स्ड फ्रूट जूस ड्रिंक'], packs: [180, 1000], def: 180,
       look: { liquid: '#f8b73a', liquid2: '#fbc95a', label: '#e8590c', labelInk: '#fff', cap: '#e8590c', fizz: false },
+      src: [['Dabur, official page (fruit names only)','https://www.dabur.com/our-brand/real'],['Open Food Facts, India pack','https://world.openfoodfacts.org/product/8901888040350/real-fruit-power-mixed-fruit-1ktr-tpk']],
+      note: ['The official Dabur page names the 9 fruits but gives no amounts. One Instamart listing shows mixed fruit concentrate at 4% instead of 8.2%. Check your pack.', 'आधिकारिक Dabur पेज पर 9 फलों के नाम हैं, मात्रा नहीं। एक Instamart लिस्टिंग में गाढ़ा फल रस 8.2% की जगह 4% है। अपना पैक देखें।'],
       label: 'Water, sugar, concentrated mixed fruit juice (8.2%: apple, orange, guava, apricot, mango, banana, lime, passion fruit, pineapple), acidity regulator (330), stabiliser',
       labelHi: 'पानी, चीनी, गाढ़ा मिक्स्ड फ्रूट जूस (8.2%: सेब, संतरा, अमरूद, खुबानी, आम, केला, नींबू, पैशन फ्रूट, अनानास), अम्लता नियामक (330), स्टेबलाइज़र',
       kcal: 50, sugar: 12.4, added: 9.7,
@@ -110,6 +119,8 @@
     pepsi: {
       name: ['Pepsi', 'पेप्सी'], kind: ['Carbonated cola', 'कार्बोनेटेड कोला'], packs: [250, 600, 750], def: 250,
       look: { liquid: '#33190d', liquid2: '#542814', label: '#0b4ea2', labelInk: '#fff', cap: '#0b4ea2', fizz: true },
+      src: [['Open Food Facts, India pack','https://world.openfoodfacts.org/product/8902080104024/pepsi-pepsico'],['BigBasket listing','https://www.bigbasket.com/pd/251050/pepsi-soft-drink-2-l-bottle']],
+      note: ['Not verified on an official site (PepsiCo India blocks automated access). A BigBasket listing gives sugar as 10.4% and 43 kcal per 100 ml; we show 10.9 g. Check your pack.', 'आधिकारिक साइट पर जांचा नहीं जा सका (PepsiCo India स्वचालित पहुंच रोकता है)। BigBasket लिस्टिंग में चीनी 10.4% और 43 kcal प्रति 100 ml है; हम 10.9 g दिखा रहे हैं। अपना पैक देखें।'],
       label: 'Carbonated water, sugar, acidity regulator (338), caffeine, colour (150d), natural flavouring substances',
       labelHi: 'कार्बोनेटेड पानी, चीनी, अम्लता नियामक (338), कैफ़ीन, रंग (150d), प्राकृतिक फ्लेवरिंग पदार्थ',
       kcal: 43, sugar: 10.9, added: 10.9,
@@ -126,6 +137,7 @@
     limca: {
       name: ['Limca', 'लिम्का'], kind: ['Cloudy lemon-lime soda', 'धुंधला नींबू-लाइम सोडा'], packs: [250, 300, 750], def: 300,
       look: { liquid: '#eef1d8', liquid2: '#f7f8e8', label: '#5c940d', labelInk: '#fff', cap: '#5c940d', fizz: true },
+      src: [['Coca-Cola India, official page','https://www.coca-cola.com/in/en/brands/limca']],
       label: 'Carbonated water, sugar, acidity regulators (330, 331(iii)), stabilisers (414, 471), preservative (211), lemon flavours (natural, nature-identical and artificial flavouring substances)',
       labelHi: 'कार्बोनेटेड पानी, चीनी, अम्लता नियामक (330, 331(iii)), स्टेबलाइज़र (414, 471), प्रिज़र्वेटिव (211), नींबू फ्लेवर (प्राकृतिक, प्रकृति-समान और कृत्रिम फ्लेवरिंग पदार्थ)',
       kcal: 44, sugar: 10.7, added: 10.7,
@@ -144,6 +156,7 @@
     fanta: {
       name: ['Fanta', 'फैंटा'], kind: ['Orange soda', 'ऑरेंज सोडा'], packs: [250, 300, 750], def: 300,
       look: { liquid: '#ff7a00', liquid2: '#ff9a1f', label: '#1c4fa1', labelInk: '#fff', cap: '#ff7a00', fizz: true },
+      src: [['Coca-Cola India, official page','https://www.coca-cola.com/in/en/brands/fanta']],
       label: 'Carbonated water, sugar, acidity regulator (330), stabilisers (414, 445), preservative (211), colour (110), flavours (natural and nature-identical flavouring substances)',
       labelHi: 'कार्बोनेटेड पानी, चीनी, अम्लता नियामक (330), स्टेबलाइज़र (414, 445), प्रिज़र्वेटिव (211), रंग (110), फ्लेवर (प्राकृतिक और प्रकृति-समान फ्लेवरिंग पदार्थ)',
       kcal: 56, sugar: 13.7, added: 13.7,
@@ -162,6 +175,8 @@
     dew: {
       name: ['Mountain Dew', 'माउंटेन ड्यू'], kind: ['Citrus soda with caffeine', 'कैफ़ीन वाला सिट्रस सोडा'], packs: [250, 600, 750], def: 250,
       look: { liquid: '#d9e86a', liquid2: '#e8f28e', label: '#0b6b34', labelInk: '#fff', cap: '#0b6b34', fizz: true },
+      src: [['Swiggy Instamart listing','https://www.swiggy.com/instamart/p/mountain-dew-soft-drink-can-CNLJYSYDST'],['Open Food Facts, India pack','https://world.openfoodfacts.org/product/8902080364022/mountain-dew-pepsico']],
+      note: ['Not verified on an official site (PepsiCo India blocks automated access).', 'आधिकारिक साइट पर जांचा नहीं जा सका (PepsiCo India स्वचालित पहुंच रोकता है)।'],
       label: 'Carbonated water, sugar, acidity regulators (330, 331), natural flavouring substances, preservative (211), caffeine, stabiliser (445), colour (102)',
       labelHi: 'कार्बोनेटेड पानी, चीनी, अम्लता नियामक (330, 331), प्राकृतिक फ्लेवरिंग पदार्थ, प्रिज़र्वेटिव (211), कैफ़ीन, स्टेबलाइज़र (445), रंग (102)',
       kcal: 49, sugar: 12.3, added: 12.3,
@@ -181,6 +196,8 @@
     mirinda: {
       name: ['Mirinda', 'मिरिंडा'], kind: ['Orange soda', 'ऑरेंज सोडा'], packs: [250, 600, 750], def: 250,
       look: { liquid: '#ff8a00', liquid2: '#ffa31f', label: '#e03131', labelInk: '#fff', cap: '#ff8a00', fizz: true },
+      src: [['Swiggy Instamart listing','https://www.swiggy.com/instamart/p/mirinda-soft-drink-bottle-BQFNZU8T5R'],['Open Food Facts, India pack','https://world.openfoodfacts.org/product/8902080204021/mirinda-pepsico-inc']],
+      note: ['Not verified on an official site (PepsiCo India blocks automated access).', 'आधिकारिक साइट पर जांचा नहीं जा सका (PepsiCo India स्वचालित पहुंच रोकता है)।'],
       label: 'Carbonated water, sugar, acidity regulators (330, 331), stabilisers (1450, 445), preservative (211), permitted synthetic colour (110), flavours',
       labelHi: 'कार्बोनेटेड पानी, चीनी, अम्लता नियामक (330, 331), स्टेबलाइज़र (1450, 445), प्रिज़र्वेटिव (211), अनुमत कृत्रिम रंग (110), फ्लेवर',
       kcal: 55, sugar: 13.8, added: 13.8,
@@ -200,6 +217,8 @@
     sevenup: {
       name: ['7Up', '7अप'], kind: ['Lemon-lime soda', 'नींबू-लाइम सोडा'], packs: [250, 600, 750], def: 250,
       look: { liquid: '#e3f3d6', liquid2: '#eef8e6', label: '#2f9e44', labelInk: '#fff', cap: '#2f9e44', fizz: true },
+      src: [['Swiggy Instamart listing','https://www.swiggy.com/instamart/p/--KS4N60NXKT']],
+      note: ['Not verified on an official site. One Instamart listing also names malic acid (296) among the acidity regulators, which is not shown here.', 'आधिकारिक साइट पर जांचा नहीं जा सका। एक Instamart लिस्टिंग में अम्लता नियामकों में मैलिक एसिड (296) भी है, जो यहां नहीं दिखाया गया।'],
       label: 'Carbonated water, sugar, acidity regulators (330, 331), preservative (211), flavours',
       labelHi: 'कार्बोनेटेड पानी, चीनी, अम्लता नियामक (330, 331), प्रिज़र्वेटिव (211), फ्लेवर',
       kcal: 46, sugar: 11.4, added: 11.4,
@@ -216,21 +235,28 @@
     slice: {
       name: ['Slice', 'स्लाइस'], kind: ['Mango drink (not juice)', 'मैंगो ड्रिंक (जूस नहीं)'], packs: [250, 600, 1200], def: 250,
       look: { liquid: '#f39a12', liquid2: '#f9b53a', label: '#1f7a3a', labelInk: '#ffd43b', cap: '#1f7a3a', fizz: false },
-      label: 'Water, sugar, mango pulp (13.6%), acidity regulator (330), stabilisers, preservatives',
-      labelHi: 'पानी, चीनी, आम का गूदा (13.6%), अम्लता नियामक (330), स्टेबलाइज़र, प्रिज़र्वेटिव',
-      kcal: 64, sugar: 15.5, added: 13.6,
+      src: [['Flipkart product page (label)','https://www.flipkart.com/slice-mango-drink/p/itm347df24b0e3cb']],
+      note: ['Not on an official site (PepsiCo India blocks automated access). The current Flipkart label shows 10.2% mango pulp, 50 kcal and 10.8 g sugar, with stevia added. Older listings, such as BigBasket\'s 1.2 L pack, show 13.6% mango pulp, 64 kcal and 15.5 g sugar. Recipes differ by batch; check your pack.', 'आधिकारिक साइट पर नहीं (PepsiCo India स्वचालित पहुंच रोकता है)। अभी के Flipkart लेबल पर 10.2% आम का गूदा, 50 kcal और 10.8 g चीनी है, साथ में स्टीविया। पुरानी लिस्टिंग (जैसे BigBasket का 1.2 L पैक) में 13.6% गूदा, 64 kcal और 15.5 g चीनी है। बैच के हिसाब से रेसिपी बदलती है; अपना पैक देखें।'],
+      label: 'Water, sugar, concentrated mango pulp (5.1%, equal to 10.2% mango pulp), acidity regulator (330), flavour (natural and nature-identical flavouring substances), stabilisers (466, 440), sweetener (960a), preservative (202), colour (110). Contains steviol glycoside.',
+      labelHi: 'पानी, चीनी, गाढ़ा आम का गूदा (5.1%, यानी 10.2% आम के गूदे के बराबर), अम्लता नियामक (330), फ्लेवर (प्राकृतिक और प्रकृति-समान फ्लेवरिंग पदार्थ), स्टेबलाइज़र (466, 440), स्वीटनर (960a), प्रिज़र्वेटिव (202), रंग (110)। इसमें स्टीवियोल ग्लाइकोसाइड है।',
+      kcal: 50, sugar: 10.8, added: 10,
       ing: [
-        { k: 'water', c: '#bfe3f5', g: 72.5, bulk: 1, n: ['Water', 'पानी'], w: ['The biggest ingredient, almost three quarters of the drink.', 'सबसे बड़ा हिस्सा, ड्रिंक का लगभग तीन-चौथाई।'] },
-        { k: 'sugar', c: '#ffffff', g: 13.6, bulk: 1 / .85, n: ['Added sugar', 'ऊपर से मिलाई चीनी'], w: ['As much added sugar as mango pulp, by weight.', 'वज़न में जितना आम का गूदा, उतनी ही ऊपर से डाली चीनी।'] },
-        { k: 'pulp', c: '#f59f00', g: 13.6, bulk: 1 / 1.05, n: ['Mango pulp', 'आम का गूदा'], w: ['The real fruit part, less than Frooti or Maaza. Brings about 1.9 g of natural sugar per 100 ml.', 'असली फल वाला हिस्सा, फ्रूटी या माज़ा से कम। प्रति 100 ml लगभग 1.9 g प्राकृतिक चीनी लाता है।'] },
+        { k: 'water', c: '#bfe3f5', g: 84.5, bulk: 1, n: ['Water', 'पानी'], w: ['The biggest ingredient, about five sixths of the drink.', 'सबसे बड़ा हिस्सा, ड्रिंक का लगभग पांच-छठा भाग।'] },
+        { k: 'sugar', c: '#ffffff', g: 10, bulk: 1 / .85, n: ['Added sugar', 'ऊपर से मिलाई चीनी'], w: ['Twice as much added sugar as mango concentrate, by weight.', 'वज़न में गाढ़े आम के गूदे से दोगुनी चीनी।'] },
+        { k: 'pulp', c: '#f59f00', g: 5.1, bulk: 1 / 1.3, n: ['Concentrated mango pulp', 'गाढ़ा आम का गूदा'], w: ['Mango pulp with part of its water removed. 5.1 g equals 10.2 g of mango pulp. Brings about 0.8 g of natural sugar per 100 ml.', 'आम का गूदा जिसका कुछ पानी निकाला गया। 5.1 g, 10.2 g आम के गूदे के बराबर है। प्रति 100 ml लगभग 0.8 g प्राकृतिक चीनी लाता है।'] },
         { k: 'acid', c: '#f4d35e', g: .2, est: 1, n: ['Citric acid (330)', 'साइट्रिक एसिड (330)'], w: ['Adds tang and helps it keep.', 'खट्टापन देता है और ड्रिंक को टिकाता है।'] },
-        { k: 'stab', c: '#d0bfff', g: .05, est: 1, n: ['Stabilisers', 'स्टेबलाइज़र'], w: ['Keep the pulp evenly mixed and the drink thick.', 'गूदे को बराबर मिलाकर रखते हैं और ड्रिंक को गाढ़ा।'] },
-        { k: 'pres', c: '#a5d8ff', g: .015, est: 1, n: ['Preservatives', 'प्रिज़र्वेटिव'], w: ['Stop mould and yeast.', 'फफूंद और खमीर रोकते हैं।'] }
+        { k: 'stab', c: '#d0bfff', g: .1, est: 1, s: 'CMC + pectin', n: ['Stabilisers: cellulose gum (466), pectin (440)', 'स्टेबलाइज़र: सेलूलोज़ गम (466), पेक्टिन (440)'], w: ['Make the drink thick and keep the pulp evenly mixed.', 'ड्रिंक को गाढ़ा बनाते हैं और गूदे को बराबर मिलाकर रखते हैं।'] },
+        { k: 'pres', c: '#a5d8ff', g: .03, est: 1, n: ['Potassium sorbate (202)', 'पोटैशियम सॉर्बेट (202)'], w: ['A preservative that stops mould and yeast.', 'फफूंद और खमीर रोकने वाला प्रिज़र्वेटिव।'] },
+        { k: 'sweet', c: '#fcc2d7', g: .01, est: 1, s: 'Stevia (960a)', n: ['Sweetener: steviol glycoside (960a)', 'स्वीटनर: स्टीवियोल ग्लाइकोसाइड (960a)'], w: ['A zero-calorie sweetener from the stevia plant, used to cut some of the sugar.', 'स्टीविया पौधे से बना बिना कैलोरी का स्वीटनर, कुछ चीनी कम करने के लिए।'] },
+        { k: 'colour', c: '#ff922b', g: .005, est: 1, n: ['Sunset yellow (110)', 'सनसेट येलो (110)'], w: ['A synthetic colour for the mango yellow. Limited by law.', 'आम जैसे पीले रंग के लिए कृत्रिम रंग। कानून से सीमित।'] },
+        { k: 'flav', c: '#e5989b', g: .01, est: 1, n: ['Flavours', 'फ्लेवर'], w: ['Mango flavouring.', 'आम का फ्लेवर।'] }
       ]
     },
     appy: {
       name: ['Appy Fizz', 'ऐपी फ़िज़'], kind: ['Fizzy apple drink', 'फ़िज़ी सेब ड्रिंक'], packs: [250, 600], def: 250,
       look: { liquid: '#e9b949', liquid2: '#f3cd6b', label: '#2b2b2b', labelInk: '#ffd43b', cap: '#c92a2a', fizz: true },
+      src: [['Open Food Facts, India pack','https://world.openfoodfacts.org/product/8902579002442/appy-fizz-parle'],['Blinkit listing','https://blinkit.com/prn/appy-fizz-soft-drink/prid/281']],
+      note: ['Not verified: the official Parle Agro page has no ingredient list or nutrition table. Sugar is worked out from the 51 kcal energy value.', 'जांचा नहीं जा सका: आधिकारिक Parle Agro पेज पर सामग्री सूची या पोषण तालिका नहीं है। चीनी 51 kcal ऊर्जा मान से निकाली गई है।'],
       label: 'Water, sugar, apple juice concentrate (1.9%, equal to 14% apple juice), carbon dioxide, acidity regulators, preservatives, antioxidant',
       labelHi: 'पानी, चीनी, गाढ़ा सेब रस (1.9%, यानी 14% सेब के रस के बराबर), कार्बन डाइऑक्साइड, अम्लता नियामक, प्रिज़र्वेटिव, एंटीऑक्सिडेंट',
       kcal: 51, sugar: 12.6, added: 11.2, sugarEst: 1,
@@ -247,6 +273,8 @@
     sting: {
       name: ['Sting', 'स्टिंग'], kind: ['Energy drink', 'एनर्जी ड्रिंक'], packs: [250], def: 250,
       look: { liquid: '#c4121f', liquid2: '#e03131', label: '#111', labelInk: '#ffd43b', cap: '#c4121f', fizz: true },
+      src: [['Sting, official product page (ingredients, caffeine)','https://www.stingenergy.com/products/berry-blast'],['Open Food Facts, India pack (energy, sugar)','https://world.openfoodfacts.org/product/8902080000227']],
+      note: ['The official page is PepsiCo\'s global Sting site and says ingredients may vary by market. It gives caffeine as 29 mg per 100 ml; some Indian listings say about 30 mg. Energy and sugar are not on the official page; they are from an Indian pack on Open Food Facts. The label warning is from Indian retail listings.', 'आधिकारिक पेज PepsiCo की ग्लोबल स्टिंग साइट है और कहता है कि सामग्री देश के हिसाब से बदल सकती है। उसमें कैफ़ीन 29 mg प्रति 100 ml है; कुछ भारतीय लिस्टिंग में लगभग 30 mg। ऊर्जा और चीनी आधिकारिक पेज पर नहीं हैं; ये Open Food Facts के भारतीय पैक से हैं। लेबल की चेतावनी भारतीय रिटेल लिस्टिंग से है।'],
       label: 'Carbonated water, sugar, acidity regulators (330, 331), flavour (natural and nature-identical flavouring substances), sequestrants (452(i), 385), caffeine (29 mg/100 ml), preservatives (211, 202), sweeteners (955, 950), taurine, colour (129), inositol, vitamins premix',
       labelHi: 'कार्बोनेटेड पानी, चीनी, अम्लता नियामक (330, 331), फ्लेवर (प्राकृतिक और प्रकृति-समान फ्लेवरिंग पदार्थ), सीक्वेस्ट्रेंट (452(i), 385), कैफ़ीन (29 mg/100 ml), प्रिज़र्वेटिव (211, 202), स्वीटनर (955, 950), टॉरिन, रंग (129), इनोसिटॉल, विटामिन प्रीमिक्स',
       kcal: 28, sugar: 6.8, added: 6.8, salt: .13, noKids: 1,
@@ -270,6 +298,8 @@
     jam: {
       name: ['Kissan Mixed Fruit Jam', 'किसान मिक्स्ड फ्रूट जैम'], short: 'Kissan Jam', kind: ['Fruit jam', 'फल जैम'], unit: 'g', shape: 'jar', net: '500 g', tbsp: 20, packs: [10, 20, 40], def: 20,
       look: { liquid: '#a51d2d', liquid2: '#c92a2a', label: '#e03131', labelInk: '#fff', cap: '#e03131' },
+      src: [['Open Food Facts, India pack','https://world.openfoodfacts.org/product/8901030831690/kissan-mixed-fruit-jam'],['Carrefour UAE listing (ingredients)','https://carrefouruae.com/mafuae/en/indian-food/mix-fruit-500g-kissan/p/1420907']],
+      note: ['Not verified on an official site (kissan.in blocks automated access). A Zepto listing shows the same 285 kcal and 68.1 g sugar per 100 g.', 'आधिकारिक साइट पर जांचा नहीं जा सका (kissan.in स्वचालित पहुंच रोकता है)। Zepto लिस्टिंग में भी प्रति 100 g 285 kcal और 68.1 g चीनी है।'],
       label: 'Sugar, mixed fruit pulp (46%: papaya, pear, banana, mango pulps; apple, pineapple, orange, grape juices), acidity regulator (330), thickener (440), preservative (202)',
       labelHi: 'चीनी, मिक्स्ड फल का गूदा (46%: पपीता, नाशपाती, केला, आम का गूदा; सेब, अनानास, संतरा, अंगूर का रस), अम्लता नियामक (330), गाढ़ा करने वाला (440), प्रिज़र्वेटिव (202)',
       kcal: 285, sugar: 68.1, added: 63, salt: .13,
@@ -284,6 +314,8 @@
     mapro: {
       name: ['Mapro Pineapple Jam', 'मैप्रो अनानास जैम'], short: 'Mapro Jam', kind: ['Fruit jam', 'फल जैम'], unit: 'g', shape: 'jar', net: '450 g', tbsp: 20, packs: [10, 20, 40], def: 20,
       look: { liquid: '#f2b705', liquid2: '#f8c93a', label: '#2b8a3e', labelInk: '#fff', cap: '#f08c00' },
+      src: [['Mapro, official product page (ingredients)','https://www.mapro.com/products/pineapple-jam'],['Retail listing (energy, sugar)','https://www.desertcart.nz/products/145270030']],
+      note: ['The official Mapro page lists only sugar, pineapple pulp (45%), water, 330 and 440. A retail listing also shows colour 102 and flavours; we follow the official list. Energy and sugar are not on the official page and come from that retail listing.', 'आधिकारिक Mapro पेज पर सिर्फ़ चीनी, अनानास का गूदा (45%), पानी, 330 और 440 हैं। एक रिटेल लिस्टिंग में रंग 102 और फ्लेवर भी हैं; हमने आधिकारिक सूची ली है। ऊर्जा और चीनी आधिकारिक पेज पर नहीं हैं, ये उसी रिटेल लिस्टिंग से हैं।'],
       label: 'Sugar, pineapple pulp (45%), water, acidity regulator (INS 330), thickener (INS 440)',
       labelHi: 'चीनी, अनानास का गूदा (45%), पानी, अम्लता नियामक (INS 330), गाढ़ा करने वाला (INS 440)',
       kcal: 269, sugar: 68, added: 64, salt: .06, sugarEst: 1,
@@ -297,6 +329,8 @@
     ketchup: {
       name: ['Kissan Tomato Ketchup', 'किसान टोमैटो केचप'], short: 'Kissan Ketchup', kind: ['Tomato ketchup', 'टमाटर केचप'], unit: 'g', shape: 'sauce', net: '950 g', tbsp: 15, packs: [15, 30, 60], def: 30,
       look: { liquid: '#b3160f', liquid2: '#d0241a', label: '#2f9e44', labelInk: '#fff', cap: '#e03131' },
+      src: [['Swiggy Instamart listing (ingredients)','https://www.swiggy.com/instamart/p/kissan-fresh-tomato-ketchup-doy-2GNIPJS7D8'],['Open Food Facts, 950 g pack (nutrition)','https://world.openfoodfacts.org/product/8901030699085/tomato-ketchup-kissan']],
+      note: ['Not verified on an official site (kissan.in blocks automated access). Another Open Food Facts entry for a 1 kg pack shows 9.6 g salt per 100 g, which looks like a data-entry error; we use 2.4 g.', 'आधिकारिक साइट पर जांचा नहीं जा सका (kissan.in स्वचालित पहुंच रोकता है)। 1 kg पैक की एक और Open Food Facts एंट्री में प्रति 100 g 9.6 g नमक है, जो गलती लगती है; हमने 2.4 g लिया है।'],
       label: 'Water, tomato paste (28%), sugar, salt, acidity regulator (260), stabilisers (1422, 415), preservative (211)',
       labelHi: 'पानी, टमाटर पेस्ट (28%), चीनी, नमक, अम्लता नियामक (260), स्टेबलाइज़र (1422, 415), प्रिज़र्वेटिव (211)',
       kcal: 133, sugar: 29.3, added: 25.8, salt: 2.4,
@@ -313,6 +347,8 @@
     maggi: {
       name: ['Maggi Hot & Sweet Sauce', 'मैगी हॉट एंड स्वीट सॉस'], short: 'Maggi Hot & Sweet', kind: ['Tomato chilli sauce', 'टमाटर चिली सॉस'], unit: 'g', shape: 'sauce', net: '500 g', tbsp: 15, packs: [15, 30, 60], def: 30,
       look: { liquid: '#a4161a', liquid2: '#c5221f', label: '#ffd43b', labelInk: '#c92a2a', cap: '#c92a2a' },
+      src: [['Maggi India, official product page (nutrition)','https://www.maggi.in/en/product/maggi-hot-sweet-tomato-chilli-sauce/'],['Tesco UK listing of the India-made pack (ingredients)','https://www.tesco.com/groceries/en-GB/products/282224131']],
+      note: ['The official page shows 154 kcal, 37.4 g sugar and 1,021 mg sodium per 100 g. The UK listing of the India-made pack shows 167 kcal, 36.5 g sugar and 2.15 g salt; we use the official figures. The official page has no ingredient list, so the ingredients are from the UK listing.', 'आधिकारिक पेज पर प्रति 100 g 154 kcal, 37.4 g चीनी और 1,021 mg सोडियम है। भारत में बने पैक की UK लिस्टिंग में 167 kcal, 36.5 g चीनी और 2.15 g नमक है; हमने आधिकारिक आंकड़े लिए हैं। आधिकारिक पेज पर सामग्री सूची नहीं है, इसलिए सामग्री UK लिस्टिंग से है।'],
       label: 'Water, sugar, tomato paste (12%), red chilli puree (6.5%), salt, acidity regulator (260), thickeners (1422, 415, 401), spices and condiments, preservative (211)',
       labelHi: 'पानी, चीनी, टमाटर पेस्ट (12%), लाल मिर्च प्यूरी (6.5%), नमक, अम्लता नियामक (260), गाढ़ा करने वाले (1422, 415, 401), मसाले, प्रिज़र्वेटिव (211)',
       kcal: 154, sugar: 37.4, added: 35.4, salt: 2.55,
@@ -438,7 +474,7 @@
       '<figure class="in-fig"><div class="in-b in-clear" id="inB"></div><figcaption>' + bi('What is actually inside', 'असल में अंदर क्या है') + ' <button type="button" class="in-mix" id="inMix"></button></figcaption></figure></div><div class="in-legend" id="inLegend"></div>' +
       '</section>' +
       '<div class="in-cols"><section class="st-card in-scard"><div class="st-card-h"><h2 id="inSafeH"></h2></div><div id="inSafe"></div></section><section class="st-card in-kcard"><div class="st-card-h"><h2 id="inKpiH"></h2></div><div class="in-kpis" id="inKpis"></div></section><section class="st-card in-lcard"><div class="st-card-h"><h2>' + bi('Ingredients, measured', 'सामग्री, नाप के साथ') + '</h2><p>' + bi('Amounts for the size you picked. Labels list ingredients from most to least by weight.', 'आपके चुने साइज़ के हिसाब से मात्रा। लेबल पर सामग्री सबसे ज़्यादा से सबसे कम वज़न के क्रम में लिखी होती है।') + '</p></div><div class="in-list" id="inList"></div></section>' +
-      '<section class="st-card in-bcard"><div class="st-card-h"><h2>' + bi('What the label says', 'लेबल पर क्या लिखा है') + '</h2></div><p class="in-label" id="inLabel"></p>' +
+      '<section class="st-card in-bcard"><div class="st-card-h"><h2>' + bi('What the label says', 'लेबल पर क्या लिखा है') + '</h2></div><p class="in-label" id="inLabel"></p><p class="in-srcs" id="inSrc"></p>' +
       '<div class="in-codes">' + bi('<b>Numbers like 338 or 330</b> are INS codes, the international ID for a food additive. They are allowed in India by FSSAI in set limits.', '<b>338 या 330 जैसे नंबर</b> INS कोड हैं, यानी खाने में मिलाए जाने वाले पदार्थ की अंतरराष्ट्रीय पहचान। FSSAI तय सीमा में इनकी अनुमति देता है।') + '</div>' +
       '<p class="in-src">' + bi('Sugar, energy, salt and caffeine are from the pack\'s nutrition table (per 100 ml for drinks, per 100 g for jams and sauces). Amounts marked ~ are not printed on the label; they are typical values or the legal limit. Recipes change, so check the pack in your hand.', 'चीनी, ऊर्जा, नमक और कैफ़ीन पैक की पोषण तालिका से हैं (पेय के लिए प्रति 100 ml, जैम और सॉस के लिए प्रति 100 g)। ~ वाली मात्रा लेबल पर नहीं छपती; ये सामान्य मात्रा या कानूनी सीमा हैं। रेसिपी बदल सकती है, इसलिए अपने हाथ के पैक को देखें।') + '</p></section></div>';
     function closeDD(except) { root.querySelectorAll('.in-dd.open').forEach(function (d) { if (d !== except) { d.classList.remove('open'); d.querySelector('.in-ddb').setAttribute('aria-expanded', 'false'); } }); }
@@ -621,6 +657,8 @@
       '<div class="in-k"><b>' + Math.round(kcal) + '</b><span>' + bi('kcal, about ' + walk + ' min of brisk walking', 'kcal, लगभग ' + walk + ' मिनट तेज़ चलना') + '</span></div>' +
       '<div class="in-k"><b>' + fmtG(sug) + '</b><span>' + bi('total sugar' + (p.sugarEst ? ' (estimated from the energy value)' : '') + ' in this ' + (food ? 'serving' : 'pack'), 'इस ' + (food ? 'सर्विंग' : 'पैक') + ' में कुल चीनी' + (p.sugarEst ? ' (ऊर्जा मान से अनुमान)' : '')) + '</span></div>';
     $('#inLabel').innerHTML = bi(p.label, p.labelHi);
+    $('#inSrc').innerHTML = '<b>' + bi('Source', 'स्रोत') + ':</b> ' + (p.src || []).map(function (x) { return '<a href="' + x[1] + '" target="_blank" rel="noopener nofollow">' + x[0] + '</a>'; }).join(' · ') +
+      (p.note ? '<span class="in-disc"><b>' + bi('Disclaimer', 'अस्वीकरण') + ':</b> ' + bi(p.note[0], p.note[1]) + '</span>' : '');
     $('#inSafe').innerHTML = safeHtml(p, ml);
     var tiny = p.ing.filter(function (x) { return !x.bulk && !x.gas; }).reduce(function (a, x) { return a + x.g; }, 0) * f;
     $('#inList').innerHTML = p.ing.map(function (x) {
