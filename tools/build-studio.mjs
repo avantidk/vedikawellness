@@ -47,8 +47,14 @@ const ICONS = {
   burn: '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
   muscle: '<path d="M14.4 14.4 9.6 9.6M18.66 21.49a2 2 0 1 1-2.83-2.83l-1.77 1.77a2 2 0 1 1-2.83-2.83l6.36-6.36a2 2 0 1 1 2.83 2.83l-1.77 1.77a2 2 0 1 1 2.83 2.83zM21.5 21.5l-1.4-1.4M3.9 3.9 2.5 2.5M6.4 12.77a2 2 0 1 1-2.83-2.83l1.77-1.77a2 2 0 1 1-2.83-2.83l2.83-2.83a2 2 0 1 1 2.83 2.83l1.77-1.77a2 2 0 1 1 2.83 2.83z"/>'
 };
+ICONS.inside = '<path d="M10 3h4v3c0 1 2 2 2 4v10a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V10c0-2 2-3 2-4z"/><path d="M8 13h8"/><circle cx="17.5" cy="16.5" r="2.5"/><path d="m19.3 18.3 2 2"/>';
 const icon = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]}</svg>`;
 const TOOLS = [
+  { dir: 'whats-inside/', g: 1, k: 'inside', c: '#c2255c', tags: [['Coke','कोक'],['Frooti','फ्रूटी'],['Real amounts','असली मात्रा']], root: 'insideRoot', js: 'inside.js', e: '🔍', en: "What's Inside", hi: 'अंदर क्या है',
+    title: "What's Inside Coke and Frooti: Ingredients and Sugar, Measured | Vedika Wellness",
+    desc: 'See the real ingredient list of Coke and Frooti and how much water, sugar, mango pulp, acid and caffeine is in each bottle, separated out in a clear bottle.',
+    h1: ["What's inside the bottle?", 'बोतल के अंदर क्या है?'], sub: ['The bottle as you buy it, next to the same bottle with every ingredient separated and measured.', 'जैसी बोतल आप खरीदते हैं, उसके बगल में वही बोतल जिसमें हर सामग्री अलग करके नापी गई है।'],
+    card: ['Real ingredient lists and the amount of each, shown in a clear bottle.', 'असली सामग्री सूची और हर चीज़ की मात्रा, एक पारदर्शी बोतल में।'] },
   { dir: 'sugar/', g: 2, k: 'sugar', c: '#db2777', tags: [['16 drinks','16 पेय'],['WHO limit','WHO सीमा'],['Smart swaps','बेहतर विकल्प']], root: 'sugarRoot', js: 'tools.js', e: '🥤', en: 'Sugar in Drinks', hi: 'पेय में छिपी चीनी',
     title: 'Sugar in Drinks Calculator: Chai, Cola, Juice & Lassi | Vedika Wellness',
     desc: 'Find out how much hidden sugar is in your daily chai, cold drink, juice, lassi and shakes. See teaspoons, calories and sugar per year against the WHO limit.',
@@ -171,8 +177,8 @@ const hub = `<main id="main">
 <header class="hub-hero">
   <span class="st-kicker">${bi('Free interactive Indian nutrition tools', 'मुफ्त इंटरैक्टिव भारतीय न्यूट्रिशन टूल')}</span>
   <h1>${bi('Vedika Wellness Studio', 'वेदिका वेलनेस स्टूडियो')}</h1>
-  <p class="st-sub">${bi('Seven simple tools to check your numbers, understand your plate and build healthier everyday habits.', 'अपने नंबर जांचने, अपनी थाली समझने और रोज़ की अच्छी आदतें बनाने के लिए सात आसान टूल।')}</p>
-  <ul class="hub-facts"><li><b>7</b>${bi('free tools', 'मुफ्त टूल')}</li><li><b>0</b>${bi('sign-ups', 'साइन-अप')}</li><li><b>EN/हिं</b>${bi('both languages', 'दोनों भाषाएं')}</li><li><b>100%</b>${bi('private on your phone', 'आपके फ़ोन पर निजी')}</li></ul>
+  <p class="st-sub">${bi('Eight simple tools to check your numbers, understand your plate and build healthier everyday habits.', 'अपने नंबर जांचने, अपनी थाली समझने और रोज़ की अच्छी आदतें बनाने के लिए आठ आसान टूल।')}</p>
+  <ul class="hub-facts"><li><b>8</b>${bi('free tools', 'मुफ्त टूल')}</li><li><b>0</b>${bi('sign-ups', 'साइन-अप')}</li><li><b>EN/हिं</b>${bi('both languages', 'दोनों भाषाएं')}</li><li><b>100%</b>${bi('private on your phone', 'आपके फ़ोन पर निजी')}</li></ul>
 </header>
 ${GROUPS.map(g => `<section class="hub-group" aria-labelledby="hg${g.g}">
   <div class="hub-gh"><h2 id="hg${g.g}">${bi(g.en, g.hi)}</h2><p>${bi(g.sen, g.shi)}</p></div>
@@ -181,7 +187,7 @@ ${GROUPS.map(g => `<section class="hub-group" aria-labelledby="hg${g.g}">
 <p class="st-disc">${bi('For general awareness only – not medical advice.', 'केवल सामान्य जानकारी के लिए – यह चिकित्सा सलाह नहीं है।')}</p>
 </div></section>
 `;
-const hubMeta = { title: 'Vedika Wellness Studio: 7 Free Indian Health & Nutrition Tools', desc: 'Free BMI and BMR check, Indian thali calorie calculator, nutrition sheet, sugar in drinks, salt and BP tracker, workout calorie burn and muscle explorer. No sign-up needed.' };
+const hubMeta = { title: 'Vedika Wellness Studio: 8 Free Indian Health & Nutrition Tools', desc: 'Free BMI and BMR check, Indian thali calorie calculator, nutrition sheet, sugar in drinks, salt and BP tracker, workout calorie burn and muscle explorer. No sign-up needed.' };
 fs.writeFileSync(path.join(ROOT, 'studio/index.html'), withToolsCss(setMeta(head0, hubMeta, `${SITE}/studio/`), 'tools.css') + hub + BAND() + tail0);
 
 /* sitemap */

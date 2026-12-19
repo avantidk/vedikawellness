@@ -69,13 +69,15 @@
       sugar: '<path d="M7 8h10l-1.2 12.2a1 1 0 0 1-1 .8H9.2a1 1 0 0 1-1-.8zM6 8h12M14 8l1.5-5H18"/><path d="M8 13h8"/>',
       salt: '<path d="M8 9h8l1 11a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/><circle cx="11" cy="5" r=".4"/><circle cx="13" cy="5" r=".4"/><path d="M10 15h4"/>',
       burn: '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+      inside: '<path d="M10 3h4v3c0 1 2 2 2 4v10a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V10c0-2 2-3 2-4z"/><path d="M8 13h8"/><circle cx="17.5" cy="16.5" r="2.5"/><path d="m19.3 18.3 2 2"/>',
       muscle: '<path d="M14.4 14.4 9.6 9.6M18.66 21.49a2 2 0 1 1-2.83-2.83l-1.77 1.77a2 2 0 1 1-2.83-2.83l6.36-6.36a2 2 0 1 1 2.83 2.83l-1.77 1.77a2 2 0 1 1 2.83 2.83zM21.5 21.5l-1.4-1.4M3.9 3.9 2.5 2.5M6.4 12.77a2 2 0 1 1-2.83-2.83l1.77-1.77a2 2 0 1 1-2.83-2.83l2.83-2.83a2 2 0 1 1 2.83 2.83l1.77-1.77a2 2 0 1 1 2.83 2.83z"/>'
     };
     var GROUPS = [
       { en: 'Health & nutrition', hi: 'सेहत और पोषण', items: [
         { k: 'health', href: S + 'health-check/', c: '#0d7a4c', en: 'Health Check', hi: 'हेल्थ चेक', den: 'BMI, BMR & daily calorie needs', dhi: 'BMI, BMR और रोज़ की कैलोरी' },
         { k: 'plate', href: S + 'thali-calculator/', c: '#c2410c', en: 'Thali Calorie Calculator', hi: 'थाली कैलोरी कैलकुलेटर', den: 'Build an Indian plate, see calories & macros', dhi: 'भारतीय थाली बनाएं, कैलोरी देखें' },
-        { k: 'sheet', href: S + 'nutrition-sheet/', c: '#2563eb', en: 'Nutrition Sheet', hi: 'न्यूट्रिशन शीट', den: 'Printable self-help nutrition plan', dhi: 'प्रिंट करने लायक पोषण योजना' }
+        { k: 'sheet', href: S + 'nutrition-sheet/', c: '#2563eb', en: 'Nutrition Sheet', hi: 'न्यूट्रिशन शीट', den: 'Printable self-help nutrition plan', dhi: 'प्रिंट करने लायक पोषण योजना' },
+        { k: 'inside', href: S + 'whats-inside/', c: '#c2255c', en: "What's Inside", hi: 'अंदर क्या है', den: 'Ingredients of Coke & Frooti, measured', dhi: 'कोक और फ्रूटी की सामग्री, नाप के साथ' }
       ] },
       { en: 'Trackers & fitness', hi: 'ट्रैकर और फिटनेस', items: [
         { k: 'sugar', href: S + 'sugar/', c: '#db2777', en: 'Sugar in Drinks', hi: 'पेय में छिपी चीनी', den: 'Hidden sugar in chai, cola & juice', dhi: 'चाय, कोल्ड ड्रिंक, जूस की चीनी' },
