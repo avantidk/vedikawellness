@@ -203,7 +203,9 @@ html.pv-lock,html.pv-lock body{overflow:hidden}
 .pv-ctl .st-btn:not(.primary){background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff}
 @media (max-width:900px){
   .pv-main{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);padding:.5rem .6rem}
-  .pv-top{padding:.55rem .7rem;gap:.5rem}.pv-stats{order:3;width:100%;font-size:.8rem}
+  .pv-top{padding:.55rem .7rem;gap:.5rem;flex-wrap:wrap}.pv-stats{order:3;width:100%;font-size:.8rem}
+  .pv-day{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.9rem}.pv-day b{font-size:1.05rem}
+  .pv-snd,.pv-x{width:38px;height:38px;flex:none}
   .pv-el{display:none}.pv-snd{margin-left:auto}.pv-mu+.pv-snd{margin-left:0}
   .pv-side{order:-1;flex-direction:row;flex-wrap:wrap;align-items:center;gap:.25rem .6rem;overflow:visible}
   .pv-k{width:100%;font-size:.7rem}

@@ -257,7 +257,7 @@
       st: [L('Lie back, knees bent, feet hip-width, arms along the body.', 'पीठ के बल, घुटने मुड़े, पैर कमर जितने खुले, बाहें बगल में।'), L('Press the feet and lift the hips high.', 'पैरों से दबाकर कूल्हे ऊंचे उठाएं।'), L('Clasp the hands under the back and keep the chin off the chest.', 'हाथ पीठ के नीचे जोड़ें और ठोड़ी सीने से दूर रखें।'), L('Breathe, then roll down slowly.', 'सांस लें, फिर धीरे नीचे आएं।')],
       mk: [L('Turning the head while lifted.', 'ऊपर उठे हुए सिर घुमाना।'), L('Letting the knees fall apart.', 'घुटने अलग गिरने देना।')] },
     { id: 'navasana', c: 'yoga', n: L('Navasana (Boat pose)', 'नौकासन'), lv: 1, d: L('Hold 15 to 20 sec, 3 times', '15 से 20 सेकंड रोकें, 3 बार'), p: ['abs', 'hipf'], s: ['quads', 'lback'], pr: ['mat'],
-      poses: [{ h: [215, 244], t: 0, fa: [262, 254], kb: [0, -1], ha: s(40, 18), eb: [0, 1], l: L('Sit tall, knees bent', 'सीधे बैठें, घुटने मुड़े') }, { h: [215, 236], t: -25, fa: [284, 178], ff: -60, kb: [0, -1], ha: s(62, -10), eb: [0, 1], l: L('Lean back, lift legs into a V', 'पीछे झुकें, पैर उठाकर V बनाएं') }],
+      poses: [{ h: [215, 247], t: 0, fa: [262, 254], kb: [0, -1], ha: s(40, 18), eb: [0, 1], l: L('Sit tall, knees bent', 'सीधे बैठें, घुटने मुड़े') }, { h: [215, 247], t: -25, fa: [284, 182], ff: -60, kb: [0, -1], ha: s(62, -10), eb: [0, 1], l: L('Lean back, lift legs into a V', 'पीछे झुकें, पैर उठाकर V बनाएं') }],
       st: [L('Sit with knees bent, lean back slightly with a long spine.', 'घुटने मोड़कर बैठें, रीढ़ लंबी रखकर थोड़ा पीछे झुकें।'), L('Lift the feet until the shins are parallel to the floor.', 'पैर तब तक उठाएं जब तक पिंडलियां ज़मीन के समानांतर न हों।'), L('Reach the arms forward and straighten the legs if you can.', 'बाहें आगे फैलाएं और हो सके तो पैर सीधे करें।')],
       mk: [L('Rounding the back.', 'पीठ गोल करना।'), L('Holding the breath.', 'सांस रोकना।')] },
     { id: 'balasana', c: 'yoga', n: L('Balasana (Child pose)', 'बालासन'), lv: 0, d: L('Rest 30 to 60 sec', '30 से 60 सेकंड आराम'), p: ['lback'], s: ['glutes', 'lats'], pr: ['mat'],
@@ -270,6 +270,8 @@
   /* 3D arm details per exercise (pose by pose): h3 = hand [forward, down, outward] from the shoulder, e3 = elbow direction, pn = palm facing */
   var PRESS_UP = { h3: [3, -64, 7], e3: [0, -.2, 1], pn: [1, 0, 0] }, PRAYER = { h3: [13, 13, -16.2], pn: [0, 0, -1], e3: [0, 1, .8] };
   var P3 = {
+    /* arm circles: arms straight out to the sides, the hands draw circles (forward, up, back, down) */
+    circles: [{ h3: [21, 2, 55], e3: [0, 1, 0, 1], pn: [0, 1, 0] }, { h3: [0, -20, 55], e3: [0, 1, 0, 1], pn: [0, 1, 0] }, { h3: [-19, 2, 55], e3: [0, 1, 0, 1], pn: [0, 1, 0] }, { h3: [0, 21, 54], e3: [0, 1, 0, 1], pn: [0, 1, 0] }],
     press: [{ h3: [4, -21, 25], e3: [.15, 1, 1], pn: [1, 0, 0] }, PRESS_UP], arnold: [{ h3: [14, -12, 3], e3: [.6, 1, .15], pn: [-1, 0, 0] }, PRESS_UP],
     curlpress: [{ pn: [1, 0, 0] }, { pn: [-1, -1, 0] }, PRESS_UP], fraise: [{ pn: [-1, 0, 0] }, { pn: [0, 1, 0] }],
     upright: [{ pn: [-1, 0, 0], h3: [12, 60, -4] }, { pn: [-1, 0, 0], h3: [10, 8, -3], e3: [-.1, -1, 1.1] }],
@@ -613,6 +615,7 @@
     r.shadowMap.autoUpdate = false; /* one shadow pass per frame, shared by the four views */
     function M(col, rough) { return new T3.MeshStandardMaterial({ color: col, roughness: rough == null ? .62 : rough, metalness: 0 }); }
     var mat = { skin: M(0xe4bf98, .5), skinF: M(0xe4bf98, .5), lip: M(0xc9937a, .55), brow: M(0xa77b58, .8), white: M(0xf3eee8, .35), eye: M(0x3a2a20, .3), top: M(0x2f5bc4, .9), shorts: M(0x63676e, .9), trim: M(0xf2f2f0, .6), hair: M(0x1c1410, .95), shoe: M(0xf6f7f9, .5), sole: M(0x3a62c9, .6), mid: M(0xe4e7ec, .55), dark: M(0x241913, .6), steel: M(0x475569, .4), plate: M(0x1e293b, .5), prop: M(0xb08b5a, .8), wall: M(0xcbd5e1, .9), pole: new T3.MeshStandardMaterial({ color: 0x94a3b8, roughness: .5, transparent: true, opacity: .35 }), mat: M(0x6bbf8a, .9), band: M(0xe11d48, .6) };
+    mat.glass = new T3.MeshStandardMaterial({ color: 0xcbd5e1, roughness: .2, transparent: true, opacity: .16, depthWrite: false });
     mat.shorts.side = T3.DoubleSide; mat.top.side = T3.DoubleSide;
     function lathe(prof, t0, t1, k, seg) {
       var pts = [new T3.Vector2(0, t0)], ts = [t0]; prof.forEach(function (q) { if (q[0] > t0 + .001 && q[0] < t1 - .001) ts.push(q[0]); }); ts.push(t1);
@@ -696,8 +699,8 @@
       if (p === 'mat') { var o = add(box, m.mat, 210, 1.6, 0); o.scale.set(340, 3.2, 90); }
       else if (p === 'db') { [0, 1].forEach(function (i) { var gp = new T.Group(); [[cyl, m.steel, 0, 1.6, 15, 1.6], [cyl, m.plate, -7, 6, 4.5, 6], [cyl, m.plate, 7, 6, 4.5, 6]].forEach(function (d) { var o = new T.Mesh(d[0], d[1]); o.rotation.x = Math.PI / 2; o.position.z = d[2]; o.scale.set(d[3], d[4], d[5]); o.castShadow = true; gp.add(o); }); G.props.add(gp); g3.dyn.db.push(gp); }); }
       else if (p.k === 'box') { var o2 = add(box, m.prop, p.x + p.w / 2, GROUND - p.y - p.h / 2, 0); o2.scale.set(p.w, p.h, 70); }
-      else if (p.k === 'wall') { var o3 = add(box, m.wall, p.x - 6, (GROUND - 20) / 2, 0); o3.scale.set(12, GROUND - 20, 320); }
-      else if (p.k === 'wallR') { var o4 = add(box, m.wall, p.x + 7, (GROUND - 20) / 2, 0); o4.scale.set(14, GROUND - 20, 320); }
+      else if (p.k === 'wall') { var o3 = add(box, m.wall, p.x - 6, (GROUND - 20) / 2, 0); o3.scale.set(12, GROUND - 20, 150); o3.userData.occ = -1; }
+      else if (p.k === 'wallR') { var o4 = add(box, m.wall, p.x + 7, (GROUND - 20) / 2, 0); o4.scale.set(14, GROUND - 20, 150); o4.userData.occ = 1; }
       else if (p.k === 'bar') {
         var bx = p.x + p.w / 2, by = GROUND - p.y, o5 = add(cyl, m.steel, bx, by, 0); o5.rotation.x = Math.PI / 2; o5.scale.set(3, 130, 3);
         [-62, 62].forEach(function (z) { var o6 = add(cyl, m.pole, bx, by / 2, z); o6.scale.set(4, by, 4); });
@@ -1004,6 +1007,8 @@
       if (i > 3) return; var rc = v.getBoundingClientRect(), pw = rc.width, ph = rc.height; if (!pw || !ph) return;
       var cam = g3.cams[i], d = DIRS[i], side = i > 1, across = side ? (B.x1 - B.x0) * 1.12 + 10 : B.z1 * 2 * 1.15 + 10, asp = pw / ph;
       var dist = Math.max(ext, across / asp) / (2 * half) + (side ? B.z1 : (B.x1 - B.x0) / 2), C = new T.Vector3(side ? cx : cx, cy, 0);
+      /* a wall between this camera and the trainer turns to clear glass, so the body stays visible */
+      G.props.children.forEach(function (o) { if (o.userData.occ) o.material = o.userData.occ === d[0] ? g3.mat.glass : g3.mat.wall; });
       cam.aspect = asp; cam.position.set(C.x + d[0] * dist, cy + dist * .06, d[2] * dist); cam.lookAt(C); cam.updateProjectionMatrix();
       var x0 = rc.left - vr.left, y0 = vr.bottom - rc.bottom;
       g3.r.setViewport(x0, y0, pw, ph); g3.r.setScissor(x0, y0, pw, ph); g3.r.render(g3.scene, cam);
