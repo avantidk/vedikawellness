@@ -105,9 +105,61 @@
         { k: 'acid', c: '#f4d35e', g: .2, est: 1, n: ['Citric acid (330)', 'साइट्रिक एसिड (330)'], w: ['Adds tang and helps it keep.', 'खट्टापन देता है और ड्रिंक को टिकाता है।'] },
         { k: 'stab', c: '#d0bfff', g: .05, est: 1, n: ['Stabiliser', 'स्टेबलाइज़र'], w: ['Keeps the fruit bits evenly mixed so they do not settle.', 'फल के कणों को बराबर मिलाकर रखता है, ताकि वे नीचे न बैठें।'] }
       ]
+    },
+    pepsi: {
+      name: ['Pepsi', 'पेप्सी'], kind: ['Carbonated cola', 'कार्बोनेटेड कोला'], packs: [250, 600, 750], def: 250,
+      look: { liquid: '#33190d', liquid2: '#542814', label: '#0b4ea2', labelInk: '#fff', cap: '#0b4ea2', fizz: true },
+      label: 'Carbonated water, sugar, acidity regulator (338), caffeine, colour (150d), natural flavouring substances',
+      labelHi: 'कार्बोनेटेड पानी, चीनी, अम्लता नियामक (338), कैफ़ीन, रंग (150d), प्राकृतिक फ्लेवरिंग पदार्थ',
+      kcal: 43, sugar: 10.9, added: 10.9,
+      ing: [
+        { k: 'water', c: '#bfe3f5', g: 93.1, bulk: 1, n: ['Water', 'पानी'], w: ['Most of the bottle, made fizzy with gas.', 'बोतल का ज़्यादातर हिस्सा, जिसमें गैस मिलाई जाती है।'] },
+        { k: 'sugar', c: '#ffffff', g: 10.9, bulk: 1 / .85, n: ['Sugar', 'चीनी'], w: ['Plain table sugar. All of it is added sugar.', 'सादी चीनी। यह पूरी की पूरी ऊपर से मिलाई गई है।'] },
+        { k: 'co2', c: '#e9f6fb', g: .6, est: 1, gas: 1, n: ['Carbon dioxide gas', 'कार्बन डाइऑक्साइड गैस'], w: ['The fizz. Pressed into the water at the factory.', 'झाग और बुलबुले। फैक्ट्री में पानी में दबाकर भरी जाती है।'] },
+        { k: 'acid', c: '#f4d35e', g: .03, est: 1, n: ['Phosphoric acid (338)', 'फॉस्फोरिक एसिड (338)'], w: ['The sharp bite. Very acidic, hard on teeth.', 'तीखा स्वाद। बहुत एसिडिक, दांतों के लिए नुकसानदेह।'] },
+        { k: 'colour', c: '#6b3415', g: .1, est: 1, n: ['Caramel colour (150d)', 'कैरमल रंग (150d)'], w: ['The dark brown colour.', 'गहरा भूरा रंग।'] },
+        { k: 'caff', c: '#b5838d', g: .01, est: 1, n: ['Caffeine', 'कैफ़ीन'], w: ['A mild stimulant, the same one in tea and coffee.', 'हल्का उत्तेजक, वही जो चाय और कॉफ़ी में होता है।'] },
+        { k: 'flav', c: '#e5989b', g: .01, est: 1, n: ['Flavours', 'फ्लेवर'], w: ['A sweeter cola flavour mix.', 'थोड़ा ज़्यादा मीठा कोला फ्लेवर।'] }
+      ]
+    },
+    limca: {
+      name: ['Limca', 'लिम्का'], kind: ['Cloudy lemon-lime soda', 'धुंधला नींबू-लाइम सोडा'], packs: [250, 300, 750], def: 300,
+      look: { liquid: '#eef1d8', liquid2: '#f7f8e8', label: '#5c940d', labelInk: '#fff', cap: '#5c940d', fizz: true },
+      label: 'Carbonated water, sugar, acidity regulators (330, 331(iii)), stabilisers (414, 471), preservative (211), flavours',
+      labelHi: 'कार्बोनेटेड पानी, चीनी, अम्लता नियामक (330, 331(iii)), स्टेबलाइज़र (414, 471), प्रिज़र्वेटिव (211), फ्लेवर',
+      kcal: 44, sugar: 10.7, added: 10.7,
+      ing: [
+        { k: 'water', c: '#bfe3f5', g: 93, bulk: 1, n: ['Water', 'पानी'], w: ['Most of the bottle, made fizzy with gas.', 'बोतल का ज़्यादातर हिस्सा, जिसमें गैस मिलाई जाती है।'] },
+        { k: 'sugar', c: '#ffffff', g: 10.7, bulk: 1 / .85, n: ['Sugar', 'चीनी'], w: ['Plain table sugar. All of it is added sugar.', 'सादी चीनी। यह पूरी की पूरी ऊपर से मिलाई गई है।'] },
+        { k: 'co2', c: '#e9f6fb', g: .6, est: 1, gas: 1, n: ['Carbon dioxide gas', 'कार्बन डाइऑक्साइड गैस'], w: ['The fizz. Pressed into the water at the factory.', 'झाग और बुलबुले। फैक्ट्री में पानी में दबाकर भरी जाती है।'] },
+        { k: 'acid', c: '#f4d35e', g: .15, est: 1, n: ['Citric acid (330)', 'साइट्रिक एसिड (330)'], w: ['The lemony sour taste.', 'नींबू जैसा खट्टा स्वाद।'] },
+        { k: 'cit3', c: '#ffe8cc', g: .03, est: 1, n: ['Sodium citrate (331(iii))', 'सोडियम साइट्रेट (331(iii))'], w: ['Softens the sourness.', 'खट्टेपन को हल्का करता है।'] },
+        { k: 'gum', c: '#e6d5b8', g: .05, est: 1, n: ['Gum arabic (414)', 'गोंद अरबी (414)'], w: ['A plant gum that keeps the lemon oils mixed in. It gives the cloudy look.', 'पेड़ का गोंद जो नींबू के तेल को मिलाकर रखता है। इसी से ड्रिंक धुंधला दिखता है।'] },
+        { k: 'emul', c: '#d0bfff', g: .01, est: 1, s: 'Mono/diglycerides', n: ['Mono- and diglycerides (471)', 'मोनो- और डाइग्लिसराइड (471)'], w: ['An emulsifier made from fats, so oil and water stay together.', 'वसा से बना इमल्सीफ़ायर, ताकि तेल और पानी अलग न हों।'] },
+        { k: 'pres', c: '#a5d8ff', g: .015, est: 1, n: ['Sodium benzoate (211)', 'सोडियम बेंज़ोएट (211)'], w: ['A preservative that stops mould and yeast.', 'फफूंद और खमीर रोकने वाला प्रिज़र्वेटिव।'] },
+        { k: 'flav', c: '#e5989b', g: .01, est: 1, n: ['Flavours', 'फ्लेवर'], w: ['Lemon and lime flavouring.', 'नींबू और लाइम का फ्लेवर।'] }
+      ]
+    },
+    fanta: {
+      name: ['Fanta', 'फैंटा'], kind: ['Orange soda', 'ऑरेंज सोडा'], packs: [250, 300, 750], def: 300,
+      look: { liquid: '#ff7a00', liquid2: '#ff9a1f', label: '#1c4fa1', labelInk: '#fff', cap: '#ff7a00', fizz: true },
+      label: 'Carbonated water, sugar, acidity regulator (330), stabilisers (414, 445), preservative (211), colour (110), flavours (natural and nature-identical flavouring substances)',
+      labelHi: 'कार्बोनेटेड पानी, चीनी, अम्लता नियामक (330), स्टेबलाइज़र (414, 445), प्रिज़र्वेटिव (211), रंग (110), फ्लेवर (प्राकृतिक और प्रकृति-समान फ्लेवरिंग पदार्थ)',
+      kcal: 52, sugar: 13, added: 13,
+      ing: [
+        { k: 'water', c: '#bfe3f5', g: 91.7, bulk: 1, n: ['Water', 'पानी'], w: ['Most of the bottle, made fizzy with gas. No orange juice at all.', 'बोतल का ज़्यादातर हिस्सा, जिसमें गैस मिलाई जाती है। संतरे का रस बिल्कुल नहीं।'] },
+        { k: 'sugar', c: '#ffffff', g: 13, bulk: 1 / .85, n: ['Sugar', 'चीनी'], w: ['Plain table sugar, more than in cola.', 'सादी चीनी, कोला से ज़्यादा।'] },
+        { k: 'co2', c: '#e9f6fb', g: .6, est: 1, gas: 1, n: ['Carbon dioxide gas', 'कार्बन डाइऑक्साइड गैस'], w: ['The fizz. Pressed into the water at the factory.', 'झाग और बुलबुले। फैक्ट्री में पानी में दबाकर भरी जाती है।'] },
+        { k: 'acid', c: '#f4d35e', g: .2, est: 1, n: ['Citric acid (330)', 'साइट्रिक एसिड (330)'], w: ['The tangy taste.', 'खट्टा-मीठा स्वाद।'] },
+        { k: 'gum', c: '#e6d5b8', g: .05, est: 1, n: ['Gum arabic (414)', 'गोंद अरबी (414)'], w: ['A plant gum that keeps the orange oils mixed in.', 'पेड़ का गोंद जो संतरे के तेल को मिलाकर रखता है।'] },
+        { k: 'rosin', c: '#c9a46b', g: .01, est: 1, s: 'Wood rosin ester', n: ['Glycerol ester of wood rosin (445)', 'वुड रोज़िन का ग्लिसरॉल एस्टर (445)'], w: ['Made from pine tree resin. Stops the flavour oils floating to the top.', 'चीड़ के पेड़ की राल से बनता है। फ्लेवर के तेल को ऊपर तैरने से रोकता है।'] },
+        { k: 'pres', c: '#a5d8ff', g: .015, est: 1, n: ['Sodium benzoate (211)', 'सोडियम बेंज़ोएट (211)'], w: ['A preservative that stops mould and yeast.', 'फफूंद और खमीर रोकने वाला प्रिज़र्वेटिव।'] },
+        { k: 'colour', c: '#ff6d00', g: .008, est: 1, n: ['Sunset yellow (110)', 'सनसेट येलो (110)'], w: ['A synthetic food colour that makes it bright orange. Limited by law.', 'कृत्रिम खाद्य रंग, जिससे ड्रिंक चमकीला नारंगी दिखता है। कानून से सीमित।'] },
+        { k: 'flav', c: '#e5989b', g: .01, est: 1, n: ['Flavours', 'फ्लेवर'], w: ['Orange flavouring.', 'संतरे का फ्लेवर।'] }
+      ]
     }
   };
-  var ORDER = ['coke', 'thums', 'sprite', 'frooti', 'maaza', 'real'];
+  var ORDER = ['coke', 'pepsi', 'thums', 'sprite', 'limca', 'fanta', 'frooti', 'maaza', 'real'];
   var st = { p: 'coke', ml: {}, sep: 1 };
   try { var sv = JSON.parse(localStorage.getItem('vw-inside')); if (sv && P[sv.p]) st.p = sv.p; } catch (e) { }
   ORDER.forEach(function (k) { st.ml[k] = P[k].def; });
@@ -117,7 +169,7 @@
   var BOT = 'M58 24 H82 V44 C82 54 86 60 96 68 C112 80 118 92 118 110 V280 C118 296 108 304 92 304 H48 C32 304 22 296 22 280 V110 C22 92 28 80 44 68 C54 60 58 54 58 44 Z';
   var TOP = 70, BOT_Y = 302; /* drink fills from TOP down to the base */
   function bottle(id, p, clear) {
-    var L = p.look, s = '<svg class="in-svg" viewBox="0 0 ' + (clear ? 250 : 140) + ' 320" role="img" aria-label="' + (clear ? 'Separated ingredients' : 'Bottle as sold') + '">' +
+    var L = p.look, s = '<svg class="in-svg" viewBox="' + (clear ? '-14 0 284' : '0 0 140') + ' 320" role="img" aria-label="' + (clear ? 'Separated ingredients' : 'Bottle as sold') + '">' +
       '<defs><clipPath id="cp' + id + '"><path d="' + BOT + '"/></clipPath>' +
       '<linearGradient id="gl' + id + '" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".0"/><stop offset=".18" stop-color="#fff" stop-opacity=".55"/><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset=".85" stop-color="#fff" stop-opacity="0"/><stop offset=".93" stop-color="#fff" stop-opacity=".25"/></linearGradient>' +
       '<linearGradient id="lq' + id + '" x1="0" x2="1"><stop offset="0" stop-color="' + L.liquid2 + '"/><stop offset=".5" stop-color="' + L.liquid + '"/><stop offset="1" stop-color="' + L.liquid2 + '"/></linearGradient>' +
@@ -139,14 +191,14 @@
     var root = $('#insideRoot'); if (!root) return;
     root.innerHTML =
       '<section class="st-card in-card"><div class="in-top">' +
-      '<div class="in-tabs" role="tablist" aria-label="Product">' + ORDER.map(function (k) { return '<button type="button" role="tab" data-p="' + k + '"><b>' + bi(P[k].name[0], P[k].name[1]) + '</b><small>' + bi(P[k].kind[0], P[k].kind[1]) + '</small></button>'; }).join('') + '</div>' +
+      '<div class="in-tabs" role="tablist" aria-label="Product">' + ORDER.map(function (k) { return '<button type="button" role="tab" data-p="' + k + '" title="' + P[k].kind[0] + '"><b>' + bi(P[k].name[0], P[k].name[1]) + '</b></button>'; }).join('') + '</div>' +
       '<div class="in-packs" role="group" aria-label="Pack size"></div></div>' +
       '<div class="in-stage"><figure class="in-fig"><div class="in-b" id="inA"></div><figcaption>' + bi('As you buy it', 'जैसा आप खरीदते हैं') + '</figcaption></figure>' +
       '<div class="in-arrow" aria-hidden="true">→</div>' +
       '<figure class="in-fig"><div class="in-b in-clear" id="inB"></div><figcaption>' + bi('What is actually inside', 'असल में अंदर क्या है') + ' <button type="button" class="in-mix" id="inMix"></button></figcaption></figure></div>' +
-      '<div class="in-kpis" id="inKpis"></div></section>' +
-      '<div class="st-cols in-cols"><section class="st-card"><div class="st-card-h"><h2>' + bi('Ingredients, measured', 'सामग्री, नाप के साथ') + '</h2><p>' + bi('Amounts for the pack size you picked. Labels list ingredients from most to least by weight.', 'आपके चुने पैक के हिसाब से मात्रा। लेबल पर सामग्री सबसे ज़्यादा से सबसे कम वज़न के क्रम में लिखी होती है।') + '</p></div><div class="in-list" id="inList"></div></section>' +
-      '<section class="st-card"><div class="st-card-h"><h2>' + bi('What the label says', 'लेबल पर क्या लिखा है') + '</h2></div><p class="in-label" id="inLabel"></p>' +
+      '</section>' +
+      '<div class="in-cols"><section class="st-card in-kcard"><div class="st-card-h"><h2>' + bi('In this pack', 'इस पैक में') + '</h2></div><div class="in-kpis" id="inKpis"></div></section><section class="st-card in-lcard"><div class="st-card-h"><h2>' + bi('Ingredients, measured', 'सामग्री, नाप के साथ') + '</h2><p>' + bi('Amounts for the pack size you picked. Labels list ingredients from most to least by weight.', 'आपके चुने पैक के हिसाब से मात्रा। लेबल पर सामग्री सबसे ज़्यादा से सबसे कम वज़न के क्रम में लिखी होती है।') + '</p></div><div class="in-list" id="inList"></div></section>' +
+      '<section class="st-card in-bcard"><div class="st-card-h"><h2>' + bi('What the label says', 'लेबल पर क्या लिखा है') + '</h2></div><p class="in-label" id="inLabel"></p>' +
       '<div class="in-codes">' + bi('<b>Numbers like 338 or 330</b> are INS codes, the international ID for a food additive. They are allowed in India by FSSAI in set limits.', '<b>338 या 330 जैसे नंबर</b> INS कोड हैं, यानी खाने में मिलाए जाने वाले पदार्थ की अंतरराष्ट्रीय पहचान। FSSAI तय सीमा में इनकी अनुमति देता है।') + '</div>' +
       '<p class="in-src">' + bi('Sugar, energy and caffeine are from the pack\'s per 100 ml nutrition table. Amounts marked ~ are not printed on the label; they are typical values or the legal limit. Recipes change, so check the pack in your hand.', 'चीनी, ऊर्जा और कैफ़ीन पैक की प्रति 100 ml पोषण तालिका से हैं। ~ वाली मात्रा लेबल पर नहीं छपती; ये सामान्य मात्रा या कानूनी सीमा हैं। रेसिपी बदल सकती है, इसलिए अपने हाथ के पैक को देखें।') + '</p></section></div>';
     root.addEventListener('click', function (e) {
@@ -171,6 +223,8 @@
     gas.forEach(function (x) { put(x, THIN); });
     return out;
   }
+  /* share of the drink by weight */
+  function pct(x) { var t = P[st.p].ing.reduce(function (a, i) { return a + i.g; }, 0), v = x.g / t * 100; return (v >= 10 ? Math.round(v) : r1(v)) + '%'; }
   var anim = { u: 1, raf: 0 };
   function drawLayers() {
     var p = P[st.p], g = $('#inB .in-layers'); if (!g) return;
@@ -188,7 +242,7 @@
     L.forEach(function (l) {
       if (l.thin || l.h < 15) return; var amt = l.x.g * ml / 100;
       s += '<g opacity="' + u + '"><text x="70" y="' + r1(l.y + l.h / 2 + 1) + '" text-anchor="middle" class="in-lt">' + (l.x.k === 'water' ? Math.round(amt) + ' ml' : fmtG(amt)) + '</text>' +
-        '<text x="70" y="' + r1(l.y + l.h / 2 + 12) + '" text-anchor="middle" class="in-ls">' + l.x.n[0].toLowerCase() + '</text></g>';
+        '<text x="70" y="' + r1(l.y + l.h / 2 + 12) + '" text-anchor="middle" class="in-ls">' + l.x.n[0].toLowerCase() + ' · ' + pct(l.x) + '</text></g>';
     });
     g.innerHTML = s;
     /* thin layers: a leader line from each band out to a small label, fanned out so the labels never overlap */
@@ -201,11 +255,18 @@
         var mid = gr.reduce(function (a, l) { return a + l.y + l.h / 2; }, 0) / gr.length, GAP = 11;
         gr.forEach(function (l, i) {
           var ly = l.y + l.h / 2, ty = Math.min(BOT_Y - 4, mid + (i - (gr.length - 1) / 2) * GAP), amt = l.x.g * ml / 100;
-          var nm = l.x.n[0].replace(/\s*\(.*\)/, ''), am = (l.x.est ? '~' : '') + fmtG(amt);
+          var nm = l.x.s || l.x.n[0].replace(/\s*\(.*\)/, ''), am = (l.x.est ? '~' : '') + fmtG(amt);
           t += '<path d="M112 ' + r1(ly) + ' H124 L134 ' + r1(ty) + ' H138" fill="none" stroke="#7b8f9b" stroke-width=".6"/><circle cx="112" cy="' + r1(ly) + '" r="1.3" fill="' + l.x.c + '" stroke="#55687a" stroke-width=".4"/>' +
             '<text x="141" y="' + r1(ty + 2.8) + '" class="in-tg"><tspan class="in-tgn">' + nm + '</tspan> ' + am + '</text>';
         });
       });
+      /* a measuring scale down the left side, in ml of this pack */
+      t += '<path d="M15 ' + TOP + ' V' + BOT_Y + '" stroke="#8aa0ad" stroke-width=".7"/>';
+      [0, .25, .5, .75, 1].forEach(function (f) {
+        var yy = BOT_Y - f * (BOT_Y - TOP);
+        t += '<path d="M11 ' + r1(yy) + ' H19" stroke="#8aa0ad" stroke-width=".7"/><text x="10" y="' + r1(yy + 2.4) + '" text-anchor="end" class="in-sc">' + Math.round(ml * f) + '</text>';
+      });
+      t += '<text x="10" y="' + (TOP - 7) + '" text-anchor="end" class="in-sc">ml</text>';
       tags.setAttribute('opacity', u); tags.innerHTML = t;
     }
   }

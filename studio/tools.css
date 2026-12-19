@@ -278,3 +278,17 @@ html.pv-lock,html.pv-lock body{overflow:hidden}
 .in-tg{font:700 7.4px Nunito,sans-serif;fill:#3d5566}.in-tgn{font-weight:800;fill:#1f3442}
 :root[data-theme=dark] .in-tg{fill:#b9c9d2}:root[data-theme=dark] .in-tgn{fill:#e6eef2}
 @media(max-width:700px){.in-stage{grid-template-columns:minmax(0,140fr) minmax(0,250fr);gap:0}.in-arrow{display:none}.in-svg{height:auto;width:100%;max-height:none}.in-tg{font-size:9.4px}.in-fig figcaption{font-size:.8rem}}
+/* What's Inside: numbers in the right column */
+.in-cols{display:grid;gap:1rem;grid-template-columns:minmax(0,1fr);grid-template-areas:"k" "l" "b"}
+.in-kcard{grid-area:k}.in-lcard{grid-area:l}.in-bcard{grid-area:b}
+@media(min-width:1000px){.in-cols{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);grid-template-areas:"l k" "l b";grid-template-rows:auto 1fr}}
+.in-kcard .in-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+.in-kcard .in-k b{font-size:1.35rem}
+.in-card .in-stage{margin-bottom:0}
+.in-sc{font:700 6.6px Nunito,sans-serif;fill:#5b7282}:root[data-theme=dark] .in-sc{fill:#a9bcc6}
+.in-stage{grid-template-columns:minmax(0,140fr) auto minmax(0,264fr)}
+@media(max-width:700px){.in-stage{grid-template-columns:minmax(0,140fr) minmax(0,264fr)}}
+.in-tabs{gap:.35rem}.in-tabs button{padding:.4rem .8rem;border-radius:99px}.in-tabs button b{font-size:.88rem}
+@media(max-width:700px){.in-tabs button{padding:.38rem .4rem;text-align:center;align-items:center}}
+.in-stage{grid-template-columns:minmax(0,140fr) auto minmax(0,284fr)}
+@media(max-width:700px){.in-stage{grid-template-columns:minmax(0,140fr) minmax(0,284fr)}.in-tg{font-size:8.6px}}
