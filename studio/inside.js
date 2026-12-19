@@ -14,9 +14,9 @@
     coke: {
       name: ['Coke', 'कोक'], kind: ['Carbonated soft drink', 'कार्बोनेटेड सॉफ्ट ड्रिंक'], packs: [250, 300, 750], def: 300,
       look: { liquid: '#3a1c10', liquid2: '#5b2a14', label: '#d4202a', labelInk: '#fff', cap: '#c8102e', fizz: true },
-      label: 'Carbonated water, sugar, acidity regulator (338), caffeine, natural colour (150d), added flavours (natural flavouring substances)',
-      labelHi: 'कार्बोनेटेड पानी, चीनी, अम्लता नियामक (338), कैफ़ीन, प्राकृतिक रंग (150d), मिलाए गए फ्लेवर (प्राकृतिक फ्लेवरिंग पदार्थ)',
-      kcal: 42, sugar: 10.6, added: 10.6,
+      label: 'Carbonated water, sugar, acidity regulator (338), caffeine, colour (150d), natural flavouring substances',
+      labelHi: 'कार्बोनेटेड पानी, चीनी, अम्लता नियामक (338), कैफ़ीन, रंग (150d), प्राकृतिक फ्लेवरिंग पदार्थ',
+      kcal: 44, sugar: 10.6, added: 10.6,
       ing: [
         { k: 'water', c: '#bfe3f5', g: 93.3, bulk: 1, n: ['Water', 'पानी'], w: ['Most of the bottle. Filtered water, made fizzy with gas.', 'बोतल का ज़्यादातर हिस्सा। साफ़ पानी, जिसमें गैस मिलाई जाती है।'] },
         { k: 'sugar', c: '#ffffff', g: 10.6, bulk: 1 / .85, n: ['Sugar', 'चीनी'], w: ['Plain table sugar. All of it is added sugar.', 'सादी चीनी। यह पूरी की पूरी ऊपर से मिलाई गई चीनी है।'] },
@@ -46,16 +46,16 @@
     thums: {
       name: ['Thums Up', 'थम्स अप'], kind: ['Strong cola', 'तेज़ कोला'], packs: [250, 300, 750], def: 300,
       look: { liquid: '#2a140b', liquid2: '#4a2212', label: '#1d3f8f', labelInk: '#fff', cap: '#1d3f8f', fizz: true },
-      label: 'Carbonated water, sugar, acidity regulator (338), caffeine, colour (150d), added flavours',
-      labelHi: 'कार्बोनेटेड पानी, चीनी, अम्लता नियामक (338), कैफ़ीन, रंग (150d), मिलाए गए फ्लेवर',
-      kcal: 42, sugar: 10.6, added: 10.6,
+      label: 'Carbonated water, sugar, acidity regulator (338), caffeine, permitted natural colour (150d), added flavours (natural, nature-identical and artificial cola flavouring substances)',
+      labelHi: 'कार्बोनेटेड पानी, चीनी, अम्लता नियामक (338), कैफ़ीन, अनुमत प्राकृतिक रंग (150d), मिलाए गए फ्लेवर (प्राकृतिक, प्रकृति-समान और कृत्रिम कोला फ्लेवरिंग पदार्थ)',
+      kcal: 42, sugar: 10.4, added: 10.4,
       ing: [
-        { k: 'water', c: '#bfe3f5', g: 93.3, bulk: 1, n: ['Water', 'पानी'], w: ['Most of the bottle, made fizzy with gas.', 'बोतल का ज़्यादातर हिस्सा, जिसमें गैस मिलाई जाती है।'] },
-        { k: 'sugar', c: '#ffffff', g: 10.6, bulk: 1 / .85, n: ['Sugar', 'चीनी'], w: ['Plain table sugar. All of it is added sugar.', 'सादी चीनी। यह पूरी की पूरी ऊपर से मिलाई गई है।'] },
+        { k: 'water', c: '#bfe3f5', g: 93.5, bulk: 1, n: ['Water', 'पानी'], w: ['Most of the bottle, made fizzy with gas.', 'बोतल का ज़्यादातर हिस्सा, जिसमें गैस मिलाई जाती है।'] },
+        { k: 'sugar', c: '#ffffff', g: 10.4, bulk: 1 / .85, n: ['Sugar', 'चीनी'], w: ['Plain table sugar. All of it is added sugar.', 'सादी चीनी। यह पूरी की पूरी ऊपर से मिलाई गई है।'] },
         { k: 'co2', c: '#e9f6fb', g: .6, est: 1, gas: 1, n: ['Carbon dioxide gas', 'कार्बन डाइऑक्साइड गैस'], w: ['The fizz. Pressed into the water at the factory.', 'झाग और बुलबुले। फैक्ट्री में पानी में दबाकर भरी जाती है।'] },
         { k: 'acid', c: '#f4d35e', g: .03, est: 1, n: ['Phosphoric acid (338)', 'फॉस्फोरिक एसिड (338)'], w: ['The sharp bite. Makes the drink very acidic, hard on teeth.', 'तीखा स्वाद। ड्रिंक को बहुत एसिडिक बनाता है, दांतों के लिए नुकसानदेह।'] },
         { k: 'colour', c: '#6b3415', g: .1, est: 1, n: ['Caramel colour (150d)', 'कैरमल रंग (150d)'], w: ['The dark brown colour.', 'गहरा भूरा रंग।'] },
-        { k: 'caff', c: '#b5838d', g: .0083, n: ['Caffeine', 'कैफ़ीन'], w: ['A mild stimulant, the same one in tea and coffee.', 'हल्का उत्तेजक, वही जो चाय और कॉफ़ी में होता है।'] },
+        { k: 'caff', c: '#b5838d', g: .0083, est: 1, n: ['Caffeine', 'कैफ़ीन'], w: ['A mild stimulant, the same one in tea and coffee.', 'हल्का उत्तेजक, वही जो चाय और कॉफ़ी में होता है।'] },
         { k: 'flav', c: '#e5989b', g: .01, est: 1, n: ['Flavours', 'फ्लेवर'], w: ['A cola flavour mix with a spicier, stronger taste.', 'कोला फ्लेवर का मिश्रण, ज़्यादा तीखा और तेज़ स्वाद।'] }
       ]
     },
@@ -64,10 +64,10 @@
       look: { liquid: '#dcefc9', liquid2: '#eaf6dd', label: '#00843d', labelInk: '#fff', cap: '#00843d', fizz: true },
       label: 'Carbonated water, sugar, acidity regulators (330, 331(iii)), preservative (211), flavours (natural flavouring substances)',
       labelHi: 'कार्बोनेटेड पानी, चीनी, अम्लता नियामक (330, 331(iii)), प्रिज़र्वेटिव (211), फ्लेवर (प्राकृतिक फ्लेवरिंग पदार्थ)',
-      kcal: 49, sugar: 12.2, added: 12.2,
+      kcal: 49, sugar: 11.7, added: 11.7,
       ing: [
-        { k: 'water', c: '#bfe3f5', g: 91.6, bulk: 1, n: ['Water', 'पानी'], w: ['Most of the bottle, made fizzy with gas.', 'बोतल का ज़्यादातर हिस्सा, जिसमें गैस मिलाई जाती है।'] },
-        { k: 'sugar', c: '#ffffff', g: 12.2, bulk: 1 / .85, n: ['Sugar', 'चीनी'], w: ['Plain table sugar, a little more than in cola.', 'सादी चीनी, कोला से थोड़ी ज़्यादा।'] },
+        { k: 'water', c: '#bfe3f5', g: 92.1, bulk: 1, n: ['Water', 'पानी'], w: ['Most of the bottle, made fizzy with gas.', 'बोतल का ज़्यादातर हिस्सा, जिसमें गैस मिलाई जाती है।'] },
+        { k: 'sugar', c: '#ffffff', g: 11.7, bulk: 1 / .85, n: ['Sugar', 'चीनी'], w: ['Plain table sugar, a little more than in cola.', 'सादी चीनी, कोला से थोड़ी ज़्यादा।'] },
         { k: 'co2', c: '#e9f6fb', g: .6, est: 1, gas: 1, n: ['Carbon dioxide gas', 'कार्बन डाइऑक्साइड गैस'], w: ['The fizz. Pressed into the water at the factory.', 'झाग और बुलबुले। फैक्ट्री में पानी में दबाकर भरी जाती है।'] },
         { k: 'acid', c: '#f4d35e', g: .15, est: 1, n: ['Citric acid (330)', 'साइट्रिक एसिड (330)'], w: ['The lemony sour taste.', 'नींबू जैसा खट्टा स्वाद।'] },
         { k: 'cit3', c: '#ffe8cc', g: .03, est: 1, n: ['Sodium citrate (331(iii))', 'सोडियम साइट्रेट (331(iii))'], w: ['Softens the sourness and keeps the taste steady.', 'खट्टेपन को हल्का करता है और स्वाद एक जैसा रखता है।'] },
@@ -78,18 +78,19 @@
     maaza: {
       name: ['Maaza', 'माज़ा'], kind: ['Mango drink (not juice)', 'मैंगो ड्रिंक (जूस नहीं)'], packs: [135, 250, 600], def: 250,
       look: { liquid: '#ee8a0c', liquid2: '#f7a823', label: '#f5c518', labelInk: '#1b5e20', cap: '#2b8a3e', fizz: false },
-      label: 'Water, mango pulp (18.8%), sugar, acidity regulators (330, 331(iii)), antioxidant (300), colour, added flavours',
-      labelHi: 'पानी, आम का गूदा (18.8%), चीनी, अम्लता नियामक (330, 331(iii)), एंटीऑक्सिडेंट (300), रंग, मिलाए गए फ्लेवर',
-      kcal: 63, sugar: 14.9, added: 12.3,
+      label: 'Water, mango pulp (18.8%; 14% of the pulp is Alphonso), cane sugar, acidity regulators (330, 331(iii)), antioxidant (vitamin C), preservative (202), colour (110), mango flavours (natural, nature-identical and artificial flavouring substances)',
+      labelHi: 'पानी, आम का गूदा (18.8%; गूदे का 14% अल्फांसो), गन्ने की चीनी, अम्लता नियामक (330, 331(iii)), एंटीऑक्सिडेंट (विटामिन C), प्रिज़र्वेटिव (202), रंग (110), आम के फ्लेवर (प्राकृतिक, प्रकृति-समान और कृत्रिम फ्लेवरिंग पदार्थ)',
+      kcal: 63, sugar: 14.9, added: 13.3,
       ing: [
-        { k: 'water', c: '#bfe3f5', g: 74.6, bulk: 1, n: ['Water', 'पानी'], w: ['The biggest ingredient, about three quarters of the drink.', 'सबसे बड़ा हिस्सा, ड्रिंक का लगभग तीन-चौथाई।'] },
-        { k: 'pulp', c: '#f59f00', g: 18.8, bulk: 1 / 1.05, n: ['Mango pulp', 'आम का गूदा'], w: ['The real fruit part, partly Alphonso mango. It brings about 2.6 g of natural sugar per 100 ml.', 'असली फल वाला हिस्सा, कुछ अल्फांसो आम का। इसमें प्रति 100 ml लगभग 2.6 g प्राकृतिक चीनी होती है।'] },
-        { k: 'sugar', c: '#ffffff', g: 12.3, bulk: 1 / .85, n: ['Added sugar', 'ऊपर से मिलाई चीनी'], w: ['Cane sugar added on top of the mango’s own sugar.', 'आम की अपनी मिठास के ऊपर से डाली गई चीनी।'] },
+        { k: 'water', c: '#bfe3f5', g: 73.6, bulk: 1, n: ['Water', 'पानी'], w: ['The biggest ingredient, about three quarters of the drink.', 'सबसे बड़ा हिस्सा, ड्रिंक का लगभग तीन-चौथाई।'] },
+        { k: 'pulp', c: '#f59f00', g: 18.8, bulk: 1 / 1.05, n: ['Mango pulp', 'आम का गूदा'], w: ['The real fruit part; 14% of the pulp is Alphonso mango. It brings about 1.6 g of natural sugar per 100 ml.', 'असली फल वाला हिस्सा; गूदे का 14% अल्फांसो आम। इसमें प्रति 100 ml लगभग 1.6 g प्राकृतिक चीनी होती है।'] },
+        { k: 'sugar', c: '#ffffff', g: 13.3, bulk: 1 / .85, n: ['Added sugar', 'ऊपर से मिलाई चीनी'], w: ['Cane sugar added on top of the mango’s own sugar.', 'आम की अपनी मिठास के ऊपर से डाली गई चीनी।'] },
         { k: 'acid', c: '#f4d35e', g: .2, est: 1, n: ['Citric acid (330)', 'साइट्रिक एसिड (330)'], w: ['Adds tang and helps it keep.', 'खट्टापन देता है और ड्रिंक को टिकाता है।'] },
         { k: 'cit3', c: '#ffe8cc', g: .03, est: 1, n: ['Sodium citrate (331(iii))', 'सोडियम साइट्रेट (331(iii))'], w: ['Balances the sourness.', 'खट्टेपन को संतुलित करता है।'] },
         { k: 'vitc', c: '#ffd8a8', g: .02, est: 1, n: ['Vitamin C (300)', 'विटामिन C (300)'], w: ['An antioxidant so the colour and taste do not spoil.', 'एंटीऑक्सिडेंट, ताकि रंग और स्वाद खराब न हो।'] },
-        { k: 'colour', c: '#ff922b', g: .005, est: 1, n: ['Colour', 'रंग'], w: ['Makes the drink a brighter mango yellow.', 'ड्रिंक को ज़्यादा चमकीला आम-पीला बनाता है।'] },
-        { k: 'flav', c: '#e5989b', g: .01, est: 1, n: ['Flavours', 'फ्लेवर'], w: ['Mango flavouring to make the taste stronger.', 'आम का फ्लेवर, ताकि स्वाद तेज़ लगे।'] }
+        { k: 'pres', c: '#a5d8ff', g: .03, est: 1, n: ['Potassium sorbate (202)', 'पोटैशियम सॉर्बेट (202)'], w: ['A preservative that stops mould and yeast.', 'फफूंद और खमीर रोकने वाला प्रिज़र्वेटिव।'] },
+        { k: 'colour', c: '#ff922b', g: .005, est: 1, n: ['Sunset yellow (110)', 'सनसेट येलो (110)'], w: ['A synthetic colour that makes the drink a brighter mango yellow. Limited by law.', 'कृत्रिम रंग जो ड्रिंक को ज़्यादा चमकीला आम-पीला बनाता है। कानून से सीमित।'] },
+        { k: 'flav', c: '#e5989b', g: .01, est: 1, n: ['Flavours', 'फ्लेवर'], w: ['Natural, nature-identical and artificial mango flavouring.', 'प्राकृतिक, प्रकृति-समान और कृत्रिम आम का फ्लेवर।'] }
       ]
     },
     real: {
@@ -125,8 +126,8 @@
     limca: {
       name: ['Limca', 'लिम्का'], kind: ['Cloudy lemon-lime soda', 'धुंधला नींबू-लाइम सोडा'], packs: [250, 300, 750], def: 300,
       look: { liquid: '#eef1d8', liquid2: '#f7f8e8', label: '#5c940d', labelInk: '#fff', cap: '#5c940d', fizz: true },
-      label: 'Carbonated water, sugar, acidity regulators (330, 331(iii)), stabilisers (414, 471), preservative (211), flavours',
-      labelHi: 'कार्बोनेटेड पानी, चीनी, अम्लता नियामक (330, 331(iii)), स्टेबलाइज़र (414, 471), प्रिज़र्वेटिव (211), फ्लेवर',
+      label: 'Carbonated water, sugar, acidity regulators (330, 331(iii)), stabilisers (414, 471), preservative (211), lemon flavours (natural, nature-identical and artificial flavouring substances)',
+      labelHi: 'कार्बोनेटेड पानी, चीनी, अम्लता नियामक (330, 331(iii)), स्टेबलाइज़र (414, 471), प्रिज़र्वेटिव (211), नींबू फ्लेवर (प्राकृतिक, प्रकृति-समान और कृत्रिम फ्लेवरिंग पदार्थ)',
       kcal: 44, sugar: 10.7, added: 10.7,
       ing: [
         { k: 'water', c: '#bfe3f5', g: 93, bulk: 1, n: ['Water', 'पानी'], w: ['Most of the bottle, made fizzy with gas.', 'बोतल का ज़्यादातर हिस्सा, जिसमें गैस मिलाई जाती है।'] },
@@ -145,10 +146,10 @@
       look: { liquid: '#ff7a00', liquid2: '#ff9a1f', label: '#1c4fa1', labelInk: '#fff', cap: '#ff7a00', fizz: true },
       label: 'Carbonated water, sugar, acidity regulator (330), stabilisers (414, 445), preservative (211), colour (110), flavours (natural and nature-identical flavouring substances)',
       labelHi: 'कार्बोनेटेड पानी, चीनी, अम्लता नियामक (330), स्टेबलाइज़र (414, 445), प्रिज़र्वेटिव (211), रंग (110), फ्लेवर (प्राकृतिक और प्रकृति-समान फ्लेवरिंग पदार्थ)',
-      kcal: 52, sugar: 13, added: 13,
+      kcal: 56, sugar: 13.7, added: 13.7,
       ing: [
-        { k: 'water', c: '#bfe3f5', g: 91.7, bulk: 1, n: ['Water', 'पानी'], w: ['Most of the bottle, made fizzy with gas. No orange juice at all.', 'बोतल का ज़्यादातर हिस्सा, जिसमें गैस मिलाई जाती है। संतरे का रस बिल्कुल नहीं।'] },
-        { k: 'sugar', c: '#ffffff', g: 13, bulk: 1 / .85, n: ['Sugar', 'चीनी'], w: ['Plain table sugar, more than in cola.', 'सादी चीनी, कोला से ज़्यादा।'] },
+        { k: 'water', c: '#bfe3f5', g: 91, bulk: 1, n: ['Water', 'पानी'], w: ['Most of the bottle, made fizzy with gas. No orange juice at all.', 'बोतल का ज़्यादातर हिस्सा, जिसमें गैस मिलाई जाती है। संतरे का रस बिल्कुल नहीं।'] },
+        { k: 'sugar', c: '#ffffff', g: 13.7, bulk: 1 / .85, n: ['Sugar', 'चीनी'], w: ['Plain table sugar, more than in cola.', 'सादी चीनी, कोला से ज़्यादा।'] },
         { k: 'co2', c: '#e9f6fb', g: .6, est: 1, gas: 1, n: ['Carbon dioxide gas', 'कार्बन डाइऑक्साइड गैस'], w: ['The fizz. Pressed into the water at the factory.', 'झाग और बुलबुले। फैक्ट्री में पानी में दबाकर भरी जाती है।'] },
         { k: 'acid', c: '#f4d35e', g: .2, est: 1, n: ['Citric acid (330)', 'साइट्रिक एसिड (330)'], w: ['The tangy taste.', 'खट्टा-मीठा स्वाद।'] },
         { k: 'gum', c: '#e6d5b8', g: .05, est: 1, n: ['Gum arabic (414)', 'गोंद अरबी (414)'], w: ['A plant gum that keeps the orange oils mixed in.', 'पेड़ का गोंद जो संतरे के तेल को मिलाकर रखता है।'] },
@@ -246,22 +247,22 @@
     sting: {
       name: ['Sting', 'स्टिंग'], kind: ['Energy drink', 'एनर्जी ड्रिंक'], packs: [250], def: 250,
       look: { liquid: '#c4121f', liquid2: '#e03131', label: '#111', labelInk: '#ffd43b', cap: '#c4121f', fizz: true },
-      label: 'Carbonated water, sugar, acidity regulators, sequestrants, taurine, caffeine, preservatives, sweeteners (955, 950), inositol, vitamin premix, colour (129), flavours',
-      labelHi: 'कार्बोनेटेड पानी, चीनी, अम्लता नियामक, सीक्वेस्ट्रेंट, टॉरिन, कैफ़ीन, प्रिज़र्वेटिव, स्वीटनर (955, 950), इनोसिटॉल, विटामिन प्रीमिक्स, रंग (129), फ्लेवर',
+      label: 'Carbonated water, sugar, acidity regulators (330, 331), flavour (natural and nature-identical flavouring substances), sequestrants (452(i), 385), caffeine (29 mg/100 ml), preservatives (211, 202), sweeteners (955, 950), taurine, colour (129), inositol, vitamins premix',
+      labelHi: 'कार्बोनेटेड पानी, चीनी, अम्लता नियामक (330, 331), फ्लेवर (प्राकृतिक और प्रकृति-समान फ्लेवरिंग पदार्थ), सीक्वेस्ट्रेंट (452(i), 385), कैफ़ीन (29 mg/100 ml), प्रिज़र्वेटिव (211, 202), स्वीटनर (955, 950), टॉरिन, रंग (129), इनोसिटॉल, विटामिन प्रीमिक्स',
       kcal: 28, sugar: 6.8, added: 6.8, salt: .13, noKids: 1,
       warn: ['The label says: not for children, pregnant or breastfeeding women, or people sensitive to caffeine. Not more than 500 ml a day.', 'लेबल पर लिखा है: बच्चों, गर्भवती या स्तनपान कराने वाली महिलाओं और कैफ़ीन से संवेदनशील लोगों के लिए नहीं। दिन में 500 ml से ज़्यादा नहीं।'],
       ing: [
         { k: 'water', c: '#bfe3f5', g: 92.2, bulk: 1, n: ['Water', 'पानी'], w: ['Most of the bottle, made fizzy with gas.', 'बोतल का ज़्यादातर हिस्सा, जिसमें गैस मिलाई जाती है।'] },
         { k: 'sugar', c: '#ffffff', g: 6.8, bulk: 1 / .85, n: ['Sugar', 'चीनी'], w: ['Less sugar than a cola, with sweeteners making up the rest of the sweetness.', 'कोला से कम चीनी; बाकी मिठास स्वीटनर से।'] },
         { k: 'co2', c: '#e9f6fb', g: .6, est: 1, gas: 1, n: ['Carbon dioxide gas', 'कार्बन डाइऑक्साइड गैस'], w: ['The fizz.', 'झाग।'] },
-        { k: 'acid', c: '#f4d35e', g: .25, est: 1, n: ['Acidity regulators', 'अम्लता नियामक'], w: ['The sour, sharp taste.', 'खट्टा, तीखा स्वाद।'] },
-        { k: 'cit3', c: '#ffe8cc', g: .03, est: 1, n: ['Sequestrants', 'सीक्वेस्ट्रेंट'], w: ['Bind traces of metal so the colour and taste stay stable.', 'धातु के कणों को बांधते हैं ताकि रंग और स्वाद न बदले।'] },
-        { k: 'caff', c: '#b5838d', g: .03, n: ['Caffeine', 'कैफ़ीन'], w: ['30 mg in every 100 ml: a 250 ml bottle has nearly two cups of chai worth.', 'हर 100 ml में 30 mg: 250 ml की बोतल में लगभग दो कप चाय जितनी।'] },
+        { k: 'acid', c: '#f4d35e', g: .25, est: 1, n: ['Acidity regulators (330, 331)', 'अम्लता नियामक (330, 331)'], w: ['Citric acid and sodium citrate: the sour, sharp taste.', 'साइट्रिक एसिड और सोडियम साइट्रेट: खट्टा, तीखा स्वाद।'] },
+        { k: 'cit3', c: '#ffe8cc', g: .03, est: 1, n: ['Sequestrants (452(i), 385)', 'सीक्वेस्ट्रेंट (452(i), 385)'], w: ['Bind traces of metal so the colour and taste stay stable.', 'धातु के कणों को बांधते हैं ताकि रंग और स्वाद न बदले।'] },
+        { k: 'caff', c: '#b5838d', g: .029, n: ['Caffeine', 'कैफ़ीन'], w: ['29 mg in every 100 ml: a 250 ml bottle has nearly two cups of chai worth.', 'हर 100 ml में 29 mg: 250 ml की बोतल में लगभग दो कप चाय जितनी।'] },
         { k: 'taur', c: '#b2f2bb', g: .1, est: 1, n: ['Taurine', 'टॉरिन'], w: ['An amino acid added to energy drinks. The body makes its own.', 'एनर्जी ड्रिंक में मिलाया जाने वाला अमीनो एसिड। शरीर इसे खुद भी बनाता है।'] },
-        { k: 'pres', c: '#a5d8ff', g: .015, est: 1, n: ['Preservatives', 'प्रिज़र्वेटिव'], w: ['Stop mould and yeast.', 'फफूंद और खमीर रोकते हैं।'] },
+        { k: 'pres', c: '#a5d8ff', g: .015, est: 1, n: ['Preservatives (211, 202)', 'प्रिज़र्वेटिव (211, 202)'], w: ['Sodium benzoate and potassium sorbate: stop mould and yeast.', 'सोडियम बेंज़ोएट और पोटैशियम सॉर्बेट: फफूंद और खमीर रोकते हैं।'] },
         { k: 'sweet', c: '#fcc2d7', g: .015, est: 1, s: 'Sucralose + Ace-K', n: ['Sweeteners: sucralose (955), acesulfame K (950)', 'स्वीटनर: सुक्रालोज़ (955), एसेसल्फ़ेम K (950)'], w: ['Zero-calorie sweeteners, hundreds of times sweeter than sugar.', 'बिना कैलोरी के स्वीटनर, चीनी से सैकड़ों गुना मीठे।'] },
         { k: 'inos', c: '#e9ecef', g: .01, est: 1, n: ['Inositol', 'इनोसिटॉल'], w: ['A sugar-alcohol-like nutrient, added in small amounts.', 'एक पोषक तत्व, थोड़ी मात्रा में मिलाया जाता है।'] },
-        { k: 'vitc', c: '#ffd8a8', g: .003, est: 1, n: ['Vitamin premix', 'विटामिन प्रीमिक्स'], w: ['A few B vitamins in small amounts.', 'थोड़ी मात्रा में कुछ B विटामिन।'] },
+        { k: 'vitc', c: '#ffd8a8', g: .003, est: 1, n: ['Vitamin premix', 'विटामिन प्रीमिक्स'], w: ['Vitamins B6 and B12 in small amounts.', 'थोड़ी मात्रा में विटामिन B6 और B12।'] },
         { k: 'colour', c: '#e03131', g: .005, est: 1, n: ['Allura red (129)', 'अल्लूरा रेड (129)'], w: ['A synthetic red food colour. Limited by law.', 'कृत्रिम लाल खाद्य रंग। कानून से सीमित।'] },
         { k: 'flav', c: '#e5989b', g: .01, est: 1, n: ['Flavours', 'फ्लेवर'], w: ['Berry-like flavouring.', 'बेरी जैसा फ्लेवर।'] }
       ]
@@ -283,16 +284,14 @@
     mapro: {
       name: ['Mapro Pineapple Jam', 'मैप्रो अनानास जैम'], short: 'Mapro Jam', kind: ['Fruit jam', 'फल जैम'], unit: 'g', shape: 'jar', net: '450 g', tbsp: 20, packs: [10, 20, 40], def: 20,
       look: { liquid: '#f2b705', liquid2: '#f8c93a', label: '#2b8a3e', labelInk: '#fff', cap: '#f08c00' },
-      label: 'Sugar, pineapple pulp, acidity regulator (330), thickener (440(i)), permitted synthetic colour (102), added flavours',
-      labelHi: 'चीनी, अनानास का गूदा, अम्लता नियामक (330), गाढ़ा करने वाला (440(i)), अनुमत कृत्रिम रंग (102), मिलाए गए फ्लेवर',
+      label: 'Sugar, pineapple pulp (45%), water, acidity regulator (INS 330), thickener (INS 440)',
+      labelHi: 'चीनी, अनानास का गूदा (45%), पानी, अम्लता नियामक (INS 330), गाढ़ा करने वाला (INS 440)',
       kcal: 269, sugar: 68, added: 64, salt: .06, sugarEst: 1,
       ing: [
         { k: 'sugar', c: '#ffffff', g: 64, bulk: 1 / .85, n: ['Added sugar', 'ऊपर से मिलाई चीनी'], w: ['The first ingredient. About two thirds of the jar is sugar.', 'पहली सामग्री। जार का लगभग दो-तिहाई हिस्सा चीनी है।'] },
-        { k: 'pulp', c: '#fab005', g: 35, bulk: 1 / 1.05, n: ['Pineapple pulp', 'अनानास का गूदा'], w: ['The fruit, cooked down with the sugar. Indian rules ask for at least 45% fruit going in.', 'चीनी के साथ पकाया गया फल। भारतीय नियम के अनुसार कम से कम 45% फल डालना होता है।'] },
+        { k: 'pulp', c: '#fab005', g: 35, bulk: 1 / 1.05, n: ['Pineapple pulp', 'अनानास का गूदा'], w: ['45 g of pineapple pulp goes into each 100 g, cooked down with the sugar and some water.', 'हर 100 g में 45 g अनानास का गूदा डाला जाता है, जिसे चीनी और थोड़े पानी के साथ पकाया जाता है।'] },
         { k: 'acid', c: '#f4d35e', g: .5, est: 1, n: ['Citric acid (330)', 'साइट्रिक एसिड (330)'], w: ['Sharpens the taste and helps the jam set.', 'स्वाद तेज़ करता है और जैम को जमने में मदद करता है।'] },
-        { k: 'stab', c: '#d0bfff', g: .5, est: 1, n: ['Pectin (440(i))', 'पेक्टिन (440(i))'], w: ['A fruit fibre that makes the jam set.', 'फल का फाइबर, जिससे जैम जमता है।'] },
-        { k: 'colour', c: '#ffe100', g: .01, est: 1, n: ['Tartrazine (102)', 'टार्ट्राज़ीन (102)'], w: ['A synthetic yellow colour. Limited by law.', 'कृत्रिम पीला रंग। कानून से सीमित।'] },
-        { k: 'flav', c: '#e5989b', g: .02, est: 1, n: ['Flavours', 'फ्लेवर'], w: ['Pineapple flavouring.', 'अनानास का फ्लेवर।'] }
+        { k: 'stab', c: '#d0bfff', g: .5, est: 1, n: ['Pectin (440)', 'पेक्टिन (440)'], w: ['A fruit fibre that makes the jam set.', 'फल का फाइबर, जिससे जैम जमता है।'] }
       ]
     },
     ketchup: {
@@ -316,13 +315,13 @@
       look: { liquid: '#a4161a', liquid2: '#c5221f', label: '#ffd43b', labelInk: '#c92a2a', cap: '#c92a2a' },
       label: 'Water, sugar, tomato paste (12%), red chilli puree (6.5%), salt, acidity regulator (260), thickeners (1422, 415, 401), spices and condiments, preservative (211)',
       labelHi: 'पानी, चीनी, टमाटर पेस्ट (12%), लाल मिर्च प्यूरी (6.5%), नमक, अम्लता नियामक (260), गाढ़ा करने वाले (1422, 415, 401), मसाले, प्रिज़र्वेटिव (211)',
-      kcal: 167, sugar: 36.5, added: 34.5, salt: 2.15,
+      kcal: 154, sugar: 37.4, added: 35.4, salt: 2.55,
       ing: [
-        { k: 'water', c: '#bfe3f5', g: 40.9, bulk: 1, n: ['Water', 'पानी'], w: ['The biggest ingredient.', 'सबसे बड़ा हिस्सा।'] },
-        { k: 'sugar', c: '#ffffff', g: 34.5, bulk: 1 / .85, n: ['Added sugar', 'ऊपर से मिलाई चीनी'], w: ['The second ingredient, almost three times the tomato. This is why it tastes "sweet".', 'दूसरी सामग्री, टमाटर से लगभग तीन गुना। इसी से "स्वीट" स्वाद आता है।'] },
+        { k: 'water', c: '#bfe3f5', g: 39.4, bulk: 1, n: ['Water', 'पानी'], w: ['The biggest ingredient.', 'सबसे बड़ा हिस्सा।'] },
+        { k: 'sugar', c: '#ffffff', g: 35.4, bulk: 1 / .85, n: ['Added sugar', 'ऊपर से मिलाई चीनी'], w: ['The second ingredient, almost three times the tomato. This is why it tastes "sweet".', 'दूसरी सामग्री, टमाटर से लगभग तीन गुना। इसी से "स्वीट" स्वाद आता है।'] },
         { k: 'pulp', c: '#c92a2a', g: 12, bulk: 1 / 1.1, n: ['Tomato paste', 'टमाटर पेस्ट'], w: ['Cooked-down tomatoes.', 'गाढ़े पकाए टमाटर।'] },
         { k: 'pulp', c: '#e8590c', g: 6.5, bulk: 1 / 1.05, n: ['Red chilli puree', 'लाल मिर्च प्यूरी'], w: ['Ground red chillies: the "hot".', 'पिसी लाल मिर्च: "हॉट" स्वाद।'] },
-        { k: 'salt', c: '#f1f3f5', g: 2.15, bulk: 1 / 1.2, n: ['Salt', 'नमक'], w: ['2.15 g in every 100 g.', 'हर 100 g में 2.15 g।'] },
+        { k: 'salt', c: '#f1f3f5', g: 2.55, bulk: 1 / 1.2, n: ['Salt', 'नमक'], w: ['About 2.6 g in every 100 g (1,021 mg of sodium).', 'हर 100 g में लगभग 2.6 g (1,021 mg सोडियम)।'] },
         { k: 'stab', c: '#d0bfff', g: 1.9, est: 1, s: 'Thickeners', n: ['Thickeners: modified starch, xanthan gum, sodium alginate', 'गाढ़ा करने वाले: मॉडिफ़ाइड स्टार्च, ज़ैंथन गम, सोडियम एल्जिनेट'], w: ['Make it thick and glossy.', 'इसे गाढ़ा और चमकदार बनाते हैं।'] },
         { k: 'acid', c: '#f4d35e', g: .6, est: 1, n: ['Acetic acid (260)', 'एसिटिक एसिड (260)'], w: ['Vinegar acid: the tang.', 'सिरके का एसिड: खट्टापन।'] },
         { k: 'flav', c: '#e5989b', g: .6, est: 1, s: 'Spices', n: ['Spices: chilli, garlic, ginger', 'मसाले: मिर्च, लहसुन, अदरक'], w: ['Dried spice powders for flavour.', 'स्वाद के लिए सूखे मसाले।'] },
