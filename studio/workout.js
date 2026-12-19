@@ -854,7 +854,16 @@
     var lat = Z.clone(), K = 1, LIFT = new T.Vector3(0, tr.lift, 0);
     tr.root.position.copy(tr.root.parent.worldToLocal(hipW.clone()));
     Object.keys(A).forEach(function (k) { delete A[k]; }); tr.curl = {};
-    ['Bip01_Pelvis', 'Bip01_Spine', 'Bip01_Spine1', 'Bip01_Spine2'].forEach(function (n) { A[n] = [ty.clone(), lat]; });
+    ['Bip01_Spine', 'Bip01_Spine1', 'Bip01_Spine2'].forEach(function (n) { A[n] = [ty.clone(), lat]; });
+    /* deep hip bends (sitting, boat, child's pose): tip the pelvis back a little, as a real pelvis rolls, so the glute skin
+       is not pulled into a point by the thigh bones alone */
+    var dn = ty.clone().normalize().negate(), th = S.n.kn.clone().sub(S.n.hip).add(S.f.kn.clone().sub(S.f.hip)); th.z = 0;
+    var pa = ty.clone();
+    if (th.lengthSq() > 1) {
+      th.normalize(); var fl = dn.angleTo(th), ex = fl - 1.05;
+      if (ex > 0) { var tq = new T.Quaternion().setFromUnitVectors(dn, th), qq = new T.Quaternion().slerp(tq, Math.min(.6, ex * .55 / fl)); pa = dn.clone().applyQuaternion(qq).negate(); }
+    }
+    A.Bip01_Pelvis = [pa, lat];
     var nk = hdW.clone().sub(shW); A.Bip01_Neck = [nk.clone(), lat]; A.Bip01_Head = [nk.clone(), lat];
     solve();
     /* limbs */
@@ -1158,6 +1167,10 @@
   }
   function mmss(t) { t = Math.max(0, Math.ceil(t)); return (t >= 600 ? '' : '0') + Math.floor(t / 60) + ':' + ('0' + t % 60).slice(-2); }
   var plan = { day: (new Date().getDay() + 6) % 7, kit: (function () { try { return localStorage.getItem('vwKit') === 'none' ? 'none' : 'db'; } catch (e) { return 'db'; } })() };
+  function planFirst() {
+    var D = curPlan()[plan.day], f = D && D.x && D.x[0] && byId(D.x[0][0]);
+    if (f && (!cur || cur.id !== f.id)) { state.c = f.c; setEx(f.id); }
+  }
   function paintPlan() {
     var box = $('#wkBox'); if (!box) return;
     var today = (new Date().getDay() + 6) % 7, D = curPlan()[plan.day], st = dayStats(D), kit = kitFor(D);
@@ -1347,8 +1360,8 @@
       '<div class="mv-side"><section class="st-card"><div class="st-card-h"><h2>' + bi('Pick a muscle group', 'मांसपेशी समूह चुनें') + '</h2><p>' + bi('Tap an exercise to see the moving figure, the muscles it works, the steps and the common mistakes.', 'एक्सरसाइज़ चुनकर चलती आकृति, काम करने वाली मांसपेशियां, तरीका और आम गलतियां देखें।') + '</p></div><div class="mv-cats" id="mvCats"></div></section>' +
       '<section class="st-card"><div class="mv-list" id="mvList"></div></section></div>' + '</div>';
     root.addEventListener('click', function (e) {
-      var kt = e.target.closest('[data-kit]'); if (kt) { plan.kit = kt.dataset.kit; try { localStorage.setItem('vwKit', plan.kit); } catch (er) { } paintPlan(); return; }
-      var dy = e.target.closest('[data-day]'); if (dy) { plan.day = +dy.dataset.day; paintPlan(); return; }
+      var kt = e.target.closest('[data-kit]'); if (kt) { plan.kit = kt.dataset.kit; try { localStorage.setItem('vwKit', plan.kit); } catch (er) { } paintPlan(); planFirst(); return; }
+      var dy = e.target.closest('[data-day]'); if (dy) { plan.day = +dy.dataset.day; paintPlan(); planFirst(); return; }
       var wt = e.target.closest('[data-watch]'); if (wt) { state.c = byId(wt.dataset.watch).c; setEx(wt.dataset.watch); var mm = $('#mvMain'); if (mm) mm.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
       if (e.target.closest('#wkPresent')) { present(); return; }
       if (e.target.closest('#pvX')) { unpresent(); return; }
@@ -1383,7 +1396,7 @@
     var st = document.createElement('style');
     st.textContent = '.mv-views{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.mv-views{height:clamp(340px,64vh,700px);grid-template-rows:minmax(0,1fr)}.mv-views.q2{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}.mv-v{position:relative;min-width:0;min-height:0}.q2 .mv-v:nth-child(n+3){box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}.q2 .mv-v:nth-child(4){box-shadow:inset 1px 1px 0 rgba(255,255,255,.9)}.mv-tr{display:inline-flex;border:1px solid var(--st-line,#d5ddd7);border-radius:99px;overflow:hidden}.mv-tr button{border:0;background:none;padding:.32rem .75rem;font:800 .78rem Nunito,sans-serif;color:inherit;cursor:pointer}.mv-tr button[aria-pressed=true]{background:var(--st-brand,#1f6b45);color:#fff}.mv-sp{display:inline-flex;align-items:center;gap:.2rem}.mv-sp .st-btn{min-width:2.1rem;padding-left:.5rem;padding-right:.5rem}.mv-sp output{min-width:3.4rem;text-align:center;font-weight:800;font-variant-numeric:tabular-nums}.mv-trst{font-size:.75rem;font-weight:700;opacity:.7}.mv-v .mv-svg{position:absolute;inset:0;width:100%;height:100%}.is3d .mv-v{background:none}@media(max-width:700px){.mv-views{height:min(118vw,72vh)}}.mv-v+.mv-v{box-shadow:inset 1px 0 0 rgba(60,90,60,.25)}.mv-vl{position:absolute;left:.6rem;bottom:.45rem;font:800 .66rem Nunito,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#3f5a47;background:rgba(255,255,255,.78);padding:.12rem .55rem;border-radius:99px}:root[data-theme=dark] .mv-vl{background:rgba(0,0,0,.5);color:#d6e8d9}.mv-views{position:relative}.mv-3dc{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}.is3d .mv-svg{visibility:hidden}.is3d .mv-vl{z-index:2}.mv-v .mv-vl{top:.45rem;bottom:auto}.mv-stage{display:flex;flex-direction:column;background:#f2efea}.mv-stage .mv-cap{position:static;order:-1;max-width:none;padding:.55rem .7rem;border-bottom:1px solid rgba(60,70,60,.14);background:var(--st-card)}.mv-stage .mv-bad{top:.55rem}.is3d .mv-v+.mv-v{box-shadow:inset 1px 0 0 rgba(255,255,255,.9)}.mv-cap{flex-wrap:wrap}@media(max-width:560px){.mv-cap{font-size:.7rem}.mv-vl{font-size:.58rem;left:.4rem}}';
     document.head.appendChild(st);
-    build_ui(root); setEx('press'); paintPlan();
+    build_ui(root); setEx('press'); paintPlan(); planFirst();
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { state.playing = false; $('#mvPlay').innerHTML = bi('Play', 'चलाएं'); }
     raf = requestAnimationFrame(tick);
     load3D();
