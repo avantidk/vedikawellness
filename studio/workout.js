@@ -281,6 +281,7 @@
     vriksha: [PRAYER, { h3: [3, -64, -15.5], pn: [0, 0, -1], e3: [0, 0, 1] }], surya: [PRAYER],
     utkat: [{ h3: [2, -64, 0], pn: [0, 0, -1] }, { pn: [0, 0, -1], hz: 0 }],
     wallpush: [{ hf: [0, -1, 0], pn: [1, 0, 0], ez: .9 }, { hf: [0, -1, 0], pn: [1, 0, 0], ez: 1.1 }],
+    squat: [{ h3: [17, 17, -15], e3: [0, 1, .9], pn: [0, 0, -1] }, { h3: [63, 3, -3], e3: [0, 1, .3], pn: [0, 1, 0] }],
     row: [{ pn: [0, 0, -1] }, { pn: [0, 0, -1] }], oarow: [{ pn: [0, 0, -1] }, { pn: [0, 0, -1] }]
   };
   function F2(base, o) { var r = {}, k; for (k in base) r[k] = base[k]; for (k in o) r[k] = o[k]; return r; }
@@ -593,15 +594,24 @@
     sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0004; sun.shadow.normalBias = .6; sun.shadow.radius = 4;
     var sc = sun.shadow.camera; sc.left = -280; sc.right = 280; sc.top = 280; sc.bottom = -280; sc.near = 50; sc.far = 1200;
     scene.add(sun, sun.target);
-    /* floor: soft round pad + shadow catcher */
-    var c = document.createElement('canvas'); c.width = c.height = 256; var cx = c.getContext('2d'), gr_ = cx.createRadialGradient(128, 128, 20, 128, 128, 128);
-    gr_.addColorStop(0, 'rgba(96,150,100,.55)'); gr_.addColorStop(.7, 'rgba(96,150,100,.3)'); gr_.addColorStop(1, 'rgba(96,150,100,0)'); cx.fillStyle = gr_; cx.fillRect(0, 0, 256, 256);
-    var pad = new T3.Mesh(new T3.CircleGeometry(300, 48), new T3.MeshBasicMaterial({ map: new T3.CanvasTexture(c), transparent: true, depthWrite: false }));
-    pad.rotation.x = -Math.PI / 2; pad.position.set(210, -.2, 0); scene.add(pad);
-    var shw = new T3.Mesh(new T3.PlaneGeometry(900, 900), new T3.ShadowMaterial({ opacity: .28 })); shw.rotation.x = -Math.PI / 2; shw.position.set(210, 0, 0); shw.receiveShadow = true; scene.add(shw);
-    var cams = [new T3.PerspectiveCamera(16.6, 370 / 262, 100, 3000), new T3.PerspectiveCamera(16.6, 200 / 262, 100, 3000)];
+    /* a bright studio room: back walls and a pale wooden floor (BackSide box: from outside, only the far walls and the floor show) */
+    var fc = document.createElement('canvas'); fc.width = 512; fc.height = 512; var fx = fc.getContext('2d');
+    fx.fillStyle = '#dcd2c4'; fx.fillRect(0, 0, 512, 512);
+    for (var pl = 0; pl < 16; pl++) { fx.fillStyle = pl % 2 ? 'rgba(120,96,70,.05)' : 'rgba(255,255,255,.06)'; fx.fillRect(0, pl * 32, 512, 32); fx.fillStyle = 'rgba(90,70,50,.10)'; fx.fillRect(0, pl * 32, 512, 1); fx.fillRect(((pl * 197) % 512), pl * 32, 1, 32); }
+    var ftex = new T3.CanvasTexture(fc); ftex.colorSpace = T3.SRGBColorSpace;
+    var wc = document.createElement('canvas'); wc.width = 64; wc.height = 512; var wx = wc.getContext('2d'), wg = wx.createLinearGradient(0, 0, 0, 512);
+    wg.addColorStop(0, '#f7f5f1'); wg.addColorStop(.86, '#ece8e2'); wg.addColorStop(.97, '#e2ddd5'); wg.addColorStop(.975, '#cfc8be'); wg.addColorStop(1, '#d8d1c7');
+    wx.fillStyle = wg; wx.fillRect(0, 0, 64, 512); var wtex = new T3.CanvasTexture(wc); wtex.colorSpace = T3.SRGBColorSpace;
+    /* each wall faces the middle, so from outside the near wall is culled and only the far wall shows behind the figure */
+    var wm = new T3.MeshBasicMaterial({ map: wtex }), /* unlit, so all four views get the same calm backdrop */ fm = new T3.MeshStandardMaterial({ map: ftex, roughness: .8 });
+    [[520, 0, -Math.PI / 2], [-100, 0, Math.PI / 2], [210, 310, Math.PI], [210, -310, 0]].forEach(function (q) {
+      var o = new T3.Mesh(new T3.PlaneGeometry(620, 700), wm); o.position.set(q[0], 350, q[1]); o.rotation.y = q[2]; o.receiveShadow = true; scene.add(o);
+    });
+    var floor = new T3.Mesh(new T3.PlaneGeometry(620, 620), fm); floor.rotation.x = -Math.PI / 2; floor.position.set(210, 0, 0); floor.receiveShadow = true; scene.add(floor);
+    var cams = [0, 1, 2, 3].map(function () { return new T3.PerspectiveCamera(19, .8, 40, 4000); });
+    r.shadowMap.autoUpdate = false; /* one shadow pass per frame, shared by the four views */
     function M(col, rough) { return new T3.MeshStandardMaterial({ color: col, roughness: rough == null ? .62 : rough, metalness: 0 }); }
-    var mat = { skin: M(0xc98e69, .55), skinF: M(0xc98e69, .55), lip: M(0xa8644f, .5), brow: M(0x1f1510, .9), white: M(0xf1ece6, .35), eye: M(0x2b1a10, .25), top: M(0x2f5bc4, .88), shorts: M(0x7a7e86, .9), trim: M(0xf2f2f0, .6), hair: M(0x1c1410, .95), shoe: M(0xf6f7f9, .5), sole: M(0x3a62c9, .6), mid: M(0xe4e7ec, .55), dark: M(0x241913, .6), steel: M(0x475569, .4), plate: M(0x1e293b, .5), prop: M(0xb08b5a, .8), wall: M(0xcbd5e1, .9), pole: new T3.MeshStandardMaterial({ color: 0x94a3b8, roughness: .5, transparent: true, opacity: .35 }), mat: M(0x6bbf8a, .9), band: M(0xe11d48, .6) };
+    var mat = { skin: M(0xe4bf98, .5), skinF: M(0xe4bf98, .5), lip: M(0xc9937a, .55), brow: M(0xa77b58, .8), white: M(0xf3eee8, .35), eye: M(0x3a2a20, .3), top: M(0x2f5bc4, .9), shorts: M(0x63676e, .9), trim: M(0xf2f2f0, .6), hair: M(0x1c1410, .95), shoe: M(0xf6f7f9, .5), sole: M(0x3a62c9, .6), mid: M(0xe4e7ec, .55), dark: M(0x241913, .6), steel: M(0x475569, .4), plate: M(0x1e293b, .5), prop: M(0xb08b5a, .8), wall: M(0xcbd5e1, .9), pole: new T3.MeshStandardMaterial({ color: 0x94a3b8, roughness: .5, transparent: true, opacity: .35 }), mat: M(0x6bbf8a, .9), band: M(0xe11d48, .6) };
     mat.shorts.side = T3.DoubleSide; mat.top.side = T3.DoubleSide;
     function lathe(prof, t0, t1, k, seg) {
       var pts = [new T3.Vector2(0, t0)], ts = [t0]; prof.forEach(function (q) { if (q[0] > t0 + .001 && q[0] < t1 - .001) ts.push(q[0]); }); ts.push(t1);
@@ -662,56 +672,23 @@
     hp(cap, mat.skin, 6.4, -8.2, 0, 3.4, 2.6, 3.6);
     hp(cap, mat.skin, HR * .62, -1.4, 0, 2.2, 1.8, HR * .62);
     hp(cap, mat.skin, HR * .92, -1.2, 0, 1.5, 2.6, 1.25, -.25);
-    hp(cap, mat.lip, HR * .78, -5.3, 0, .75, .45, 2.2);
-    hp(cap, mat.lip, HR * .76, -6.2, 0, .7, .5, 2);
+    hp(cap, mat.lip, HR * .8, -5.8, 0, .45, .35, 2);
     [-1, 1].forEach(function (z) {
       hp(cap, mat.skin, -1.4, -.4, z * HR * .82, 1.5, 2.7, .9);
-      hp(cap, mat.white, HR * .7, 1.5, z * 3.8, 1, .78, 1.4);
-      hp(cap, mat.eye, HR * .79, 1.5, z * 3.8, .45, .6, .62);
-      hp(cap, mat.brow, HR * .82, 3.7, z * 3.9, .55, .45, 2.1, .1);
+      hp(cap, mat.eye, HR * .8, 1.4, z * 3.7, .55, .78, .75);
+      hp(cap, mat.brow, HR * .84, 3.7, z * 3.8, .35, .3, 1.9, .1);
     });
-    /* short hair: a cap set back from the forehead, clearly larger than the skull so the two never flicker */
-    hp(cap, mat.hair, -2.6, 3.2, 0, HR * 1.02, HR * .98, HR * .9);
-    hp(cap, mat.hair, -6.4, -1, 0, 6.6, 8, HR * .84);
     G.props = new T3.Group(); scene.add(G.props); G.mus = new T3.Group(); scene.add(G.mus);
-    var yaw = [0, 0], pitch = [.06, .06], I = { v: new T3.Vector3(), a: new T3.Vector3(), b: new T3.Vector3(), q: new T3.Quaternion(), Y: new T3.Vector3(0, 1, 0), mx: new T3.Matrix4(), x: new T3.Vector3(), y: new T3.Vector3(), z: new T3.Vector3() };
-    g3 = { r: r, cv: cv, scene: scene, cams: cams, mat: mat, G: G, yaw: yaw, pitch: pitch, spin: false, T: T3, sph: sph, I: I, exId: null, w: 0, h: 0, lathe: lathe, mesh: mesh, ball: ball };
+    var I = { v: new T3.Vector3(), a: new T3.Vector3(), b: new T3.Vector3(), q: new T3.Quaternion(), Y: new T3.Vector3(0, 1, 0), mx: new T3.Matrix4(), x: new T3.Vector3(), y: new T3.Vector3(), z: new T3.Vector3() };
+    g3 = { r: r, cv: cv, scene: scene, cams: cams, mat: mat, G: G, T: T3, sph: sph, I: I, exId: null, w: 0, h: 0, lathe: lathe, mesh: mesh, ball: ball };
     views.appendChild(cv); views.classList.add('is3d'); setLabels();
-    var sp = $('#mvSpin'); if (sp) sp.hidden = false;
-    /* drag a view to rotate it; click the label to flip front/back; double-click resets */
-    var vs = views.querySelectorAll('.mv-v');
-    vs.forEach(function (v, i) {
-      var down = null;
-      v.addEventListener('pointerdown', function (e) { if (e.target.closest('.mv-vl')) return; down = [e.clientX, e.clientY]; setSpin(false); try { v.setPointerCapture(e.pointerId); } catch (x) { } v.classList.add('drag'); });
-      v.addEventListener('pointermove', function (e) {
-        if (down == null) return;
-        yaw[i] += (e.clientX - down[0]) * .012;
-        pitch[i] = Math.max(-.3, Math.min(.85, pitch[i] + (e.clientY - down[1]) * .008)); /* drag up/down to look from above or below */
-        down = [e.clientX, e.clientY]; setLabels(); render();
-      });
-      v.addEventListener('pointerup', function () { down = null; v.classList.remove('drag'); });
-      v.addEventListener('pointercancel', function () { down = null; v.classList.remove('drag'); });
-      v.addEventListener('dblclick', function () { yaw[i] = 0; pitch[i] = .06; setLabels(); render(); });
-      var lb = v.querySelector('.mv-vl'); if (lb) lb.addEventListener('click', function () { yaw[i] = Math.abs(((yaw[i] % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI) - Math.PI) < .3 ? 0 : (i === 1 ? Math.PI : Math.PI); setLabels(); render(); });
-    });
     render();
   }
-  function setSpin(on) {
-    if (!g3) return; g3.spin = on; var b = $('#mvSpin'); if (!b) return;
-    b.setAttribute('aria-pressed', on); b.classList.toggle('primary', on);
-    b.innerHTML = on ? bi('Stop spin', 'घुमाना रोकें') : bi('360° spin', '360° घुमाएं');
-  }
-  function setLabels() {
-    if (!g3) return;
-    var L2 = $('.mv-views').querySelectorAll('.mv-vl');
-    function lab(a, names) { var d = ((a % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI); return Math.abs(d) < .3 || d > 2 * Math.PI - .3 ? 0 : (Math.abs(d - Math.PI) < .3 ? 1 : 2); }
-    var T_ = [[['Side view', 'साइड व्यू'], ['Other side', 'दूसरी साइड'], ['Rotated', 'घुमाया हुआ']], [['Front view', 'फ्रंट व्यू'], ['Back view', 'बैक व्यू'], ['Rotated', 'घुमाया हुआ']]];
-    [0, 1].forEach(function (i) { var n = T_[i][lab(g3.yaw[i])], key = n[0]; if (L2[i].dataset.k !== key) { L2[i].dataset.k = key; L2[i].innerHTML = bi(n[0], n[1]) + (i === 1 ? ' ⟲' : ''); } });
-  }
+  function setLabels() { }
   /* ---- per-exercise props and muscle blobs ---- */
   function clearGroup(g) { while (g.children.length) g.remove(g.children[0]); }
   function build3D(ex) {
-    var T = g3.T, G = g3.G, m = g3.mat; clearGroup(G.props); clearGroup(G.mus); g3.exId = ex.id; g3.dyn = { db: [], band: [] };
+    var T = g3.T, G = g3.G, m = g3.mat; clearGroup(G.props); clearGroup(G.mus); g3.exId = ex.id; g3.box = frameEx(ex); g3.dyn = { db: [], band: [] };
     function add(g, mm, x, y, z, sx, sy, sz) { var o = new T.Mesh(g, mm); o.position.set(x, y, z); o.castShadow = true; o.receiveShadow = true; G.props.add(o); return o; }
     var box = new T.BoxGeometry(1, 1, 1), cyl = new T.CylinderGeometry(1, 1, 1, 14);
     (ex.pr || []).forEach(function (p) {
@@ -733,13 +710,11 @@
     ex.s.forEach(function (k) { mk(k, 's'); }); ex.p.forEach(function (k) { mk(k, 'p'); });
   }
   /* ---- per-frame pose -> 3D ---- */
-  function update3D(J, ex, act) {
-    var T = g3.T, I = g3.I, G = g3.G, F_ = G.fig, hasBar = (ex.pr || []).some(function (p) { return p && p.k === 'bar'; });
+  /* 3D joint positions for one pose: shoulders, elbows, wrists (3D two-bone IK), hips, knees, ankles, for the near (n, +z) and far (f) side */
+  var ZS = 17.5;
+  function sides3(J, ex) {
+    var T = g3.T, hasBar = (ex.pr || []).some(function (p) { return p && p.k === 'bar'; });
     function W(p, z) { return new T.Vector3(p[0], GROUND - p[1], z); }
-    function lerpV(a, b, t) { return new T.Vector3().lerpVectors(a, b, t); }
-    function place(o, A, B) { I.a.subVectors(B, A); var l = I.a.length() || .01; I.a.divideScalar(l); o.position.copy(A); o.quaternion.setFromUnitVectors(I.Y, I.a); o.scale.set(1, l, 1); }
-    function at(o, P) { o.position.copy(P); }
-    var ZS = 17.5, grip = (ex.pr || []).some(function (p) { return p === 'db' || (p && (p.k === 'bar' || p.k === 'band')); });
     /* two-bone IK in 3D: the elbow goes toward the pole direction P */
     function ik3(S, Tg, l1, l2, P) {
       var d = new T.Vector3().subVectors(Tg, S), dist = d.length() || .01, u = d.clone().divideScalar(dist);
@@ -758,6 +733,32 @@
       return { sg: sg, key: key, sh: Sh, e: arm[0], w: arm[1], pn: new T.Vector3(PN[0], -PN[1], sg * PN[2]), hip: W(J.hip, sg * HWD), kn: W(kn, sg * (HWD + 1.2)), an: W(an, sg * (HWD + 2.2)), ff: ff };
     }
     var S = { n: sideJ(1, J.h3, J.e3, J.pn, J.kn, J.an, J.ff, 'n'), f: sideJ(-1, J.h3b, J.e3b, J.pnb, J.kn2b, J.an2b, J.ff2, 'f') };
+    return S;
+  }
+  /* framing: the box the figure fills over the whole movement (correct and wrong form), so each camera can hold still and fit it */
+  function frameEx(ex) {
+    var T = g3.T, b = { x0: 1e9, x1: -1e9, y1: -1e9, z1: 0 }, ks = ex.poses.map(keyframe).concat(ex.wr ? ex.wr.poses.map(keyframe) : []);
+    function add(v, r) { b.x0 = Math.min(b.x0, v.x - r); b.x1 = Math.max(b.x1, v.x + r); b.y1 = Math.max(b.y1, v.y + r); b.z1 = Math.max(b.z1, Math.abs(v.z) + r); }
+    ks.forEach(function (k, i) {
+      [0, .33, .66].forEach(function (u) {
+        var J = solve(u ? mix(k, ks[(i + 1) % ks.length], u) : k), S = sides3(J, ex);
+        [S.n, S.f].forEach(function (s_) {
+          add(s_.sh, 8); add(s_.e, 5); add(s_.w, 9); add(s_.hip, 10); add(s_.kn, 6); add(s_.an, 5);
+          var d = new T.Vector3(Math.cos(rad(s_.ff)), -Math.sin(rad(s_.ff)), 0); add(s_.an.clone().addScaledVector(d, 16), 5);
+        });
+        add(new T.Vector3(J.head[0], GROUND - J.head[1], 0), HR + 3);
+      });
+    });
+    (ex.pr || []).forEach(function (p) { if (p && p.k === 'bar') b.y1 = Math.max(b.y1, GROUND - p.y + 8); if (p && p.k === 'box') { b.x0 = Math.min(b.x0, p.x); b.x1 = Math.max(b.x1, p.x + p.w); } });
+    return b;
+  }
+  function update3D(J, ex, act) {
+    var T = g3.T, I = g3.I, G = g3.G, F_ = G.fig, hasBar = (ex.pr || []).some(function (p) { return p && p.k === 'bar'; });
+    function W(p, z) { return new T.Vector3(p[0], GROUND - p[1], z); }
+    function lerpV(a, b, t) { return new T.Vector3().lerpVectors(a, b, t); }
+    function place(o, A, B) { I.a.subVectors(B, A); var l = I.a.length() || .01; I.a.divideScalar(l); o.position.copy(A); o.quaternion.setFromUnitVectors(I.Y, I.a); o.scale.set(1, l, 1); }
+    function at(o, P) { o.position.copy(P); }
+    var grip = (ex.pr || []).some(function (p) { return p === 'db' || (p && (p.k === 'bar' || p.k === 'band')); }), S = sides3(J, ex);
     ['n', 'f'].forEach(function (k) {
       var s_ = S[k], f = F_[k];
       place(f.th, s_.hip, s_.kn); place(f.sh, s_.kn, s_.an); place(f.ua, s_.sh, s_.e); place(f.fa, s_.e, s_.w);
@@ -857,17 +858,20 @@
       }
       m.mat.opacity = hot ? .85 : .28 + .4 * act; m.mat.emissiveIntensity = hot ? .8 : .18 + .35 * act;
     });
-    /* cameras (orbit around the figure) and render both panels */
+    G.mus.visible = !pv.on; /* the presentation shows the clean figure, like a coaching video */
+    /* four fixed cameras: front, back, left side, right side. Each one fits the whole movement and holds still. */
     var vw = $('.mv-views'), w = vw.clientWidth, h = vw.clientHeight; if (!w || !h) return;
-    if (g3.w !== w || g3.h !== h) { g3.r.setSize(w, h, false); g3.w = w; g3.h = h; }
-    var ws = Math.round(w * 370 / 570), C = new T.Vector3(210, 112, 0);
-    g3.r.setScissorTest(true);
-    [0, 1].forEach(function (i) {
-      var cam = g3.cams[i], a = g3.yaw[i], base = i ? new T.Vector3(1, 0, 0) : new T.Vector3(0, 0, 1);
-      base.applyAxisAngle(new T.Vector3(0, 1, 0), a); var pc = g3.pitch[i]; base.multiplyScalar(Math.cos(pc)).add(new T.Vector3(0, Math.sin(pc), 0));
-      cam.position.copy(C).addScaledVector(base, 900); cam.lookAt(C);
-      var x0 = i ? ws : 0, pw = i ? w - ws : ws; cam.aspect = pw / h; cam.updateProjectionMatrix();
-      g3.r.setViewport(x0, 0, pw, h); g3.r.setScissor(x0, 0, pw, h); g3.r.render(g3.scene, cam);
+    var dpr = g3.r.getPixelRatio(); if (g3.w !== w || g3.h !== h) { g3.r.setSize(w, h, false); g3.w = w; g3.h = h; }
+    var vr = vw.getBoundingClientRect(), B = g3.box, cy = Math.max(B.y1, 120) / 2, ext = Math.max(B.y1, 120) * 1.12 + 10;
+    var DIRS = [[1, 0, 0], [-1, 0, 0], [0, 0, -1], [0, 0, 1]], cx = (B.x0 + B.x1) / 2, half = Math.tan(rad(19) / 2);
+    g3.r.setScissorTest(true); g3.r.shadowMap.needsUpdate = true;
+    vw.querySelectorAll('.mv-v').forEach(function (v, i) {
+      if (i > 3) return; var rc = v.getBoundingClientRect(), pw = rc.width, ph = rc.height; if (!pw || !ph) return;
+      var cam = g3.cams[i], d = DIRS[i], side = i > 1, across = side ? (B.x1 - B.x0) * 1.12 + 10 : B.z1 * 2 * 1.15 + 10, asp = pw / ph;
+      var dist = Math.max(ext, across / asp) / (2 * half) + (side ? B.z1 : (B.x1 - B.x0) / 2), C = new T.Vector3(side ? cx : cx, cy, 0);
+      cam.aspect = asp; cam.position.set(C.x + d[0] * dist, cy + dist * .06, d[2] * dist); cam.lookAt(C); cam.updateProjectionMatrix();
+      var x0 = rc.left - vr.left, y0 = vr.bottom - rc.bottom;
+      g3.r.setViewport(x0, y0, pw, ph); g3.r.setScissor(x0, y0, pw, ph); g3.r.render(g3.scene, cam);
     });
   }
 
@@ -913,10 +917,9 @@
     raf = requestAnimationFrame(tick);
     var dt = Math.min(.05, (ts - last) / 1000 || 0); last = ts;
     var root = $('#movesRoot'); if (!root || !root.offsetParent) return;
-    if (g3 && g3.spin) { g3.yaw[0] += dt * .7; g3.yaw[1] += dt * .7; setLabels(); }
     pvTick(dt);
     if (state.playing) state.u += dt * state.speed * .3;
-    if (state.playing || (g3 && g3.spin)) render();
+    if (state.playing) render();
   }
   function setEx(id) {
     cur = byId(id); state.id = id; state.u = 0; state.wrong = false; state.hot = null; state.lastBucket = -1; state.reps = 0; build(cur); paint();
@@ -1070,11 +1073,16 @@
     root.innerHTML = planUI() + '<div class="mv-wrap"><div class="mv-side"><section class="st-card"><div class="st-card-h"><h2>' + bi('Pick a muscle group', 'मांसपेशी समूह चुनें') + '</h2><p>' + bi('Tap an exercise to see the moving figure, the muscles it works, the steps and the common mistakes.', 'एक्सरसाइज़ चुनकर चलती आकृति, काम करने वाली मांसपेशियां, तरीका और आम गलतियां देखें।') + '</p></div><div class="mv-cats" id="mvCats"></div></section>' +
       '<section class="st-card"><div class="mv-list" id="mvList"></div></section></div>' +
       '<div class="st-card" id="mvMain"><div class="mv-title" id="mvTitle"></div>' +
-      '<div class="mv-stage" id="mvStage"><div class="mv-views"><div class="mv-v"><svg class="mv-svg" id="mvSvg" viewBox="30 24 370 262" role="img" aria-label="Animated exercise figure, side view"><g id="mvFig"></g></svg><span class="mv-vl">' + bi('Side view', 'साइड व्यू') + '</span></div><div class="mv-v"><svg class="mv-svg" id="mvSvgF" viewBox="0 24 200 262" role="img" aria-label="Animated exercise figure, front view"><g id="mvFigF"></g></svg><span class="mv-vl">' + bi('Front view', 'फ्रंट व्यू') + '</span></div></div><div class="mv-cap"><span class="ph" id="mvPh"></span><span class="rp" id="mvRp"></span></div><div class="mv-bad" id="mvBad"></div></div>' +
-      '<div class="mv-ctl"><button class="st-btn sm" type="button" id="mvPlay">' + bi('Pause', 'रोकें') + '</button><input type="range" id="mvScrub" min="0" max="1000" value="0" aria-label="Scrub through the movement"><button class="st-btn sm" type="button" id="mvSpd">1×</button><button class="st-btn sm" type="button" id="mvSpin" aria-pressed="false" hidden>' + bi('360° spin', '360° घुमाएं') + '</button><button class="st-btn sm" type="button" id="mvWrong" hidden></button></div>' +
+      '<div class="mv-stage" id="mvStage"><div class="mv-views">' +
+      '<div class="mv-v"><svg class="mv-svg" id="mvSvgF" viewBox="0 24 200 262" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Animated exercise figure, front view"><g id="mvFigF"></g></svg><span class="mv-vl">' + bi('Front', 'सामने से') + '</span></div>' +
+      '<div class="mv-v"><svg class="mv-svg" viewBox="0 24 200 262" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use href="#mvFigF" transform="translate(200 0) scale(-1 1)"/></svg><span class="mv-vl">' + bi('Back', 'पीछे से') + '</span></div>' +
+      '<div class="mv-v"><svg class="mv-svg" viewBox="30 24 370 262" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use href="#mvFig" transform="translate(430 0) scale(-1 1)"/></svg><span class="mv-vl">' + bi('Left side', 'बाईं ओर से') + '</span></div>' +
+      '<div class="mv-v"><svg class="mv-svg" id="mvSvg" viewBox="30 24 370 262" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Animated exercise figure, side view"><g id="mvFig"></g></svg><span class="mv-vl">' + bi('Right side', 'दाईं ओर से') + '</span></div></div>' +
+      '<div class="mv-cap"><span class="ph" id="mvPh"></span><span class="rp" id="mvRp"></span></div><div class="mv-bad" id="mvBad"></div></div>' +
+      '<div class="mv-ctl"><button class="st-btn sm" type="button" id="mvPlay">' + bi('Pause', 'रोकें') + '</button><input type="range" id="mvScrub" min="0" max="1000" value="0" aria-label="Scrub through the movement"><button class="st-btn sm" type="button" id="mvSpd">1×</button><button class="st-btn sm" type="button" id="mvWrong" hidden></button></div>' +
       '<div class="mv-leg" id="mvLeg"></div>' +
       '<div class="mv-info"><div><h3>' + bi('How to do it', 'कैसे करें') + '</h3><ol id="mvSteps"></ol></div><div><h3>' + bi('Common mistakes', 'आम गलतियां') + '</h3><ul class="bad" id="mvMist"></ul></div></div>' +
-      '<p class="tl-note">' + bi('Figures are simplified 3D models for learning: drag a view left or right to turn it, up or down to tilt it, press 360° spin to see every side, tap a label to flip, double-tap to reset. Start light, keep the movement slow, and stop if you feel sharp pain. Not medical advice.', 'आकृतियां सीखने के लिए सरल 3D मॉडल हैं: व्यू को बाएं-दाएं खींचकर घुमाएं, ऊपर-नीचे खींचकर झुकाएं, हर तरफ़ देखने के लिए 360° दबाएं, उलटने के लिए लेबल दबाएं, रीसेट के लिए डबल-टैप करें। हल्के से शुरू करें, धीरे करें और तेज़ दर्द हो तो रुकें। यह चिकित्सीय सलाह नहीं है।') + '</p></div></div>';
+      '<p class="tl-note">' + bi('The same movement is shown from the front, back, left and right so you can check your form from every side. Start light, keep the movement slow, and stop if you feel sharp pain. Not medical advice.', 'एक ही मूवमेंट सामने, पीछे, बाएं और दाएं से दिखाया गया है ताकि आप हर तरफ़ से अपना तरीका जांच सकें। हल्के से शुरू करें, धीरे करें और तेज़ दर्द हो तो रुकें। यह चिकित्सीय सलाह नहीं है।') + '</p></div></div>';
     root.addEventListener('click', function (e) {
       var dy = e.target.closest('[data-day]'); if (dy) { plan.day = +dy.dataset.day; paintPlan(); return; }
       var wt = e.target.closest('[data-watch]'); if (wt) { state.c = byId(wt.dataset.watch).c; setEx(wt.dataset.watch); var mm = $('#mvMain'); if (mm) mm.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
@@ -1089,7 +1097,6 @@
       var m = e.target.closest('[data-m]'); if (m) { state.hot = state.hot === m.dataset.m ? null : m.dataset.m; root.querySelectorAll('.mv-m').forEach(function (b) { b.classList.toggle('hot', b.dataset.m === state.hot); }); render(); return; }
       if (e.target.closest('#mvPlay')) { state.playing = !state.playing; $('#mvPlay').innerHTML = state.playing ? bi('Pause', 'रोकें') : bi('Play', 'चलाएं'); return; }
       if (e.target.closest('#mvSpd')) { state.speed = state.speed === 1 ? .5 : state.speed === .5 ? 1.6 : 1; $('#mvSpd').textContent = state.speed + '×'; return; }
-      if (e.target.closest('#mvSpin')) { setSpin(!(g3 && g3.spin)); return; }
       if (e.target.closest('#mvWrong')) { state.wrong = !state.wrong; state.u = 0; paint(); }
     });
     document.addEventListener('keydown', function (e) {
@@ -1107,7 +1114,7 @@
   function init() {
     var root = $('#movesRoot'); if (!root) return;
     var st = document.createElement('style');
-    st.textContent = '.mv-views{display:grid;grid-template-columns:370fr 200fr}.mv-v{position:relative;min-width:0}.mv-v+.mv-v{box-shadow:inset 1px 0 0 rgba(60,90,60,.25)}.mv-vl{position:absolute;left:.6rem;bottom:.45rem;font:800 .66rem Nunito,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#3f5a47;background:rgba(255,255,255,.78);padding:.12rem .55rem;border-radius:99px}:root[data-theme=dark] .mv-vl{background:rgba(0,0,0,.5);color:#d6e8d9}.mv-views{position:relative}.mv-3dc{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}.is3d .mv-svg{visibility:hidden}.is3d .mv-v{cursor:grab;touch-action:pan-y;user-select:none}.is3d .mv-v.drag{cursor:grabbing}.is3d .mv-vl{cursor:pointer;z-index:2}.mv-cap{flex-wrap:wrap;max-width:62%}@media(max-width:560px){.mv-cap{font-size:.7rem}.mv-vl{font-size:.58rem;left:.4rem}}';
+    st.textContent = '.mv-views{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.mv-v{position:relative;min-width:0;aspect-ratio:4/5}.mv-v .mv-svg{position:absolute;inset:0;width:100%;height:100%}.is3d .mv-v{background:none}@media(max-width:700px){.mv-views{grid-template-columns:repeat(2,minmax(0,1fr))}.mv-v:nth-child(n+3){box-shadow:inset 0 1px 0 rgba(60,90,60,.25)}}.mv-v+.mv-v{box-shadow:inset 1px 0 0 rgba(60,90,60,.25)}.mv-vl{position:absolute;left:.6rem;bottom:.45rem;font:800 .66rem Nunito,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#3f5a47;background:rgba(255,255,255,.78);padding:.12rem .55rem;border-radius:99px}:root[data-theme=dark] .mv-vl{background:rgba(0,0,0,.5);color:#d6e8d9}.mv-views{position:relative}.mv-3dc{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}.is3d .mv-svg{visibility:hidden}.is3d .mv-vl{z-index:2}.mv-v .mv-vl{top:.45rem;bottom:auto}.mv-stage{display:flex;flex-direction:column;background:#f2efea}.mv-stage .mv-cap{position:static;order:-1;max-width:none;padding:.55rem .7rem;border-bottom:1px solid rgba(60,70,60,.14);background:var(--st-card)}.mv-stage .mv-bad{top:.55rem}.is3d .mv-v+.mv-v{box-shadow:inset 1px 0 0 rgba(255,255,255,.9)}.mv-cap{flex-wrap:wrap}@media(max-width:560px){.mv-cap{font-size:.7rem}.mv-vl{font-size:.58rem;left:.4rem}}';
     document.head.appendChild(st);
     build_ui(root); setEx('press'); paintPlan();
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { state.playing = false; $('#mvPlay').innerHTML = bi('Play', 'चलाएं'); }
