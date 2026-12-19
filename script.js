@@ -57,6 +57,67 @@
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.classList.contains('open')) setMenu(false); });
 
+  /* ---------- Wellness Studio submenu (desktop dropdown / mobile accordion) ---------- */
+  (function () {
+    var link = $$('a', menu).filter(function (a) { return /(^|\/)studio\/$/.test(a.getAttribute('href') || ''); })[0];
+    if (!link) return;
+    var S = BASE + 'studio/';
+    var ICONS = {
+      health: '<path d="M3 12h4l2-5 4 10 2-5h6"/>',
+      plate: '<circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3.5"/>',
+      sheet: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>',
+      sugar: '<path d="M7 8h10l-1.2 12.2a1 1 0 0 1-1 .8H9.2a1 1 0 0 1-1-.8zM6 8h12M14 8l1.5-5H18"/><path d="M8 13h8"/>',
+      salt: '<path d="M8 9h8l1 11a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/><circle cx="11" cy="5" r=".4"/><circle cx="13" cy="5" r=".4"/><path d="M10 15h4"/>',
+      burn: '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+      muscle: '<path d="M14.4 14.4 9.6 9.6M18.66 21.49a2 2 0 1 1-2.83-2.83l-1.77 1.77a2 2 0 1 1-2.83-2.83l6.36-6.36a2 2 0 1 1 2.83 2.83l-1.77 1.77a2 2 0 1 1 2.83 2.83zM21.5 21.5l-1.4-1.4M3.9 3.9 2.5 2.5M6.4 12.77a2 2 0 1 1-2.83-2.83l1.77-1.77a2 2 0 1 1-2.83-2.83l2.83-2.83a2 2 0 1 1 2.83 2.83l1.77-1.77a2 2 0 1 1 2.83 2.83z"/>'
+    };
+    var GROUPS = [
+      { en: 'Health & nutrition', hi: 'सेहत और पोषण', items: [
+        { k: 'health', href: S + '#health', c: '#0d7a4c', en: 'Health Check', hi: 'हेल्थ चेक', den: 'BMI, BMR & daily calorie needs', dhi: 'BMI, BMR और रोज़ की कैलोरी' },
+        { k: 'plate', href: S + '#plate', c: '#c2410c', en: 'Thali Calorie Calculator', hi: 'थाली कैलोरी कैलकुलेटर', den: 'Build an Indian plate, see calories & macros', dhi: 'भारतीय थाली बनाएं, कैलोरी देखें' },
+        { k: 'sheet', href: S + '#sheet', c: '#2563eb', en: 'Nutrition Sheet', hi: 'न्यूट्रिशन शीट', den: 'Printable self-help nutrition plan', dhi: 'प्रिंट करने लायक पोषण योजना' }
+      ] },
+      { en: 'Trackers & fitness', hi: 'ट्रैकर और फिटनेस', items: [
+        { k: 'sugar', href: S + 'sugar/', c: '#db2777', en: 'Sugar in Drinks', hi: 'पेय में छिपी चीनी', den: 'Hidden sugar in chai, cola & juice', dhi: 'चाय, कोल्ड ड्रिंक, जूस की चीनी' },
+        { k: 'salt', href: S + 'salt-bp/', c: '#0891b2', en: 'Salt & BP Tracker', hi: 'नमक और BP ट्रैकर', den: 'Daily sodium meter and BP log', dhi: 'सोडियम मीटर और BP लॉग' },
+        { k: 'burn', href: S + 'workout-burn/', c: '#ea580c', en: 'Workout Calorie Burn', hi: 'वर्कआउट कैलोरी बर्न', den: 'Calories from reps and minutes', dhi: 'रेप्स और मिनट से कैलोरी' },
+        { k: 'muscle', href: S + 'muscle-explorer/', c: '#7c3aed', en: 'Muscle Explorer', hi: 'मसल एक्सप्लोरर', den: '50 animated exercises & asanas', dhi: '50 एनिमेटेड एक्सरसाइज़ और आसन' }
+      ] }
+    ];
+    var here = location.pathname;
+    var html = '<div class="dd-inner">' + GROUPS.map(function (g) {
+      return '<div class="dd-group"><p class="dd-h">' + bi(g.en, g.hi) + '</p>' + g.items.map(function (it) {
+        var cur = it.href.indexOf('#') < 0 && here === new URL(it.href, location.href).pathname;
+        return '<a class="dd-item" href="' + it.href + '"' + (cur ? ' aria-current="page"' : '') + ' style="--dd-c:' + it.c + '">' +
+          '<span class="dd-ic" aria-hidden="true"><svg viewBox="0 0 24 24">' + ICONS[it.k] + '</svg></span>' +
+          '<span class="dd-tx"><b>' + bi(it.en, it.hi) + '</b><small>' + bi(it.den, it.dhi) + '</small></span></a>';
+      }).join('') + '</div>';
+    }).join('') + '</div><a class="dd-all" href="' + S + '">' + bi('Open Wellness Studio', 'वेलनेस स्टूडियो खोलें') + ' <span aria-hidden="true">→</span></a>';
+
+    var wrap = document.createElement('div'); wrap.className = 'nav-dd';
+    link.parentNode.insertBefore(wrap, link); wrap.appendChild(link);
+    var tog = document.createElement('button');
+    tog.type = 'button'; tog.className = 'dd-toggle'; tog.setAttribute('aria-expanded', 'false'); tog.setAttribute('aria-controls', 'studioDd');
+    tog.setAttribute('aria-label', 'Show Wellness Studio tools');
+    tog.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+    var panel = document.createElement('div'); panel.className = 'dd-panel'; panel.id = 'studioDd'; panel.innerHTML = '<div class="dd-body">' + html + '</div>';
+    wrap.appendChild(tog); wrap.appendChild(panel);
+
+    var desk = window.matchMedia ? matchMedia('(min-width: 1181px)') : { matches: true };
+    var hideT;
+    function setDd(open) { wrap.classList.toggle('open', open); tog.setAttribute('aria-expanded', open); }
+    tog.addEventListener('click', function (e) { e.stopPropagation(); setDd(!wrap.classList.contains('open')); });
+    // desktop: open on hover with a small close delay so the pointer can travel into the panel
+    wrap.addEventListener('mouseenter', function () { if (desk.matches) { clearTimeout(hideT); setDd(true); } });
+    wrap.addEventListener('mouseleave', function () { if (desk.matches) hideT = setTimeout(function () { setDd(false); }, 160); });
+    wrap.addEventListener('focusout', function (e) { if (desk.matches && !wrap.contains(e.relatedTarget)) setDd(false); });
+    document.addEventListener('click', function (e) { if (desk.matches && !wrap.contains(e.target)) setDd(false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && wrap.classList.contains('open') && desk.matches) { setDd(false); tog.focus(); }
+    });
+    if (desk.addEventListener) desk.addEventListener('change', function () { setDd(false); });
+  })();
+
   /* ---------- Scroll reveal ---------- */
   var items = $$('.reveal');
   if ('IntersectionObserver' in window) {
@@ -253,8 +314,10 @@
     });
     var activeTab = tabs.filter(function (x) { return x.classList.contains('active'); })[0];
     showTab(activeTab ? activeTab.dataset.tab : 'plate');
-    function tabFromHash() { var h = location.hash.replace('#', ''); if (tabs.some(function (x) { return x.dataset.tab === h; })) showTab(h); }
-    tabFromHash(); window.addEventListener('hashchange', tabFromHash);
+    function tabFromHash() { var h = location.hash.replace('#', ''); if (tabs.some(function (x) { return x.dataset.tab === h; })) { showTab(h); return true; } }
+    tabFromHash();
+    // picking a tool from the menu while already on this page: switch tab and bring it into view
+    window.addEventListener('hashchange', function () { if (tabFromHash()) $('#studioTabs').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
 
     function chips(el, list, cur, on) {
       el.innerHTML = '';
