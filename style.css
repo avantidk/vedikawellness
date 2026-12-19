@@ -814,3 +814,17 @@ td.p{color:#12804a;font-weight:700}td.c{color:#b45f06;font-weight:700}td.f{color
 .amb-pop button:hover{background:var(--mint)}
 .amb-pop button[aria-checked=true]{background:var(--fill);color:#fff}
 @media print{.amb-canvas,.amb-pop{display:none!important}}
+
+/* ---- Mobile / tablet drawer menu: narrower panel, close button pinned to the drawer's top corner ---- */
+@media (max-width:1180px){
+  .menu{width:min(76vw,290px);padding:4.4rem 1rem calc(1.5rem + env(safe-area-inset-bottom));padding-top:calc(4.4rem + env(safe-area-inset-top));gap:.1rem}
+  .menu.open{box-shadow:-10px 0 30px rgba(0,0,0,.25),0 0 0 100vmax rgba(10,25,15,.38)}
+  .menu a:not(.btn){font-size:1rem;padding:.75rem .9rem}
+  .mobile-cta{margin-top:.9rem}
+  .menu-btn[aria-expanded=true]{position:fixed;top:calc(.7rem + env(safe-area-inset-top));right:.7rem;border-radius:12px;background:var(--mint)}
+  .menu-btn[aria-expanded=true]:hover{background:var(--mint-2)}
+  /* "new" dot sits right after the label instead of at the far edge of the row */
+  .menu a[href$="studio/"],.menu a[href$="classes/"]{align-self:stretch}
+  .menu a[href$="studio/"]::after,.menu a[href$="classes/"]::after{position:static;display:inline-block;vertical-align:super;margin-left:.45rem}
+}
+@media (max-width:1180px) and (prefers-reduced-motion:reduce){.menu.open{box-shadow:-10px 0 30px rgba(0,0,0,.25)}}
