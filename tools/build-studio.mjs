@@ -78,6 +78,8 @@ const head0 = idx.slice(0, mainAt);
 const ctaAt = idx.indexOf('<div class="cta-row');
 const tail0 = idx.slice(ctaAt);
 const T = f => read('tools/templates/' + f);
+/* green "book a call" band: opened here, closed by the shared tail (its cta-row ends with </div></section>) */
+const BAND = () => T('studio-cta.html');
 
 /* relative URLs need one more "../" in a sub-folder */
 const deeper = html => html.replace(/\b(href|src)="(?!https?:|mailto:|tel:|#|data:|\/|\.\.\/\.\.\/)([^"]*)"/g, (m, a, u) => `${a}="../${u}"`);
@@ -128,7 +130,7 @@ ${content}<p class="st-disc">${bi('For general awareness only, not medical advic
   if (t.js) tail = tail.replace('<script src="../../script.js" defer></script>', `<script src="../../script.js" defer></script>\n<script src="../${t.js}" defer></script>`);
   const out = path.join(ROOT, 'studio', t.dir, 'index.html');
   fs.mkdirSync(path.dirname(out), { recursive: true });
-  fs.writeFileSync(out, head + body + tail);
+  fs.writeFileSync(out, head + body + BAND() + tail);
 }
 
 /* /studio/ : the hub that lists every tool */
@@ -154,7 +156,7 @@ ${GROUPS.map(g => `<section class="hub-group" aria-labelledby="hg${g.g}">
 </div></section>
 `;
 const hubMeta = { title: 'Vedika Wellness Studio: 7 Free Indian Health & Nutrition Tools', desc: 'Free BMI and BMR check, Indian thali calorie calculator, nutrition sheet, sugar in drinks, salt and BP tracker, workout calorie burn and muscle explorer. No sign-up needed.' };
-fs.writeFileSync(path.join(ROOT, 'studio/index.html'), withToolsCss(setMeta(head0, hubMeta, `${SITE}/studio/`), 'tools.css') + hub + tail0);
+fs.writeFileSync(path.join(ROOT, 'studio/index.html'), withToolsCss(setMeta(head0, hubMeta, `${SITE}/studio/`), 'tools.css') + hub + BAND() + tail0);
 
 /* sitemap */
 const sm = path.join(ROOT, 'sitemap.xml');

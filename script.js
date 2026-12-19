@@ -439,7 +439,31 @@
       v.innerHTML = '<strong>' + head + '</strong><ul>' + tips.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
     }
     function flash(btn, text) { var old = btn.innerHTML; btn.innerHTML = '<span>' + esc(text) + '</span>'; setTimeout(function () { btn.innerHTML = old; }, 1400); }
-    on('#clearPlate', 'click', function () { plate = {}; renderPlate(); });
+    on('#clearPlate', 'click', function () { plate = {}; meal = ''; renderMeals(); renderPlate(); });
+    /* ready-made meals of a typical Indian home, in the order of the day */
+    var MEALS = [
+      { id: 'morning', t: '8 AM', i: '🌅', en: 'Morning Thali', hi: 'सुबह की थाली', e: { 'aloo-paratha': 1, 'plain-curd': 1, 'masala-chai-sugar': 1 } },
+      { id: 'snack11', t: '11 AM', i: '🥜', en: '11 AM Snacks', hi: '11 बजे का नाश्ता', e: { 'roasted-chana': 1, 'chaas': 1 } },
+      { id: 'afternoon', t: '1 PM', i: '☀️', en: 'Afternoon Thali', hi: 'दोपहर की थाली', e: { 'roti': 2, 'steamed-rice': 1, 'rajma': 1, 'bhindi-sabzi': 1, 'plain-curd': 1, 'fresh-salad': 1 } },
+      { id: 'snack5', t: '5 PM', i: '☕', en: '5 PM Snacks', hi: 'शाम 5 बजे का नाश्ता', e: { 'masala-chai-sugar': 1, 'biscuits-4': 1 } },
+      { id: 'night', t: '8 PM', i: '🌙', en: 'Night Thali', hi: 'रात की थाली', e: { 'roti': 2, 'moong-dal': 1, 'lauki-sabzi': 1, 'fresh-salad': 1 } }
+    ], meal = '';
+    function loadMeal(id) {
+      var m = MEALS.filter(function (x) { return x.id === id; })[0]; if (!m) return;
+      plate = {}; Object.keys(m.e).forEach(function (k) { if (byId[k]) plate[k] = m.e[k]; });
+      meal = id; renderMeals(); renderPlate();
+    }
+    function renderMeals() {
+      var box = $('#mealPresets'); if (!box) return;
+      box.innerHTML = MEALS.map(function (m) {
+        return '<button type="button" class="st-meal' + (m.id === meal ? ' on' : '') + '" data-meal="' + m.id + '" aria-pressed="' + (m.id === meal) + '"><i aria-hidden="true">' + m.i + '</i><span><b>' + bi(m.en, m.hi) + '</b><small>' + m.t + '</small></span></button>';
+      }).join('');
+    }
+    on('#mealPresets', 'click', function (e) { var b = e.target.closest('[data-meal]'); if (b) loadMeal(b.dataset.meal); });
+    if (HAS_PLATE) { /* start with the meal that fits the time of day */
+      var hr = new Date().getHours();
+      loadMeal(hr >= 5 && hr < 10 ? 'morning' : hr < 12 && hr >= 10 ? 'snack11' : hr >= 12 && hr < 16 ? 'afternoon' : hr >= 16 && hr < 19 ? 'snack5' : 'night');
+    }
     on('#savePlate', 'click', function () {
       var en = entriesOf(plate); if (!en.length) { flash(this, tr('Add foods first', 'पहले भोजन जोड़ें')); return; }
       saved.push({ id: 's' + Date.now(), n: tr('My plate ', 'मेरी थाली ') + (saved.length + 1), e: en.map(function (x) { return { foodId: x.foodId, quantity: x.q }; }), saved: true });
@@ -551,7 +575,7 @@
       else legacy();
     });
 
-    function renderAll() { if (HAS_PLATE) { renderFoods(); renderPlate(); renderSaved(); } if (HAS_SHEET) renderSheet(); }
+    function renderAll() { if (HAS_PLATE) { renderFoods(); renderMeals(); renderPlate(); renderSaved(); } if (HAS_SHEET) renderSheet(); }
     renderAll();
     on('#langBtn', 'click', renderAll);
   }

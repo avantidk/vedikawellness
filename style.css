@@ -931,6 +931,21 @@ td.p{color:#12804a;font-weight:700}td.c{color:#b45f06;font-weight:700}td.f{color
 .hub-go span{transition:transform .2s}
 @media (prefers-reduced-motion:reduce){.hub-card,.hub-card:hover{transform:none}}
 .menu a.active[href$="studio/"]::after{display:none}
-.st ~ .cta-row .btn-light{color:var(--head);border-color:var(--line);background:var(--card)}
-.st ~ .cta-row .btn-light:hover{background:var(--fill);color:#fff}
 @media (max-width:600px){.hub-facts{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}.hub-facts li{justify-content:center;flex-direction:column;align-items:center;gap:0;border-radius:14px;padding:.55rem .5rem;text-align:center;font-size:.8rem}.hub-gh{flex-direction:column}}
+
+/* ---- Thali calculator: ready-made meals ---- */
+.st-meals{margin:.2rem 0 1rem;padding:.8rem;border:1px dashed var(--st-line);border-radius:14px;background:var(--st-soft)}
+.st-meals-h{margin:0 0 .6rem;font-size:.82rem;font-weight:700;color:var(--st-muted)}
+.st-meals-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.45rem}
+.st-meal{display:flex;align-items:center;gap:.5rem;min-width:0;padding:.5rem .6rem;border:1px solid var(--st-line);border-radius:11px;background:var(--st-card);color:var(--st-ink);font:inherit;text-align:left;cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s}
+.st-meal:hover{border-color:var(--st-brand)}
+.st-meal:focus-visible{outline:2px solid var(--st-brand);outline-offset:2px}
+.st-meal i{font-style:normal;font-size:1.25rem;line-height:1;flex:none}
+.st-meal span{display:flex;flex-direction:column;min-width:0;line-height:1.2}
+.st-meal b{font-size:.8rem;font-weight:800}
+.st-meal small{font-size:.72rem;font-weight:700;color:var(--st-muted)}
+.st-meal.on{background:var(--st-brand);border-color:var(--st-brand);color:#fff;box-shadow:0 6px 16px rgba(13,122,76,.25)}
+.st-meal.on small{color:rgba(255,255,255,.85)}
+:root[data-theme=dark] .st-meal.on{color:#06281b}:root[data-theme=dark] .st-meal.on small{color:#0b3a26}
+@media (max-width:1100px){.st-meals-row{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:520px){.st-meals-row{grid-template-columns:1fr 1fr}.st-meal:last-child{grid-column:1/-1}}
