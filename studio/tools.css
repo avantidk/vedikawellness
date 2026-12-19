@@ -292,3 +292,32 @@ html.pv-lock,html.pv-lock body{overflow:hidden}
 @media(max-width:700px){.in-tabs button{padding:.38rem .4rem;text-align:center;align-items:center}}
 .in-stage{grid-template-columns:minmax(0,140fr) auto minmax(0,284fr)}
 @media(max-width:700px){.in-stage{grid-template-columns:minmax(0,140fr) minmax(0,284fr)}.in-tg{font-size:8.6px}}
+/* What's Inside: real-looking clear bottle with icon labels */
+.in-stage{grid-template-columns:minmax(0,1fr) auto minmax(0,1.7fr)}
+.in-b.in-clear{display:flex;justify-content:center;align-items:stretch;gap:0}
+.in-clear .in-svg{flex:none}
+.in-tagbox{position:relative;flex:0 1 15.5rem;min-width:12.5rem}
+.in-tag{position:absolute;left:0;transform:translateY(-50%);display:flex;align-items:center;gap:.4rem;white-space:nowrap;font-size:.86rem;line-height:1.15;color:var(--st-ink)}
+.in-tag svg{width:21px;height:21px;flex:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.12))}
+.in-tag b{font-weight:800}.in-tag em{font-style:normal;font-weight:700;color:#4f6472}
+:root[data-theme=dark] .in-tag em{color:#b9c9d2}
+.in-tag.thin{font-size:.8rem}.in-tag.thin svg{width:18px;height:18px}
+.in-sc{font-size:7.4px}
+@media(max-width:700px){
+  .in-stage{grid-template-columns:minmax(0,.62fr) minmax(0,2fr)}
+  .in-svg{height:min(72vw,300px);width:auto;max-width:100%}
+  .in-tagbox{min-width:0;flex:1 1 auto}
+  .in-tag{font-size:.66rem;gap:.22rem}.in-tag.thin{font-size:.62rem}
+  .in-tag svg,.in-tag.thin svg{width:14px;height:14px}
+}
+.in-legend:empty{display:none}
+.in-tag.thin svg{margin:0 1.5px}
+@media(max-width:700px){
+  .in-stage{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.4rem}
+  .in-svg{height:min(64vw,270px);width:auto;max-width:100%}
+  .in-tagbox{display:none}
+  .in-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem .6rem;background:var(--st-soft);border-radius:12px;padding:.6rem .7rem;margin-top:.5rem}
+  .in-legend .in-tag{position:static;transform:none;white-space:normal;font-size:.76rem;align-items:flex-start}
+  .in-legend .in-tag svg{width:18px;height:18px;margin:0}
+  .in-legend .in-tag em{display:block}
+}

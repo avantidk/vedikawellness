@@ -168,12 +168,38 @@
   /* ---- bottle drawing (viewBox 0 0 140 320) ---- */
   var BOT = 'M58 24 H82 V44 C82 54 86 60 96 68 C112 80 118 92 118 110 V280 C118 296 108 304 92 304 H48 C32 304 22 296 22 280 V110 C22 92 28 80 44 68 C54 60 58 54 58 44 Z';
   var TOP = 70, BOT_Y = 302; /* drink fills from TOP down to the base */
+  /* materials for the clear bottle: sugar is a heap of white crystals, pulp is a thick grainy puree, water is clear */
+  var REAL_DEFS =
+    '<filter id="fSug" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" seed="4" result="n"/>' +
+    '<feColorMatrix in="n" type="matrix" values="0 0 0 0 .55  0 0 0 0 .53  0 0 0 0 .5  0 0 0 -2.2 1.35" result="spk"/>' +
+    '<feComposite in="spk" in2="SourceGraphic" operator="in" result="s2"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="s2"/></feMerge></filter>' +
+    '<filter id="fPulp" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".35 .9" numOctaves="3" seed="7" result="n"/>' +
+    '<feColorMatrix in="n" type="matrix" values="0 0 0 0 .55  0 0 0 0 .25  0 0 0 0 0  0 0 0 -1.6 .95" result="spk"/>' +
+    '<feComposite in="spk" in2="SourceGraphic" operator="in" result="s2"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="s2"/></feMerge></filter>' +
+    '<linearGradient id="gWat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4fbff" stop-opacity=".55"/><stop offset="1" stop-color="#cfe7f3" stop-opacity=".8"/></linearGradient>' +
+    '<linearGradient id="gSug" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ece8df"/></linearGradient>';
+  /* small icons for the labels */
+  function ico(x) {
+    var c = x.c, k = x.k, sv = function (b) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + b + '</svg>'; };
+    if (k === 'water') return sv('<path d="M12 2.5C9 7 6 10.3 6 14a6 6 0 0 0 12 0c0-3.7-3-7-6-11.5z" fill="#6cc3ee" stroke="#2f86b8" stroke-width="1.2"/><path d="M9.2 14.5a3 3 0 0 0 2.5 3" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round"/>');
+    if (k === 'sugar') return sv('<path d="M4 8l7-3.5 7 3.5v8l-7 3.5L4 16z" fill="#fff" stroke="#8c867a" stroke-width="1.2"/><path d="M4 8l7 3.5 7-3.5M11 11.5V19.5" stroke="#8c867a" stroke-width="1.2" fill="none"/><path d="M14 4l6 3v6" stroke="#b8b2a6" stroke-width="1" fill="none"/>');
+    if (k === 'pulp') return sv('<path d="M12 6c4.5 0 8 3.4 8 7.6S16.4 21 12 21s-7.5-3-7.5-7.2S7.5 6 12 6z" fill="' + c + '" stroke="#b35c00" stroke-width="1.2"/><path d="M12 6c0-2 1.2-3.3 3-3.8" stroke="#2b8a3e" stroke-width="1.6" fill="none"/><path d="M13 4.8c1.8-1.6 4-1.5 5.2-.6-1.3 1.6-3.4 1.8-5.2.6z" fill="#40c057"/>');
+    if (k === 'co2') return sv('<circle cx="8" cy="15" r="4" fill="#e7f5ff" stroke="#74a9cf" stroke-width="1.2"/><circle cx="15.5" cy="9" r="3" fill="#e7f5ff" stroke="#74a9cf" stroke-width="1.2"/><circle cx="17" cy="17" r="2" fill="#e7f5ff" stroke="#74a9cf" stroke-width="1.2"/><circle cx="9" cy="6" r="1.6" fill="#e7f5ff" stroke="#74a9cf"/>');
+    if (k === 'acid' || k === 'cit3') return sv('<ellipse cx="12" cy="12.5" rx="8.5" ry="6.5" fill="' + (k === 'acid' ? '#ffe066' : '#ffec99') + '" stroke="#c9a400" stroke-width="1.2"/><path d="M12 6v13M5 12.5h14M7 8l10 9M17 8L7 17" stroke="#fff3bf" stroke-width="1"/>');
+    if (k === 'caff') return sv('<ellipse cx="12" cy="12" rx="6.5" ry="8.5" transform="rotate(30 12 12)" fill="#8b5a3c" stroke="#5c3a24" stroke-width="1.2"/><path d="M9 6.5c3 3 3 8 6 11" stroke="#d8b49a" stroke-width="1.4" fill="none"/>');
+    if (k === 'colour') return sv('<path d="M12 3c3 4.5 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 3-6.5 6-11z" fill="' + c + '" stroke="rgba(0,0,0,.35)" stroke-width="1.2"/><circle cx="10" cy="14.5" r="1.6" fill="rgba(255,255,255,.6)"/>');
+    if (k === 'flav') return sv('<path d="M5 19C5 10 11 4.5 20 4.5 20 13 14 19 5 19z" fill="#69db7c" stroke="#2b8a3e" stroke-width="1.2"/><path d="M5 19L14 10" stroke="#2b8a3e" stroke-width="1.2"/>');
+    if (k === 'pres') return sv('<path d="M12 3l7 3v5.5c0 4.4-3 8-7 9.5-4-1.5-7-5.1-7-9.5V6z" fill="#a5d8ff" stroke="#1971c2" stroke-width="1.2"/><path d="M9 12l2.2 2.2L15.5 10" stroke="#1971c2" stroke-width="1.6" fill="none"/>');
+    if (k === 'vitc') return sv('<circle cx="12" cy="12" r="8.5" fill="#ffc078" stroke="#e8590c" stroke-width="1.2"/><path d="M15 9.2a4 4 0 1 0 0 5.6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>');
+    return sv('<path d="M9 3h6M10 3v5.5L5 18a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3L14 8.5V3" fill="#f8f9fa" stroke="#868e96" stroke-width="1.2"/><path d="M7 15h10l2 3.2a1.5 1.5 0 0 1-1.3 2.3H6.3A1.5 1.5 0 0 1 5 18.2z" fill="' + c + '"/>');
+  }
   function bottle(id, p, clear) {
-    var L = p.look, s = '<svg class="in-svg" viewBox="' + (clear ? '-14 0 284' : '0 0 140') + ' 320" role="img" aria-label="' + (clear ? 'Separated ingredients' : 'Bottle as sold') + '">' +
+    var L = p.look, s = '<svg class="in-svg" viewBox="' + (clear ? '-24 0 168' : '0 0 140') + ' 320" role="img" aria-label="' + (clear ? 'Separated ingredients' : 'Bottle as sold') + '">' +
       '<defs><clipPath id="cp' + id + '"><path d="' + BOT + '"/></clipPath>' +
       '<linearGradient id="gl' + id + '" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".0"/><stop offset=".18" stop-color="#fff" stop-opacity=".55"/><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset=".85" stop-color="#fff" stop-opacity="0"/><stop offset=".93" stop-color="#fff" stop-opacity=".25"/></linearGradient>' +
       '<linearGradient id="lq' + id + '" x1="0" x2="1"><stop offset="0" stop-color="' + L.liquid2 + '"/><stop offset=".5" stop-color="' + L.liquid + '"/><stop offset="1" stop-color="' + L.liquid2 + '"/></linearGradient>' +
-      '<pattern id="su' + id + '" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#fdfdfb"/><rect x="1" y="1" width="2" height="2" fill="#e6e2d8"/><rect x="4" y="3.5" width="1.6" height="1.6" fill="#ebe7de"/></pattern></defs>' +
+      '<pattern id="su' + id + '" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#fdfdfb"/><rect x="1" y="1" width="2" height="2" fill="#e6e2d8"/><rect x="4" y="3.5" width="1.6" height="1.6" fill="#ebe7de"/></pattern>' +
+      (clear ? REAL_DEFS : '') + '</defs>' +
       '<rect x="56" y="6" width="28" height="18" rx="3" fill="' + L.cap + '"/><path d="M56 10h28M56 14h28M56 18h28" stroke="rgba(0,0,0,.18)"/>' +
       '<g clip-path="url(#cp' + id + ')" class="in-fill">';
     if (!clear) {
@@ -183,7 +209,7 @@
         '<text x="70" y="191" text-anchor="middle" fill="' + L.labelInk + '" font-family="Poppins,sans-serif" font-weight="700" font-size="' + Math.min(22, Math.round(150 / p.name[0].length)) + '">' + p.name[0] + '</text>' +
         '<text x="70" y="210" text-anchor="middle" fill="' + L.labelInk + '" font-family="Nunito,sans-serif" font-weight="800" font-size="10" class="in-mlt"></text>';
     } else s += '<g class="in-layers"></g>';
-    s += '</g><path d="' + BOT + '" fill="url(#gl' + id + ')" stroke="' + (clear ? '#9fb3bf' : 'rgba(0,0,0,.25)') + '" stroke-width="2"/>' + (clear ? '<g class="in-tags"></g>' : '') + '</svg>';
+    s += '</g><path d="' + BOT + '" fill="url(#gl' + id + ')" stroke="' + (clear ? '#9fb3bf' : 'rgba(0,0,0,.25)') + '" stroke-width="2"/>' + (clear ? '<g class="in-tags"></g>' : '') + '</svg>' + (clear ? '<div class="in-tagbox" aria-hidden="true"></div>' : '');
     return s;
   }
 
@@ -195,7 +221,7 @@
       '<div class="in-packs" role="group" aria-label="Pack size"></div></div>' +
       '<div class="in-stage"><figure class="in-fig"><div class="in-b" id="inA"></div><figcaption>' + bi('As you buy it', 'जैसा आप खरीदते हैं') + '</figcaption></figure>' +
       '<div class="in-arrow" aria-hidden="true">→</div>' +
-      '<figure class="in-fig"><div class="in-b in-clear" id="inB"></div><figcaption>' + bi('What is actually inside', 'असल में अंदर क्या है') + ' <button type="button" class="in-mix" id="inMix"></button></figcaption></figure></div>' +
+      '<figure class="in-fig"><div class="in-b in-clear" id="inB"></div><figcaption>' + bi('What is actually inside', 'असल में अंदर क्या है') + ' <button type="button" class="in-mix" id="inMix"></button></figcaption></figure></div><div class="in-legend" id="inLegend"></div>' +
       '</section>' +
       '<div class="in-cols"><section class="st-card in-kcard"><div class="st-card-h"><h2>' + bi('In this pack', 'इस पैक में') + '</h2></div><div class="in-kpis" id="inKpis"></div></section><section class="st-card in-lcard"><div class="st-card-h"><h2>' + bi('Ingredients, measured', 'सामग्री, नाप के साथ') + '</h2><p>' + bi('Amounts for the pack size you picked. Labels list ingredients from most to least by weight.', 'आपके चुने पैक के हिसाब से मात्रा। लेबल पर सामग्री सबसे ज़्यादा से सबसे कम वज़न के क्रम में लिखी होती है।') + '</p></div><div class="in-list" id="inList"></div></section>' +
       '<section class="st-card in-bcard"><div class="st-card-h"><h2>' + bi('What the label says', 'लेबल पर क्या लिखा है') + '</h2></div><p class="in-label" id="inLabel"></p>' +
@@ -230,45 +256,62 @@
     var p = P[st.p], g = $('#inB .in-layers'); if (!g) return;
     var L = layers(p), u = anim.u, H = BOT_Y - TOP, s = '', ml = st.ml[st.p];
     /* u = 0: one mixed drink colour; u = 1: settled layers */
-    s += '<rect x="0" y="' + TOP + '" width="140" height="' + (H + 4) + '" fill="' + p.look.liquid + '" opacity="' + (1 - u) * .9 + '"/>';
+    s += '<rect x="0" y="' + TOP + '" width="140" height="' + (H + 4) + '" fill="' + p.look.liquid + '" opacity="' + r1((1 - u) * .9 * 100) / 100 + '"/><g opacity="' + r1(u * 100) / 100 + '">';
     L.forEach(function (l) {
-      var fill = l.x.k === 'sugar' ? 'url(#suinB)' : l.x.c, op = l.x.k === 'water' ? .55 : 1;
-      s += '<rect x="0" y="' + r1(l.y) + '" width="140" height="' + r1(l.h + .6) + '" fill="' + fill + '" opacity="' + r1(op * u * 100) / 100 + '"/>';
-      if (l.thin) s += '<path d="M0 ' + r1(l.y) + ' H140" stroke="rgba(255,255,255,.7)" stroke-width=".4" opacity="' + u + '"/>';
-      else if (l.x.k !== 'water') s += '<path d="M0 ' + r1(l.y) + ' H140" stroke="rgba(0,0,0,.18)" stroke-dasharray="3 3" opacity="' + u + '"/>';
+      var y = r1(l.y), h = r1(l.h + .6), k = l.x.k;
+      if (k === 'water') {
+        s += '<rect x="0" y="' + y + '" width="140" height="' + h + '" fill="url(#gWat)"/>' +
+          '<path d="M0 ' + r1(l.y + .6) + ' H140" stroke="#fff" stroke-width="1.6" opacity=".9"/><path d="M0 ' + r1(l.y + 2) + ' H140" stroke="#9cc9de" stroke-width=".6" opacity=".7"/>';
+      } else if (k === 'sugar') {
+        /* a heap of crystals: bumpy top, grainy white body */
+        var t0 = l.y, b0 = BOT_Y + 4, d = 'M0 ' + r1(t0 + 3);
+        for (var x = 0; x <= 140; x += 10) d += ' Q' + (x + 5) + ' ' + r1(t0 + (x % 20 ? -1.6 : 1.4)) + ' ' + (x + 10) + ' ' + r1(t0 + 1 + ((x * 7) % 3) * .5);
+        d += ' V' + b0 + ' H0 Z';
+        s += '<path d="' + d + '" fill="url(#gSug)" filter="url(#fSug)"/>';
+        for (var j = 0; j < 9; j++) s += '<path d="M' + (30 + (j * 23) % 80) + ' ' + r1(t0 + 4 + (j * 13) % Math.max(4, l.h - 6)) + 'l1.3 -1.3 1.3 1.3 -1.3 1.3z" fill="#fff" opacity=".95"/>';
+      } else if (k === 'pulp') {
+        s += '<rect x="0" y="' + y + '" width="140" height="' + h + '" fill="' + l.x.c + '" filter="url(#fPulp)"/>' +
+          '<path d="M0 ' + r1(l.y + .8) + ' C30 ' + r1(l.y - 1) + ' 50 ' + r1(l.y + 2.5) + ' 80 ' + r1(l.y + .6) + ' S120 ' + r1(l.y - .6) + ' 140 ' + r1(l.y + 1) + '" stroke="rgba(255,255,255,.55)" stroke-width="1.4" fill="none"/>';
+      } else if (l.x.gas) {
+        s += '<rect x="0" y="' + y + '" width="140" height="' + h + '" fill="#f1f9fd" opacity=".9"/>';
+      } else {
+        s += '<rect x="0" y="' + y + '" width="140" height="' + h + '" fill="' + l.x.c + '"/><path d="M0 ' + y + ' H140" stroke="rgba(255,255,255,.75)" stroke-width=".35"/>';
+      }
     });
-    if (p.look.fizz) for (var i = 0; i < 10; i++) s += '<circle class="in-bub" cx="' + (34 + (i * 29) % 72) + '" cy="' + (TOP + 10 + (i * 41) % 120) + '" r="1.6" style="animation-delay:-' + (i * .5) + 's" opacity="' + u + '"/>';
-    /* labels inside the layers that are tall enough */
-    L.forEach(function (l) {
-      if (l.thin || l.h < 15) return; var amt = l.x.g * ml / 100;
-      s += '<g opacity="' + u + '"><text x="70" y="' + r1(l.y + l.h / 2 + 1) + '" text-anchor="middle" class="in-lt">' + (l.x.k === 'water' ? Math.round(amt) + ' ml' : fmtG(amt)) + '</text>' +
-        '<text x="70" y="' + r1(l.y + l.h / 2 + 12) + '" text-anchor="middle" class="in-ls">' + l.x.n[0].toLowerCase() + ' · ' + pct(l.x) + '</text></g>';
-    });
+    /* fizzy drinks: bubbles rising through the water */
+    if (p.look.fizz) { var w = L.filter(function (l) { return l.x.k === 'water'; })[0]; if (w) for (var i = 0; i < 16; i++) s += '<circle class="in-bub" cx="' + (30 + (i * 29) % 80) + '" cy="' + r1(w.y + 6 + (i * 37) % Math.max(10, w.h - 10)) + '" r="' + (1 + i % 3 * .5) + '" style="animation-delay:-' + (i * .4) + 's" fill="none" stroke="#9cc9de" stroke-width=".5"/>'; }
+    s += '</g>';
     g.innerHTML = s;
-    /* thin layers: a leader line from each band out to a small label, fanned out so the labels never overlap */
-    var tags = $('#inB .in-tags'), thin = L.filter(function (l) { return l.thin; }), t = '';
-    if (tags) {
-      var groups = [];
-      thin.forEach(function (l) { var last = groups[groups.length - 1]; if (last && Math.abs(last[last.length - 1].y - l.y) < 3) last.push(l); else groups.push([l]); });
-      groups.forEach(function (gr) {
-        gr.sort(function (a, b) { return a.y - b.y; });
-        var mid = gr.reduce(function (a, l) { return a + l.y + l.h / 2; }, 0) / gr.length, GAP = 11;
-        gr.forEach(function (l, i) {
-          var ly = l.y + l.h / 2, ty = Math.min(BOT_Y - 4, mid + (i - (gr.length - 1) / 2) * GAP), amt = l.x.g * ml / 100;
-          var nm = l.x.s || l.x.n[0].replace(/\s*\(.*\)/, ''), am = (l.x.est ? '~' : '') + fmtG(amt);
-          t += '<path d="M112 ' + r1(ly) + ' H124 L134 ' + r1(ty) + ' H138" fill="none" stroke="#7b8f9b" stroke-width=".6"/><circle cx="112" cy="' + r1(ly) + '" r="1.3" fill="' + l.x.c + '" stroke="#55687a" stroke-width=".4"/>' +
-            '<text x="141" y="' + r1(ty + 2.8) + '" class="in-tg"><tspan class="in-tgn">' + nm + '</tspan> ' + am + '</text>';
-        });
-      });
-      /* a measuring scale down the left side, in ml of this pack */
-      t += '<path d="M15 ' + TOP + ' V' + BOT_Y + '" stroke="#8aa0ad" stroke-width=".7"/>';
-      [0, .25, .5, .75, 1].forEach(function (f) {
-        var yy = BOT_Y - f * (BOT_Y - TOP);
-        t += '<path d="M11 ' + r1(yy) + ' H19" stroke="#8aa0ad" stroke-width=".7"/><text x="10" y="' + r1(yy + 2.4) + '" text-anchor="end" class="in-sc">' + Math.round(ml * f) + '</text>';
-      });
-      t += '<text x="10" y="' + (TOP - 7) + '" text-anchor="end" class="in-sc">ml</text>';
-      tags.setAttribute('opacity', u); tags.innerHTML = t;
-    }
+
+    /* labels: one per ingredient, in readable HTML beside the bottle, with a leader line to its layer. The spacing is
+       worked out in screen pixels so the labels never overlap, whatever the size of the bottle on screen */
+    var tags = $('#inB .in-tags'), box = $('#inB .in-tagbox'), svg = $('#inB svg'), leg = $('#inLegend'); if (!tags || !box || !svg) return;
+    var narrow = window.innerWidth < 700;
+    var pxPerU = (svg.getBoundingClientRect().height || 400) / 320, rowPx = window.innerWidth < 700 ? 19 : 25, GAP = rowPx / pxPerU;
+    var items = L.map(function (l) { return { l: l, ly: l.y + l.h / 2 }; }).sort(function (a, b) { return a.ly - b.ly; });
+    var lo = 12, hi = 312;
+    items.forEach(function (it, i) { it.ty = Math.max(it.ly, i ? items[i - 1].ty + GAP : lo); });
+    for (var q = items.length - 1; q >= 0; q--) { var cap = q === items.length - 1 ? hi : items[q + 1].ty - GAP; if (items[q].ty > cap) items[q].ty = cap; }
+    var t = '', hb = '';
+    items.forEach(function (it) {
+      var l = it.l, amt = l.x.g * ml / 100, nm = l.x.s || l.x.n[0].replace(/\s*\(.*\)/, ''), nmHi = l.x.n[1].replace(/\s*\(.*\)/, '');
+      var am = l.x.k === 'water' ? Math.round(amt) + ' ml' : (l.x.est ? '~' : '') + fmtG(amt), share = l.thin ? '' : ' · ' + pct(l.x);
+      var wall = l.x.gas ? 100 : 114;
+      if (!narrow) t += '<path d="M' + wall + ' ' + r1(it.ly) + ' H124 L136 ' + r1(it.ty) + ' H144" fill="none" stroke="#7b8f9b" stroke-width=".7"/>';
+      t += '<circle cx="' + wall + '" cy="' + r1(it.ly) + '" r="1.6" fill="' + (l.x.k === 'sugar' ? '#fff' : l.x.c) + '" stroke="#55687a" stroke-width=".5"/>';
+      if (false) t += '<path d="M' + wall + ' ' + r1(it.ly) + ' H124 L136 ' + r1(it.ty) + ' H144" fill="none" stroke="#7b8f9b" stroke-width=".7"/><circle cx="' + wall + '" cy="' + r1(it.ly) + '" r="1.6" fill="' + (l.x.k === 'sugar' ? '#fff' : l.x.c) + '" stroke="#55687a" stroke-width=".5"/>';
+      hb += '<div class="in-tag' + (l.thin ? ' thin' : '') + '" style="top:' + r1(it.ty / 320 * 100) + '%">' + ico(l.x) + '<span><b>' + bi(nm, nmHi) + '</b> <em>' + am + share + '</em></span></div>';
+    });
+    /* a measuring scale down the left side, in ml of this pack */
+    t += '<path d="M-3 ' + TOP + ' V' + BOT_Y + '" stroke="#8aa0ad" stroke-width=".7"/>';
+    [0, .25, .5, .75, 1].forEach(function (f) {
+      var yy = BOT_Y - f * (BOT_Y - TOP);
+      t += '<path d="M-6 ' + r1(yy) + ' H0" stroke="#8aa0ad" stroke-width=".7"/><text x="-7" y="' + r1(yy + 2.4) + '" text-anchor="end" class="in-sc">' + Math.round(ml * f) + '</text>';
+    });
+    t += '<text x="-3" y="' + (TOP - 7) + '" text-anchor="middle" class="in-sc">ml</text>';
+    tags.setAttribute('opacity', r1(u * 100) / 100); tags.innerHTML = t;
+    if (narrow) { box.innerHTML = ''; if (leg) { leg.style.opacity = u; leg.innerHTML = hb; } }
+    else { box.style.opacity = u; box.innerHTML = hb; if (leg) leg.innerHTML = ''; }
   }
   function tween() {
     cancelAnimationFrame(anim.raf); var a = anim.u, b = st.sep, t0 = performance.now();
@@ -305,6 +348,6 @@
     anim.u = 0; st.sep = 1; tween();
   }
 
-  function init() { render(); }
+  function init() { render(); var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(drawLayers, 120); }); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
