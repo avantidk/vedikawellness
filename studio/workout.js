@@ -320,8 +320,8 @@
   function f1(n) { return n.toFixed(1); }
 
   /* colours: skin, clothes, shoes (the "far" side is a shade darker for depth) */
-  var SKIN = '#cf9a72', SKIN_F = '#a97752', TOP = '#2f7a35', TOP_F = '#245f2a', SHORTS = '#2e3d5c', SHORTS_F = '#222e46',
-    HAIR = '#2a1d16', SHOE = '#f4f6f8', SHOE_F = '#c9d1da', SOLE = '#3b4757', OL = '#3d2818';
+  var SKIN = '#e8c39c', SKIN_F = '#c9a07a', TOP = '#2f5bc4', TOP_F = '#244a9e', SHORTS = '#585c63', SHORTS_F = '#45484e',
+    HAIR = '#e8c39c', SHOE = '#f4f6f8', SHOE_F = '#c9d1da', SOLE = '#3a62c9', OL = '#7a5a3e';
   /* limb thickness profiles [position along bone 0..1, radius] */
   var P_SHORTS = [[0, 10.2], [1, 8.4]], P_UA = [[0, 6.3], [.28, 6], [1, 4.3]], P_FA = [[0, 4.5], [.25, 4.7], [1, 3.2]], P_TH = [[0, 9], [.4, 7.9], [1, 5.6]], P_SH = [[0, 5.7], [.3, 5.5], [1, 3.5]];
   var BK = [[0, 10], [.12, 12.5], [.35, 9], [.62, 11], [.85, 11.5], [1, 6.5]], FR = [[0, 10.5], [.2, 11], [.4, 10.5], [.62, 13], [.82, 13.5], [1, 6.5]];
@@ -574,8 +574,8 @@
     var shw = new T3.Mesh(new T3.PlaneGeometry(900, 900), new T3.ShadowMaterial({ opacity: .28 })); shw.rotation.x = -Math.PI / 2; shw.position.set(210, 0, 0); shw.receiveShadow = true; scene.add(shw);
     var cams = [new T3.PerspectiveCamera(16.6, 370 / 262, 100, 3000), new T3.PerspectiveCamera(16.6, 200 / 262, 100, 3000)];
     function M(col, rough) { return new T3.MeshStandardMaterial({ color: col, roughness: rough == null ? .62 : rough, metalness: 0 }); }
-    var mat = { skin: M(0xc68c66, .58), skinF: M(0xc68c66, .58), lip: M(0x9c5a4a, .6), brow: M(0x2a1d16, .9), white: M(0xf4efe9, .4), top: M(0x2f7a35, .92), shorts: M(0x2e3d5c, .85), hair: M(0x2a1d16, .9), shoe: M(0xf4f6f8, .5), sole: M(0x3b4757, .8), dark: M(0x241913, .6), steel: M(0x475569, .4), plate: M(0x1e293b, .5), prop: M(0xb08b5a, .8), wall: M(0xcbd5e1, .9), pole: new T3.MeshStandardMaterial({ color: 0x94a3b8, roughness: .5, transparent: true, opacity: .35 }), mat: M(0x6bbf8a, .9), band: M(0xe11d48, .6) };
-    mat.shorts.side = T3.DoubleSide;
+    var mat = { skin: M(0xeac7a2, .42), skinF: M(0xeac7a2, .42), joint: M(0xe0b88f, .38), lip: M(0xcf9f80, .5), brow: M(0x5a3d2b, .7), white: M(0xf4efe9, .4), eye: M(0x3a2618, .35), top: M(0x2f5bc4, .88), shorts: M(0x7a7e86, .9), trim: M(0xf2f2f0, .6), hair: M(0x2a1d16, .9), shoe: M(0xf6f7f9, .5), sole: M(0x3a62c9, .6), mid: M(0xe4e7ec, .55), dark: M(0x241913, .6), steel: M(0x475569, .4), plate: M(0x1e293b, .5), prop: M(0xb08b5a, .8), wall: M(0xcbd5e1, .9), pole: new T3.MeshStandardMaterial({ color: 0x94a3b8, roughness: .5, transparent: true, opacity: .35 }), mat: M(0x6bbf8a, .9), band: M(0xe11d48, .6) };
+    mat.shorts.side = T3.DoubleSide; mat.top.side = T3.DoubleSide;
     function lathe(prof, t0, t1, k, seg) {
       var pts = [new T3.Vector2(0, t0)], ts = [t0]; prof.forEach(function (q) { if (q[0] > t0 + .001 && q[0] < t1 - .001) ts.push(q[0]); }); ts.push(t1);
       ts.forEach(function (t) { pts.push(new T3.Vector2(tab(prof, t) * (k || 1), t)); }); pts.push(new T3.Vector2(0, t1));
@@ -586,19 +586,22 @@
     function ball(rad, m, sx, sy, sz) { var o = mesh(sph, m); o.userData.r = rad; o.scale.set(sx || rad, sy || rad, sz || rad); return o; }
     var G = { fig: {} }, F_ = G.fig;
     /* anatomical limb profiles (radius along the bone, 0 = top joint); 3D only, the flat drawing keeps its own */
-    var A_TH = [[0, 9.6], [.12, 9.9], [.45, 8.6], [.8, 6.6], [1, 5.5]], A_SH = [[0, 5.4], [.1, 5.3], [.3, 5.7], [.55, 4.7], [.85, 3.5], [1, 3.3]];
-    var A_UA = [[0, 5.6], [.25, 5.1], [.55, 5], [.85, 4.2], [1, 4]], A_FA = [[0, 4.1], [.18, 4.5], [.5, 3.8], [.85, 3], [1, 2.8]];
+    var A_TH = [[0, 9.6], [.12, 9.9], [.45, 8.6], [.8, 6.4], [.93, 5], [1, 4.2]], A_SH = [[0, 4.3], [.08, 5], [.3, 5.6], [.55, 4.7], [.85, 3.4], [.95, 2.9], [1, 2.6]];
+    var A_UA = [[0, 5.6], [.25, 5.1], [.55, 4.9], [.85, 4], [.95, 3.4], [1, 3]], A_FA = [[0, 3.2], [.1, 4], [.22, 4.4], [.5, 3.7], [.85, 2.9], [.95, 2.4], [1, 2.1]];
     var cap = new T3.SphereGeometry(1, 28, 20);
     /* limb meshes for near (n) and far (f) sides */
     ['n', 'f'].forEach(function (s_) {
       var sm = mat.skin;
       F_[s_] = {
-        th: mesh(lathe(A_TH, -.02, 1.07, 1, 28), sm), sh: mesh(lathe(A_SH, -.06, 1.05, 1, 24), sm), ua: mesh(lathe(A_UA, -.04, 1.08, 1, 24), sm), fa: mesh(lathe(A_FA, -.06, 1.04, 1, 22), sm),
-        shorts: mesh(lathe([[0, 10.2], [.6, 9.5], [1, 9.1]], -.12, 1, 1, 28), mat.shorts), hip: ball(7.6, mat.shorts), kn: ball(5.9, sm), an: ball(3.5, sm), sho: ball(6, sm), el: ball(4.4, sm), wr: ball(2.9, sm),
+        th: mesh(lathe(A_TH, -.02, 1, 1, 28), sm), sh: mesh(lathe(A_SH, 0, 1, 1, 24), sm), ua: mesh(lathe(A_UA, -.04, 1, 1, 24), sm), fa: mesh(lathe(A_FA, 0, 1, 1, 22), sm),
+        shorts: mesh(lathe([[0, 10.2], [.6, 9.6], [1, 9.4]], -.12, 1, 1, 28), mat.shorts), trim: mesh(lathe([[0, 9.85], [1, 9.85]], .86, 1, 1, 28), mat.trim), hip: ball(7.6, mat.shorts),
+        /* mannequin ball joints, a shade darker so they read as separate parts */
+        kn: ball(5.6, mat.joint), an: ball(3.6, mat.joint), sho: ball(7.1, mat.top), el: ball(4.4, mat.joint), wr: ball(2.9, mat.joint),
+        sleeve: mesh(lathe([[0, 7], [.5, 6.6], [1, 6.2]], -.1, .44, 1, 26), mat.top), mid: ball(1, mat.mid, 11.3, 1.5, 5.4),
         /* muscle bellies that give the limbs a real silhouette */
-        calf: ball(1, sm), delt: ball(1, sm), quad: ball(1, sm),
+        calf: ball(1, sm), delt: ball(1, mat.top), quad: ball(1, sm),
         hand: ball(1, sm), thumb: ball(1, sm),
-        shoe: ball(1, mat.shoe, 11, 4.8, 5.2), sole: ball(1, mat.sole, 11.4, 1.6, 5.5)
+        shoe: ball(1, mat.shoe, 11, 4.8, 5.2), sole: ball(1, mat.sole, 11.5, .95, 5.5)
       };
       [F_[s_].calf, F_[s_].delt, F_[s_].quad, F_[s_].hand].forEach(function (o) { o.geometry = cap; });
     });
@@ -619,8 +622,8 @@
       P.needsUpdate = true; g.computeVertexNormals(); g.computeBoundingSphere(); return g;
     }
     F_.torso = mesh(torsoGeo(-.16, 1, 0), mat.skin);
-    F_.shirt = mesh(torsoGeo(.16, .975, .75), mat.top);
-    F_.band = mesh(torsoGeo(-.17, .2, .8, 14), mat.shorts);
+    F_.shirt = mesh(torsoGeo(.03, .975, 1.05), mat.top);
+    F_.band = mesh(torsoGeo(-.17, .12, .8, 14), mat.shorts);
     F_.neck = mesh(lathe([[0, 5.2], [.35, 4.5], [1, 4.3]], 0, 1, 1, 20), mat.skin);
     var head = new T3.Group(); scene.add(head); F_.head = head;
     function hp(g, m, x, y, z, sx, sy, sz) { var o = new T3.Mesh(g, m); o.position.set(x, y, z); o.scale.set(sx, sy, sz); o.castShadow = true; head.add(o); return o; }
@@ -628,31 +631,39 @@
     hp(cap, mat.skin, 0, .6, 0, HR * .98, HR * 1.06, HR * .86);
     hp(cap, mat.skin, 2.6, -4.6, 0, HR * .62, HR * .52, HR * .64);
     hp(cap, mat.skin, HR - .2, -1.2, 0, 1.6, 2.4, 1.3);
-    hp(cap, mat.lip, HR * .72, -6.6, 0, 1, .55, 2.6);
+    hp(cap, mat.lip, HR * .76, -6.2, 0, .5, .32, 2.3);
     [-1, 1].forEach(function (z) {
       hp(cap, mat.skin, -1.2, -.6, z * HR * .86, 1.5, 2.5, 1);
-      hp(cap, mat.white, HR * .74, 1.6, z * 3.9, .9, .75, 1.4);
-      hp(cap, mat.dark, HR * .86, 1.6, z * 3.9, .55, .62, .7);
-      hp(cap, mat.brow, HR * .86, 3.6, z * 4, .5, .38, 1.9);
+      hp(cap, mat.eye, HR * .8, 1.4, z * 3.8, .9, 1.25, .95);
+      hp(cap, mat.brow, HR * .86, 3.9, z * 4, .35, .26, 1.7);
     });
-    hp(cap, mat.hair, -2.2, 2.8, 0, HR + .8, HR * .95 + .6, HR * .86 + 1);
-    hp(cap, mat.hair, -7.4, -1.2, 0, 4.4, 6.4, HR * .78);
     G.props = new T3.Group(); scene.add(G.props); G.mus = new T3.Group(); scene.add(G.mus);
-    var yaw = [0, 0], I = { v: new T3.Vector3(), a: new T3.Vector3(), b: new T3.Vector3(), q: new T3.Quaternion(), Y: new T3.Vector3(0, 1, 0), mx: new T3.Matrix4(), x: new T3.Vector3(), y: new T3.Vector3(), z: new T3.Vector3() };
-    g3 = { r: r, cv: cv, scene: scene, cams: cams, mat: mat, G: G, yaw: yaw, T: T3, sph: sph, I: I, exId: null, w: 0, h: 0, lathe: lathe, mesh: mesh, ball: ball };
+    var yaw = [0, 0], pitch = [.06, .06], I = { v: new T3.Vector3(), a: new T3.Vector3(), b: new T3.Vector3(), q: new T3.Quaternion(), Y: new T3.Vector3(0, 1, 0), mx: new T3.Matrix4(), x: new T3.Vector3(), y: new T3.Vector3(), z: new T3.Vector3() };
+    g3 = { r: r, cv: cv, scene: scene, cams: cams, mat: mat, G: G, yaw: yaw, pitch: pitch, spin: false, T: T3, sph: sph, I: I, exId: null, w: 0, h: 0, lathe: lathe, mesh: mesh, ball: ball };
     views.appendChild(cv); views.classList.add('is3d'); setLabels();
+    var sp = $('#mvSpin'); if (sp) sp.hidden = false;
     /* drag a view to rotate it; click the label to flip front/back; double-click resets */
     var vs = views.querySelectorAll('.mv-v');
     vs.forEach(function (v, i) {
       var down = null;
-      v.addEventListener('pointerdown', function (e) { if (e.target.closest('.mv-vl')) return; down = e.clientX; try { v.setPointerCapture(e.pointerId); } catch (x) { } v.classList.add('drag'); });
-      v.addEventListener('pointermove', function (e) { if (down == null) return; yaw[i] += (e.clientX - down) * .012; down = e.clientX; setLabels(); render(); });
+      v.addEventListener('pointerdown', function (e) { if (e.target.closest('.mv-vl')) return; down = [e.clientX, e.clientY]; setSpin(false); try { v.setPointerCapture(e.pointerId); } catch (x) { } v.classList.add('drag'); });
+      v.addEventListener('pointermove', function (e) {
+        if (down == null) return;
+        yaw[i] += (e.clientX - down[0]) * .012;
+        pitch[i] = Math.max(-.3, Math.min(.85, pitch[i] + (e.clientY - down[1]) * .008)); /* drag up/down to look from above or below */
+        down = [e.clientX, e.clientY]; setLabels(); render();
+      });
       v.addEventListener('pointerup', function () { down = null; v.classList.remove('drag'); });
       v.addEventListener('pointercancel', function () { down = null; v.classList.remove('drag'); });
-      v.addEventListener('dblclick', function () { yaw[i] = 0; setLabels(); render(); });
+      v.addEventListener('dblclick', function () { yaw[i] = 0; pitch[i] = .06; setLabels(); render(); });
       var lb = v.querySelector('.mv-vl'); if (lb) lb.addEventListener('click', function () { yaw[i] = Math.abs(((yaw[i] % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI) - Math.PI) < .3 ? 0 : (i === 1 ? Math.PI : Math.PI); setLabels(); render(); });
     });
     render();
+  }
+  function setSpin(on) {
+    if (!g3) return; g3.spin = on; var b = $('#mvSpin'); if (!b) return;
+    b.setAttribute('aria-pressed', on); b.classList.toggle('primary', on);
+    b.innerHTML = on ? bi('Stop spin', 'घुमाना रोकें') : bi('360° spin', '360° घुमाएं');
   }
   function setLabels() {
     if (!g3) return;
@@ -700,11 +711,12 @@
     ['n', 'f'].forEach(function (k) {
       var s_ = S[k], f = F_[k];
       place(f.th, s_.hip, s_.kn); place(f.sh, s_.kn, s_.an); place(f.ua, s_.sh, s_.e); place(f.fa, s_.e, s_.w);
-      place(f.shorts, s_.hip, lerpV(s_.hip, s_.kn, .5));
+      place(f.shorts, s_.hip, lerpV(s_.hip, s_.kn, .5)); place(f.trim, s_.hip, lerpV(s_.hip, s_.kn, .5)); place(f.sleeve, s_.sh, s_.e);
       at(f.hip, s_.hip); at(f.kn, s_.kn); at(f.an, s_.an); at(f.sho, s_.sh); at(f.el, s_.e); at(f.wr, s_.w);
       var d = [Math.cos(rad(s_.ff)), -Math.sin(rad(s_.ff))], ang = Math.atan2(d[1], d[0]);
       f.shoe.position.set(s_.an.x + d[0] * 7, s_.an.y + d[1] * 7 - 3.6, s_.an.z); f.shoe.rotation.set(0, 0, ang);
-      f.sole.position.set(s_.an.x + d[0] * 7 + d[1] * 3.8, s_.an.y + d[1] * 7 - 3.6 - d[0] * 3.8, s_.an.z); f.sole.rotation.set(0, 0, ang);
+      f.mid.position.set(s_.an.x + d[0] * 7 + d[1] * 3, s_.an.y + d[1] * 7 - 3.6 - d[0] * 3, s_.an.z); f.mid.rotation.set(0, 0, ang);
+      f.sole.position.set(s_.an.x + d[0] * 7 + d[1] * 4.4, s_.an.y + d[1] * 7 - 3.6 - d[0] * 4.4, s_.an.z); f.sole.rotation.set(0, 0, ang);
     });
     /* torso, neck, head */
     var hip = W(J.hip, 0), sh = W(J.sh, 0), hd = W(J.head, 0), ty = new T.Vector3().subVectors(sh, hip), tl = ty.length() || 1; ty.divideScalar(tl);
@@ -772,7 +784,8 @@
     g3.r.setScissorTest(true);
     [0, 1].forEach(function (i) {
       var cam = g3.cams[i], a = g3.yaw[i], base = i ? new T.Vector3(1, 0, 0) : new T.Vector3(0, 0, 1);
-      base.applyAxisAngle(new T.Vector3(0, 1, 0), a); cam.position.copy(C).addScaledVector(base, 900); cam.lookAt(C);
+      base.applyAxisAngle(new T.Vector3(0, 1, 0), a); var pc = g3.pitch[i]; base.multiplyScalar(Math.cos(pc)).add(new T.Vector3(0, Math.sin(pc), 0));
+      cam.position.copy(C).addScaledVector(base, 900); cam.lookAt(C);
       var x0 = i ? ws : 0, pw = i ? w - ws : ws; cam.aspect = pw / h; cam.updateProjectionMatrix();
       g3.r.setViewport(x0, 0, pw, h); g3.r.setScissor(x0, 0, pw, h); g3.r.render(g3.scene, cam);
     });
@@ -816,7 +829,9 @@
     raf = requestAnimationFrame(tick);
     var dt = Math.min(.05, (ts - last) / 1000 || 0); last = ts;
     var root = $('#movesRoot'); if (!root || !root.offsetParent) return;
-    if (state.playing) { state.u += dt * state.speed * .3; render(); }
+    if (g3 && g3.spin) { g3.yaw[0] += dt * .7; g3.yaw[1] += dt * .7; setLabels(); }
+    if (state.playing) state.u += dt * state.speed * .3;
+    if (state.playing || (g3 && g3.spin)) render();
   }
   function setEx(id) {
     cur = byId(id); state.id = id; state.u = 0; state.wrong = false; state.hot = null; state.lastBucket = -1; state.reps = 0; build(cur); paint();
@@ -844,16 +859,17 @@
       '<section class="st-card"><div class="mv-list" id="mvList"></div></section></div>' +
       '<div class="st-card" id="mvMain"><div class="mv-title" id="mvTitle"></div>' +
       '<div class="mv-stage" id="mvStage"><div class="mv-views"><div class="mv-v"><svg class="mv-svg" id="mvSvg" viewBox="30 24 370 262" role="img" aria-label="Animated exercise figure, side view"><g id="mvFig"></g></svg><span class="mv-vl">' + bi('Side view', 'साइड व्यू') + '</span></div><div class="mv-v"><svg class="mv-svg" id="mvSvgF" viewBox="0 24 200 262" role="img" aria-label="Animated exercise figure, front view"><g id="mvFigF"></g></svg><span class="mv-vl">' + bi('Front view', 'फ्रंट व्यू') + '</span></div></div><div class="mv-cap"><span class="ph" id="mvPh"></span><span class="rp" id="mvRp"></span></div><div class="mv-bad" id="mvBad"></div></div>' +
-      '<div class="mv-ctl"><button class="st-btn sm" type="button" id="mvPlay">' + bi('Pause', 'रोकें') + '</button><input type="range" id="mvScrub" min="0" max="1000" value="0" aria-label="Scrub through the movement"><button class="st-btn sm" type="button" id="mvSpd">1×</button><button class="st-btn sm" type="button" id="mvWrong" hidden></button></div>' +
+      '<div class="mv-ctl"><button class="st-btn sm" type="button" id="mvPlay">' + bi('Pause', 'रोकें') + '</button><input type="range" id="mvScrub" min="0" max="1000" value="0" aria-label="Scrub through the movement"><button class="st-btn sm" type="button" id="mvSpd">1×</button><button class="st-btn sm" type="button" id="mvSpin" aria-pressed="false" hidden>' + bi('360° spin', '360° घुमाएं') + '</button><button class="st-btn sm" type="button" id="mvWrong" hidden></button></div>' +
       '<div class="mv-leg" id="mvLeg"></div>' +
       '<div class="mv-info"><div><h3>' + bi('How to do it', 'कैसे करें') + '</h3><ol id="mvSteps"></ol></div><div><h3>' + bi('Common mistakes', 'आम गलतियां') + '</h3><ul class="bad" id="mvMist"></ul></div></div>' +
-      '<p class="tl-note">' + bi('Figures are simplified 3D models for learning: drag a view to rotate it, tap its label to flip, double-tap to reset. Start light, keep the movement slow, and stop if you feel sharp pain. Not medical advice.', 'आकृतियां सीखने के लिए सरल 3D मॉडल हैं: व्यू को घुमाने के लिए खींचें, उलटने के लिए लेबल दबाएं, रीसेट के लिए डबल-टैप करें। हल्के से शुरू करें, धीरे करें और तेज़ दर्द हो तो रुकें। यह चिकित्सीय सलाह नहीं है।') + '</p></div></div>';
+      '<p class="tl-note">' + bi('Figures are simplified 3D models for learning: drag a view left or right to turn it, up or down to tilt it, press 360° spin to see every side, tap a label to flip, double-tap to reset. Start light, keep the movement slow, and stop if you feel sharp pain. Not medical advice.', 'आकृतियां सीखने के लिए सरल 3D मॉडल हैं: व्यू को बाएं-दाएं खींचकर घुमाएं, ऊपर-नीचे खींचकर झुकाएं, हर तरफ़ देखने के लिए 360° दबाएं, उलटने के लिए लेबल दबाएं, रीसेट के लिए डबल-टैप करें। हल्के से शुरू करें, धीरे करें और तेज़ दर्द हो तो रुकें। यह चिकित्सीय सलाह नहीं है।') + '</p></div></div>';
     root.addEventListener('click', function (e) {
       var c = e.target.closest('[data-c]'); if (c) { state.c = c.dataset.c; var f = EX.filter(function (x) { return x.c === state.c; })[0]; setEx(f.id); return; }
       var li = e.target.closest('.mv-li'); if (li) { setEx(li.dataset.id); return; }
       var m = e.target.closest('[data-m]'); if (m) { state.hot = state.hot === m.dataset.m ? null : m.dataset.m; root.querySelectorAll('.mv-m').forEach(function (b) { b.classList.toggle('hot', b.dataset.m === state.hot); }); render(); return; }
       if (e.target.closest('#mvPlay')) { state.playing = !state.playing; $('#mvPlay').innerHTML = state.playing ? bi('Pause', 'रोकें') : bi('Play', 'चलाएं'); return; }
       if (e.target.closest('#mvSpd')) { state.speed = state.speed === 1 ? .5 : state.speed === .5 ? 1.6 : 1; $('#mvSpd').textContent = state.speed + '×'; return; }
+      if (e.target.closest('#mvSpin')) { setSpin(!(g3 && g3.spin)); return; }
       if (e.target.closest('#mvWrong')) { state.wrong = !state.wrong; state.u = 0; paint(); }
     });
     var sl = $('#mvScrub');
