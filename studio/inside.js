@@ -211,9 +211,137 @@
         { k: 'pres', c: '#a5d8ff', g: .015, est: 1, n: ['Sodium benzoate (211)', 'सोडियम बेंज़ोएट (211)'], w: ['A preservative that stops mould and yeast.', 'फफूंद और खमीर रोकने वाला प्रिज़र्वेटिव।'] },
         { k: 'flav', c: '#e5989b', g: .01, est: 1, n: ['Flavours', 'फ्लेवर'], w: ['Lemon and lime flavouring.', 'नींबू और लाइम का फ्लेवर।'] }
       ]
+    },
+    slice: {
+      name: ['Slice', 'स्लाइस'], kind: ['Mango drink (not juice)', 'मैंगो ड्रिंक (जूस नहीं)'], packs: [250, 600, 1200], def: 250,
+      look: { liquid: '#f39a12', liquid2: '#f9b53a', label: '#1f7a3a', labelInk: '#ffd43b', cap: '#1f7a3a', fizz: false },
+      label: 'Water, sugar, mango pulp (13.6%), acidity regulator (330), stabilisers, preservatives',
+      labelHi: 'पानी, चीनी, आम का गूदा (13.6%), अम्लता नियामक (330), स्टेबलाइज़र, प्रिज़र्वेटिव',
+      kcal: 64, sugar: 15.5, added: 13.6,
+      ing: [
+        { k: 'water', c: '#bfe3f5', g: 72.5, bulk: 1, n: ['Water', 'पानी'], w: ['The biggest ingredient, almost three quarters of the drink.', 'सबसे बड़ा हिस्सा, ड्रिंक का लगभग तीन-चौथाई।'] },
+        { k: 'sugar', c: '#ffffff', g: 13.6, bulk: 1 / .85, n: ['Added sugar', 'ऊपर से मिलाई चीनी'], w: ['As much added sugar as mango pulp, by weight.', 'वज़न में जितना आम का गूदा, उतनी ही ऊपर से डाली चीनी।'] },
+        { k: 'pulp', c: '#f59f00', g: 13.6, bulk: 1 / 1.05, n: ['Mango pulp', 'आम का गूदा'], w: ['The real fruit part, less than Frooti or Maaza. Brings about 1.9 g of natural sugar per 100 ml.', 'असली फल वाला हिस्सा, फ्रूटी या माज़ा से कम। प्रति 100 ml लगभग 1.9 g प्राकृतिक चीनी लाता है।'] },
+        { k: 'acid', c: '#f4d35e', g: .2, est: 1, n: ['Citric acid (330)', 'साइट्रिक एसिड (330)'], w: ['Adds tang and helps it keep.', 'खट्टापन देता है और ड्रिंक को टिकाता है।'] },
+        { k: 'stab', c: '#d0bfff', g: .05, est: 1, n: ['Stabilisers', 'स्टेबलाइज़र'], w: ['Keep the pulp evenly mixed and the drink thick.', 'गूदे को बराबर मिलाकर रखते हैं और ड्रिंक को गाढ़ा।'] },
+        { k: 'pres', c: '#a5d8ff', g: .015, est: 1, n: ['Preservatives', 'प्रिज़र्वेटिव'], w: ['Stop mould and yeast.', 'फफूंद और खमीर रोकते हैं।'] }
+      ]
+    },
+    appy: {
+      name: ['Appy Fizz', 'ऐपी फ़िज़'], kind: ['Fizzy apple drink', 'फ़िज़ी सेब ड्रिंक'], packs: [250, 600], def: 250,
+      look: { liquid: '#e9b949', liquid2: '#f3cd6b', label: '#2b2b2b', labelInk: '#ffd43b', cap: '#c92a2a', fizz: true },
+      label: 'Water, sugar, apple juice concentrate (1.9%, equal to 14% apple juice), carbon dioxide, acidity regulators, preservatives, antioxidant',
+      labelHi: 'पानी, चीनी, गाढ़ा सेब रस (1.9%, यानी 14% सेब के रस के बराबर), कार्बन डाइऑक्साइड, अम्लता नियामक, प्रिज़र्वेटिव, एंटीऑक्सिडेंट',
+      kcal: 51, sugar: 12.6, added: 11.2, sugarEst: 1,
+      ing: [
+        { k: 'water', c: '#bfe3f5', g: 86, bulk: 1, n: ['Water', 'पानी'], w: ['Most of the bottle, made fizzy with gas.', 'बोतल का ज़्यादातर हिस्सा, जिसमें गैस मिलाई जाती है।'] },
+        { k: 'sugar', c: '#ffffff', g: 11.2, bulk: 1 / .85, n: ['Added sugar', 'ऊपर से मिलाई चीनी'], w: ['About six times more than the apple concentrate.', 'गाढ़े सेब रस से लगभग छह गुना ज़्यादा।'] },
+        { k: 'pulp', c: '#e8a33d', g: 1.9, bulk: 1 / 1.3, n: ['Apple juice concentrate', 'गाढ़ा सेब रस'], w: ['Apple juice with its water boiled off. 1.9 g of it equals 14 ml of apple juice.', 'सेब का रस जिसका पानी उबालकर निकाला गया। इसका 1.9 g, 14 ml सेब के रस के बराबर है।'] },
+        { k: 'co2', c: '#e9f6fb', g: .6, est: 1, gas: 1, n: ['Carbon dioxide gas', 'कार्बन डाइऑक्साइड गैस'], w: ['The fizz, as in a soda.', 'सोडा जैसा झाग।'] },
+        { k: 'acid', c: '#f4d35e', g: .25, est: 1, n: ['Acidity regulators', 'अम्लता नियामक'], w: ['Give the sharp apple-like sourness.', 'सेब जैसा तीखा खट्टापन देते हैं।'] },
+        { k: 'pres', c: '#a5d8ff', g: .015, est: 1, n: ['Preservatives', 'प्रिज़र्वेटिव'], w: ['Stop mould and yeast.', 'फफूंद और खमीर रोकते हैं।'] },
+        { k: 'vitc', c: '#ffd8a8', g: .02, est: 1, n: ['Antioxidant', 'एंटीऑक्सिडेंट'], w: ['Stops the colour and taste going off.', 'रंग और स्वाद खराब होने से रोकता है।'] }
+      ]
+    },
+    sting: {
+      name: ['Sting', 'स्टिंग'], kind: ['Energy drink', 'एनर्जी ड्रिंक'], packs: [250], def: 250,
+      look: { liquid: '#c4121f', liquid2: '#e03131', label: '#111', labelInk: '#ffd43b', cap: '#c4121f', fizz: true },
+      label: 'Carbonated water, sugar, acidity regulators, sequestrants, taurine, caffeine, preservatives, sweeteners (955, 950), inositol, vitamin premix, colour (129), flavours',
+      labelHi: 'कार्बोनेटेड पानी, चीनी, अम्लता नियामक, सीक्वेस्ट्रेंट, टॉरिन, कैफ़ीन, प्रिज़र्वेटिव, स्वीटनर (955, 950), इनोसिटॉल, विटामिन प्रीमिक्स, रंग (129), फ्लेवर',
+      kcal: 28, sugar: 6.8, added: 6.8, salt: .13, noKids: 1,
+      warn: ['The label says: not for children, pregnant or breastfeeding women, or people sensitive to caffeine. Not more than 500 ml a day.', 'लेबल पर लिखा है: बच्चों, गर्भवती या स्तनपान कराने वाली महिलाओं और कैफ़ीन से संवेदनशील लोगों के लिए नहीं। दिन में 500 ml से ज़्यादा नहीं।'],
+      ing: [
+        { k: 'water', c: '#bfe3f5', g: 92.2, bulk: 1, n: ['Water', 'पानी'], w: ['Most of the bottle, made fizzy with gas.', 'बोतल का ज़्यादातर हिस्सा, जिसमें गैस मिलाई जाती है।'] },
+        { k: 'sugar', c: '#ffffff', g: 6.8, bulk: 1 / .85, n: ['Sugar', 'चीनी'], w: ['Less sugar than a cola, with sweeteners making up the rest of the sweetness.', 'कोला से कम चीनी; बाकी मिठास स्वीटनर से।'] },
+        { k: 'co2', c: '#e9f6fb', g: .6, est: 1, gas: 1, n: ['Carbon dioxide gas', 'कार्बन डाइऑक्साइड गैस'], w: ['The fizz.', 'झाग।'] },
+        { k: 'acid', c: '#f4d35e', g: .25, est: 1, n: ['Acidity regulators', 'अम्लता नियामक'], w: ['The sour, sharp taste.', 'खट्टा, तीखा स्वाद।'] },
+        { k: 'cit3', c: '#ffe8cc', g: .03, est: 1, n: ['Sequestrants', 'सीक्वेस्ट्रेंट'], w: ['Bind traces of metal so the colour and taste stay stable.', 'धातु के कणों को बांधते हैं ताकि रंग और स्वाद न बदले।'] },
+        { k: 'caff', c: '#b5838d', g: .03, n: ['Caffeine', 'कैफ़ीन'], w: ['30 mg in every 100 ml: a 250 ml bottle has nearly two cups of chai worth.', 'हर 100 ml में 30 mg: 250 ml की बोतल में लगभग दो कप चाय जितनी।'] },
+        { k: 'taur', c: '#b2f2bb', g: .1, est: 1, n: ['Taurine', 'टॉरिन'], w: ['An amino acid added to energy drinks. The body makes its own.', 'एनर्जी ड्रिंक में मिलाया जाने वाला अमीनो एसिड। शरीर इसे खुद भी बनाता है।'] },
+        { k: 'pres', c: '#a5d8ff', g: .015, est: 1, n: ['Preservatives', 'प्रिज़र्वेटिव'], w: ['Stop mould and yeast.', 'फफूंद और खमीर रोकते हैं।'] },
+        { k: 'sweet', c: '#fcc2d7', g: .015, est: 1, s: 'Sucralose + Ace-K', n: ['Sweeteners: sucralose (955), acesulfame K (950)', 'स्वीटनर: सुक्रालोज़ (955), एसेसल्फ़ेम K (950)'], w: ['Zero-calorie sweeteners, hundreds of times sweeter than sugar.', 'बिना कैलोरी के स्वीटनर, चीनी से सैकड़ों गुना मीठे।'] },
+        { k: 'inos', c: '#e9ecef', g: .01, est: 1, n: ['Inositol', 'इनोसिटॉल'], w: ['A sugar-alcohol-like nutrient, added in small amounts.', 'एक पोषक तत्व, थोड़ी मात्रा में मिलाया जाता है।'] },
+        { k: 'vitc', c: '#ffd8a8', g: .003, est: 1, n: ['Vitamin premix', 'विटामिन प्रीमिक्स'], w: ['A few B vitamins in small amounts.', 'थोड़ी मात्रा में कुछ B विटामिन।'] },
+        { k: 'colour', c: '#e03131', g: .005, est: 1, n: ['Allura red (129)', 'अल्लूरा रेड (129)'], w: ['A synthetic red food colour. Limited by law.', 'कृत्रिम लाल खाद्य रंग। कानून से सीमित।'] },
+        { k: 'flav', c: '#e5989b', g: .01, est: 1, n: ['Flavours', 'फ्लेवर'], w: ['Berry-like flavouring.', 'बेरी जैसा फ्लेवर।'] }
+      ]
+    },
+    jam: {
+      name: ['Kissan Mixed Fruit Jam', 'किसान मिक्स्ड फ्रूट जैम'], short: 'Kissan Jam', kind: ['Fruit jam', 'फल जैम'], unit: 'g', shape: 'jar', net: '500 g', tbsp: 20, packs: [10, 20, 40], def: 20,
+      look: { liquid: '#a51d2d', liquid2: '#c92a2a', label: '#e03131', labelInk: '#fff', cap: '#e03131' },
+      label: 'Sugar, mixed fruit pulp (46%: papaya, pear, banana, mango pulps; apple, pineapple, orange, grape juices), acidity regulator (330), thickener (440), preservative (202)',
+      labelHi: 'चीनी, मिक्स्ड फल का गूदा (46%: पपीता, नाशपाती, केला, आम का गूदा; सेब, अनानास, संतरा, अंगूर का रस), अम्लता नियामक (330), गाढ़ा करने वाला (440), प्रिज़र्वेटिव (202)',
+      kcal: 285, sugar: 68.1, added: 63, salt: .13,
+      ing: [
+        { k: 'sugar', c: '#ffffff', g: 63, bulk: 1 / .85, n: ['Added sugar', 'ऊपर से मिलाई चीनी'], w: ['The first ingredient: more sugar than fruit. About 63 g in every 100 g of jam.', 'पहली सामग्री: फल से ज़्यादा चीनी। हर 100 g जैम में लगभग 63 g।'] },
+        { k: 'pulp', c: '#c2255c', g: 35.9, bulk: 1 / 1.05, n: ['Mixed fruit pulp', 'मिक्स्ड फल का गूदा'], w: ['46 g of fruit goes into each 100 g; cooking boils off part of its water. Mostly papaya, pear and banana.', 'हर 100 g में 46 g फल डाला जाता है; पकाने में उसका कुछ पानी उड़ जाता है। ज़्यादातर पपीता, नाशपाती और केला।'] },
+        { k: 'acid', c: '#f4d35e', g: .5, est: 1, n: ['Citric acid (330)', 'साइट्रिक एसिड (330)'], w: ['Sharpens the taste and helps the jam set.', 'स्वाद तेज़ करता है और जैम को जमने में मदद करता है।'] },
+        { k: 'stab', c: '#d0bfff', g: .5, est: 1, n: ['Pectin (440)', 'पेक्टिन (440)'], w: ['A fibre from fruit peels that makes the jam set like a gel.', 'फलों के छिलके से मिलने वाला फाइबर, जिससे जैम जेल की तरह जमता है।'] },
+        { k: 'pres', c: '#a5d8ff', g: .05, est: 1, n: ['Potassium sorbate (202)', 'पोटैशियम सॉर्बेट (202)'], w: ['A preservative that stops mould once the jar is open.', 'प्रिज़र्वेटिव जो जार खुलने के बाद फफूंद रोकता है।'] }
+      ]
+    },
+    mapro: {
+      name: ['Mapro Pineapple Jam', 'मैप्रो अनानास जैम'], short: 'Mapro Jam', kind: ['Fruit jam', 'फल जैम'], unit: 'g', shape: 'jar', net: '450 g', tbsp: 20, packs: [10, 20, 40], def: 20,
+      look: { liquid: '#f2b705', liquid2: '#f8c93a', label: '#2b8a3e', labelInk: '#fff', cap: '#f08c00' },
+      label: 'Sugar, pineapple pulp, acidity regulator (330), thickener (440(i)), permitted synthetic colour (102), added flavours',
+      labelHi: 'चीनी, अनानास का गूदा, अम्लता नियामक (330), गाढ़ा करने वाला (440(i)), अनुमत कृत्रिम रंग (102), मिलाए गए फ्लेवर',
+      kcal: 269, sugar: 68, added: 64, salt: .06, sugarEst: 1,
+      ing: [
+        { k: 'sugar', c: '#ffffff', g: 64, bulk: 1 / .85, n: ['Added sugar', 'ऊपर से मिलाई चीनी'], w: ['The first ingredient. About two thirds of the jar is sugar.', 'पहली सामग्री। जार का लगभग दो-तिहाई हिस्सा चीनी है।'] },
+        { k: 'pulp', c: '#fab005', g: 35, bulk: 1 / 1.05, n: ['Pineapple pulp', 'अनानास का गूदा'], w: ['The fruit, cooked down with the sugar. Indian rules ask for at least 45% fruit going in.', 'चीनी के साथ पकाया गया फल। भारतीय नियम के अनुसार कम से कम 45% फल डालना होता है।'] },
+        { k: 'acid', c: '#f4d35e', g: .5, est: 1, n: ['Citric acid (330)', 'साइट्रिक एसिड (330)'], w: ['Sharpens the taste and helps the jam set.', 'स्वाद तेज़ करता है और जैम को जमने में मदद करता है।'] },
+        { k: 'stab', c: '#d0bfff', g: .5, est: 1, n: ['Pectin (440(i))', 'पेक्टिन (440(i))'], w: ['A fruit fibre that makes the jam set.', 'फल का फाइबर, जिससे जैम जमता है।'] },
+        { k: 'colour', c: '#ffe100', g: .01, est: 1, n: ['Tartrazine (102)', 'टार्ट्राज़ीन (102)'], w: ['A synthetic yellow colour. Limited by law.', 'कृत्रिम पीला रंग। कानून से सीमित।'] },
+        { k: 'flav', c: '#e5989b', g: .02, est: 1, n: ['Flavours', 'फ्लेवर'], w: ['Pineapple flavouring.', 'अनानास का फ्लेवर।'] }
+      ]
+    },
+    ketchup: {
+      name: ['Kissan Tomato Ketchup', 'किसान टोमैटो केचप'], short: 'Kissan Ketchup', kind: ['Tomato ketchup', 'टमाटर केचप'], unit: 'g', shape: 'sauce', net: '950 g', tbsp: 15, packs: [15, 30, 60], def: 30,
+      look: { liquid: '#b3160f', liquid2: '#d0241a', label: '#2f9e44', labelInk: '#fff', cap: '#e03131' },
+      label: 'Water, tomato paste (28%), sugar, salt, acidity regulator (260), stabilisers (1422, 415), preservative (211)',
+      labelHi: 'पानी, टमाटर पेस्ट (28%), चीनी, नमक, अम्लता नियामक (260), स्टेबलाइज़र (1422, 415), प्रिज़र्वेटिव (211)',
+      kcal: 133, sugar: 29.3, added: 25.8, salt: 2.4,
+      ing: [
+        { k: 'water', c: '#bfe3f5', g: 42.9, bulk: 1, n: ['Water', 'पानी'], w: ['The biggest ingredient. Tomato paste is tomatoes with most of the water cooked out; water goes back in.', 'सबसे बड़ा हिस्सा। टमाटर पेस्ट से ज़्यादातर पानी पकाकर निकाला जाता है; फिर पानी मिलाया जाता है।'] },
+        { k: 'pulp', c: '#c92a2a', g: 28, bulk: 1 / 1.1, n: ['Tomato paste', 'टमाटर पेस्ट'], w: ['Cooked-down tomatoes. Brings about 3.5 g of natural sugar per 100 g.', 'गाढ़े पकाए टमाटर। प्रति 100 g लगभग 3.5 g प्राकृतिक चीनी लाता है।'] },
+        { k: 'sugar', c: '#ffffff', g: 25.8, bulk: 1 / .85, n: ['Added sugar', 'ऊपर से मिलाई चीनी'], w: ['A quarter of the bottle. One tablespoon of ketchup has about a teaspoon of sugar.', 'बोतल का एक-चौथाई। एक बड़े चम्मच केचप में लगभग एक छोटा चम्मच चीनी।'] },
+        { k: 'salt', c: '#f1f3f5', g: 2.4, bulk: 1 / 1.2, n: ['Salt', 'नमक'], w: ['2.4 g in every 100 g, about half a teaspoon.', 'हर 100 g में 2.4 g, लगभग आधा छोटा चम्मच।'] },
+        { k: 'stab', c: '#d0bfff', g: .7, est: 1, s: 'Starch + xanthan', n: ['Stabilisers: modified starch (1422), xanthan gum (415)', 'स्टेबलाइज़र: मॉडिफ़ाइड स्टार्च (1422), ज़ैंथन गम (415)'], w: ['Make it thick so it pours slowly and does not separate.', 'इसे गाढ़ा बनाते हैं ताकि धीरे गिरे और अलग न हो।'] },
+        { k: 'acid', c: '#f4d35e', g: .5, est: 1, n: ['Acetic acid (260)', 'एसिटिक एसिड (260)'], w: ['Vinegar acid: the sharp tang.', 'सिरके का एसिड: तीखा खट्टापन।'] },
+        { k: 'pres', c: '#a5d8ff', g: .05, est: 1, n: ['Sodium benzoate (211)', 'सोडियम बेंज़ोएट (211)'], w: ['A preservative that stops mould once the bottle is open.', 'प्रिज़र्वेटिव जो बोतल खुलने के बाद फफूंद रोकता है।'] }
+      ]
+    },
+    maggi: {
+      name: ['Maggi Hot & Sweet Sauce', 'मैगी हॉट एंड स्वीट सॉस'], short: 'Maggi Hot & Sweet', kind: ['Tomato chilli sauce', 'टमाटर चिली सॉस'], unit: 'g', shape: 'sauce', net: '500 g', tbsp: 15, packs: [15, 30, 60], def: 30,
+      look: { liquid: '#a4161a', liquid2: '#c5221f', label: '#ffd43b', labelInk: '#c92a2a', cap: '#c92a2a' },
+      label: 'Water, sugar, tomato paste (12%), red chilli puree (6.5%), salt, acidity regulator (260), thickeners (1422, 415, 401), spices and condiments, preservative (211)',
+      labelHi: 'पानी, चीनी, टमाटर पेस्ट (12%), लाल मिर्च प्यूरी (6.5%), नमक, अम्लता नियामक (260), गाढ़ा करने वाले (1422, 415, 401), मसाले, प्रिज़र्वेटिव (211)',
+      kcal: 167, sugar: 36.5, added: 34.5, salt: 2.15,
+      ing: [
+        { k: 'water', c: '#bfe3f5', g: 40.9, bulk: 1, n: ['Water', 'पानी'], w: ['The biggest ingredient.', 'सबसे बड़ा हिस्सा।'] },
+        { k: 'sugar', c: '#ffffff', g: 34.5, bulk: 1 / .85, n: ['Added sugar', 'ऊपर से मिलाई चीनी'], w: ['The second ingredient, almost three times the tomato. This is why it tastes "sweet".', 'दूसरी सामग्री, टमाटर से लगभग तीन गुना। इसी से "स्वीट" स्वाद आता है।'] },
+        { k: 'pulp', c: '#c92a2a', g: 12, bulk: 1 / 1.1, n: ['Tomato paste', 'टमाटर पेस्ट'], w: ['Cooked-down tomatoes.', 'गाढ़े पकाए टमाटर।'] },
+        { k: 'pulp', c: '#e8590c', g: 6.5, bulk: 1 / 1.05, n: ['Red chilli puree', 'लाल मिर्च प्यूरी'], w: ['Ground red chillies: the "hot".', 'पिसी लाल मिर्च: "हॉट" स्वाद।'] },
+        { k: 'salt', c: '#f1f3f5', g: 2.15, bulk: 1 / 1.2, n: ['Salt', 'नमक'], w: ['2.15 g in every 100 g.', 'हर 100 g में 2.15 g।'] },
+        { k: 'stab', c: '#d0bfff', g: 1.9, est: 1, s: 'Thickeners', n: ['Thickeners: modified starch, xanthan gum, sodium alginate', 'गाढ़ा करने वाले: मॉडिफ़ाइड स्टार्च, ज़ैंथन गम, सोडियम एल्जिनेट'], w: ['Make it thick and glossy.', 'इसे गाढ़ा और चमकदार बनाते हैं।'] },
+        { k: 'acid', c: '#f4d35e', g: .6, est: 1, n: ['Acetic acid (260)', 'एसिटिक एसिड (260)'], w: ['Vinegar acid: the tang.', 'सिरके का एसिड: खट्टापन।'] },
+        { k: 'flav', c: '#e5989b', g: .6, est: 1, s: 'Spices', n: ['Spices: chilli, garlic, ginger', 'मसाले: मिर्च, लहसुन, अदरक'], w: ['Dried spice powders for flavour.', 'स्वाद के लिए सूखे मसाले।'] },
+        { k: 'pres', c: '#a5d8ff', g: .05, est: 1, n: ['Sodium benzoate (211)', 'सोडियम बेंज़ोएट (211)'], w: ['A preservative.', 'प्रिज़र्वेटिव।'] }
+      ]
     }
   };
-  var ORDER = ['coke', 'pepsi', 'thums', 'sprite', 'sevenup', 'limca', 'dew', 'fanta', 'mirinda', 'frooti', 'maaza', 'real'];
+  var CATS = [
+    { k: 'drinks', n: ['Drinks', 'पेय'], e: '🥤', groups: [
+      { n: ['Cold drinks', 'कोल्ड ड्रिंक'], items: ['coke', 'pepsi', 'thums', 'sprite', 'sevenup', 'limca', 'dew', 'fanta', 'mirinda', 'appy'] },
+      { n: ['Fruit drinks', 'फ्रूट ड्रिंक'], items: ['frooti', 'maaza', 'slice', 'real'] },
+      { n: ['Energy drinks', 'एनर्जी ड्रिंक'], items: ['sting'] }] },
+    { k: 'eats', n: ['Eatables', 'खाने की चीज़ें'], e: '🍯', groups: [
+      { n: ['Jams', 'जैम'], items: ['jam', 'mapro'] },
+      { n: ['Sauces', 'सॉस'], items: ['ketchup', 'maggi'] }] }
+  ];
+  var ORDER = [];
+  CATS.forEach(function (c) { c.groups.forEach(function (g) { ORDER = ORDER.concat(g.items); }); });
+  function catOf(k) { return CATS.filter(function (c) { return c.groups.some(function (g) { return g.items.indexOf(k) >= 0; }); })[0]; }
   var st = { p: 'coke', ml: {}, sep: 1 };
   /* a usual Indian day. sug: free sugar in grams (WHO counts sugar added to food and drinks, not the starch in rice
      and roti or the natural sugar in milk and vegetables). Tea and milk take their sugar from the teaspoons chosen */
@@ -237,7 +365,16 @@
 
   /* ---- bottle drawing (viewBox 0 0 140 320) ---- */
   var BOT = 'M58 24 H82 V44 C82 54 86 60 96 68 C112 80 118 92 118 110 V280 C118 296 108 304 92 304 H48 C32 304 22 296 22 280 V110 C22 92 28 80 44 68 C54 60 58 54 58 44 Z';
-  var TOP = 70, BOT_Y = 302; /* drink fills from TOP down to the base */
+  var BOT_Y = 302; /* the drink fills from the shape's top down to the base */
+  var SH = {
+    bottle: { d: BOT, top: 70, wall: 114, cap: [56, 6, 28, 18] },
+    jar: { d: 'M28 92 H112 V104 C119 108 124 116 124 128 V284 C124 297 114 304 100 304 H40 C26 304 16 297 16 284 V128 C16 116 21 108 28 104 Z', top: 110, wall: 120, cap: [22, 66, 96, 28] },
+    sauce: { d: 'M60 34 H80 V52 C80 62 90 70 98 84 C108 100 114 118 114 140 V284 C114 297 104 304 90 304 H50 C36 304 26 297 26 284 V140 C26 118 32 100 42 84 C50 70 60 62 60 52 Z', top: 84, wall: 110, cap: [57, 8, 26, 26] }
+  };
+  function shp(p) { return SH[p.shape || 'bottle']; }
+  function unit(p) { return p.unit || 'ml'; }
+  function isFood(p) { return p.unit === 'g'; }
+  function sname(p) { return p.short || p.name[0]; }
   /* materials for the clear bottle: sugar is a heap of white crystals, pulp is a thick grainy puree, water is clear */
   var REAL_DEFS =
     '<filter id="fSug" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" seed="4" result="n"/>' +
@@ -260,26 +397,29 @@
     if (k === 'colour') return sv('<path d="M12 3c3 4.5 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 3-6.5 6-11z" fill="' + c + '" stroke="rgba(0,0,0,.35)" stroke-width="1.2"/><circle cx="10" cy="14.5" r="1.6" fill="rgba(255,255,255,.6)"/>');
     if (k === 'flav') return sv('<path d="M5 19C5 10 11 4.5 20 4.5 20 13 14 19 5 19z" fill="#69db7c" stroke="#2b8a3e" stroke-width="1.2"/><path d="M5 19L14 10" stroke="#2b8a3e" stroke-width="1.2"/>');
     if (k === 'pres') return sv('<path d="M12 3l7 3v5.5c0 4.4-3 8-7 9.5-4-1.5-7-5.1-7-9.5V6z" fill="#a5d8ff" stroke="#1971c2" stroke-width="1.2"/><path d="M9 12l2.2 2.2L15.5 10" stroke="#1971c2" stroke-width="1.6" fill="none"/>');
+    if (k === 'salt') return sv('<path d="M8 9h8l1 11a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 7 20z" fill="#f8f9fa" stroke="#868e96" stroke-width="1.2"/><path d="M8 9c0-3 1.8-5.5 4-5.5S16 6 16 9z" fill="#ced4da" stroke="#868e96" stroke-width="1.2"/><circle cx="11" cy="6.5" r=".7" fill="#495057"/><circle cx="13.2" cy="6.5" r=".7" fill="#495057"/><path d="M9.5 14h5" stroke="#dee2e6" stroke-width="1.5"/>');
+    if (k === 'sweet') return sv('<rect x="5" y="7" width="14" height="10" rx="2" fill="' + c + '" stroke="#c2255c" stroke-width="1.2"/><path d="M5 12h14" stroke="#fff" stroke-width="1"/><text x="12" y="11" font-size="4.5" text-anchor="middle" fill="#a61e4d" font-weight="700">0 kcal</text>');
+    if (k === 'taur') return sv('<path d="M8 4h8M9 4v5l-4 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-4-9V4" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.2"/><path d="M8 7h8" stroke="#2b8a3e" stroke-width="1"/><path d="M13 12l-3 5h3l-1 3 4-6h-3l1-2z" fill="#fab005"/>');
     if (k === 'vitc') return sv('<circle cx="12" cy="12" r="8.5" fill="#ffc078" stroke="#e8590c" stroke-width="1.2"/><path d="M15 9.2a4 4 0 1 0 0 5.6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>');
     return sv('<path d="M9 3h6M10 3v5.5L5 18a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3L14 8.5V3" fill="#f8f9fa" stroke="#868e96" stroke-width="1.2"/><path d="M7 15h10l2 3.2a1.5 1.5 0 0 1-1.3 2.3H6.3A1.5 1.5 0 0 1 5 18.2z" fill="' + c + '"/>');
   }
   function bottle(id, p, clear) {
-    var L = p.look, s = '<svg class="in-svg" viewBox="' + (clear ? '-24 0 168' : '0 0 140') + ' 320" role="img" aria-label="' + (clear ? 'Separated ingredients' : 'Bottle as sold') + '">' +
-      '<defs><clipPath id="cp' + id + '"><path d="' + BOT + '"/></clipPath>' +
+    var L = p.look, S = shp(p), TOP = S.top, cp = S.cap, s = '<svg class="in-svg" viewBox="' + (clear ? '-24 0 168' : '0 0 140') + ' 320" role="img" aria-label="' + (clear ? 'Separated ingredients' : 'Bottle as sold') + '">' +
+      '<defs><clipPath id="cp' + id + '"><path d="' + S.d + '"/></clipPath>' +
       '<linearGradient id="gl' + id + '" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".0"/><stop offset=".18" stop-color="#fff" stop-opacity=".55"/><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset=".85" stop-color="#fff" stop-opacity="0"/><stop offset=".93" stop-color="#fff" stop-opacity=".25"/></linearGradient>' +
       '<linearGradient id="lq' + id + '" x1="0" x2="1"><stop offset="0" stop-color="' + L.liquid2 + '"/><stop offset=".5" stop-color="' + L.liquid + '"/><stop offset="1" stop-color="' + L.liquid2 + '"/></linearGradient>' +
       '<pattern id="su' + id + '" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#fdfdfb"/><rect x="1" y="1" width="2" height="2" fill="#e6e2d8"/><rect x="4" y="3.5" width="1.6" height="1.6" fill="#ebe7de"/></pattern>' +
       (clear ? REAL_DEFS : '') + '</defs>' +
-      '<rect x="56" y="6" width="28" height="18" rx="3" fill="' + L.cap + '"/><path d="M56 10h28M56 14h28M56 18h28" stroke="rgba(0,0,0,.18)"/>' +
+      '<rect x="' + cp[0] + '" y="' + cp[1] + '" width="' + cp[2] + '" height="' + cp[3] + '" rx="' + (p.shape === 'jar' ? 6 : 3) + '" fill="' + L.cap + '"/>' + (p.shape === 'jar' ? '<path d="M' + (cp[0] + 4) + ' ' + (cp[1] + 9) + 'h' + (cp[2] - 8) + 'M' + (cp[0] + 4) + ' ' + (cp[1] + 18) + 'h' + (cp[2] - 8) + '" stroke="rgba(0,0,0,.15)" stroke-width="2"/>' : '<path d="M' + cp[0] + ' ' + (cp[1] + 4) + 'h' + cp[2] + 'M' + cp[0] + ' ' + (cp[1] + 8) + 'h' + cp[2] + 'M' + cp[0] + ' ' + (cp[1] + 12) + 'h' + cp[2] + '" stroke="rgba(0,0,0,.18)"/>') +
       '<g clip-path="url(#cp' + id + ')" class="in-fill">';
     if (!clear) {
       s += '<rect x="0" y="' + TOP + '" width="140" height="' + (BOT_Y - TOP + 4) + '" fill="url(#lq' + id + ')"/>';
       if (L.fizz) for (var i = 0; i < 14; i++) s += '<circle class="in-bub" cx="' + (30 + (i * 37) % 80) + '" cy="' + (290 - (i * 53) % 200) + '" r="' + (1 + i % 3 * .6) + '" style="animation-delay:-' + (i * .37) + 's"/>';
       s += '<rect x="20" y="150" width="100" height="70" fill="' + L.label + '"/><rect x="20" y="150" width="100" height="5" fill="rgba(255,255,255,.35)"/><rect x="20" y="215" width="100" height="5" fill="rgba(0,0,0,.15)"/>' +
-        '<text x="70" y="191" text-anchor="middle" fill="' + L.labelInk + '" font-family="Poppins,sans-serif" font-weight="700" font-size="' + Math.min(22, Math.round(150 / p.name[0].length)) + '">' + p.name[0] + '</text>' +
+        '<text x="70" y="191" text-anchor="middle" fill="' + L.labelInk + '" font-family="Poppins,sans-serif" font-weight="700" font-size="' + Math.min(22, Math.round(150 / sname(p).length)) + '">' + sname(p) + '</text>' +
         '<text x="70" y="210" text-anchor="middle" fill="' + L.labelInk + '" font-family="Nunito,sans-serif" font-weight="800" font-size="10" class="in-mlt"></text>';
     } else s += '<g class="in-layers"></g>';
-    s += '</g><path d="' + BOT + '" fill="url(#gl' + id + ')" stroke="' + (clear ? '#9fb3bf' : 'rgba(0,0,0,.25)') + '" stroke-width="2"/>' + (clear ? '<g class="in-tags"></g>' : '') + '</svg>' + (clear ? '<div class="in-tagbox" aria-hidden="true"></div>' : '');
+    s += '</g><path d="' + S.d + '" fill="url(#gl' + id + ')" stroke="' + (clear ? '#9fb3bf' : 'rgba(0,0,0,.25)') + '" stroke-width="2"/>' + (clear ? '<g class="in-tags"></g>' : '') + '</svg>' + (clear ? '<div class="in-tagbox" aria-hidden="true"></div>' : '');
     return s;
   }
 
@@ -287,18 +427,27 @@
     var root = $('#insideRoot'); if (!root) return;
     root.innerHTML =
       '<section class="st-card in-card"><div class="in-top">' +
-      '<div class="in-tabs" role="tablist" aria-label="Product">' + ORDER.map(function (k) { return '<button type="button" role="tab" data-p="' + k + '" title="' + P[k].kind[0] + '"><b>' + bi(P[k].name[0], P[k].name[1]) + '</b></button>'; }).join('') + '</div>' +
+      '<div class="in-dds">' + CATS.map(function (c) {
+        return '<div class="in-dd" data-cat="' + c.k + '"><button type="button" class="in-ddb" aria-haspopup="true" aria-expanded="false"><span class="in-dde" aria-hidden="true">' + c.e + '</span><span class="in-ddt"><small>' + bi(c.n[0], c.n[1]) + '</small><b class="in-ddv"></b></span><span class="in-ddc" aria-hidden="true">▾</span></button>' +
+          '<div class="in-ddm" role="menu">' + c.groups.map(function (g) {
+            return '<p class="in-ddh">' + bi(g.n[0], g.n[1]) + '</p>' + g.items.map(function (k) { return '<button type="button" role="menuitemradio" data-p="' + k + '"><b>' + bi(P[k].name[0], P[k].name[1]) + '</b><small>' + bi(P[k].kind[0], P[k].kind[1]) + '</small></button>'; }).join('');
+          }).join('') + '</div></div>';
+      }).join('') + '</div>' +
       '<div class="in-packs" role="group" aria-label="Pack size"></div></div>' +
       '<div class="in-stage"><figure class="in-fig"><div class="in-b" id="inA"></div><figcaption>' + bi('As you buy it', 'जैसा आप खरीदते हैं') + '</figcaption></figure>' +
       '<div class="in-arrow" aria-hidden="true">→</div>' +
       '<figure class="in-fig"><div class="in-b in-clear" id="inB"></div><figcaption>' + bi('What is actually inside', 'असल में अंदर क्या है') + ' <button type="button" class="in-mix" id="inMix"></button></figcaption></figure></div><div class="in-legend" id="inLegend"></div>' +
       '</section>' +
-      '<div class="in-cols"><section class="st-card in-scard"><div class="st-card-h"><h2>' + bi('How much is safe to drink?', 'कितना पीना सुरक्षित है?') + '</h2></div><div id="inSafe"></div></section><section class="st-card in-kcard"><div class="st-card-h"><h2>' + bi('In this pack', 'इस पैक में') + '</h2></div><div class="in-kpis" id="inKpis"></div></section><section class="st-card in-lcard"><div class="st-card-h"><h2>' + bi('Ingredients, measured', 'सामग्री, नाप के साथ') + '</h2><p>' + bi('Amounts for the pack size you picked. Labels list ingredients from most to least by weight.', 'आपके चुने पैक के हिसाब से मात्रा। लेबल पर सामग्री सबसे ज़्यादा से सबसे कम वज़न के क्रम में लिखी होती है।') + '</p></div><div class="in-list" id="inList"></div></section>' +
+      '<div class="in-cols"><section class="st-card in-scard"><div class="st-card-h"><h2 id="inSafeH"></h2></div><div id="inSafe"></div></section><section class="st-card in-kcard"><div class="st-card-h"><h2 id="inKpiH"></h2></div><div class="in-kpis" id="inKpis"></div></section><section class="st-card in-lcard"><div class="st-card-h"><h2>' + bi('Ingredients, measured', 'सामग्री, नाप के साथ') + '</h2><p>' + bi('Amounts for the size you picked. Labels list ingredients from most to least by weight.', 'आपके चुने साइज़ के हिसाब से मात्रा। लेबल पर सामग्री सबसे ज़्यादा से सबसे कम वज़न के क्रम में लिखी होती है।') + '</p></div><div class="in-list" id="inList"></div></section>' +
       '<section class="st-card in-bcard"><div class="st-card-h"><h2>' + bi('What the label says', 'लेबल पर क्या लिखा है') + '</h2></div><p class="in-label" id="inLabel"></p>' +
       '<div class="in-codes">' + bi('<b>Numbers like 338 or 330</b> are INS codes, the international ID for a food additive. They are allowed in India by FSSAI in set limits.', '<b>338 या 330 जैसे नंबर</b> INS कोड हैं, यानी खाने में मिलाए जाने वाले पदार्थ की अंतरराष्ट्रीय पहचान। FSSAI तय सीमा में इनकी अनुमति देता है।') + '</div>' +
-      '<p class="in-src">' + bi('Sugar, energy and caffeine are from the pack\'s per 100 ml nutrition table. Amounts marked ~ are not printed on the label; they are typical values or the legal limit. Recipes change, so check the pack in your hand.', 'चीनी, ऊर्जा और कैफ़ीन पैक की प्रति 100 ml पोषण तालिका से हैं। ~ वाली मात्रा लेबल पर नहीं छपती; ये सामान्य मात्रा या कानूनी सीमा हैं। रेसिपी बदल सकती है, इसलिए अपने हाथ के पैक को देखें।') + '</p></section></div>';
+      '<p class="in-src">' + bi('Sugar, energy, salt and caffeine are from the pack\'s nutrition table (per 100 ml for drinks, per 100 g for jams and sauces). Amounts marked ~ are not printed on the label; they are typical values or the legal limit. Recipes change, so check the pack in your hand.', 'चीनी, ऊर्जा, नमक और कैफ़ीन पैक की पोषण तालिका से हैं (पेय के लिए प्रति 100 ml, जैम और सॉस के लिए प्रति 100 g)। ~ वाली मात्रा लेबल पर नहीं छपती; ये सामान्य मात्रा या कानूनी सीमा हैं। रेसिपी बदल सकती है, इसलिए अपने हाथ के पैक को देखें।') + '</p></section></div>';
+    function closeDD(except) { root.querySelectorAll('.in-dd.open').forEach(function (d) { if (d !== except) { d.classList.remove('open'); d.querySelector('.in-ddb').setAttribute('aria-expanded', 'false'); } }); }
+    document.addEventListener('click', function (e) { if (!e.target.closest('.in-dd')) closeDD(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDD(); });
     root.addEventListener('click', function (e) {
-      var t = e.target.closest('[data-p]'); if (t) { st.p = t.dataset.p; save(); paint(true); return; }
+      var db = e.target.closest('.in-ddb'); if (db) { var dd = db.parentNode, op = !dd.classList.contains('open'); closeDD(dd); dd.classList.toggle('open', op); db.setAttribute('aria-expanded', op); return; }
+      var t = e.target.closest('[data-p]'); if (t) { st.p = t.dataset.p; save(); closeDD(); paint(true); return; }
       var m = e.target.closest('[data-ml]'); if (m) { st.ml[st.p] = +m.dataset.ml; paint(true); return; }
       var dd = e.target.closest('[data-dk]'); if (dd) {
         var key = dd.dataset.dk, it = DAY.filter(function (d) { return key === d.k || key === d.k + 'T'; })[0], mx = key.slice(-1) === 'T' ? 6 : it.max;
@@ -314,11 +463,11 @@
   function layers(p) {
     /* bottom to top: sugar crystals, fruit, every small additive as a thin band, water, the gas on top. Big layers keep
        their true share of the bottle; the small ones get a thin line each so they can be seen at all */
-    var THIN = 2.2, H = BOT_Y - TOP, y = BOT_Y, out = [];
+    var TOP = shp(p).top, THIN = 2.2, H = BOT_Y - TOP, y = BOT_Y, out = [];
     var big = p.ing.filter(function (x) { return x.bulk; }), small = p.ing.filter(function (x) { return !x.bulk && !x.gas; }), gas = p.ing.filter(function (x) { return x.gas; });
     var tot = big.reduce(function (a, x) { return a + x.g * x.bulk; }, 0), room = H - THIN * (small.length + gas.length);
     function put(x, h) { y -= h; out.push({ x: x, y: y, h: h, thin: !x.bulk }); }
-    ['sugar', 'pulp'].forEach(function (k) { big.forEach(function (x) { if (x.k === k) put(x, x.g * x.bulk / tot * room); }); });
+    ['salt', 'sugar', 'pulp'].forEach(function (k) { big.forEach(function (x) { if (x.k === k) put(x, x.g * x.bulk / tot * room); }); });
     small.forEach(function (x) { put(x, THIN); });
     big.forEach(function (x) { if (x.k === 'water') put(x, x.g * x.bulk / tot * room); });
     gas.forEach(function (x) { put(x, THIN); });
@@ -329,7 +478,7 @@
   var anim = { u: 1, raf: 0 };
   function drawLayers() {
     var p = P[st.p], g = $('#inB .in-layers'); if (!g) return;
-    var L = layers(p), u = anim.u, H = BOT_Y - TOP, s = '', ml = st.ml[st.p];
+    var L = layers(p), u = anim.u, TOP = shp(p).top, H = BOT_Y - TOP, s = '', ml = st.ml[st.p], U = unit(p);
     /* u = 0: one mixed drink colour; u = 1: settled layers */
     s += '<rect x="0" y="' + TOP + '" width="140" height="' + (H + 4) + '" fill="' + p.look.liquid + '" opacity="' + r1((1 - u) * .9 * 100) / 100 + '"/><g opacity="' + r1(u * 100) / 100 + '">';
     L.forEach(function (l) {
@@ -337,12 +486,12 @@
       if (k === 'water') {
         s += '<rect x="0" y="' + y + '" width="140" height="' + h + '" fill="url(#gWat)"/>' +
           '<path d="M0 ' + r1(l.y + .6) + ' H140" stroke="#fff" stroke-width="1.6" opacity=".9"/><path d="M0 ' + r1(l.y + 2) + ' H140" stroke="#9cc9de" stroke-width=".6" opacity=".7"/>';
-      } else if (k === 'sugar') {
+      } else if (k === 'sugar' || k === 'salt') {
         /* a heap of crystals: bumpy top, grainy white body */
-        var t0 = l.y, b0 = BOT_Y + 4, d = 'M0 ' + r1(t0 + 3);
+        var t0 = l.y, b0 = l.y + l.h >= BOT_Y - .01 ? BOT_Y + 4 : r1(l.y + l.h + .6), d = 'M0 ' + r1(t0 + 3);
         for (var x = 0; x <= 140; x += 10) d += ' Q' + (x + 5) + ' ' + r1(t0 + (x % 20 ? -1.6 : 1.4)) + ' ' + (x + 10) + ' ' + r1(t0 + 1 + ((x * 7) % 3) * .5);
         d += ' V' + b0 + ' H0 Z';
-        s += '<path d="' + d + '" fill="url(#gSug)" filter="url(#fSug)"/>';
+        s += '<path d="' + d + '" fill="' + (k === 'salt' ? '#e9ecef' : 'url(#gSug)') + '" filter="url(#fSug)"/>';
         for (var j = 0; j < 9; j++) s += '<path d="M' + (30 + (j * 23) % 80) + ' ' + r1(t0 + 4 + (j * 13) % Math.max(4, l.h - 6)) + 'l1.3 -1.3 1.3 1.3 -1.3 1.3z" fill="#fff" opacity=".95"/>';
       } else if (k === 'pulp') {
         s += '<rect x="0" y="' + y + '" width="140" height="' + h + '" fill="' + l.x.c + '" filter="url(#fPulp)"/>' +
@@ -370,20 +519,20 @@
     var t = '', hb = '';
     items.forEach(function (it) {
       var l = it.l, amt = l.x.g * ml / 100, nm = l.x.s || l.x.n[0].replace(/\s*\(.*\)/, ''), nmHi = l.x.n[1].replace(/\s*\(.*\)/, '');
-      var am = l.x.k === 'water' ? Math.round(amt) + ' ml' : (l.x.est ? '~' : '') + fmtG(amt), share = l.thin ? '' : ' · ' + pct(l.x);
-      var wall = l.x.gas ? 100 : 114;
+      var am = l.x.k === 'water' ? Math.round(amt) + ' ' + U : (l.x.est ? '~' : '') + fmtG(amt), share = l.thin ? '' : ' · ' + pct(l.x);
+      var wall = l.x.gas ? shp(p).wall - 14 : shp(p).wall;
       if (!narrow) t += '<path d="M' + wall + ' ' + r1(it.ly) + ' H124 L136 ' + r1(it.ty) + ' H144" fill="none" stroke="#7b8f9b" stroke-width=".7"/>';
       t += '<circle cx="' + wall + '" cy="' + r1(it.ly) + '" r="1.6" fill="' + (l.x.k === 'sugar' ? '#fff' : l.x.c) + '" stroke="#55687a" stroke-width=".5"/>';
       if (false) t += '<path d="M' + wall + ' ' + r1(it.ly) + ' H124 L136 ' + r1(it.ty) + ' H144" fill="none" stroke="#7b8f9b" stroke-width=".7"/><circle cx="' + wall + '" cy="' + r1(it.ly) + '" r="1.6" fill="' + (l.x.k === 'sugar' ? '#fff' : l.x.c) + '" stroke="#55687a" stroke-width=".5"/>';
       hb += '<div class="in-tag' + (l.thin ? ' thin' : '') + '" style="top:' + r1(it.ty / 320 * 100) + '%">' + ico(l.x) + '<span><b>' + bi(nm, nmHi) + '</b> <em>' + am + share + '</em></span></div>';
     });
-    /* a measuring scale down the left side, in ml of this pack */
+    /* a measuring scale down the left side, in ml (or g) of this pack */
     t += '<path d="M-3 ' + TOP + ' V' + BOT_Y + '" stroke="#8aa0ad" stroke-width=".7"/>';
     [0, .25, .5, .75, 1].forEach(function (f) {
       var yy = BOT_Y - f * (BOT_Y - TOP);
       t += '<path d="M-6 ' + r1(yy) + ' H0" stroke="#8aa0ad" stroke-width=".7"/><text x="-7" y="' + r1(yy + 2.4) + '" text-anchor="end" class="in-sc">' + Math.round(ml * f) + '</text>';
     });
-    t += '<text x="-3" y="' + (TOP - 7) + '" text-anchor="middle" class="in-sc">ml</text>';
+    t += '<text x="-3" y="' + (TOP - 7) + '" text-anchor="middle" class="in-sc">' + U + '</text>';
     tags.setAttribute('opacity', r1(u * 100) / 100); tags.innerHTML = t;
     if (narrow) { box.innerHTML = ''; if (leg) { leg.style.opacity = u; leg.innerHTML = hb; } }
     else { box.style.opacity = u; box.innerHTML = hb; if (leg) leg.innerHTML = ''; }
@@ -396,7 +545,9 @@
 
   /* How much is safe: WHO free-sugar limits (sugar in fruit drinks and juices counts as free sugar too) and caffeine limits */
   function safeHtml(p, ml) {
-    var sg = p.sugar, packG = sg * ml / 100, packK = p.kcal * ml / 100, caff = 0;
+    var sg = p.sugar, packG = sg * ml / 100, packK = p.kcal * ml / 100, caff = 0, U = unit(p), food = isFood(p);
+    /* what one portion is called: a pack of a drink, a serving of jam or sauce */
+    var pk = food ? ['serving', 'सर्विंग'] : ['pack', 'पैक'], One = food ? ['One serving', 'एक सर्विंग'] : ['One pack', 'एक पैक'];
     p.ing.forEach(function (x) { if (x.k === 'caff') caff = x.g * 1000; });
     /* the usual day */
     var base = 0, baseK = 0, teaCaff = 0, rows = '';
@@ -408,65 +559,83 @@
         '<span class="in-dc">' + step(d.k, n) + (tsp != null ? step(d.k + 'T', tsp, bi('tsp/cup', 'चम्मच/कप')) : '') + '</span><span class="in-dg ' + (g ? 'has' : '') + '">' + (g ? r1(g) + ' g' : '0 g') + '</span></div>';
     });
     var leftI = 25 - base, leftM = 50 - base, withPack = base + packG;
-    function mlFor(g) { if (g <= 0) return 0; var v = g / sg * 100; return v >= 100 ? Math.round(v / 10) * 10 : Math.round(v / 5) * 5; }
-    function fmt(g) { var v = mlFor(g); if (!v) return '<b class="no">' + bi('None', 'बिल्कुल नहीं') + '</b><small>' + bi('limit already used', 'सीमा पहले ही पूरी') + '</small>'; var n = r1(v / ml); return '<b>' + v + ' ml</b><small>' + bi('= ' + n + ' pack' + (n > 1 ? 's' : ''), '= ' + n + ' पैक') + '</small>'; }
+    function mlFor(g) { if (g <= 0) return 0; var v = g / sg * 100; return food ? Math.round(v) : v >= 100 ? Math.round(v / 10) * 10 : Math.round(v / 5) * 5; }
+    function fmt(g) {
+      var v = mlFor(g); if (!v) return '<b class="no">' + bi('None', 'बिल्कुल नहीं') + '</b><small>' + bi('limit already used', 'सीमा पहले ही पूरी') + '</small>';
+      if (p.tbsp) { var tb = r1(v / p.tbsp); return '<b>' + v + ' g</b><small>' + bi('= ' + tb + ' tbsp', '= ' + tb + ' बड़ा चम्मच') + '</small>'; }
+      var n = r1(v / ml); return '<b>' + v + ' ' + U + '</b><small>' + bi('= ' + n + ' pack' + (n > 1 ? 's' : ''), '= ' + n + ' पैक') + '</small>';
+    }
     function row(ic, who, whoHi, v, exEn, exHi, tone) { return '<div class="in-sr ' + (tone || '') + '"><span class="in-si" aria-hidden="true">' + ic + '</span><div><b>' + bi(who, whoHi) + '</b>' + (exEn ? '<small>' + bi(exEn, exHi) + '</small>' : '') + '</div><span class="in-sv">' + v + '</span></div>'; }
     var scale = Math.max(55, withPack * 1.08), w = function (g) { return r1(Math.max(0, g) / scale * 100); };
     var verdictEn, verdictHi, tone;
-    if (base >= 50) { tone = 'over'; verdictEn = 'Your usual day is already above the 50 g maximum, before any cold drink.'; verdictHi = 'कोल्ड ड्रिंक से पहले ही आपका दिन 50 g की अधिकतम सीमा से ऊपर है।'; }
-    else if (base >= 25) { tone = 'warn'; verdictEn = 'Your usual day already uses up the ideal 25 g. Any sweet drink takes you further over.'; verdictHi = 'आपका दिन पहले ही 25 g की आदर्श सीमा पूरी कर चुका है। कोई भी मीठा पेय इसे और बढ़ाएगा।'; }
-    else if (withPack > 50) { tone = 'over'; verdictEn = 'One pack takes your day to ' + fmtG(withPack) + ': above even the 50 g maximum.'; verdictHi = 'एक पैक से आपका दिन ' + fmtG(withPack) + ' पर पहुंचता है: 50 g की अधिकतम सीमा से भी ऊपर।'; }
-    else if (withPack > 25) { tone = 'warn'; verdictEn = 'One pack takes your day to ' + fmtG(withPack) + ': over the ideal 25 g, under the 50 g maximum.'; verdictHi = 'एक पैक से आपका दिन ' + fmtG(withPack) + ' पर पहुंचता है: 25 g की आदर्श सीमा से ऊपर, 50 g से नीचे।'; }
-    else { tone = 'ok'; verdictEn = 'One pack keeps your day at ' + fmtG(withPack) + ', inside the ideal 25 g.'; verdictHi = 'एक पैक के साथ भी आपका दिन ' + fmtG(withPack) + ' पर है, 25 g की आदर्श सीमा के अंदर।'; }
+    if (base >= 50) { tone = 'over'; verdictEn = 'Your usual day is already above the 50 g maximum, before any ' + sname(p) + '.'; verdictHi = p.name[1] + ' से पहले ही आपका दिन 50 g की अधिकतम सीमा से ऊपर है।'; }
+    else if (base >= 25) { tone = 'warn'; verdictEn = 'Your usual day already uses up the ideal 25 g. Anything sweet takes you further over.'; verdictHi = 'आपका दिन पहले ही 25 g की आदर्श सीमा पूरी कर चुका है। कोई भी मीठी चीज़ इसे और बढ़ाएगी।'; }
+    else if (withPack > 50) { tone = 'over'; verdictEn = One[0] + ' takes your day to ' + fmtG(withPack) + ': above even the 50 g maximum.'; verdictHi = One[1] + ' से आपका दिन ' + fmtG(withPack) + ' पर पहुंचता है: 50 g की अधिकतम सीमा से भी ऊपर।'; }
+    else if (withPack > 25) { tone = 'warn'; verdictEn = One[0] + ' takes your day to ' + fmtG(withPack) + ': over the ideal 25 g, under the 50 g maximum.'; verdictHi = One[1] + ' से आपका दिन ' + fmtG(withPack) + ' पर पहुंचता है: 25 g की आदर्श सीमा से ऊपर, 50 g से नीचे।'; }
+    else { tone = 'ok'; verdictEn = One[0] + ' keeps your day at ' + fmtG(withPack) + ', inside the ideal 25 g.'; verdictHi = One[1] + ' के साथ भी आपका दिन ' + fmtG(withPack) + ' पर है, 25 g की आदर्श सीमा के अंदर।'; }
     var h = '<div class="in-safe">' +
       '<div class="in-day"><div class="in-dh"><b>' + bi('Your usual day', 'आपका रोज़ का खाना') + '</b><button type="button" class="in-mix" id="inDayReset">' + bi('Reset', 'रीसेट') + '</button></div>' + rows +
       '<p class="in-dnote">' + bi('Rice, chapati, dal and sabji have almost no <b>free sugar</b>: their carbs are starch, which WHO does not count in the sugar limit. The sugar you stir into tea and milk does count.', 'चावल, चपाती, दाल और सब्ज़ी में लगभग कोई <b>फ्री शुगर</b> नहीं होती: इनके कार्ब स्टार्च हैं, जिन्हें WHO चीनी की सीमा में नहीं गिनता। चाय और दूध में डाली चीनी गिनी जाती है।') + '</p></div>' +
       '<div class="in-res">' +
       '<div class="in-stack"><div class="in-sbar2"><i class="b" style="width:' + w(base) + '%"></i><i class="d" style="width:' + w(packG) + '%"></i>' +
       '<em style="left:' + w(25) + '%"><span>' + bi('25 g ideal', '25 g आदर्श') + '</span></em><em style="left:' + w(50) + '%"><span>' + bi('50 g max', '50 g अधिकतम') + '</span></em></div>' +
-      '<div class="in-key"><span><i class="b"></i>' + bi('Your day: ' + fmtG(base), 'आपका दिन: ' + fmtG(base)) + '</span><span><i class="d"></i>' + bi('+ one ' + ml + ' ml ' + p.name[0] + ': ' + fmtG(packG), '+ एक ' + ml + ' ml ' + p.name[1] + ': ' + fmtG(packG)) + '</span></div></div>' +
+      '<div class="in-key"><span><i class="b"></i>' + bi('Your day: ' + fmtG(base), 'आपका दिन: ' + fmtG(base)) + '</span><span><i class="d"></i>' + bi('+ ' + ml + ' ' + U + ' ' + sname(p) + ': ' + fmtG(packG), '+ ' + ml + ' ' + U + ' ' + p.name[1] + ': ' + fmtG(packG)) + '</span></div></div>' +
       '<p class="in-verdict ' + tone + '">' + bi(verdictEn, verdictHi) + '</p>' +
       '<p class="in-s2">' + bi('How much ' + p.name[0] + ' still fits in your day:', 'आपके दिन में अभी कितना ' + p.name[1] + ' बचता है:') + '</p>' +
       row('🧑', 'Adults, ideal', 'बड़े, आदर्श', fmt(leftI), Math.max(0, r1(leftI)) + ' g of the 25 g left', '25 g में से ' + Math.max(0, r1(leftI)) + ' g बचा', 'ok') +
       row('⚠️', 'Adults, upper limit', 'बड़े, अधिकतम सीमा', fmt(leftM), Math.max(0, r1(leftM)) + ' g of the 50 g left', '50 g में से ' + Math.max(0, r1(leftM)) + ' g बचा', 'warn') +
-      row('🧒', 'Children 2 to 18', 'बच्चे 2 से 18 साल', fmt(leftI), 'Same 25 g limit; better only as a rare treat', 'वही 25 g सीमा; कभी-कभार ही बेहतर', 'warn') +
+      (p.noKids ? row('🧒', 'Children 2 to 18', 'बच्चे 2 से 18 साल', '<b class="no">' + bi('None', 'बिल्कुल नहीं') + '</b>', 'The label says it is not for children', 'लेबल के अनुसार बच्चों के लिए नहीं', 'over')
+        : row('🧒', 'Children 2 to 18', 'बच्चे 2 से 18 साल', fmt(leftI), 'Same 25 g limit; better only as a rare treat', 'वही 25 g सीमा; कभी-कभार ही बेहतर', 'warn')) +
       row('👶', 'Under 2 years', '2 साल से छोटे', '<b class="no">' + bi('None', 'बिल्कुल नहीं') + '</b>', 'No added sugar or sweet drinks at all', 'कोई चीनी या मीठा पेय नहीं', 'over');
     if (caff) {
       var cPack = caff * ml / 100;
-      h += row('☕', 'Caffeine', 'कैफ़ीन', '<b>' + r1(cPack) + ' mg</b><small>' + bi('in this pack', 'इस पैक में') + '</small>', 'Your tea already has ~' + teaCaff + ' mg of the 400 mg adult limit; for a 30 kg child the limit is 75 mg', 'आपकी चाय में पहले से ~' + teaCaff + ' mg है, बड़ों की सीमा 400 mg; 30 kg के बच्चे के लिए सीमा 75 mg', cPack > 75 ? 'warn' : 'ok');
+      h += row('☕', 'Caffeine', 'कैफ़ीन', '<b>' + r1(cPack) + ' mg</b><small>' + bi('in this ' + pk[0], 'इस ' + pk[1] + ' में') + '</small>', 'Your tea already has ~' + teaCaff + ' mg of the 400 mg adult limit; for a 30 kg child the limit is 75 mg', 'आपकी चाय में पहले से ~' + teaCaff + ' mg है, बड़ों की सीमा 400 mg; 30 kg के बच्चे के लिए सीमा 75 mg', cPack > 75 ? 'warn' : 'ok');
     }
+    if (p.salt >= .5) {
+      var sPack = p.salt * ml / 100;
+      h += row('🧂', 'Salt', 'नमक', '<b>' + r1(sPack) + ' g</b><small>' + bi('in this ' + pk[0], 'इस ' + pk[1] + ' में') + '</small>', Math.round(sPack / 5 * 100) + '% of the 5 g a day WHO limit. Dal, sabji and roti dough already bring most of that', 'WHO की रोज़ 5 g सीमा का ' + Math.round(sPack / 5 * 100) + '%। दाल, सब्ज़ी और आटे से पहले ही इसका ज़्यादातर हिस्सा आ जाता है', sPack >= 1 ? 'warn' : 'ok');
+    }
+    if (p.warn) h += row('🚫', 'Label warning', 'लेबल की चेतावनी', '', p.warn[0], p.warn[1], 'over');
     var dayK = baseK + packK;
-    h += '<div class="in-syr">' + bi('<b>Calories:</b> your usual day ≈ ' + Math.round(baseK).toLocaleString('en-IN') + ' kcal. One pack adds ' + Math.round(packK) + ' kcal (' + Math.round(packK / dayK * 100) + '% of the day) with no protein, fibre or vitamins.', '<b>कैलोरी:</b> आपका रोज़ का खाना ≈ ' + Math.round(baseK).toLocaleString('en-IN') + ' kcal। एक पैक ' + Math.round(packK) + ' kcal (दिन का ' + Math.round(packK / dayK * 100) + '%) जोड़ता है, बिना प्रोटीन, फाइबर या विटामिन के।') +
-      '<br>' + bi('<b>One pack every day for a year</b> = ' + r1(packG * 365 / 1000) + ' kg of sugar, enough for about ' + r1(packK * 365 / 7700) + ' kg of body fat if not burned off.', '<b>साल भर रोज़ एक पैक</b> = ' + r1(packG * 365 / 1000) + ' kg चीनी, जो न जलाने पर लगभग ' + r1(packK * 365 / 7700) + ' kg चर्बी बन सकती है।') + '</div>' +
-      '<p class="in-snote">' + bi('Safe habit: keep sweet drinks for now and then, not daily. Cutting one teaspoon from each cup of tea and milk frees 8 g a day. Better everyday drinks: water, plain nimbu pani, chaas, coconut water.', 'सही आदत: मीठे पेय कभी-कभार, रोज़ नहीं। चाय और दूध के हर कप से एक चम्मच चीनी कम करने से रोज़ 8 g बचते हैं। रोज़ के लिए बेहतर: पानी, बिना चीनी का नींबू पानी, छाछ, नारियल पानी।') + '</p></div></div>';
+    h += '<div class="in-syr">' + bi('<b>Calories:</b> your usual day ≈ ' + Math.round(baseK).toLocaleString('en-IN') + ' kcal. ' + One[0] + ' adds ' + Math.round(packK) + ' kcal (' + Math.round(packK / dayK * 100) + '% of the day), almost all of it from sugar.', '<b>कैलोरी:</b> आपका रोज़ का खाना ≈ ' + Math.round(baseK).toLocaleString('en-IN') + ' kcal। ' + One[1] + ' ' + Math.round(packK) + ' kcal (दिन का ' + Math.round(packK / dayK * 100) + '%) जोड़ता है, लगभग सब चीनी से।') +
+      '<br>' + bi('<b>' + One[0] + ' every day for a year</b> = ' + r1(packG * 365 / 1000) + ' kg of sugar, enough for about ' + r1(packK * 365 / 7700) + ' kg of body fat if not burned off.', '<b>साल भर रोज़ ' + One[1] + '</b> = ' + r1(packG * 365 / 1000) + ' kg चीनी, जो न जलाने पर लगभग ' + r1(packK * 365 / 7700) + ' kg चर्बी बन सकती है।') + '</div>' +
+      '<p class="in-snote">' + bi((food ? 'Safe habit: use a thin layer, not a thick spread; one tablespoon is plenty. Cutting one teaspoon from each cup of tea and milk frees 8 g a day. Better everyday choices: fresh fruit, homemade green or tomato chutney, peanut butter without added sugar.' : 'Safe habit: keep sweet drinks for now and then, not daily. Cutting one teaspoon from each cup of tea and milk frees 8 g a day. Better everyday drinks: water, plain nimbu pani, chaas, coconut water.'), (food ? 'सही आदत: पतली परत लगाएं, मोटी नहीं; एक बड़ा चम्मच काफ़ी है। चाय और दूध के हर कप से एक चम्मच चीनी कम करने से रोज़ 8 g बचते हैं। रोज़ के लिए बेहतर: ताज़ा फल, घर की हरी या टमाटर की चटनी, बिना चीनी वाला पीनट बटर।' : 'सही आदत: मीठे पेय कभी-कभार, रोज़ नहीं। चाय और दूध के हर कप से एक चम्मच चीनी कम करने से रोज़ 8 g बचते हैं। रोज़ के लिए बेहतर: पानी, बिना चीनी का नींबू पानी, छाछ, नारियल पानी।')) + '</p></div></div>';
     return h;
   }
   function paint(again) {
-    var p = P[st.p], ml = st.ml[st.p], f = ml / 100;
-    document.querySelectorAll('[data-p]').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.p === st.p); });
-    $('.in-packs').innerHTML = p.packs.map(function (m) { return '<button type="button" data-ml="' + m + '" aria-pressed="' + (m === ml) + '">' + m + ' ml</button>'; }).join('');
+    var p = P[st.p], ml = st.ml[st.p], f = ml / 100, U = unit(p), food = isFood(p), cat = catOf(st.p);
+    document.querySelectorAll('[data-p]').forEach(function (b) { b.setAttribute('aria-checked', b.dataset.p === st.p); });
+    document.querySelectorAll('.in-dd').forEach(function (d) {
+      var on = d.dataset.cat === cat.k; d.classList.toggle('on', on);
+      d.querySelector('.in-ddv').innerHTML = on ? bi(sname(p), p.name[1]) : bi('Choose', 'चुनें');
+    });
+    $('#inSafeH').innerHTML = food ? bi('How much is safe to eat?', 'कितना खाना सुरक्षित है?') : bi('How much is safe to drink?', 'कितना पीना सुरक्षित है?');
+    $('#inKpiH').innerHTML = food ? bi('In this serving', 'इस सर्विंग में') : bi('In this pack', 'इस पैक में');
+    $('.in-packs').innerHTML = p.packs.map(function (m) { var tb = p.tbsp ? r1(m / p.tbsp) : 0; return '<button type="button" data-ml="' + m + '" aria-pressed="' + (m === ml) + '">' + m + ' ' + U + (tb ? ' <small>' + bi(tb + ' tbsp', tb + ' बड़ा चम्मच') + '</small>' : '') + '</button>'; }).join('');
     $('#inA').innerHTML = bottle('inA', p, false); $('#inB').innerHTML = bottle('inB', p, true);
-    $('#inA .in-mlt').textContent = ml + ' ml';
+    $('#inA .in-mlt').textContent = food ? p.net : ml + ' ml';
     var sug = p.sugar * f, add = p.added * f, tsp = add / 4, kcal = p.kcal * f, walk = Math.round(kcal / 4.5);
     var who = Math.round(add / 25 * 100);
     $('#inKpis').innerHTML =
       '<div class="in-k sug"><b>' + r1(tsp) + '</b><span>' + bi('teaspoons of added sugar', 'चम्मच ऊपर से मिली चीनी') + '</span><i class="in-tsp">' + new Array(Math.min(30, Math.round(tsp)) + 1).join('<em></em>') + '</i></div>' +
       '<div class="in-k"><b>' + who + '%</b><span>' + bi('of the WHO daily ideal (25 g)', 'WHO की रोज़ की आदर्श सीमा (25 g) का') + '</span></div>' +
       '<div class="in-k"><b>' + Math.round(kcal) + '</b><span>' + bi('kcal, about ' + walk + ' min of brisk walking', 'kcal, लगभग ' + walk + ' मिनट तेज़ चलना') + '</span></div>' +
-      '<div class="in-k"><b>' + fmtG(sug) + '</b><span>' + bi('total sugar in the pack', 'पैक में कुल चीनी') + '</span></div>';
+      '<div class="in-k"><b>' + fmtG(sug) + '</b><span>' + bi('total sugar' + (p.sugarEst ? ' (estimated from the energy value)' : '') + ' in this ' + (food ? 'serving' : 'pack'), 'इस ' + (food ? 'सर्विंग' : 'पैक') + ' में कुल चीनी' + (p.sugarEst ? ' (ऊर्जा मान से अनुमान)' : '')) + '</span></div>';
     $('#inLabel').innerHTML = bi(p.label, p.labelHi);
     $('#inSafe').innerHTML = safeHtml(p, ml);
     var tiny = p.ing.filter(function (x) { return !x.bulk && !x.gas; }).reduce(function (a, x) { return a + x.g; }, 0) * f;
     $('#inList').innerHTML = p.ing.map(function (x) {
-      var amt = x.g * f, show = x.k === 'water' ? Math.round(amt) + ' ml' : (x.est ? '~' : '') + fmtG(amt), extra = '';
-      if (x.k === 'sugar') extra = bi(r1(amt / 4) + ' tsp', r1(amt / 4) + ' चम्मच');
+      var amt = x.g * f, show = x.k === 'water' ? Math.round(amt) + ' ' + U : (x.est ? '~' : '') + fmtG(amt), extra = '';
+      if (x.k === 'sugar' || x.k === 'salt') extra = bi(r1(amt / (x.k === 'salt' ? 6 : 4)) + ' tsp', r1(amt / (x.k === 'salt' ? 6 : 4)) + ' चम्मच');
       if (x.k === 'caff') extra = bi('a cup of chai has ~40 mg', 'एक कप चाय में ~40 mg');
       if (x.k === 'pulp' && x.n[0] === 'Mango pulp') { var mg = amt / 120, me = mg < .35 ? 'a quarter of a small mango' : mg < .75 ? 'half a small mango' : r1(mg) + ' small mango' + (mg >= 1.5 ? 'es' : ''), mh = mg < .35 ? 'एक छोटे आम का चौथाई' : mg < .75 ? 'आधा छोटा आम' : r1(mg) + ' छोटे आम'; extra = bi('≈ ' + me, '≈ ' + mh); }
       return '<div class="in-row"><i style="background:' + x.c + '"></i><div><b>' + bi(x.n[0], x.n[1]) + '</b><small>' + bi(x.w[0], x.w[1]) + '</small></div><span><b>' + show + '</b>' + (extra ? '<small>' + extra + '</small>' : '') + '</span></div>';
     }).join('') + (function () {
-      var fr = p.ing.some(function (x) { return x.k === 'pulp'; }), en = ['water', 'sugar'].concat(fr ? ['fruit'] : [], p.look.fizz ? ['gas'] : []), hi = ['पानी', 'चीनी'].concat(fr ? ['फल'] : [], p.look.fizz ? ['गैस'] : []);
-      function join(a, w) { return a.slice(0, -1).join(', ') + ' ' + w + ' ' + a[a.length - 1]; }
-      return '<p class="in-tiny">' + bi('Everything except ' + join(en, 'and') + ' together weighs only about ' + fmtG(tiny) + ', under a quarter teaspoon.', join(hi, 'और') + ' को छोड़कर बाकी सब मिलकर सिर्फ़ लगभग ' + fmtG(tiny) + ' है, चौथाई चम्मच से भी कम।') + '</p>';
+      var big = p.ing.filter(function (x) { return x.bulk || x.gas; });
+      var en = big.map(function (x) { return x.gas ? 'gas' : (x.s || x.n[0]).replace(/\s*\(.*\)/, '').toLowerCase(); }), hi = big.map(function (x) { return x.gas ? 'गैस' : x.n[1].replace(/\s*\(.*\)/, ''); });
+      function join(a, w) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' ' + w + ' ' + a[a.length - 1]; }
+      var q = tiny < 1.2 ? ['under a quarter teaspoon', 'चौथाई चम्मच से भी कम'] : tiny < 5 ? ['under a teaspoon', 'एक चम्मच से भी कम'] : ['about ' + r1(tiny / 5) + ' teaspoons', 'लगभग ' + r1(tiny / 5) + ' चम्मच'];
+      return '<p class="in-tiny">' + bi('Everything except ' + join(en, 'and') + ' together weighs only about ' + fmtG(tiny) + ', ' + q[0] + '.', join(hi, 'और') + ' को छोड़कर बाकी सब मिलकर सिर्फ़ लगभग ' + fmtG(tiny) + ' है, ' + q[1] + '।') + '</p>';
     })();
     anim.u = 0; st.sep = 1; tween();
   }
