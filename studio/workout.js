@@ -16,7 +16,7 @@
     lats: ['Lats (mid back)', 'पीठ (लैट्स)'], lback: ['Lower back', 'कमर'], glutes: ['Glutes', 'कूल्हे'], quads: ['Thighs (quads)', 'जांघ (आगे)'], hams: ['Hamstrings', 'जांघ (पीछे)'],
     calves: ['Calves', 'पिंडलियां'], biceps: ['Biceps', 'बाइसेप्स'], triceps: ['Triceps', 'ट्राइसेप्स'], fore: ['Forearms', 'कलाई और अग्रबाहु'], hipf: ['Hip flexors', 'कूल्हे के फ्लेक्सर']
   };
-  var CATS = [['shoulders', '🏋️', 'Shoulders', 'कंधे'], ['core', '🧱', 'Core', 'कोर'], ['legs', '🦵', 'Legs', 'पैर'], ['biceps', '💪', 'Biceps', 'बाइसेप्स'], ['triceps', '🦾', 'Triceps', 'ट्राइसेप्स'], ['arms', '🤲', 'Arms & forearms', 'बाजू और कलाई'], ['back', '🧗', 'Back', 'पीठ'], ['yoga', '🧘', 'Yoga asanas', 'योगासन']];
+  var CATS = [['shoulders', '🏋️', 'Shoulders', 'कंधे'], ['chest', '🤸', 'Chest', 'सीना'], ['core', '🧱', 'Core', 'कोर'], ['legs', '🦵', 'Legs', 'पैर'], ['biceps', '💪', 'Biceps', 'बाइसेप्स'], ['triceps', '🦾', 'Triceps', 'ट्राइसेप्स'], ['arms', '🤲', 'Arms & forearms', 'बाजू और कलाई'], ['back', '🧗', 'Back', 'पीठ'], ['yoga', '🧘', 'Yoga asanas', 'योगासन']];
   var LV = [['Beginner', 'शुरुआती'], ['Medium', 'मध्यम'], ['Advanced', 'एडवांस']];
 
   var ST = { h: [200, 164], t: 0, fa: [200, 254], ha: ['s', 8, 62] };
@@ -65,6 +65,16 @@
       st: [L('Fix a band at head height and hold both ends with straight arms.', 'बैंड को सिर की ऊंचाई पर बांधें और दोनों सिरे सीधी बाहों से पकड़ें।'), L('Pull the hands toward your face, elbows high and wide.', 'हाथों को चेहरे की ओर खींचें, कोहनी ऊंची और चौड़ी।'), L('Squeeze the shoulder blades together.', 'कंधे की हड्डियों को पास लाएं।'), L('Return slowly.', 'धीरे-धीरे वापस जाएं।')],
       mk: [L('Leaning back to cheat the pull.', 'पीछे झुककर खींचना।'), L('Pulling the hands to the chest, not the face.', 'हाथ सीने तक खींचना, चेहरे तक नहीं।')] },
 
+    /* ================= CHEST (no equipment) ================= */
+    { id: 'pushup', c: 'chest', n: L('Push-up', 'पुश-अप'), lv: 1, d: L('3 sets × 10', '3 सेट × 10'), p: ['chest', 'triceps'], s: ['delts', 'abs'], pr: ['mat'],
+      poses: [F2(PUSH0, { hz: 13, ez: .75, l: L('Hands a little wider than shoulders, body straight', 'हाथ कंधों से थोड़े चौड़े, शरीर सीधा') }), F2(PUSH1, { hz: 13, ez: 1.1, l: L('Lower the chest, elbows at about 45°', 'सीना नीचे लाएं, कोहनी लगभग 45° पर') })],
+      st: [L('Hands slightly wider than your shoulders, fingers spread.', 'हाथ कंधों से थोड़े चौड़े, उंगलियां फैली हुई।'), L('Keep one straight line from head to heels, tummy tight.', 'सिर से एड़ी तक एक सीधी रेखा, पेट कसा हुआ।'), L('Lower your chest close to the floor, then push back up.', 'सीना ज़मीन के पास तक लाएं, फिर ऊपर धकेलें।')],
+      mk: [L('Hips sagging or sticking up.', 'कूल्हे लटकना या ऊपर उठना।'), L('Elbows flared straight out to the sides.', 'कोहनियां बिल्कुल बगल में फैलाना।'), L('Only going half way down.', 'आधा ही नीचे जाना।')] },
+    { id: 'kneepush', c: 'chest', n: L('Knee push-up', 'घुटनों पर पुश-अप'), lv: 0, d: L('3 sets × 12', '3 सेट × 12'), p: ['chest', 'triceps'], s: ['delts', 'abs'], pr: ['mat'],
+      poses: [{ h: [190, 228], t: 58, ha: gr(245), fa: [116, 230], ff: 150, kb: [0, 1], eb: [-1, -.2], hz: 11, ez: .7, l: L('Knees down, straight line from knees to head', 'घुटने ज़मीन पर, घुटनों से सिर तक सीधी रेखा') },
+        { h: [185, 237], t: 67, ha: gr(245), fa: [112, 232], ff: 150, kb: [0, 1], eb: [-1, -.4], hz: 11, ez: 1, l: L('Lower the chest toward the floor', 'सीना ज़मीन की ओर लाएं') }],
+      st: [L('Kneel and place your hands a little wider than your shoulders.', 'घुटनों के बल आएं, हाथ कंधों से थोड़े चौड़े रखें।'), L('Walk the hands forward until knees, hips and head are in one line.', 'हाथ आगे ले जाएं ताकि घुटने, कूल्हे और सिर एक रेखा में हों।'), L('Lower the chest, then push back up.', 'सीना नीचे लाएं, फिर ऊपर धकेलें।')],
+      mk: [L('Bending at the hips instead of keeping a straight line.', 'सीधी रेखा की बजाय कूल्हों से मुड़ना।'), L('Dropping the head toward the floor.', 'सिर को ज़मीन की ओर गिराना।')] },
     /* ================= CORE ================= */
     { id: 'plank', c: 'core', n: L('Plank', 'प्लैंक'), lv: 0, d: L('3 × 30 to 45 sec', '3 × 30 से 45 सेकंड'), p: ['abs'], s: ['delts', 'glutes', 'lback'], pr: ['mat'],
       poses: [PUSH0, F2(PUSH0, { h: [185, 213], l: 0 })].map(function (p, i) { p.l = i ? L('Brace and squeeze glutes', 'पेट कसें और कूल्हे टाइट करें') : L('Straight line from head to heels', 'सिर से एड़ी तक सीधी रेखा'); return p; }),
@@ -129,6 +139,18 @@
       st: [L('Place one whole foot on a sturdy step or chair.', 'एक पूरा पैर मज़बूत स्टेप या कुर्सी पर रखें।'), L('Push through that heel and stand up tall.', 'उसी एड़ी से दबाकर पूरे खड़े हों।'), L('Step back down slowly with control.', 'नियंत्रण से धीरे नीचे उतरें।'), L('Finish all reps, then switch legs.', 'सारे रेप्स करके पैर बदलें।')],
       mk: [L('Pushing off the back foot.', 'पीछे के पैर से धक्का देना।'), L('Using a step that is too high.', 'बहुत ऊंचा स्टेप चुनना।')] },
 
+    { id: 'march', c: 'legs', n: L('High-knee march', 'हाई-नी मार्च'), lv: 0, d: L('3 × 40 sec', '3 × 40 सेकंड'), p: ['hipf', 'quads'], s: ['abs', 'calves'], pr: [], mode: 'seq',
+      poses: [F({ fa: [238, 206], kb: [1, 0], fa2: [196, 254], ha: s(-18, 56), ha2: s(26, 40), eb: [-1, .4], l: L('Drive one knee up to hip height', 'एक घुटना कूल्हे की ऊंचाई तक उठाएं') }),
+        F({ fa: [203, 254], fa2: [196, 254], ha: s(4, 62), ha2: s(4, 62), l: L('Step down softly', 'धीरे से पैर नीचे रखें') }),
+        F({ fa: [203, 254], fa2: [234, 206], kb2: [1, 0], ha: s(26, 40), ha2: s(-18, 56), eb: [-1, .4], l: L('Switch: the other knee up, opposite arm swings', 'दूसरा घुटना ऊपर, उल्टा हाथ आगे') }),
+        F({ fa: [203, 254], fa2: [196, 254], ha: s(4, 62), ha2: s(4, 62), l: L('Step down softly', 'धीरे से पैर नीचे रखें') })],
+      st: [L('Stand tall with your tummy gently tight.', 'सीधे खड़े हों, पेट हल्का कसा हुआ।'), L('Lift one knee to hip height while the opposite arm swings forward.', 'एक घुटना कूल्हे की ऊंचाई तक उठाएं, उल्टा हाथ आगे झुलाएं।'), L('Switch sides in a steady rhythm. Speed up to a jog when you are ready.', 'लय में पैर बदलें। तैयार हों तो जॉग जैसा तेज़ करें।')],
+      mk: [L('Leaning back as the knee comes up.', 'घुटना उठाते समय पीछे झुकना।'), L('Stomping the foot down hard.', 'पैर ज़ोर से पटकना।')] },
+    { id: 'donkey', c: 'legs', n: L('Donkey kick', 'डंकी किक'), lv: 0, d: L('3 sets × 12 per leg', '3 सेट × 12 हर पैर'), p: ['glutes'], s: ['hams', 'abs'], pr: ['mat'],
+      poses: [{ h: [185, 208], t: 90, ha: gr(247), fa: [141, 254], ff: 100, kb: [1, .6], eb: [-1, 0], l: L('Tabletop: hands under shoulders, knees under hips', 'टेबलटॉप: हाथ कंधों के नीचे, घुटने कूल्हों के नीचे') },
+        { h: [185, 208], t: 90, ha: gr(247), fa: [141, 254], fa2: [139, 160], ff2: 185, ff: 100, kb: [1, .6], kb2: [-1, .2], eb: [-1, 0], l: L('Press one foot up to the ceiling, knee bent', 'एक पैर छत की ओर धकेलें, घुटना मुड़ा') }],
+      st: [L('Start on hands and knees with a flat back.', 'हाथों और घुटनों पर, पीठ सीधी रखकर शुरू करें।'), L('Keeping the knee bent, press one foot up toward the ceiling.', 'घुटना मोड़े रखते हुए एक पैर छत की ओर धकेलें।'), L('Squeeze the glute at the top, lower slowly, then switch legs.', 'ऊपर कूल्हा कसें, धीरे नीचे लाएं, फिर पैर बदलें।')],
+      mk: [L('Arching the lower back to kick higher.', 'ऊंचा उठाने के लिए कमर मोड़ना।'), L('Swinging the leg fast.', 'पैर तेज़ी से झुलाना।')] },
     /* ================= BICEPS ================= */
     { id: 'curl', c: 'biceps', n: L('Dumbbell curl', 'डंबल कर्ल'), lv: 0, d: L('3 sets × 12', '3 सेट × 12'), p: ['biceps'], s: ['fore'], pr: ['db'],
       poses: [F({ ha: s(8, 62), l: L('Arms straight down', 'बाहें सीधी नीचे') }), F({ ha: s(18, 2), eb: [-1, .2], l: L('Curl up, elbows pinned', 'ऊपर कर्ल करें, कोहनी स्थिर') })],
@@ -274,7 +296,7 @@
     circles: [{ h3: [21, 2, 55], e3: [0, 1, 0, 1], pn: [0, 1, 0] }, { h3: [0, -20, 55], e3: [0, 1, 0, 1], pn: [0, 1, 0] }, { h3: [-19, 2, 55], e3: [0, 1, 0, 1], pn: [0, 1, 0] }, { h3: [0, 21, 54], e3: [0, 1, 0, 1], pn: [0, 1, 0] }],
     press: [{ h3: [4, -21, 25], e3: [.15, 1, 1], pn: [1, 0, 0] }, PRESS_UP], arnold: [{ h3: [14, -12, 3], e3: [.6, 1, .15], pn: [-1, 0, 0] }, PRESS_UP],
     curlpress: [{ pn: [1, 0, 0] }, { pn: [-1, -1, 0] }, PRESS_UP], fraise: [{ pn: [-1, 0, 0] }, { pn: [0, 1, 0] }],
-    upright: [{ pn: [-1, 0, 0], h3: [12, 60, -4] }, { pn: [-1, 0, 0], h3: [10, 8, -3], e3: [-.1, -1, 1.1] }],
+    upright: [{ pn: [-1, 0, 0], h3: [12, 60, -4] }, { pn: [-1, 0, 0], h3: [21, 17, 0], e3: [-.25, -.55, 1] }],
     faceplull: [{ pn: [0, 1, 0], e3: [0, 1, 1] }, { pn: [1, 0, 0], h3: [14, -8, 9], e3: [-.3, -.4, 1] }],
     curl: [{ pn: [1, 0, 0] }, { pn: [-1, -1, 0] }], conc: [{ pn: [1, 0, 0] }, { pn: [-1, -1, 0] }], bandcurl: [{ pn: [1, 0, 0] }, { pn: [-1, -1, 0] }],
     revcurl: [{ pn: [-1, 0, 0] }, { pn: [1, 1, 0] }],
@@ -836,9 +858,12 @@
     var nk = hdW.clone().sub(shW); A.Bip01_Neck = [nk.clone(), lat]; A.Bip01_Head = [nk.clone(), lat];
     solve();
     /* limbs */
+    var exNow = byId(g3.exId) || {}, holds = (exNow.pr || []).some(function (p) { return p && (p.k === 'bar' || p.k === 'box' || p.k === 'wall' || p.k === 'wallR'); });
     [['n', 'R'], ['f', 'L']].forEach(function (pair) {
-      var s_ = S[pair[0]], P = 'Bip01_' + pair[1] + '_';
-      var sh0 = wp(P + 'UpperArm'), arm = ik(sh0, s_.tg, tr.ua * K, tr.fa * K, s_.pole), E = arm[0], Wr = arm[1];
+      var s_ = S[pair[0]], P = 'Bip01_' + pair[1] + '_', free = !s_.fixedHand && !holds;
+      /* a hand that touches nothing (floor, bar, wall, chair) moves with this trainer's own shoulder; a hand on something stays put */
+      var sh0 = wp(P + 'UpperArm'), tg = free ? sh0.clone().add(s_.tg.clone().sub(s_.sh)) : s_.tg;
+      var arm = ik(sh0, tg, tr.ua * K, tr.fa * K, s_.pole), E = arm[0], Wr = arm[1];
       var crease = s_.pole.clone().negate(), ud = E.clone().sub(sh0).normalize();
       A[P + 'UpperArm'] = [ud.clone(), crease];
       /* forearm: first the plain elbow hinge (the upper arm's frame bent at the elbow), then turn it half way toward the
@@ -1101,6 +1126,23 @@
     { d: L('Saturday', 'शनिवार'), s: L('Sat', 'शनि'), f: L('Full body', 'पूरा शरीर'), x: [['squat', 3, 15], ['curlpress', 3, 10], ['row', 3, 10], ['rdl', 3, 10], ['closepush', 3, 8], ['climber', 3, 0, 30]] },
     { d: L('Sunday', 'रविवार'), s: L('Sun', 'रवि'), f: L('Active rest', 'हल्का आराम'), rest: 1, x: [['circles', 2, 20, 0, 0, 20], ['setu', 2, 0, 20, 0, 20], ['balasana', 1, 0, 60]] }
   ];
+  /* the same week with nothing but body weight, a wall and a chair */
+  var PLAN_BW = [
+    { d: L('Monday', 'सोमवार'), s: L('Mon', 'सोम'), f: L('Chest, shoulders and triceps', 'सीना, कंधे और ट्राइसेप्स'), x: [['pushup', 3, 10], ['pike', 3, 8], ['wallpush', 3, 15], ['dips', 3, 10], ['circles', 2, 20, 0, 0, 20], ['plank', 3, 0, 30]] },
+    { d: L('Tuesday', 'मंगलवार'), s: L('Tue', 'मंगल'), f: L('Legs and glutes', 'पैर और कूल्हे'), x: [['squat', 3, 15], ['lunge', 3, 10, 0, 1], ['bridge', 3, 15], ['wallsit', 3, 0, 30], ['calf', 3, 20], ['march', 3, 0, 40]] },
+    PLAN[2],
+    { d: L('Thursday', 'गुरुवार'), s: L('Thu', 'गुरु'), f: L('Back, glutes and posture', 'पीठ, कूल्हे और पोस्चर'), x: [['superman', 3, 12], ['birddog', 3, 8, 0, 1], ['donkey', 3, 12, 0, 1], ['goodmorning', 3, 12], ['kneepush', 3, 12], ['plank', 3, 0, 30]] },
+    PLAN[4],
+    { d: L('Saturday', 'शनिवार'), s: L('Sat', 'शनि'), f: L('Full body', 'पूरा शरीर'), x: [['squat', 3, 15], ['pushup', 3, 10], ['lunge', 3, 10, 0, 1], ['superman', 3, 12], ['bridge', 3, 15], ['climber', 3, 0, 30]] },
+    PLAN[6]
+  ];
+  var KIT_NAMES = { db: ['Dumbbells', 'डंबल'], mat: ['Exercise mat or rug', 'मैट या दरी'], bar: ['Pull-up bar', 'पुल-अप बार'], band: ['Resistance band', 'रेज़िस्टेंस बैंड'], box: ['Sturdy chair or bench', 'मज़बूत कुर्सी या बेंच'], step: ['A step or stair', 'सीढ़ी या स्टेप'], wall: ['A wall', 'दीवार'] };
+  function curPlan() { return plan.kit === 'none' ? PLAN_BW : PLAN; }
+  function kitFor(day) {
+    var need = [];
+    day.x.forEach(function (a) { (byId(a[0]).pr || []).forEach(function (p) { var k = typeof p === 'string' ? p : p.k === 'wallR' ? 'wall' : a[0] === 'stepup' && p.k === 'box' ? 'step' : p.k; if (KIT_NAMES[k] && need.indexOf(k) < 0) need.push(k); }); });
+    return need;
+  }
   var REP_SEC = 3, WARM = 300, COOL = 300, SWITCH = 60;
   function item(a) { return { id: a[0], sets: a[1], reps: a[2], sec: a[3] || 0, side: !!a[4], rest: a[5] || 45 }; }
   function workSec(it) { return it.reps ? it.reps * REP_SEC * (it.side ? 2 : 1) : it.sec * (it.side ? 2 : 1); }
@@ -1115,11 +1157,12 @@
     return [en, hi];
   }
   function mmss(t) { t = Math.max(0, Math.ceil(t)); return (t >= 600 ? '' : '0') + Math.floor(t / 60) + ':' + ('0' + t % 60).slice(-2); }
-  var plan = { day: (new Date().getDay() + 6) % 7 };
+  var plan = { day: (new Date().getDay() + 6) % 7, kit: (function () { try { return localStorage.getItem('vwKit') === 'none' ? 'none' : 'db'; } catch (e) { return 'db'; } })() };
   function paintPlan() {
     var box = $('#wkBox'); if (!box) return;
-    var today = (new Date().getDay() + 6) % 7, D = PLAN[plan.day], st = dayStats(D);
-    $('#wkDays').innerHTML = PLAN.map(function (d, i) {
+    var today = (new Date().getDay() + 6) % 7, D = curPlan()[plan.day], st = dayStats(D), kit = kitFor(D);
+    document.querySelectorAll('[data-kit]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.kit === plan.kit); });
+    $('#wkDays').innerHTML = curPlan().map(function (d, i) {
       return '<button type="button" role="tab" class="wk-d' + (i === plan.day ? ' on' : '') + (d.rest ? ' rest' : '') + '" data-day="' + i + '" aria-selected="' + (i === plan.day) + '"><b>' + bi(d.s[0], d.s[1]) + '</b><small>' + bi(esc(d.f[0]), esc(d.f[1])) + '</small>' + (i === today ? '<em>' + bi('Today', 'आज') + '</em>' : '') + '</button>';
     }).join('');
     box.innerHTML = '<div class="wk-top"><div><h3>' + bi(D.d[0], D.d[1]) + ' · ' + bi(esc(D.f[0]), esc(D.f[1])) + '</h3></div></div>' +
@@ -1132,6 +1175,7 @@
         var e = byId(it.id), dz = doseTxt(it);
         return '<li><span class="wk-n">' + (i + 1) + '</span><span class="wk-t"><b>' + bi(esc(e.n[0]), esc(e.n[1])) + '</b><small>' + bi(dz[0], dz[1]) + ' · ' + bi('rest ' + it.rest + ' sec', 'आराम ' + it.rest + ' सेकंड') + '</small></span><button type="button" class="st-btn sm wk-watch" data-watch="' + it.id + '">' + bi('Watch', 'देखें') + '</button></li>';
       }).join('') + '</ol>' +
+      '<p class="wk-kit"><b>' + bi('You need: ', 'आपको चाहिए: ') + '</b>' + (kit.length ? kit.map(function (k) { return '<span>' + bi(KIT_NAMES[k][0], KIT_NAMES[k][1]) + '</span>'; }).join('') : '<span>' + bi('Nothing, just some space', 'कुछ नहीं, बस थोड़ी जगह') + '</span>') + '</p>' +
       '<p class="wk-note">' + (D.rest ? bi('Also take a 30-minute brisk walk today. ', 'आज 30 मिनट तेज़ चाल से भी टहलें। ') : '') + bi('The time includes 5 minutes of warm-up and 5 minutes of cool-down stretches, about ' + REP_SEC + ' seconds per rep, and the rests.', 'समय में 5 मिनट वार्म-अप, 5 मिनट कूल-डाउन स्ट्रेच, हर रेप के लगभग ' + REP_SEC + ' सेकंड और आराम शामिल है।') + '</p>';
   }
 
@@ -1213,7 +1257,7 @@
     pvPaint(); render(); muLevel();
   }
   function pvPaint() {
-    var q = pv.ph[pv.i], it = pv.st.its[q.x], e = byId(it.id), dz = doseTxt(it), D = PLAN[plan.day];
+    var q = pv.ph[pv.i], it = pv.st.its[q.x], e = byId(it.id), dz = doseTxt(it), D = curPlan()[plan.day];
     var lab = { warm: ['Get ready', 'तैयार हो जाएं'], switch: ['Rest · next exercise', 'आराम · अगली एक्सरसाइज़'], rest: ['Rest', 'आराम'], done: ['Workout complete!', 'वर्कआउट पूरा!'] }[q.k];
     var phase = q.k === 'work' ? bi('Set ' + (q.set + 1) + ' of ' + it.sets, 'सेट ' + (q.set + 1) + ' / ' + it.sets) + (it.reps ? ' · ' + bi(it.reps + (it.side ? ' each side' : ' reps'), it.reps + (it.side ? ' हर तरफ़' : ' रेप')) : '') : bi(lab[0], lab[1]);
     $('#pvDay').innerHTML = '<b>' + bi(D.d[0], D.d[1]) + '</b> · ' + bi(esc(D.f[0]), esc(D.f[1]));
@@ -1242,7 +1286,7 @@
   }
   function present() {
     var ov = $('#pv'), stage = $('#mvStage'); if (!ov || !stage) return;
-    var r = phases(PLAN[plan.day]); pv.ph = r.P; pv.st = r.st; pv.on = true; pv.run = true; pv.el = 0;
+    var r = phases(curPlan()[plan.day]); pv.ph = r.P; pv.st = r.st; pv.on = true; pv.run = true; pv.el = 0;
     pv.home = document.createComment('stage'); stage.parentNode.insertBefore(pv.home, stage); $('#pvStage').appendChild(stage);
     ov.hidden = false; document.documentElement.classList.add('pv-lock');
     if (ov.requestFullscreen) ov.requestFullscreen().catch(function () { });
@@ -1276,7 +1320,8 @@
   }
   function planUI() {
     return '<section class="st-card wk" aria-labelledby="wkH"><div class="wk-h"><div><h2 id="wkH">' + bi('Weekly workout plan', 'साप्ताहिक वर्कआउट प्लान') + '</h2><p>' + bi('A simple home plan for every day of the week. Pick a day to see what to do, then press Present to follow along with the trainer.', 'हफ़्ते के हर दिन का आसान घरेलू प्लान। दिन चुनें, फिर ट्रेनर के साथ करने के लिए प्रेज़ेंट दबाएं।') + '</p></div>' +
-      '<button type="button" class="st-btn primary wk-present" id="wkPresent"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="m10 8 5 2.5-5 2.5zM8 21h8M12 17v4"/></svg><span>' + bi('Present', 'प्रेज़ेंट') + '</span></button></div>' +
+      '<div class="wk-act"><span class="mv-tr wk-kitsw" role="group" aria-label="Equipment"><button type="button" data-kit="db" aria-pressed="' + (plan.kit === 'db') + '">🏋️ ' + bi('With dumbbells', 'डंबल के साथ') + '</button><button type="button" data-kit="none" aria-pressed="' + (plan.kit === 'none') + '">🙌 ' + bi('No equipment', 'बिना उपकरण') + '</button></span>' +
+      '<button type="button" class="st-btn primary wk-present" id="wkPresent"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="m10 8 5 2.5-5 2.5zM8 21h8M12 17v4"/></svg><span>' + bi('Present', 'प्रेज़ेंट') + '</span></button></div></div>' +
       '<div class="wk-days" id="wkDays" role="tablist" aria-label="Day of the week"></div><div id="wkBox"></div></section>' +
       '<div class="pv" id="pv" role="dialog" aria-modal="true" aria-label="Workout presentation" hidden>' +
       '<div class="pv-top"><div class="pv-day" id="pvDay"></div><div class="pv-stats" id="pvStats"></div><div class="pv-el"><span>' + bi('Time', 'समय') + '</span> <b id="pvEl">0:00</b></div>' +
@@ -1287,8 +1332,7 @@
       '<div class="pv-ctl">' + trainerUI() + '<button type="button" class="st-btn" id="pvPrev">⏮ ' + bi('Back', 'पीछे') + '</button><button type="button" class="st-btn primary" id="pvRun"></button><button type="button" class="st-btn" id="pvNextB">' + bi('Skip', 'आगे') + ' ⏭</button>' + speedUI('pv') + '</div></div>';
   }
   function build_ui(root) {
-    root.innerHTML = planUI() + '<div class="mv-wrap"><div class="mv-side"><section class="st-card"><div class="st-card-h"><h2>' + bi('Pick a muscle group', 'मांसपेशी समूह चुनें') + '</h2><p>' + bi('Tap an exercise to see the moving figure, the muscles it works, the steps and the common mistakes.', 'एक्सरसाइज़ चुनकर चलती आकृति, काम करने वाली मांसपेशियां, तरीका और आम गलतियां देखें।') + '</p></div><div class="mv-cats" id="mvCats"></div></section>' +
-      '<section class="st-card"><div class="mv-list" id="mvList"></div></section></div>' +
+    root.innerHTML = planUI() + '<div class="mv-wrap">' +
       '<div class="st-card" id="mvMain"><div class="mv-title" id="mvTitle"></div>' +
       '<div class="mv-stage" id="mvStage"><div class="mv-views">' +
       '<div class="mv-v"><svg class="mv-svg" id="mvSvgF" viewBox="0 24 200 262" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Animated exercise figure, front view"><g id="mvFigF"></g></svg><span class="mv-vl">' + bi('Front', 'सामने से') + '</span></div>' +
@@ -1299,8 +1343,11 @@
       '<div class="mv-ctl"><button class="st-btn sm" type="button" id="mvPlay">' + bi('Pause', 'रोकें') + '</button><input type="range" id="mvScrub" min="0" max="1000" value="0" aria-label="Scrub through the movement">' + speedUI('mv') + '<button class="st-btn sm" type="button" id="mvWrong" hidden></button>' + trainerUI() + '<span class="mv-trst" id="mvTrSt" hidden>' + bi('Loading trainer…', 'ट्रेनर लोड हो रहा है…') + '</span></div>' +
       '<div class="mv-leg" id="mvLeg"></div>' +
       '<div class="mv-info"><div><h3>' + bi('How to do it', 'कैसे करें') + '</h3><ol id="mvSteps"></ol></div><div><h3>' + bi('Common mistakes', 'आम गलतियां') + '</h3><ul class="bad" id="mvMist"></ul></div></div>' +
-      '<p class="tl-note">' + bi('The same movement is shown from the front, back, left and right so you can check your form from every side. Start light, keep the movement slow, and stop if you feel sharp pain. Not medical advice.', 'एक ही मूवमेंट सामने, पीछे, बाएं और दाएं से दिखाया गया है ताकि आप हर तरफ़ से अपना तरीका जांच सकें। हल्के से शुरू करें, धीरे करें और तेज़ दर्द हो तो रुकें। यह चिकित्सीय सलाह नहीं है।') + '</p><p class="tl-note mv-credit">' + bi('3D trainers: Microsoft Rocketbox avatars (MIT licence). Workout music in Present mode is generated live in your browser.', '3D ट्रेनर: Microsoft Rocketbox अवतार (MIT लाइसेंस)। प्रेज़ेंट मोड का संगीत आपके ब्राउज़र में ही बनता है।') + '</p></div></div>';
+      '<p class="tl-note">' + bi('The same movement is shown from the front, back, left and right so you can check your form from every side. Start light, keep the movement slow, and stop if you feel sharp pain. Not medical advice.', 'एक ही मूवमेंट सामने, पीछे, बाएं और दाएं से दिखाया गया है ताकि आप हर तरफ़ से अपना तरीका जांच सकें। हल्के से शुरू करें, धीरे करें और तेज़ दर्द हो तो रुकें। यह चिकित्सीय सलाह नहीं है।') + '</p><p class="tl-note mv-credit">' + bi('3D trainers: Microsoft Rocketbox avatars (MIT licence). Workout music in Present mode is generated live in your browser.', '3D ट्रेनर: Microsoft Rocketbox अवतार (MIT लाइसेंस)। प्रेज़ेंट मोड का संगीत आपके ब्राउज़र में ही बनता है।') + '</p></div>' +
+      '<div class="mv-side"><section class="st-card"><div class="st-card-h"><h2>' + bi('Pick a muscle group', 'मांसपेशी समूह चुनें') + '</h2><p>' + bi('Tap an exercise to see the moving figure, the muscles it works, the steps and the common mistakes.', 'एक्सरसाइज़ चुनकर चलती आकृति, काम करने वाली मांसपेशियां, तरीका और आम गलतियां देखें।') + '</p></div><div class="mv-cats" id="mvCats"></div></section>' +
+      '<section class="st-card"><div class="mv-list" id="mvList"></div></section></div>' + '</div>';
     root.addEventListener('click', function (e) {
+      var kt = e.target.closest('[data-kit]'); if (kt) { plan.kit = kt.dataset.kit; try { localStorage.setItem('vwKit', plan.kit); } catch (er) { } paintPlan(); return; }
       var dy = e.target.closest('[data-day]'); if (dy) { plan.day = +dy.dataset.day; paintPlan(); return; }
       var wt = e.target.closest('[data-watch]'); if (wt) { state.c = byId(wt.dataset.watch).c; setEx(wt.dataset.watch); var mm = $('#mvMain'); if (mm) mm.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
       if (e.target.closest('#wkPresent')) { present(); return; }
@@ -1311,7 +1358,7 @@
       if (e.target.closest('#pvMu')) { mu.on = !mu.on; var mb = $('#pvMu'); mb.classList.toggle('off', !mu.on); mb.setAttribute('aria-pressed', mu.on); if (mu.on) muStart(); else muLevel(); return; }
       if (e.target.closest('#pvSnd')) { pv.sound = !pv.sound; var sb = $('#pvSnd'); sb.textContent = pv.sound ? '🔊' : '🔇'; sb.setAttribute('aria-pressed', pv.sound); return; }
       var c = e.target.closest('[data-c]'); if (c) { state.c = c.dataset.c; var f = EX.filter(function (x) { return x.c === state.c; })[0]; setEx(f.id); return; }
-      var li = e.target.closest('.mv-li'); if (li) { setEx(li.dataset.id); return; }
+      var li = e.target.closest('.mv-li'); if (li) { setEx(li.dataset.id); var mm2 = $('#mvMain'); if (mm2) mm2.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
       var m = e.target.closest('[data-m]'); if (m) { state.hot = state.hot === m.dataset.m ? null : m.dataset.m; root.querySelectorAll('.mv-m').forEach(function (b) { b.classList.toggle('hot', b.dataset.m === state.hot); }); render(); return; }
       if (e.target.closest('#mvPlay')) { state.playing = !state.playing; $('#mvPlay').innerHTML = state.playing ? bi('Pause', 'रोकें') : bi('Play', 'चलाएं'); return; }
       var sp = e.target.closest('[data-sp]'); if (sp) { setTempo(sp.dataset.sp); return; }

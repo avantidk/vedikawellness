@@ -216,3 +216,12 @@ html.pv-lock,html.pv-lock body{overflow:hidden}
   .pv-ctl .mv-tr,.pv-ctl .mv-sp{position:static}.pv-ctl .mv-tr{order:5}.pv-ctl .mv-sp{order:6}.pv-ctl .mv-tr button{padding:.4rem .8rem}
   .pv-ctl{padding:.4rem .6rem .6rem;gap:.4rem}.pv-ctl>.st-btn{min-width:0;flex:1 1 28%}
 }
+/* plan: equipment switch and the kit list */
+.wk-act{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.wk-kitsw button{padding:.5rem .85rem;font-size:.82rem}
+.wk-kit{margin:.2rem 0 0;display:flex;flex-wrap:wrap;gap:.35rem .4rem;align-items:center;font-size:.88rem}
+.wk-kit>span{background:var(--st-soft,#eef5ef);border:1px solid var(--st-line);border-radius:99px;padding:.15rem .65rem;font-weight:700}
+/* exercise picker sits below the main exercise card */
+.mv-wrap{grid-template-columns:1fr}
+.mv-wrap .mv-side{grid-template-columns:minmax(0,1fr);gap:1rem}
+.mv-wrap .mv-list{max-height:none;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
