@@ -440,25 +440,56 @@
     }
     function flash(btn, text) { var old = btn.innerHTML; btn.innerHTML = '<span>' + esc(text) + '</span>'; setTimeout(function () { btn.innerHTML = old; }, 1400); }
     on('#clearPlate', 'click', function () { plate = {}; meal = ''; renderMeals(); renderPlate(); });
-    /* ready-made meals of a typical Indian home, in the order of the day */
-    var MEALS = [
-      { id: 'morning', t: '8 AM', i: '🌅', en: 'Morning Thali', hi: 'सुबह की थाली', e: { 'aloo-paratha': 1, 'plain-curd': 1, 'masala-chai-sugar': 1 } },
-      { id: 'snack11', t: '11 AM', i: '🥜', en: '11 AM Snacks', hi: '11 बजे का नाश्ता', e: { 'roasted-chana': 1, 'chaas': 1 } },
-      { id: 'afternoon', t: '1 PM', i: '☀️', en: 'Afternoon Thali', hi: 'दोपहर की थाली', e: { 'roti': 2, 'steamed-rice': 1, 'rajma': 1, 'bhindi-sabzi': 1, 'plain-curd': 1, 'fresh-salad': 1 } },
-      { id: 'snack5', t: '5 PM', i: '☕', en: '5 PM Snacks', hi: 'शाम 5 बजे का नाश्ता', e: { 'masala-chai-sugar': 1, 'biscuits-4': 1 } },
-      { id: 'night', t: '8 PM', i: '🌙', en: 'Night Thali', hi: 'रात की थाली', e: { 'roti': 2, 'moong-dal': 1, 'lauki-sabzi': 1, 'fresh-salad': 1 } }
-    ], meal = '';
+    /* ready-made meals for a full Indian day, in three versions so people can see what their usual diet adds up to */
+    var SLOTS = [
+      { id: 'morning', t: '8 AM', i: '🌅', en: 'Morning Thali', hi: 'सुबह की थाली' },
+      { id: 'snack11', t: '11 AM', i: '🥜', en: '11 AM Snacks', hi: '11 बजे का नाश्ता' },
+      { id: 'afternoon', t: '1 PM', i: '☀️', en: 'Afternoon Thali', hi: 'दोपहर की थाली' },
+      { id: 'snack5', t: '5 PM', i: '☕', en: '5 PM Snacks', hi: 'शाम 5 बजे का नाश्ता' },
+      { id: 'night', t: '8 PM', i: '🌙', en: 'Night Thali', hi: 'रात की थाली' }
+    ];
+    var DIETS = [
+      { id: 'healthy', c: 'ok', en: 'Healthy Indian Diet', hi: 'स्वस्थ भारतीय आहार', m: {
+        morning: { 'moong-chilla': 1, 'plain-curd': 1, 'soaked-almonds': 1, 'green-tea': 1 },
+        snack11: { 'sprouts-chaat': 1, 'coconut-water': 1 },
+        afternoon: { 'multigrain-roti': 2, 'moong-dal': 1, 'palak-sabzi': 1, 'plain-curd': 1, 'fresh-salad': 1 },
+        snack5: { 'roasted-makhana': 1, 'roasted-chana': 1, 'green-tea': 1 },
+        night: { 'multigrain-roti': 1, 'paneer-grilled': 1, 'broccoli-stirfry': 1, 'fresh-salad': 1 } } },
+      { id: 'average', c: 'warn', en: 'Average Indian Diet', hi: 'आम भारतीय आहार', m: {
+        morning: { 'aloo-paratha': 1, 'plain-curd': 1, 'masala-chai-sugar': 1 },
+        snack11: { 'roasted-chana': 1, 'chaas': 1 },
+        afternoon: { 'roti': 2, 'steamed-rice': 1, 'rajma': 1, 'bhindi-sabzi': 1, 'plain-curd': 1, 'fresh-salad': 1 },
+        snack5: { 'masala-chai-sugar': 1, 'biscuits-4': 1 },
+        night: { 'roti': 2, 'moong-dal': 1, 'lauki-sabzi': 1, 'fresh-salad': 1 } } },
+      { id: 'unhealthy', c: 'alert', en: 'Unhealthy Indian Diet', hi: 'अस्वस्थ भारतीय आहार', m: {
+        morning: { 'aloo-paratha': 2, 'desi-ghee': 1, 'masala-chai-sugar': 1 },
+        snack11: { 'biscuits-4': 1, 'masala-chai-sugar': 1 },
+        afternoon: { 'chole-bhature': 1, 'sweet-lassi': 1 },
+        snack5: { 'samosa': 2, 'masala-chai-sugar': 1 },
+        night: { 'roti': 3, 'chole': 1, 'steamed-rice': 1, 'gulab-jamun': 1, 'cold-drink': 1 } } }
+    ], diet = 'average', meal = '';
+    function dietOf(id) { return DIETS.filter(function (d) { return d.id === id; })[0]; }
     function loadMeal(id) {
-      var m = MEALS.filter(function (x) { return x.id === id; })[0]; if (!m) return;
-      plate = {}; Object.keys(m.e).forEach(function (k) { if (byId[k]) plate[k] = m.e[k]; });
+      var e = dietOf(diet).m[id]; if (!e) return;
+      plate = {}; Object.keys(e).forEach(function (k) { if (byId[k]) plate[k] = e[k]; });
       meal = id; renderMeals(); renderPlate();
     }
     function renderMeals() {
       var box = $('#mealPresets'); if (!box) return;
-      box.innerHTML = MEALS.map(function (m) {
+      var dbox = $('#dietPick'), d = dietOf(diet);
+      if (dbox) {
+        dbox.innerHTML = DIETS.map(function (x) { return '<button type="button" class="st-diet d-' + x.c + (x.id === diet ? ' on' : '') + '" data-diet="' + x.id + '" aria-pressed="' + (x.id === diet) + '"><i aria-hidden="true"></i>' + bi(x.en, x.hi) + '</button>'; }).join('');
+        var day = { k: 0, p: 0, cb: 0, f: 0, fi: 0 };
+        SLOTS.forEach(function (sl) { var t = totals(entriesOf(d.m[sl.id])); ['k', 'p', 'cb', 'f', 'fi'].forEach(function (k) { day[k] += t[k]; }); });
+        var note = { healthy: ['Balanced calories with plenty of protein and fibre.', 'संतुलित कैलोरी, भरपूर प्रोटीन और फाइबर।'], average: ['Calories are okay, but less protein, more refined carbs, and sugar in chai and biscuits.', 'कैलोरी ठीक है, पर प्रोटीन कम, मैदा-चावल ज़्यादा, और चाय-बिस्कुट में चीनी।'], unhealthy: ['Almost double the calories you need, with fried food, lots of fat and sugar, and the least fibre.', 'ज़रूरत से लगभग दोगुनी कैलोरी, तला हुआ खाना, बहुत फैट और चीनी, और सबसे कम फाइबर।'] }[d.id];
+        $('#dietDay').className = 'st-dietday t-' + d.c;
+        $('#dietDay').innerHTML = '<b>' + bi('Full day', 'पूरा दिन') + ': ' + Math.round(day.k) + ' kcal</b><span>' + bi('Protein', 'प्रोटीन') + ' ' + Math.round(day.p) + 'g · ' + bi('Carbs', 'कार्ब्स') + ' ' + Math.round(day.cb) + 'g · ' + bi('Fat', 'फैट') + ' ' + Math.round(day.f) + 'g · ' + bi('Fibre', 'फाइबर') + ' ' + Math.round(day.fi) + 'g</span><small>' + bi(note[0], note[1]) + '</small>';
+      }
+      box.innerHTML = SLOTS.map(function (m) {
         return '<button type="button" class="st-meal' + (m.id === meal ? ' on' : '') + '" data-meal="' + m.id + '" aria-pressed="' + (m.id === meal) + '"><i aria-hidden="true">' + m.i + '</i><span><b>' + bi(m.en, m.hi) + '</b><small>' + m.t + '</small></span></button>';
       }).join('');
     }
+    on('#dietPick', 'click', function (e) { var b = e.target.closest('[data-diet]'); if (b) { diet = b.dataset.diet; loadMeal(meal || 'afternoon'); } });
     on('#mealPresets', 'click', function (e) { var b = e.target.closest('[data-meal]'); if (b) loadMeal(b.dataset.meal); });
     if (HAS_PLATE) { /* start with the meal that fits the time of day */
       var hr = new Date().getHours();

@@ -949,3 +949,26 @@ td.p{color:#12804a;font-weight:700}td.c{color:#b45f06;font-weight:700}td.f{color
 :root[data-theme=dark] .st-meal.on{color:#06281b}:root[data-theme=dark] .st-meal.on small{color:#0b3a26}
 @media (max-width:1100px){.st-meals-row{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:520px){.st-meals-row{grid-template-columns:1fr 1fr}.st-meal:last-child{grid-column:1/-1}}
+/* diet picker above the meals */
+.st-diets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem;margin-bottom:.55rem}
+.st-diet{display:flex;align-items:center;justify-content:center;gap:.45rem;min-height:40px;padding:.45rem .6rem;border:1.5px solid var(--st-line);border-radius:11px;background:var(--st-card);color:var(--st-ink);font:800 .84rem 'Nunito',sans-serif;cursor:pointer;text-align:center;transition:.15s}
+.st-diet i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--dc)}
+.st-diet.d-ok{--dc:#1a8a52}.st-diet.d-warn{--dc:#e08a1e}.st-diet.d-alert{--dc:#d64545}
+.st-diet:hover{border-color:var(--dc)}
+.st-diet.on{border-color:var(--dc);background:color-mix(in srgb,var(--dc) 13%,var(--st-card));box-shadow:0 0 0 1px var(--dc) inset}
+.st-diet:focus-visible{outline:2px solid var(--dc);outline-offset:2px}
+.st-dietday{display:flex;flex-wrap:wrap;align-items:baseline;gap:.15rem .7rem;margin-bottom:.7rem;padding:.55rem .75rem;border-radius:10px;border-left:4px solid var(--dc,#888);background:var(--st-card);font-size:.82rem}
+.st-dietday.t-ok{--dc:#1a8a52}.st-dietday.t-warn{--dc:#e08a1e}.st-dietday.t-alert{--dc:#d64545}
+.st-dietday b{font-size:.9rem}.st-dietday span{color:var(--st-muted);font-weight:700}.st-dietday small{flex-basis:100%;color:var(--st-muted)}
+@media (max-width:520px){.st-diets{grid-template-columns:1fr}}
+/* food list column: wider, and the list fills the column's height */
+.st-cols-plate{grid-template-columns:minmax(0,11fr) minmax(0,13fr);align-items:stretch}
+.st-foods{display:flex;flex-direction:column}
+.st-foods .st-list{flex:1 1 auto;max-height:none;min-height:360px;height:0}
+@media (max-width:980px){.st-cols-plate{grid-template-columns:minmax(0,1fr)}.st-foods .st-list{height:auto;max-height:clamp(360px,70vh,620px);flex:none}}
+@media (min-width:981px){
+  .st-meals-row{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .st-meal{flex-direction:column;justify-content:center;gap:.3rem;padding:.55rem .3rem;text-align:center}
+  .st-meal span{align-items:center}
+  .st-meal b{font-size:.78rem}
+}
