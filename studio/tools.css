@@ -78,10 +78,10 @@
 @media (prefers-reduced-motion:reduce){.cube{animation:none}.tl-meter i{transition:none}}
 
 /* ===== 7. Workout guide ===== */
-.mv-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:1.25rem;align-items:start}
+.mv-wrap{display:grid;grid-template-columns:minmax(250px,.5fr) minmax(0,1.6fr);gap:1.25rem;align-items:start}
 .mv-side{display:grid;gap:1rem}
 .mv-cats{display:flex;flex-wrap:wrap;gap:.4rem}
-.mv-list{display:grid;gap:.4rem;max-height:430px;overflow:auto;padding-right:.2rem}
+.mv-list{display:grid;gap:.4rem;max-height:min(62vh,640px);overflow:auto;padding-right:.2rem}
 .mv-li{display:grid;grid-template-columns:auto 1fr auto;gap:.7rem;align-items:center;text-align:left;padding:.55rem .75rem;border:1px solid var(--st-line);border-radius:12px;background:var(--st-card);color:var(--st-ink);cursor:pointer;font:700 .88rem 'Nunito',sans-serif}
 .mv-li:hover{border-color:var(--st-brand)}
 .mv-li.on{background:var(--st-soft);border-color:var(--st-brand);box-shadow:inset 3px 0 0 var(--st-brand)}
@@ -171,7 +171,7 @@
 html.pv-lock,html.pv-lock body{overflow:hidden}
 .pv{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;background:#11181a;color:#f3f5f4;font-family:'Nunito',sans-serif}
 .pv[hidden]{display:none}
-.pv-top{display:flex;align-items:center;gap:1rem;padding:.7rem 1.1rem;flex-wrap:wrap}
+.pv-top{display:flex;align-items:center;gap:1rem;padding:.45rem 1rem;flex-wrap:wrap}
 .pv-day{font-size:1.05rem}.pv-day b{font-family:'Poppins',sans-serif;font-size:1.25rem}
 .pv-stats{color:#a9b8b1;font-weight:700;font-size:.9rem}
 .pv-el{margin-left:auto;font-weight:700;color:#a9b8b1}.pv-el b{color:#fff;font-variant-numeric:tabular-nums}
@@ -179,26 +179,30 @@ html.pv-lock,html.pv-lock body{overflow:hidden}
 .pv-snd:hover,.pv-x:hover{background:rgba(255,255,255,.16)}
 .pv-mu.off{opacity:.45;text-decoration:line-through}
 .pv-prog{height:5px;background:rgba(255,255,255,.12)}.pv-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22c55e,#a3e635);transition:width .3s linear}
-.pv-main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:1rem;padding:1rem 1.1rem}
-.pv-stage{min-width:0;display:flex;align-items:center;justify-content:center}
-.pv-stage .mv-stage{width:100%;max-width:calc((100vh - 190px) * 3.05);border-color:rgba(255,255,255,.12)}
+.pv-main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(240px,21vw,320px);gap:.8rem;padding:.6rem .8rem .4rem}
+.pv-stage{min-width:0;min-height:0;display:flex}
+.pv-stage .mv-stage{width:100%;height:100%;border-color:rgba(255,255,255,.12)}
+.pv-stage .mv-views{flex:1;height:auto;min-height:0}
 .pv-stage .mv-ctl,.pv-stage .mv-leg{display:none}
 .pv-side{display:flex;flex-direction:column;gap:.45rem;overflow:auto;padding-right:.2rem}
 .pv-k{color:#a9b8b1;font-weight:800;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em}
-.pv-name{margin:0;font:700 1.6rem/1.15 'Poppins',sans-serif;color:#fff}
+.pv-name{margin:0;font:700 1.45rem/1.15 'Poppins',sans-serif;color:#fff}
 .pv-dose{font-weight:800;color:#a3e635;font-size:1.05rem}
 .pv-phase{margin-top:.4rem;align-self:flex-start;padding:.3rem .8rem;border-radius:99px;font-weight:800;font-size:.85rem;background:#22c55e;color:#06210f}
 .pv-phase.rest,.pv-phase.switch{background:#38bdf8;color:#052133}.pv-phase.warm{background:#f59e0b;color:#2a1700}.pv-phase.done{background:#a3e635;color:#1a2a04}
-.pv-time{font:700 clamp(3rem,7vw,5.2rem)/1 'Poppins',sans-serif;font-variant-numeric:tabular-nums;color:#fff}
+.pv-time{font:700 clamp(2.8rem,5.5vw,4.8rem)/1 'Poppins',sans-serif;font-variant-numeric:tabular-nums;color:#fff}
 .pv-tip{margin:0;color:#cfd8d4;font-size:.95rem;line-height:1.45}
 .pv-next{color:#a9b8b1;font-weight:700;font-size:.9rem}
 .pv-list{margin:.3rem 0 0;padding-left:1.2rem;color:#a9b8b1;font-size:.85rem;display:flex;flex-direction:column;gap:.2rem}
 .pv-list li.on{color:#fff;font-weight:800}.pv-list li.dn{text-decoration:line-through;opacity:.6}
-.pv-ctl{display:flex;justify-content:center;gap:.6rem;padding:.2rem 1rem 1rem}
-.pv-ctl .st-btn{min-width:120px;height:46px;font-size:1rem}
+.pv-ctl{display:flex;justify-content:center;align-items:center;gap:.6rem;padding:.2rem 1rem .6rem;flex-wrap:wrap}
+.pv-ctl .st-btn{min-width:120px;height:44px;font-size:1rem}
+.pv-ctl .mv-sp .st-btn{min-width:44px}.pv-ctl .mv-sp output{color:#fff}
+.pv-ctl .mv-tr{border-color:rgba(255,255,255,.25)}.pv-ctl .mv-tr button{color:#fff;padding:.55rem .9rem}
+.pv-ctl .mv-tr{position:absolute;left:1rem}.pv-ctl .mv-sp{position:absolute;right:1rem}.pv-ctl{position:relative}
 .pv-ctl .st-btn:not(.primary){background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff}
 @media (max-width:900px){
-  .pv-main{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:start;overflow:auto;padding:.6rem .7rem}
+  .pv-main{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);padding:.5rem .6rem}
   .pv-top{padding:.55rem .7rem;gap:.5rem}.pv-stats{order:3;width:100%;font-size:.8rem}
   .pv-el{display:none}.pv-snd{margin-left:auto}.pv-mu+.pv-snd{margin-left:0}
   .pv-side{order:-1;flex-direction:row;flex-wrap:wrap;align-items:center;gap:.25rem .6rem;overflow:visible}
@@ -207,6 +211,6 @@ html.pv-lock,html.pv-lock body{overflow:hidden}
   .pv-phase{margin:0;font-size:.78rem}
   .pv-time{font-size:2.3rem;margin-left:auto}
   .pv-tip,.pv-next,.pv-list{display:none}
-  .pv-stage .mv-v{aspect-ratio:1/1}
-  .pv-ctl{padding:.5rem .6rem .8rem}.pv-ctl .st-btn{min-width:0;flex:1}
+  .pv-ctl .mv-tr,.pv-ctl .mv-sp{position:static}.pv-ctl .mv-tr{order:5}.pv-ctl .mv-sp{order:6}.pv-ctl .mv-tr button{padding:.4rem .8rem}
+  .pv-ctl{padding:.4rem .6rem .6rem;gap:.4rem}.pv-ctl>.st-btn{min-width:0;flex:1 1 28%}
 }

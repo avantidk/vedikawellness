@@ -740,16 +740,28 @@
      A rigged human (Microsoft Rocketbox "Sports_Male_04", MIT licence) is posed every frame from the same exercise data:
      the torso and head follow the body line, and arms and legs are solved in 3D from the model's own shoulders and hips
      to the hand and foot targets, then each bone is turned to point there (twist from the elbow, knee and palm directions). */
-  var TK = 90 / 79.6; /* model leg length -> this figure's leg length */
-  function loadTrainer() {
-    var T = g3.T, man = new T.LoadingManager(), dir = BASE + 'models/trainer/';
-    man.setURLModifier(function (u) { var f = u.replace(/^.*[\\/]/, ''); if (/\.fbx$/i.test(f)) return u; return dir + f.replace(/_specular/i, '_color').replace(/\.tga$/i, '.jpg'); });
-    new T.FBXLoader(man).load(dir + 'Sports_Male_04.fbx', function (o) {
-      try { setupTrainer(o); } catch (e) { if (window.console) console.warn('trainer', e); }
-    }, undefined, function () { });
+  var HIP_H = GROUND - 164, ANK_H = 8; /* this figure's standing hip and ankle heights */
+  var TRAINERS = { m: { dir: 'models/trainer/', fbx: 'Sports_Male_04.fbx' }, f: { dir: 'models/trainer-f/', fbx: 'Sports_Female_02.fbx' } };
+  var trSex = (function () { try { return localStorage.getItem('vwTrainer') === 'f' ? 'f' : 'm'; } catch (e) { return 'm'; } })(), trCache = {}, trWant = null;
+  function loadTrainer(sex) {
+    sex = sex || trSex; trWant = sex;
+    if (trCache[sex]) { showTrainer(trCache[sex]); return; }
+    var T = g3.T, man = new T.LoadingManager(), dir = BASE + TRAINERS[sex].dir;
+    man.setURLModifier(function (u) { var f = u.replace(/^.*[\\/]/, ''); if (/\.fbx$/i.test(f)) return u; if (/opacity/i.test(f)) return dir + f.replace(/\.tga$/i, '.png'); return dir + f.replace(/_specular/i, '_color').replace(/\.tga$/i, '.jpg'); });
+    var st = document.getElementById('mvTrSt'); if (st) st.hidden = false;
+    new T.FBXLoader(man).load(dir + TRAINERS[sex].fbx, function (o) {
+      try { trCache[sex] = setupTrainer(o); if (trWant === sex) showTrainer(trCache[sex]); else o.visible = false; } catch (e) { if (window.console) console.warn('trainer', e); }
+      if (st) st.hidden = true;
+    }, undefined, function () { if (st) st.hidden = true; });
+  }
+  function showTrainer(t) {
+    Object.keys(trCache).forEach(function (k) { trCache[k].o.visible = trCache[k] === t; });
+    g3.tr = t; render();
   }
   function setupTrainer(o) {
-    var T = g3.T, B = {}, mats = [];
+    var T = g3.T, B = {}, mats = [], pel = null;
+    o.traverse(function (c) { if (c.isBone && /Pelvis$/.test(c.name)) pel = c; }); o.updateMatrixWorld(true);
+    var TK = HIP_H / pel.getWorldPosition(new T.Vector3()).y; /* scale so the hips sit where the figure's do */
     o.scale.setScalar(TK); o.rotation.y = Math.PI / 2; g3.scene.add(o); o.updateMatrixWorld(true);
     o.traverse(function (c) {
       if (c.isBone) B[c.name] = c;
@@ -757,7 +769,8 @@
         c.castShadow = true; c.receiveShadow = true; c.frustumCulled = false;
         c.material = [].concat(c.material).map(function (m) {
           if (m.map) { m.map.colorSpace = T.SRGBColorSpace; m.map.anisotropy = 4; }
-          var head = /head/i.test(m.name), n = new T.MeshStandardMaterial({ map: m.map || null, normalMap: m.normalMap || null, roughness: head ? .55 : .68, metalness: 0 });
+          var head = /head/i.test(m.name), op = /opacity/i.test(m.name), n = new T.MeshStandardMaterial({ map: m.map || null, normalMap: op ? null : m.normalMap || null, roughness: head ? .55 : op ? .8 : .68, metalness: 0 });
+          if (op) { n.alphaTest = .45; n.side = T.DoubleSide; n.transparent = false; }
           if (n.normalMap) n.normalScale.set(.9, .9); mats.push(n); return n;
         });
         if (c.material.length === 1) c.material = c.material[0];
@@ -774,21 +787,23 @@
       Bip01_Spine2: [dirOf('Bip01_Spine2', 'Bip01_Neck'), Z], Bip01_Neck: [dirOf('Bip01_Neck', 'Bip01_Head'), Z], Bip01_Head: [U.clone(), Z]
     };
     [['R', 1], ['L', -1]].forEach(function (q) {
-      var P = 'Bip01_' + q[0] + '_', med = new T.Vector3(0, 0, -q[1]);
-      RF[P + 'UpperArm'] = [dirOf(P + 'UpperArm', P + 'Forearm'), X]; RF[P + 'Forearm'] = [dirOf(P + 'Forearm', P + 'Hand'), med];
-      RF[P + 'Hand'] = [dirOf(P + 'Hand', P + 'Finger2'), med];
+      var P = 'Bip01_' + q[0] + '_', hf = dirOf(P + 'Hand', P + 'Finger2'), th = rest[P + 'Finger1'].p.clone().sub(rest[P + 'Finger4'].p);
+      /* the palm faces where the thumb-side x finger direction points (mirrored for the left hand) */
+      var palm = q[1] > 0 ? new T.Vector3().crossVectors(th, hf) : new T.Vector3().crossVectors(hf, th); palm.normalize();
+      if (palm.z * q[1] > 0) palm.negate(); /* at rest the palms face the thighs */
+      RF[P + 'UpperArm'] = [dirOf(P + 'UpperArm', P + 'Forearm'), X]; RF[P + 'Forearm'] = [dirOf(P + 'Forearm', P + 'Hand'), X];
+      RF[P + 'Hand'] = [hf, palm]; RF[P + 'palm'] = palm;
       RF[P + 'Thigh'] = [dirOf(P + 'Thigh', P + 'Calf'), X]; RF[P + 'Calf'] = [dirOf(P + 'Calf', P + 'Foot'), X]; RF[P + 'Foot'] = [dirOf(P + 'Foot', P + 'Toe0'), new T.Vector3(0, 0, q[1])];
     });
+    /* hide the simple figure; the realistic one takes over */
+    var F_ = g3.G.fig; (function hide(x) { if (!x) return; if (x.isObject3D) { x.visible = false; return; } if (Array.isArray(x)) x.forEach(hide); else if (typeof x === 'object') Object.keys(x).forEach(function (k) { hide(x[k]); }); })(F_);
     function len(a, b) { return rest[a].p.distanceTo(rest[b].p); }
     var footFwd = rest.Bip01_R_Toe0.p.clone().sub(rest.Bip01_R_Foot.p);
-    g3.tr = {
-      o: o, B: B, rest: rest, RF: RF, root: root, rootParentQ: root.parent.getWorldQuaternion(new T.Quaternion()),
+    return {
+      o: o, K: TK, lift: Math.max(0, rest.Bip01_R_Foot.p.y - ANK_H), B: B, rest: rest, RF: RF, root: root, rootParentQ: root.parent.getWorldQuaternion(new T.Quaternion()),
       ua: len('Bip01_R_UpperArm', 'Bip01_R_Forearm'), fa: len('Bip01_R_Forearm', 'Bip01_R_Hand'), th: len('Bip01_R_Thigh', 'Bip01_R_Calf'), sh: len('Bip01_R_Calf', 'Bip01_R_Foot'),
       footDown: -footFwd.y, footFwd: Math.sqrt(footFwd.x * footFwd.x + footFwd.z * footFwd.z), aim: {}, curl: {}
     };
-    /* hide the simple figure; the realistic one takes over */
-    var F_ = g3.G.fig; (function hide(x) { if (!x) return; if (x.isObject3D) { x.visible = false; return; } if (Array.isArray(x)) x.forEach(hide); else if (typeof x === 'object') Object.keys(x).forEach(function (k) { hide(x[k]); }); })(F_);
-    render();
   }
   function poseTrainer(S, hipW, shW, hdW, ty) {
     var T = g3.T, tr = g3.tr, B = tr.B, rest = tr.rest, A = tr.aim, I = g3.I, Z = new T.Vector3(0, 0, 1);
@@ -811,7 +826,7 @@
       var E = S0.clone().addScaledVector(u, a).addScaledVector(pp, h); return [E, E.clone().add(Tg.clone().sub(E).normalize().multiplyScalar(l2))];
     }
     /* body: pelvis on the hip point, spine along the hip->shoulder line, neck and head toward the head point */
-    var lat = Z.clone(), K = TK;
+    var lat = Z.clone(), K = 1, LIFT = new T.Vector3(0, tr.lift, 0);
     tr.root.position.copy(tr.root.parent.worldToLocal(hipW.clone()));
     Object.keys(A).forEach(function (k) { delete A[k]; }); tr.curl = {};
     ['Bip01_Pelvis', 'Bip01_Spine', 'Bip01_Spine1', 'Bip01_Spine2'].forEach(function (n) { A[n] = [ty.clone(), lat]; });
@@ -821,10 +836,17 @@
     [['n', 'R'], ['f', 'L']].forEach(function (pair) {
       var s_ = S[pair[0]], P = 'Bip01_' + pair[1] + '_';
       var sh0 = wp(P + 'UpperArm'), arm = ik(sh0, s_.tg, tr.ua * K, tr.fa * K, s_.pole), E = arm[0], Wr = arm[1];
-      var crease = s_.pole.clone().negate();
-      A[P + 'UpperArm'] = [E.clone().sub(sh0), crease];
-      var fd = Wr.clone().sub(E), pn = s_.pn.clone(); A[P + 'Forearm'] = [fd.clone(), pn];
-      var along = s_.fixedHand ? s_.along.clone() : fd.clone().normalize(); A[P + 'Hand'] = [along, pn];
+      var crease = s_.pole.clone().negate(), ud = E.clone().sub(sh0).normalize();
+      A[P + 'UpperArm'] = [ud.clone(), crease];
+      /* forearm: first the plain elbow hinge (the upper arm's frame bent at the elbow), then turn it half way toward the
+         palm direction; the hand takes the rest. Real forearms twist along their length, so neither elbow nor wrist wrings. */
+      var fd = Wr.clone().sub(E).normalize(), pn = s_.pn.clone(), cu = perp(crease, ud).normalize();
+      var cf = cu.clone().applyQuaternion(new T.Quaternion().setFromUnitVectors(ud, fd));
+      basis(m1, fd, cf); basis(m2, tr.RF[P + 'Forearm'][0], tr.RF[P + 'Forearm'][1]); m1.multiply(m2.transpose());
+      var pnat = perp(tr.RF[P + 'palm'].clone().applyMatrix4(m1), fd).normalize(), pw = perp(pn, fd).normalize();
+      var tw = Math.atan2(fd.dot(new T.Vector3().crossVectors(pnat, pw)), pnat.dot(pw));
+      A[P + 'Forearm'] = [fd.clone(), cf.clone().applyAxisAngle(fd, tw * .55)];
+      var along = s_.fixedHand ? s_.along.clone() : fd.clone(); A[P + 'Hand'] = [along, pn];
       /* fingers: curl toward the palm; a fist round a handle, relaxed otherwise, flat on the floor */
       var ax = new T.Vector3().crossVectors(along, perp(pn, along).normalize()).normalize(), flat = s_.fixedHand;
       ['1', '2', '3', '4'].forEach(function (f) { [[P + 'Finger' + f, s_.gripOn ? 1.15 : flat ? .05 : .2], [P + 'Finger' + f + '1', s_.gripOn ? 1.35 : flat ? .05 : .25], [P + 'Finger' + f + '2', s_.gripOn ? .9 : flat ? .02 : .2]].forEach(function (c) { tr.curl[c[0]] = [ax, c[1]]; }); });
@@ -832,7 +854,7 @@
       /* leg: hip to the ankle target, knee toward where the knee points in the exercise (or the toes) */
       var hp0 = wp(P + 'Thigh'), mid = s_.hip.clone().lerp(s_.an, .5), kf = s_.kn.clone().sub(mid); kf.z = 0;
       var toe = s_.toe.clone(), pole = kf.length() > 1.5 ? kf.normalize() : toe.clone();
-      var leg = ik(hp0, s_.an, tr.th * K, tr.sh * K, pole), Kn = leg[0], An = leg[1];
+      var leg = ik(hp0, s_.an.clone().add(LIFT), tr.th * K, tr.sh * K, pole), Kn = leg[0], An = leg[1];
       A[P + 'Thigh'] = [Kn.clone().sub(hp0), pole]; A[P + 'Calf'] = [An.clone().sub(Kn), toe];
       var up = new T.Vector3(-toe.y, toe.x, 0); A[P + 'Foot'] = [toe.clone().multiplyScalar(tr.footFwd).addScaledVector(up, -tr.footDown), new T.Vector3(0, 0, s_.sg)];
       s_.mE = E; s_.mW = Wr; s_.mK = Kn; s_.mA = An; s_.mH = hp0; s_.mS = sh0;
@@ -973,7 +995,7 @@
     });
     G.mus.visible = !pv.on; /* the presentation shows the clean figure, like a coaching video */
     /* four fixed cameras: front, back, left side, right side. Each one fits the whole movement and holds still. */
-    var vw = $('.mv-views'), w = vw.clientWidth, h = vw.clientHeight; if (!w || !h) return;
+    var vw = $('.mv-views'); pickGrid(vw); var w = vw.clientWidth, h = vw.clientHeight; if (!w || !h) return;
     var dpr = g3.r.getPixelRatio(); if (g3.w !== w || g3.h !== h) { g3.r.setSize(w, h, false); g3.w = w; g3.h = h; }
     var vr = vw.getBoundingClientRect(), B = g3.box, cy = Math.max(B.y1, 120) / 2, ext = Math.max(B.y1, 120) * 1.12 + 10;
     var DIRS = [[1, 0, 0], [-1, 0, 0], [0, 0, -1], [0, 0, 1]], cx = (B.x0 + B.x1) / 2, half = Math.tan(rad(19) / 2);
@@ -988,8 +1010,15 @@
     });
   }
 
+  /* four views in a row suit standing moves; a 2 x 2 grid suits wide ones (planks, push-ups). Pick whichever shows the trainer bigger. */
+  function pickGrid(vw) {
+    var B = g3 && g3.box, W = vw.clientWidth, H = vw.clientHeight; if (!B || !W || !H) return;
+    var h = Math.max(B.y1, 120) * 1.12 + 10, fw = B.z1 * 2 * 1.15 + 10, sw = (B.x1 - B.x0) * 1.12 + 10;
+    var s4 = Math.min(W / 4 / fw, W / 4 / sw, H / h), s2 = Math.min(W / 2 / fw, W / 2 / sw, H / 2 / h), q2 = vw.classList.contains('q2');
+    if (q2 ? s2 < s4 * .95 : s2 > s4 * 1.05) vw.classList.toggle('q2', !q2);
+  }
   /* ------------------------------------------------------------------ player */
-  var state = { c: 'shoulders', id: 'press', playing: true, speed: 1, wrong: false, u: 0, hot: null, reps: 0, lastBucket: -1 };
+  var state = { c: 'shoulders', id: 'press', playing: true, speed: 1, tempo: 1, wrong: false, u: 0, hot: null, reps: 0, lastBucket: -1 };
   var raf = 0, last = 0, keys = null, wkeys = null, cur = null;
   function build(ex) { apply3(ex); keys = ex.poses.map(keyframe); wkeys = ex.wr ? ex.wr.poses.map(keyframe) : null; }
   function apply3(ex) {
@@ -1031,7 +1060,7 @@
     var dt = Math.min(.05, (ts - last) / 1000 || 0); last = ts;
     var root = $('#movesRoot'); if (!root || !root.offsetParent) return;
     pvTick(dt);
-    if (state.playing) state.u += dt * state.speed * .3;
+    if (state.playing) state.u += dt * state.speed * state.tempo * .3;
     if (state.playing) render();
   }
   function setEx(id) {
@@ -1169,7 +1198,7 @@
   function muStop() { if (mu.t) { clearInterval(mu.t); mu.t = null; } if (mu.out) mu.out.gain.setTargetAtTime(0, ac.currentTime, .05); }
   function pvGo(i) {
     var P = pv.ph; pv.i = Math.max(0, Math.min(P.length - 1, i)); var q = P[pv.i], it = pv.st.its[q.x];
-    pv.left = q.dur;
+    pv.left = q.k === 'work' && it.reps ? q.dur / state.tempo : q.dur;
     if (!cur || cur.id !== it.id) { state.c = byId(it.id).c; setEx(it.id); }
     var ex = cur, n = ex.poses.length, per = ex.mode === 'seq' ? n : 2 * (n - 1);
     state.speed = it.reps ? per / (.3 * REP_SEC) : 1;
@@ -1217,9 +1246,28 @@
   function unpresent() {
     if (!pv.on) return; pv.on = false; muStop(); var ov = $('#pv'), stage = $('#mvStage');
     if (pv.home && stage) { pv.home.parentNode.insertBefore(stage, pv.home); pv.home.remove(); }
-    ov.hidden = true; document.documentElement.classList.remove('pv-lock'); state.speed = 1; $('#mvSpd').textContent = '1×';
+    ov.hidden = true; document.documentElement.classList.remove('pv-lock'); state.speed = 1;
     if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function () { });
     render(); var b = $('#wkPresent'); if (b) b.focus();
+  }
+  /* speed: slower or faster reps. In the presentation a set of reps then takes less or more time. */
+  var TEMPOS = [.5, .75, 1, 1.25, 1.5, 2];
+  function speedUI(p) {
+    return '<span class="mv-sp" role="group" aria-label="Speed"><button type="button" class="st-btn sm" data-sp="-1" aria-label="Slower">−</button><output class="' + p + '-spv">1×</output><button type="button" class="st-btn sm" data-sp="1" aria-label="Faster">+</button></span>';
+  }
+  function setTempo(d) {
+    var i = TEMPOS.indexOf(state.tempo), n = TEMPOS[Math.max(0, Math.min(TEMPOS.length - 1, i + (+d)))], old = state.tempo; if (n === old) return;
+    state.tempo = n;
+    if (pv.on) { var q = pv.ph[pv.i], it = pv.st.its[q.x]; if (q.k === 'work' && it.reps) { pv.left *= old / n; pvTime(); } }
+    document.querySelectorAll('.mv-spv,.pv-spv').forEach(function (o) { o.textContent = (n === .75 ? '¾' : n === .5 ? '½' : n) + '×'; });
+  }
+  function trainerUI() {
+    return '<span class="mv-tr" role="group" aria-label="Trainer"><button type="button" data-tr="m" aria-pressed="' + (trSex === 'm') + '">' + bi('Male', 'पुरुष') + '</button><button type="button" data-tr="f" aria-pressed="' + (trSex === 'f') + '">' + bi('Female', 'महिला') + '</button></span>';
+  }
+  function setTrainer(x) {
+    trSex = x === 'f' ? 'f' : 'm'; try { localStorage.setItem('vwTrainer', trSex); } catch (e) { }
+    document.querySelectorAll('[data-tr]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.tr === trSex); });
+    if (g3) loadTrainer(trSex);
   }
   function planUI() {
     return '<section class="st-card wk" aria-labelledby="wkH"><div class="wk-h"><div><h2 id="wkH">' + bi('Weekly workout plan', 'साप्ताहिक वर्कआउट प्लान') + '</h2><p>' + bi('A simple home plan for every day of the week. Pick a day to see what to do, then press Present to follow along with the trainer.', 'हफ़्ते के हर दिन का आसान घरेलू प्लान। दिन चुनें, फिर ट्रेनर के साथ करने के लिए प्रेज़ेंट दबाएं।') + '</p></div>' +
@@ -1231,7 +1279,7 @@
       '<div class="pv-prog"><i id="pvBar"></i></div>' +
       '<div class="pv-main"><div class="pv-stage" id="pvStage"></div><aside class="pv-side"><div class="pv-k" id="pvK"></div><h2 class="pv-name" id="pvName"></h2><div class="pv-dose" id="pvDose"></div>' +
       '<div class="pv-phase" id="pvPhase"></div><div class="pv-time" id="pvTime" aria-live="polite"></div><p class="pv-tip" id="pvTip"></p><div class="pv-next" id="pvNext"></div><ol class="pv-list" id="pvList"></ol></aside></div>' +
-      '<div class="pv-ctl"><button type="button" class="st-btn" id="pvPrev">⏮ ' + bi('Back', 'पीछे') + '</button><button type="button" class="st-btn primary" id="pvRun"></button><button type="button" class="st-btn" id="pvNextB">' + bi('Skip', 'आगे') + ' ⏭</button></div></div>';
+      '<div class="pv-ctl">' + trainerUI() + '<button type="button" class="st-btn" id="pvPrev">⏮ ' + bi('Back', 'पीछे') + '</button><button type="button" class="st-btn primary" id="pvRun"></button><button type="button" class="st-btn" id="pvNextB">' + bi('Skip', 'आगे') + ' ⏭</button>' + speedUI('pv') + '</div></div>';
   }
   function build_ui(root) {
     root.innerHTML = planUI() + '<div class="mv-wrap"><div class="mv-side"><section class="st-card"><div class="st-card-h"><h2>' + bi('Pick a muscle group', 'मांसपेशी समूह चुनें') + '</h2><p>' + bi('Tap an exercise to see the moving figure, the muscles it works, the steps and the common mistakes.', 'एक्सरसाइज़ चुनकर चलती आकृति, काम करने वाली मांसपेशियां, तरीका और आम गलतियां देखें।') + '</p></div><div class="mv-cats" id="mvCats"></div></section>' +
@@ -1243,10 +1291,10 @@
       '<div class="mv-v"><svg class="mv-svg" viewBox="30 24 370 262" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use href="#mvFig" transform="translate(430 0) scale(-1 1)"/></svg><span class="mv-vl">' + bi('Left side', 'बाईं ओर से') + '</span></div>' +
       '<div class="mv-v"><svg class="mv-svg" id="mvSvg" viewBox="30 24 370 262" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Animated exercise figure, side view"><g id="mvFig"></g></svg><span class="mv-vl">' + bi('Right side', 'दाईं ओर से') + '</span></div></div>' +
       '<div class="mv-cap"><span class="ph" id="mvPh"></span><span class="rp" id="mvRp"></span></div><div class="mv-bad" id="mvBad"></div></div>' +
-      '<div class="mv-ctl"><button class="st-btn sm" type="button" id="mvPlay">' + bi('Pause', 'रोकें') + '</button><input type="range" id="mvScrub" min="0" max="1000" value="0" aria-label="Scrub through the movement"><button class="st-btn sm" type="button" id="mvSpd">1×</button><button class="st-btn sm" type="button" id="mvWrong" hidden></button></div>' +
+      '<div class="mv-ctl"><button class="st-btn sm" type="button" id="mvPlay">' + bi('Pause', 'रोकें') + '</button><input type="range" id="mvScrub" min="0" max="1000" value="0" aria-label="Scrub through the movement">' + speedUI('mv') + '<button class="st-btn sm" type="button" id="mvWrong" hidden></button>' + trainerUI() + '<span class="mv-trst" id="mvTrSt" hidden>' + bi('Loading trainer…', 'ट्रेनर लोड हो रहा है…') + '</span></div>' +
       '<div class="mv-leg" id="mvLeg"></div>' +
       '<div class="mv-info"><div><h3>' + bi('How to do it', 'कैसे करें') + '</h3><ol id="mvSteps"></ol></div><div><h3>' + bi('Common mistakes', 'आम गलतियां') + '</h3><ul class="bad" id="mvMist"></ul></div></div>' +
-      '<p class="tl-note">' + bi('The same movement is shown from the front, back, left and right so you can check your form from every side. Start light, keep the movement slow, and stop if you feel sharp pain. Not medical advice.', 'एक ही मूवमेंट सामने, पीछे, बाएं और दाएं से दिखाया गया है ताकि आप हर तरफ़ से अपना तरीका जांच सकें। हल्के से शुरू करें, धीरे करें और तेज़ दर्द हो तो रुकें। यह चिकित्सीय सलाह नहीं है।') + '</p><p class="tl-note mv-credit">' + bi('3D trainer: Microsoft Rocketbox avatar (MIT licence). Workout music in Present mode is generated live in your browser.', '3D ट्रेनर: Microsoft Rocketbox अवतार (MIT लाइसेंस)। प्रेज़ेंट मोड का संगीत आपके ब्राउज़र में ही बनता है।') + '</p></div></div>';
+      '<p class="tl-note">' + bi('The same movement is shown from the front, back, left and right so you can check your form from every side. Start light, keep the movement slow, and stop if you feel sharp pain. Not medical advice.', 'एक ही मूवमेंट सामने, पीछे, बाएं और दाएं से दिखाया गया है ताकि आप हर तरफ़ से अपना तरीका जांच सकें। हल्के से शुरू करें, धीरे करें और तेज़ दर्द हो तो रुकें। यह चिकित्सीय सलाह नहीं है।') + '</p><p class="tl-note mv-credit">' + bi('3D trainers: Microsoft Rocketbox avatars (MIT licence). Workout music in Present mode is generated live in your browser.', '3D ट्रेनर: Microsoft Rocketbox अवतार (MIT लाइसेंस)। प्रेज़ेंट मोड का संगीत आपके ब्राउज़र में ही बनता है।') + '</p></div></div>';
     root.addEventListener('click', function (e) {
       var dy = e.target.closest('[data-day]'); if (dy) { plan.day = +dy.dataset.day; paintPlan(); return; }
       var wt = e.target.closest('[data-watch]'); if (wt) { state.c = byId(wt.dataset.watch).c; setEx(wt.dataset.watch); var mm = $('#mvMain'); if (mm) mm.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
@@ -1261,7 +1309,8 @@
       var li = e.target.closest('.mv-li'); if (li) { setEx(li.dataset.id); return; }
       var m = e.target.closest('[data-m]'); if (m) { state.hot = state.hot === m.dataset.m ? null : m.dataset.m; root.querySelectorAll('.mv-m').forEach(function (b) { b.classList.toggle('hot', b.dataset.m === state.hot); }); render(); return; }
       if (e.target.closest('#mvPlay')) { state.playing = !state.playing; $('#mvPlay').innerHTML = state.playing ? bi('Pause', 'रोकें') : bi('Play', 'चलाएं'); return; }
-      if (e.target.closest('#mvSpd')) { state.speed = state.speed === 1 ? .5 : state.speed === .5 ? 1.6 : 1; $('#mvSpd').textContent = state.speed + '×'; return; }
+      var sp = e.target.closest('[data-sp]'); if (sp) { setTempo(sp.dataset.sp); return; }
+      var tb = e.target.closest('[data-tr]'); if (tb) { setTrainer(tb.dataset.tr); return; }
       if (e.target.closest('#mvWrong')) { state.wrong = !state.wrong; state.u = 0; paint(); }
     });
     document.addEventListener('keydown', function (e) {
@@ -1269,6 +1318,7 @@
       if (e.key === 'Escape') { e.preventDefault(); unpresent(); }
       else if (e.key === ' ' && !e.target.closest('button')) { e.preventDefault(); pv.run = !pv.run; pvPaint(); muLevel(); }
       else if (e.key === 'ArrowRight') pvGo(pv.i + 1); else if (e.key === 'ArrowLeft') pvGo(pv.i - 1);
+      else if (e.key === '+' || e.key === '=') setTempo(1); else if (e.key === '-' || e.key === '_') setTempo(-1);
     });
     document.addEventListener('fullscreenchange', function () { if (pv.on && !document.fullscreenElement) { /* keep presenting in the page; Esc again closes */ } render(); });
     window.addEventListener('resize', function () { render(); });
@@ -1279,7 +1329,7 @@
   function init() {
     var root = $('#movesRoot'); if (!root) return;
     var st = document.createElement('style');
-    st.textContent = '.mv-views{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.mv-v{position:relative;min-width:0;aspect-ratio:4/5}.mv-v .mv-svg{position:absolute;inset:0;width:100%;height:100%}.is3d .mv-v{background:none}@media(max-width:700px){.mv-views{grid-template-columns:repeat(2,minmax(0,1fr))}.mv-v:nth-child(n+3){box-shadow:inset 0 1px 0 rgba(60,90,60,.25)}}.mv-v+.mv-v{box-shadow:inset 1px 0 0 rgba(60,90,60,.25)}.mv-vl{position:absolute;left:.6rem;bottom:.45rem;font:800 .66rem Nunito,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#3f5a47;background:rgba(255,255,255,.78);padding:.12rem .55rem;border-radius:99px}:root[data-theme=dark] .mv-vl{background:rgba(0,0,0,.5);color:#d6e8d9}.mv-views{position:relative}.mv-3dc{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}.is3d .mv-svg{visibility:hidden}.is3d .mv-vl{z-index:2}.mv-v .mv-vl{top:.45rem;bottom:auto}.mv-stage{display:flex;flex-direction:column;background:#f2efea}.mv-stage .mv-cap{position:static;order:-1;max-width:none;padding:.55rem .7rem;border-bottom:1px solid rgba(60,70,60,.14);background:var(--st-card)}.mv-stage .mv-bad{top:.55rem}.is3d .mv-v+.mv-v{box-shadow:inset 1px 0 0 rgba(255,255,255,.9)}.mv-cap{flex-wrap:wrap}@media(max-width:560px){.mv-cap{font-size:.7rem}.mv-vl{font-size:.58rem;left:.4rem}}';
+    st.textContent = '.mv-views{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.mv-views{height:clamp(340px,64vh,700px);grid-template-rows:minmax(0,1fr)}.mv-views.q2{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}.mv-v{position:relative;min-width:0;min-height:0}.q2 .mv-v:nth-child(n+3){box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}.q2 .mv-v:nth-child(4){box-shadow:inset 1px 1px 0 rgba(255,255,255,.9)}.mv-tr{display:inline-flex;border:1px solid var(--st-line,#d5ddd7);border-radius:99px;overflow:hidden}.mv-tr button{border:0;background:none;padding:.32rem .75rem;font:800 .78rem Nunito,sans-serif;color:inherit;cursor:pointer}.mv-tr button[aria-pressed=true]{background:var(--st-brand,#1f6b45);color:#fff}.mv-sp{display:inline-flex;align-items:center;gap:.2rem}.mv-sp .st-btn{min-width:2.1rem;padding-left:.5rem;padding-right:.5rem}.mv-sp output{min-width:3.4rem;text-align:center;font-weight:800;font-variant-numeric:tabular-nums}.mv-trst{font-size:.75rem;font-weight:700;opacity:.7}.mv-v .mv-svg{position:absolute;inset:0;width:100%;height:100%}.is3d .mv-v{background:none}@media(max-width:700px){.mv-views{height:min(118vw,72vh)}}.mv-v+.mv-v{box-shadow:inset 1px 0 0 rgba(60,90,60,.25)}.mv-vl{position:absolute;left:.6rem;bottom:.45rem;font:800 .66rem Nunito,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#3f5a47;background:rgba(255,255,255,.78);padding:.12rem .55rem;border-radius:99px}:root[data-theme=dark] .mv-vl{background:rgba(0,0,0,.5);color:#d6e8d9}.mv-views{position:relative}.mv-3dc{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}.is3d .mv-svg{visibility:hidden}.is3d .mv-vl{z-index:2}.mv-v .mv-vl{top:.45rem;bottom:auto}.mv-stage{display:flex;flex-direction:column;background:#f2efea}.mv-stage .mv-cap{position:static;order:-1;max-width:none;padding:.55rem .7rem;border-bottom:1px solid rgba(60,70,60,.14);background:var(--st-card)}.mv-stage .mv-bad{top:.55rem}.is3d .mv-v+.mv-v{box-shadow:inset 1px 0 0 rgba(255,255,255,.9)}.mv-cap{flex-wrap:wrap}@media(max-width:560px){.mv-cap{font-size:.7rem}.mv-vl{font-size:.58rem;left:.4rem}}';
     document.head.appendChild(st);
     build_ui(root); setEx('press'); paintPlan();
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { state.playing = false; $('#mvPlay').innerHTML = bi('Play', 'चलाएं'); }
