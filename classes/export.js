@@ -24,6 +24,18 @@ const VWExport = (function () {
 
     function openModal() { $id('export-modal').classList.remove('hidden'); }
     function closeModal() { $id('export-modal').classList.add('hidden'); }
+    function pageUrl() { return location.href.split('#')[0]; }
+    function shareWA() {
+        const t = (document.title || '').split('|')[0].trim();
+        window.open('https://wa.me/?text=' + encodeURIComponent(t + ' | Vedika Wellness ' + pageUrl()), '_blank', 'noopener');
+        closeModal();
+    }
+    function copyLink(btn) {
+        const label = btn && btn.querySelector('#ex-link'), old = label ? label.textContent : '';
+        const done = ok => { if (label) { label.textContent = ok ? '✓ ' + ((('export-btn-text') || {}).textContent === 'शेयर' ? 'लिंक कॉपी हुआ' : 'Link copied') : 'Copy failed'; setTimeout(() => { label.textContent = old; }, 1400); } };
+        const legacy = () => { const ta = document.createElement('textarea'); ta.value = pageUrl(); ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; } ta.remove(); done(ok); };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(pageUrl()).then(() => done(true), legacy); else legacy();
+    }
 
     /* ---------------------------------------------------------------- HTML */
     async function exportHTML() {
@@ -227,5 +239,5 @@ const VWExport = (function () {
     }
     function CLASS_LABEL() { return (TOPIC.category ? L2(TOPIC.category).toUpperCase() + '  •  ' : '') + 'HEALTH CLASS'; }
 
-    return { openModal, closeModal, exportHTML, exportPDF, exportPPTX };
+    return { openModal, closeModal, shareWA, copyLink, exportHTML, exportPDF, exportPPTX };
 })();

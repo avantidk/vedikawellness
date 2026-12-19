@@ -97,12 +97,34 @@ function switcher(cur) {
   const a = t => `<a href="../${t.dir}" style="--c:${t.c}"${cur === t.dir ? ' aria-current="page" class="on"' : ''}><span class="sw-ic">${icon(t.k)}</span>${bi(t.en, t.hi)}</a>`;
   return `<nav class="st-switch" aria-label="Wellness Studio tools"><a class="sw-home" href="../">${bi('← All tools', '← सभी टूल्स')}</a>${ALL.map(a).join('')}</nav>`;
 }
-const ACTIONS = `<div class="st-tools" role="toolbar" aria-label="Actions">
-    <button type="button" class="st-btn" id="actPrint"><svg class="ic" aria-hidden="true"><use href="#i-print"/></svg><span>${bi('Print / PDF', 'प्रिंट / PDF')}</span></button>
-    <button type="button" class="st-btn" id="actDownload"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg><span>${bi('Download', 'डाउनलोड')}</span></button>
-    <button type="button" class="st-btn" id="actCopy"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span>${bi('Copy', 'कॉपी')}</span></button>
-    <button type="button" class="st-btn primary" id="actWa"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg><span>${bi('Share on WhatsApp', 'व्हाट्सएप पर शेयर')}</span></button>
-  </div>`;
+/* one Share button that opens a menu (summary pages get Download and Copy data too) */
+const SVG = d => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const ICO = {
+  print: '<use href="#i-print"/>', download: '<use href="#i-download"/>', copy: '<use href="#i-copy"/>',
+  link: '<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>',
+  wa: '<path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.5c.3 2.6 2.6 5.3 5.5 6l1.3-1.3-1.8-1-1 .8c-1-.4-2-1.4-2.5-2.5l.8-1-1-1.8z"/>',
+  more: '<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>'
+};
+function shareMenu(full) {
+  const item = (attr, ic, en, hi, den, dhi) => `<button type="button" class="sh-item" role="menuitem" ${attr}>${SVG(ICO[ic])}<span><b>${bi(en, hi)}</b><small>${bi(den, dhi)}</small></span></button>`;
+  const items = full ? [
+    item('id="actPrint"', 'print', 'Print / PDF', 'प्रिंट / PDF', 'Print or save as PDF', 'प्रिंट करें या PDF सेव करें'),
+    item('id="actDownload"', 'download', 'Download', 'डाउनलोड', 'Save your summary as a file', 'अपना सारांश फ़ाइल में सेव करें'),
+    item('id="actCopy"', 'copy', 'Copy data', 'डेटा कॉपी करें', 'Copy your results as text', 'अपने नतीजे टेक्स्ट में कॉपी करें'),
+    item('id="actWa"', 'wa', 'WhatsApp', 'व्हाट्सएप', 'Send your results on WhatsApp', 'नतीजे व्हाट्सएप पर भेजें')
+  ] : [
+    item('data-act="print"', 'print', 'Print / PDF', 'प्रिंट / PDF', 'Print or save as PDF', 'प्रिंट करें या PDF सेव करें'),
+    item('data-act="copy-link"', 'link', 'Copy link', 'लिंक कॉपी करें', 'Copy this page link', 'इस पेज का लिंक कॉपी करें'),
+    item('data-act="wa-link"', 'wa', 'WhatsApp', 'व्हाट्सएप', 'Send this tool on WhatsApp', 'यह टूल व्हाट्सएप पर भेजें')
+  ];
+  items.push(item('data-act="native" hidden', 'more', 'More apps', 'और ऐप्स', 'Share with any app on your phone', 'फ़ोन के किसी भी ऐप से शेयर करें'));
+  return `<div class="st-tools"><div class="st-share">
+    <button type="button" class="st-btn primary sh-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="shareMenu"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg><span>${bi('Share', 'शेयर')}</span><svg class="ic sh-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    <div class="sh-menu" id="shareMenu" role="menu" hidden>
+      ${items.join('\n      ')}
+    </div>
+  </div></div>`;
+}
 
 /* tool pages */
 for (const t of ALL) {
@@ -110,9 +132,7 @@ for (const t of ALL) {
   const ld = { '@context': 'https://schema.org', '@type': 'WebApplication', name: t.en, url, applicationCategory: 'HealthApplication', operatingSystem: 'Any', description: t.desc, offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' }, publisher: { '@type': 'Organization', name: 'Vedika Health & Wellness' } };
   let head = withToolsCss(setMeta(deeper(head0), t, url), '../tools.css');
   head = head.replace('</head>', `<script type="application/ld+json">${JSON.stringify(ld)}</script>\n</head>`);
-  const wa = `https://wa.me/?text=${encodeURIComponent(t.en + ' | Vedika Wellness Studio ' + url)}`;
-  const tools = t.tpl ? (t.actions ? ACTIONS : `<div class="st-tools"><button type="button" class="st-btn primary" id="actPrint"><svg class="ic" aria-hidden="true"><use href="#i-print"/></svg><span>${bi('Print / PDF', 'प्रिंट / PDF')}</span></button></div>`)
-    : `<div class="st-tools"><a class="st-btn primary" href="${wa}" target="_blank" rel="noopener">${bi('Share on WhatsApp', 'व्हाट्सएप पर शेयर')}</a></div>`;
+  const tools = shareMenu(!!(t.tpl && t.actions));
   const content = t.tpl ? `<div class="st-pane">\n${T(`studio-${t.tpl}.html`)}</div>\n${deeper(T('studio-data.html'))}` : `<div id="${t.root}"></div>\n`;
   const body = `<main id="main">
 <section class="st"><div class="container">

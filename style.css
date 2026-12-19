@@ -972,3 +972,27 @@ td.p{color:#12804a;font-weight:700}td.c{color:#b45f06;font-weight:700}td.f{color
   .st-meal span{align-items:center}
   .st-meal b{font-size:.78rem}
 }
+
+/* ---------- Share menu: one button, options inside ---------- */
+.st-head{position:relative;z-index:30}
+.st-share{position:relative;display:inline-block}
+.st-share .sh-btn{gap:.45rem;padding:0 .85rem 0 1rem}
+.st-share .sh-caret{width:16px;height:16px;transition:transform .2s}
+.st-share.open .sh-caret{transform:rotate(180deg)}
+.sh-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:60;width:270px;padding:.4rem;background:var(--st-card,#fff);border:1px solid var(--st-line,#e3e8e4);border-radius:14px;box-shadow:0 18px 40px -12px rgba(16,40,28,.28),0 2px 6px rgba(16,40,28,.08);animation:shIn .16s ease-out}
+.sh-menu[hidden]{display:none}
+@keyframes shIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.sh-item{display:flex;align-items:center;gap:.7rem;width:100%;padding:.6rem .65rem;border:0;border-radius:10px;background:none;color:var(--st-ink,#1d2b24);font:inherit;text-align:left;cursor:pointer}
+.sh-item[hidden]{display:none}
+.sh-item:hover,.sh-item:focus-visible{background:color-mix(in srgb,#0d7a4c 9%,transparent);outline:none}
+.sh-item .ic{flex:none;width:34px;height:34px;padding:8px;border-radius:9px;background:color-mix(in srgb,#0d7a4c 11%,transparent);color:#0d7a4c;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sh-item#actWa .ic,.sh-item[data-act="wa-link"] .ic{background:color-mix(in srgb,#25d366 16%,transparent);color:#128c4a}
+.sh-item span{display:flex;flex-direction:column;gap:.1rem;min-width:0}
+.sh-item b{font:800 .9rem/1.2 'Nunito',sans-serif}
+.sh-item small{font-size:.75rem;line-height:1.25;color:var(--st-muted,#5d6b64)}
+:root[data-theme=dark] .sh-item .ic{color:#5fd39a}
+@media (max-width:1100px){.sh-menu{left:0;right:auto}}
+@media (max-width:640px){
+  .st-tools{display:flex!important;width:auto}
+  .sh-menu{width:min(290px,calc(100vw - 2rem))}
+}
