@@ -1044,8 +1044,9 @@
       /* a wall between this camera and the trainer turns to clear glass, so the body stays visible */
       G.props.children.forEach(function (o) { if (o.userData.occ) o.material = o.userData.occ === d[0] ? g3.mat.glass : g3.mat.wall; });
       cam.aspect = asp; cam.position.set(C.x + d[0] * dist, cy + dist * .06, d[2] * dist); cam.lookAt(C); cam.updateProjectionMatrix();
-      var x0 = rc.left - vr.left, y0 = vr.bottom - rc.bottom;
-      g3.r.setViewport(x0, y0, pw, ph); g3.r.setScissor(x0, y0, pw, ph); g3.r.render(g3.scene, cam);
+      /* whole-pixel edges that meet: fractional widths would be rounded down and leave a thin unpainted strip */
+      var x0 = Math.floor(rc.left - vr.left), y0 = Math.floor(vr.bottom - rc.bottom), vwid = Math.ceil(rc.right - vr.left) - x0, vht = Math.ceil(vr.bottom - rc.top) - y0;
+      g3.r.setViewport(x0, y0, vwid, vht); g3.r.setScissor(x0, y0, vwid, vht); g3.r.render(g3.scene, cam);
     });
   }
 
