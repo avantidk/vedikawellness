@@ -50,9 +50,9 @@ const ICONS = {
 ICONS.inside = '<path d="M10 3h4v3c0 1 2 2 2 4v10a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V10c0-2 2-3 2-4z"/><path d="M8 13h8"/><circle cx="17.5" cy="16.5" r="2.5"/><path d="m19.3 18.3 2 2"/>';
 const icon = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]}</svg>`;
 const TOOLS = [
-  { dir: 'whats-inside/', g: 1, k: 'inside', c: '#c2255c', tags: [['Coke','कोक'],['Frooti','फ्रूटी'],['Real amounts','असली मात्रा']], root: 'insideRoot', js: 'inside.js', e: '🔍', en: "What's Inside", hi: 'अंदर क्या है',
-    title: "What's Inside Coke and Frooti: Ingredients and Sugar, Measured | Vedika Wellness",
-    desc: 'See the real ingredient list of Coke and Frooti and how much water, sugar, mango pulp, acid and caffeine is in each bottle, separated out in a clear bottle.',
+  { dir: 'whats-inside/', g: 1, k: 'inside', c: '#c2255c', tags: [['6 drinks','6 पेय'],['Every ingredient','हर सामग्री'],['Real amounts','असली मात्रा']], root: 'insideRoot', js: 'inside.js', e: '🔍', en: "What's Inside", hi: 'अंदर क्या है',
+    title: "What's Inside Coke, Thums Up, Sprite, Frooti, Maaza and Real: Ingredients Measured | Vedika Wellness",
+    desc: 'See the real ingredient list of Coke, Thums Up, Sprite, Frooti, Maaza and Real juice, and how much water, sugar, mango pulp, acid and caffeine is in each bottle, separated out in a clear bottle.',
     h1: ["What's inside the bottle?", 'बोतल के अंदर क्या है?'], sub: ['The bottle as you buy it, next to the same bottle with every ingredient separated and measured.', 'जैसी बोतल आप खरीदते हैं, उसके बगल में वही बोतल जिसमें हर सामग्री अलग करके नापी गई है।'],
     card: ['Real ingredient lists and the amount of each, shown in a clear bottle.', 'असली सामग्री सूची और हर चीज़ की मात्रा, एक पारदर्शी बोतल में।'] },
   { dir: 'sugar/', g: 2, k: 'sugar', c: '#db2777', tags: [['16 drinks','16 पेय'],['WHO limit','WHO सीमा'],['Smart swaps','बेहतर विकल्प']], root: 'sugarRoot', js: 'tools.js', e: '🥤', en: 'Sugar in Drinks', hi: 'पेय में छिपी चीनी',
