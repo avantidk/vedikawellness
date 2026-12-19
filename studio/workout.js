@@ -556,10 +556,14 @@
     var r = new T3.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
     r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); r.setClearColor(0, 0);
     r.shadowMap.enabled = true; r.shadowMap.type = T3.PCFSoftShadowMap;
+    r.toneMapping = 4; r.toneMappingExposure = 1.05; /* ACES filmic */
     var scene = new T3.Scene();
-    scene.add(new T3.HemisphereLight(0xffffff, 0x9fb59a, 2.1));
-    var sun = new T3.DirectionalLight(0xffffff, 2.4); sun.position.set(260, 560, 220); sun.target.position.set(210, 90, 0);
-    sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); sun.shadow.bias = -.0006;
+    scene.add(new T3.HemisphereLight(0xfff6ec, 0x7f9a80, 1.5));
+    /* key light high and slightly in front, a cool rim light from behind for shape */
+    var rim = new T3.DirectionalLight(0xdbe8ff, 1.3); rim.position.set(60, 380, -420); rim.target.position.set(210, 110, 0); scene.add(rim, rim.target);
+    var fill = new T3.DirectionalLight(0xffe7d1, .6); fill.position.set(-300, 200, 300); fill.target.position.set(210, 110, 0); scene.add(fill, fill.target);
+    var sun = new T3.DirectionalLight(0xffffff, 2.3); sun.position.set(290, 760, 130); sun.target.position.set(210, 90, 0);
+    sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0004; sun.shadow.normalBias = .6; sun.shadow.radius = 4;
     var sc = sun.shadow.camera; sc.left = -280; sc.right = 280; sc.top = 280; sc.bottom = -280; sc.near = 50; sc.far = 1200;
     scene.add(sun, sun.target);
     /* floor: soft round pad + shadow catcher */
@@ -570,7 +574,7 @@
     var shw = new T3.Mesh(new T3.PlaneGeometry(900, 900), new T3.ShadowMaterial({ opacity: .28 })); shw.rotation.x = -Math.PI / 2; shw.position.set(210, 0, 0); shw.receiveShadow = true; scene.add(shw);
     var cams = [new T3.PerspectiveCamera(16.6, 370 / 262, 100, 3000), new T3.PerspectiveCamera(16.6, 200 / 262, 100, 3000)];
     function M(col, rough) { return new T3.MeshStandardMaterial({ color: col, roughness: rough == null ? .62 : rough, metalness: 0 }); }
-    var mat = { skin: M(0xcf9a72, .7), skinF: M(0xb98560, .7), top: M(0x2f7a35, .85), shorts: M(0x2e3d5c, .85), hair: M(0x2a1d16, .9), shoe: M(0xf4f6f8, .5), sole: M(0x3b4757, .8), dark: M(0x241913, .6), steel: M(0x475569, .4), plate: M(0x1e293b, .5), prop: M(0xb08b5a, .8), wall: M(0xcbd5e1, .9), pole: new T3.MeshStandardMaterial({ color: 0x94a3b8, roughness: .5, transparent: true, opacity: .35 }), mat: M(0x6bbf8a, .9), band: M(0xe11d48, .6) };
+    var mat = { skin: M(0xc68c66, .58), skinF: M(0xc68c66, .58), lip: M(0x9c5a4a, .6), brow: M(0x2a1d16, .9), white: M(0xf4efe9, .4), top: M(0x2f7a35, .92), shorts: M(0x2e3d5c, .85), hair: M(0x2a1d16, .9), shoe: M(0xf4f6f8, .5), sole: M(0x3b4757, .8), dark: M(0x241913, .6), steel: M(0x475569, .4), plate: M(0x1e293b, .5), prop: M(0xb08b5a, .8), wall: M(0xcbd5e1, .9), pole: new T3.MeshStandardMaterial({ color: 0x94a3b8, roughness: .5, transparent: true, opacity: .35 }), mat: M(0x6bbf8a, .9), band: M(0xe11d48, .6) };
     mat.shorts.side = T3.DoubleSide;
     function lathe(prof, t0, t1, k, seg) {
       var pts = [new T3.Vector2(0, t0)], ts = [t0]; prof.forEach(function (q) { if (q[0] > t0 + .001 && q[0] < t1 - .001) ts.push(q[0]); }); ts.push(t1);
@@ -581,25 +585,58 @@
     var sph = new T3.SphereGeometry(1, 20, 14);
     function ball(rad, m, sx, sy, sz) { var o = mesh(sph, m); o.userData.r = rad; o.scale.set(sx || rad, sy || rad, sz || rad); return o; }
     var G = { fig: {} }, F_ = G.fig;
+    /* anatomical limb profiles (radius along the bone, 0 = top joint); 3D only, the flat drawing keeps its own */
+    var A_TH = [[0, 9.6], [.12, 9.9], [.45, 8.6], [.8, 6.6], [1, 5.5]], A_SH = [[0, 5.4], [.1, 5.3], [.3, 5.7], [.55, 4.7], [.85, 3.5], [1, 3.3]];
+    var A_UA = [[0, 5.6], [.25, 5.1], [.55, 5], [.85, 4.2], [1, 4]], A_FA = [[0, 4.1], [.18, 4.5], [.5, 3.8], [.85, 3], [1, 2.8]];
+    var cap = new T3.SphereGeometry(1, 28, 20);
     /* limb meshes for near (n) and far (f) sides */
     ['n', 'f'].forEach(function (s_) {
-      var sm = s_ === 'n' ? mat.skin : mat.skinF;
+      var sm = mat.skin;
       F_[s_] = {
-        th: mesh(lathe(P_TH, 0, 1), sm), sh: mesh(lathe(P_SH, 0, 1), sm), ua: mesh(lathe(P_UA, 0, 1), sm), fa: mesh(lathe(P_FA, 0, 1), sm),
-        shorts: mesh(lathe(P_SHORTS, 0, 1, 1, 24), mat.shorts), hip: ball(8.2, mat.shorts), kn: ball(5.9, sm), an: ball(3.7, sm), sho: ball(6.5, sm), el: ball(4.5, sm), wr: ball(4.5, sm, 4.4, 4.4, 4.4),
+        th: mesh(lathe(A_TH, -.02, 1.07, 1, 28), sm), sh: mesh(lathe(A_SH, -.06, 1.05, 1, 24), sm), ua: mesh(lathe(A_UA, -.04, 1.08, 1, 24), sm), fa: mesh(lathe(A_FA, -.06, 1.04, 1, 22), sm),
+        shorts: mesh(lathe([[0, 10.2], [.6, 9.5], [1, 9.1]], -.12, 1, 1, 28), mat.shorts), hip: ball(7.6, mat.shorts), kn: ball(5.9, sm), an: ball(3.5, sm), sho: ball(6, sm), el: ball(4.4, sm), wr: ball(2.9, sm),
+        /* muscle bellies that give the limbs a real silhouette */
+        calf: ball(1, sm), delt: ball(1, sm), quad: ball(1, sm),
+        hand: ball(1, sm), thumb: ball(1, sm),
         shoe: ball(1, mat.shoe, 11, 4.8, 5.2), sole: ball(1, mat.sole, 11.4, 1.6, 5.5)
       };
+      [F_[s_].calf, F_[s_].delt, F_[s_].quad, F_[s_].hand].forEach(function (o) { o.geometry = cap; });
     });
-    var FWm = FW.map(function (q) { return [q[0], q[1]]; });
-    F_.torso = mesh(lathe(FWm, -.04, 1.02, 1, 28), mat.skin); F_.torso.scale.x = .72;
-    F_.shirt = mesh(lathe(FWm, .17, .99, 1.045, 28), mat.top); F_.shirt.scale.x = .72;
-    F_.band = mesh(lathe(FWm, -.04, .2, 1.04, 28), mat.shorts); F_.band.scale.x = .72;
-    F_.neck = mesh(lathe([[0, 3.8], [1, 3.8]], 0, 1, 1, 14), mat.skin);
+    /* torso: elliptical-ish cross sections (chest in front, shoulder blades behind, waist, hips) */
+    var T_W = [[-.16, 16.4], [-.04, 17.6], [.08, 16.2], [.2, 13.6], [.36, 11.8], [.55, 12.4], [.76, 15.2], [.9, 16.6], [.96, 14.5], [1, 6.2]];
+    var T_F = [[-.16, 6.6], [0, 7.4], [.18, 7.6], [.38, 7], [.6, 8.6], [.76, 9], [.9, 7.2], [1, 4.6]];
+    var T_B = [[-.16, 8.6], [-.02, 10.2], [.12, 8.8], [.36, 6.4], [.58, 7.6], [.8, 8.2], [.94, 7], [1, 4.6]];
+    /* the bundled three.js build has no BufferGeometry, so reshape an open cylinder's vertices instead */
+    function torsoGeo(t0, t1, grow, rings, segs) {
+      var R = rings || 34, S = segs || 40, g = new T3.CylinderGeometry(1, 1, 1, S, R, true), P = g.attributes.position, iy, ix, k = 0;
+      for (iy = 0; iy <= R; iy++) {
+        var t = t1 - (t1 - t0) * iy / R, w = tab(T_W, t) + grow, f = tab(T_F, t) + grow, b = tab(T_B, t) + grow;
+        for (ix = 0; ix <= S; ix++, k++) {
+          var th = ix / S * Math.PI * 2, c = Math.sin(th), sn = Math.cos(th), e = .82; /* <1 = squarer than an ellipse, like a real ribcage */
+          P.setXYZ(k, (c >= 0 ? f : b) * Math.sign(c) * Math.pow(Math.abs(c), e), t, w * Math.sign(sn) * Math.pow(Math.abs(sn), e));
+        }
+      }
+      P.needsUpdate = true; g.computeVertexNormals(); g.computeBoundingSphere(); return g;
+    }
+    F_.torso = mesh(torsoGeo(-.16, 1, 0), mat.skin);
+    F_.shirt = mesh(torsoGeo(.16, .975, .75), mat.top);
+    F_.band = mesh(torsoGeo(-.17, .2, .8, 14), mat.shorts);
+    F_.neck = mesh(lathe([[0, 5.2], [.35, 4.5], [1, 4.3]], 0, 1, 1, 20), mat.skin);
     var head = new T3.Group(); scene.add(head); F_.head = head;
     function hp(g, m, x, y, z, sx, sy, sz) { var o = new T3.Mesh(g, m); o.position.set(x, y, z); o.scale.set(sx, sy, sz); o.castShadow = true; head.add(o); return o; }
-    hp(sph, mat.skin, 0, 0, 0, HR, HR * 1.1, HR * .92); hp(sph, mat.hair, -2.6, 1.9, 0, HR + .9, HR * 1.1 + .9, HR * .92 + .9);
-    hp(sph, mat.skin, HR - .4, -2.8, 0, 1.9, 2.6, 1.8); hp(sph, mat.dark, HR * .8, 2.2, 4.3, 1.1, 1.1, 1.1); hp(sph, mat.dark, HR * .8, 2.2, -4.3, 1.1, 1.1, 1.1);
-    hp(sph, mat.skinF, -1, -.8, HR * .9, 1.7, 2.6, 1); hp(sph, mat.skinF, -1, -.8, -HR * .9, 1.7, 2.6, 1);
+    /* head: skull, jaw, nose, ears, eyes, brows, hair */
+    hp(cap, mat.skin, 0, .6, 0, HR * .98, HR * 1.06, HR * .86);
+    hp(cap, mat.skin, 2.6, -4.6, 0, HR * .62, HR * .52, HR * .64);
+    hp(cap, mat.skin, HR - .2, -1.2, 0, 1.6, 2.4, 1.3);
+    hp(cap, mat.lip, HR * .72, -6.6, 0, 1, .55, 2.6);
+    [-1, 1].forEach(function (z) {
+      hp(cap, mat.skin, -1.2, -.6, z * HR * .86, 1.5, 2.5, 1);
+      hp(cap, mat.white, HR * .74, 1.6, z * 3.9, .9, .75, 1.4);
+      hp(cap, mat.dark, HR * .86, 1.6, z * 3.9, .55, .62, .7);
+      hp(cap, mat.brow, HR * .86, 3.6, z * 4, .5, .38, 1.9);
+    });
+    hp(cap, mat.hair, -2.2, 2.8, 0, HR + .8, HR * .95 + .6, HR * .86 + 1);
+    hp(cap, mat.hair, -7.4, -1.2, 0, 4.4, 6.4, HR * .78);
     G.props = new T3.Group(); scene.add(G.props); G.mus = new T3.Group(); scene.add(G.mus);
     var yaw = [0, 0], I = { v: new T3.Vector3(), a: new T3.Vector3(), b: new T3.Vector3(), q: new T3.Quaternion(), Y: new T3.Vector3(0, 1, 0), mx: new T3.Matrix4(), x: new T3.Vector3(), y: new T3.Vector3(), z: new T3.Vector3() };
     g3 = { r: r, cv: cv, scene: scene, cams: cams, mat: mat, G: G, yaw: yaw, T: T3, sph: sph, I: I, exId: null, w: 0, h: 0, lathe: lathe, mesh: mesh, ball: ball };
@@ -645,7 +682,7 @@
     });
     /* muscle highlights: soft glowing shells that sit just above the skin */
     g3.mus3 = [];
-    function mk(key, cls) { var col = cls === 'p' ? 0xef4444 : 0xf59e0b, mm = new T.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: .55, roughness: .5, transparent: true, opacity: .7, depthWrite: false }); g3.mus3.push({ key: key, cls: cls, mat: mm, n: [], build: function () { var o = new T.Mesh(g3.sph, mm); G.mus.add(o); this.n.push(o); return o; } }); }
+    function mk(key, cls) { var col = cls === 'p' ? 0xef4444 : 0xf59e0b, mm = new T.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: .35, roughness: .55, transparent: true, opacity: .55, depthWrite: false }); g3.mus3.push({ key: key, cls: cls, mat: mm, n: [], build: function () { var o = new T.Mesh(g3.sph, mm); G.mus.add(o); this.n.push(o); return o; } }); }
     ex.s.forEach(function (k) { mk(k, 's'); }); ex.p.forEach(function (k) { mk(k, 'p'); });
   }
   /* ---- per-frame pose -> 3D ---- */
@@ -673,7 +710,25 @@
     var hip = W(J.hip, 0), sh = W(J.sh, 0), hd = W(J.head, 0), ty = new T.Vector3().subVectors(sh, hip), tl = ty.length() || 1; ty.divideScalar(tl);
     var tn = new T.Vector3(ty.y, -ty.x, 0), tz = new T.Vector3().crossVectors(tn, ty);
     [F_.torso, F_.shirt, F_.band].forEach(function (o) { I.mx.makeBasis(tn, ty, tz); o.quaternion.setFromRotationMatrix(I.mx); o.position.copy(hip); o.scale.y = tl; });
-    place(F_.neck, sh, lerpV(sh, hd, .8));
+    place(F_.neck, lerpV(hip, sh, .97), lerpV(sh, hd, .72));
+    /* muscle bellies and hands: ellipsoids aligned to the bones */
+    function ell(o, C, dir, along, rw, rd) {
+      I.y.copy(dir).normalize(); I.x.crossVectors(I.y, I.v.set(0, 0, 1)); if (I.x.lengthSq() < 1e-4) I.x.set(1, 0, 0); I.x.normalize(); I.z.crossVectors(I.x, I.y);
+      I.mx.makeBasis(I.x, I.y, I.z); o.quaternion.setFromRotationMatrix(I.mx); o.position.copy(C); o.scale.set(rd, along, rw);
+    }
+    function perp(a, b, want) { var d = new T.Vector3().subVectors(b, a).normalize(), n = new T.Vector3(-d.y, d.x, 0); if (n.dot(want) < 0) n.negate(); return n; }
+    ['n', 'f'].forEach(function (k) {
+      var s_ = S[k], f = F_[k], mid = lerpV(s_.hip, s_.an, .5), jut = new T.Vector3().subVectors(s_.kn, mid); jut.z = 0;
+      var kneeFront = jut.length() > 1.5 ? jut.normalize() : tn.clone();
+      var legBack = perp(s_.kn, s_.an, kneeFront.clone().negate()), thighFront = perp(s_.hip, s_.kn, kneeFront);
+      ell(f.calf, lerpV(s_.kn, s_.an, .3).addScaledVector(legBack, 1.9), new T.Vector3().subVectors(s_.an, s_.kn), 10, 4.6, 4.2);
+      ell(f.quad, lerpV(s_.hip, s_.kn, .6).addScaledVector(thighFront, 1.6), new T.Vector3().subVectors(s_.kn, s_.hip), 14, 7.4, 6.6);
+      var ua = new T.Vector3().subVectors(s_.e, s_.sh);
+      ell(f.delt, lerpV(s_.sh, s_.e, .1).add(I.v.set(0, 0, s_.sg * .8)), ua, 8.2, 6.6, 6.4);
+      var fd = new T.Vector3().subVectors(s_.w, s_.e).normalize(), side = perp(s_.e, s_.w, tn);
+      ell(f.hand, s_.w.clone().addScaledVector(fd, 3.3), fd, 3.7, 3.9, 2.7);
+      ell(f.thumb, s_.w.clone().addScaledVector(fd, 2).addScaledVector(side, 2.4), fd, 2.2, 1.1, 1.2);
+    });
     var hu = new T.Vector3().subVectors(hd, sh).normalize(), hf = new T.Vector3(hu.y, -hu.x, 0), hz = new T.Vector3().crossVectors(hf, hu);
     I.mx.makeBasis(hf, hu, hz); F_.head.quaternion.setFromRotationMatrix(I.mx); F_.head.position.copy(hd);
     /* props that follow the hands */
@@ -692,7 +747,7 @@
     g3.mus3.forEach(function (m) {
       var hot = state.hot === m.key, i = 0;
       switch (m.key) {
-        case 'delts': [S.n, S.f].forEach(function (s_) { var o = m.n[i] || m.build(); sphereAt(o, new T.Vector3(s_.sh.x + tn.x * 1.5, s_.sh.y + tn.y * 1.5, s_.sh.z + s_.sg * 2.5), 8.6); i++; }); break;
+        case 'delts': [S.n, S.f].forEach(function (s_) { var o = m.n[i] || m.build(); blobAt(o, s_.sh, lerpV(s_.sh, s_.e, .26), 7.1, 7); o.position.z += s_.sg * .9; i++; }); break;
         case 'chest': [-1, 1].forEach(function (s_) { var o = m.n[i] || m.build(); blobAt(o, Pt(.66, dep(.66) - 2.2, s_ * 6.8), Pt(.9, dep(.9) - 2.2, s_ * 6.8), 6.4, 4.2); i++; }); break;
         case 'abs': [-1, 1].forEach(function (s_) { var o = m.n[i] || m.build(); blobAt(o, Pt(.16, dep(.16) - 1.6, s_ * 3.4), Pt(.56, dep(.56) - 1.6, s_ * 3.4), 3.3, 3.4); i++; }); break;
         case 'obl': [-1, 1].forEach(function (s_) { var o = m.n[i] || m.build(); blobAt(o, Pt(.18, 0, s_ * (tab(FW, .18) - 2.4)), Pt(.52, 0, s_ * (tab(FW, .45) - 2.4)), 3.4, 5.2); i++; }); break;
@@ -708,7 +763,7 @@
         case 'triceps': [S.n, S.f].forEach(function (s_) { seg(m, s_.sh, s_.e, .14, .86, nl(s_.sh, s_.e), -3, 3.6, 3.2, i++); }); break;
         case 'fore': [S.n, S.f].forEach(function (s_) { seg(m, s_.e, s_.w, .1, .92, nl(s_.e, s_.w), 0, 4.8, 4.8, i++); }); break;
       }
-      m.mat.opacity = hot ? .95 : .3 + .5 * act; m.mat.emissiveIntensity = hot ? 1.1 : .35 + .5 * act;
+      m.mat.opacity = hot ? .85 : .28 + .4 * act; m.mat.emissiveIntensity = hot ? .8 : .18 + .35 * act;
     });
     /* cameras (orbit around the figure) and render both panels */
     var vw = $('.mv-views'), w = vw.clientWidth, h = vw.clientHeight; if (!w || !h) return;
