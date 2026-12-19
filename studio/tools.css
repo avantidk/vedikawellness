@@ -177,6 +177,7 @@ html.pv-lock,html.pv-lock body{overflow:hidden}
 .pv-el{margin-left:auto;font-weight:700;color:#a9b8b1}.pv-el b{color:#fff;font-variant-numeric:tabular-nums}
 .pv-snd,.pv-x{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font-size:1.05rem;cursor:pointer}
 .pv-snd:hover,.pv-x:hover{background:rgba(255,255,255,.16)}
+.pv-mu.off{opacity:.45;text-decoration:line-through}
 .pv-prog{height:5px;background:rgba(255,255,255,.12)}.pv-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22c55e,#a3e635);transition:width .3s linear}
 .pv-main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:1rem;padding:1rem 1.1rem}
 .pv-stage{min-width:0;display:flex;align-items:center;justify-content:center}
@@ -199,7 +200,7 @@ html.pv-lock,html.pv-lock body{overflow:hidden}
 @media (max-width:900px){
   .pv-main{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:start;overflow:auto;padding:.6rem .7rem}
   .pv-top{padding:.55rem .7rem;gap:.5rem}.pv-stats{order:3;width:100%;font-size:.8rem}
-  .pv-el{display:none}.pv-snd{margin-left:auto}
+  .pv-el{display:none}.pv-snd{margin-left:auto}.pv-mu+.pv-snd{margin-left:0}
   .pv-side{order:-1;flex-direction:row;flex-wrap:wrap;align-items:center;gap:.25rem .6rem;overflow:visible}
   .pv-k{width:100%;font-size:.7rem}
   .pv-name{font-size:1.15rem;flex:1 1 auto;min-width:0}.pv-dose{font-size:.9rem}

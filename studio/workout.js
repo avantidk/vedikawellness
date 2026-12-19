@@ -3,6 +3,7 @@
    Targeted muscles glow on the body. Every move lists steps and common mistakes. */
 (function () {
   'use strict';
+  var BASE = (document.currentScript && document.currentScript.src || '').replace(/[^/]*$/, '');
   var GROUND = 262, LT = 62, TH = 46, SH_ = 44, UA = 34, FA = 32, NECK = 22, HR = 12, FOOT = 15;
   var NS = 'http://www.w3.org/2000/svg';
   function bi(en, hi) { return '<span class="en">' + en + '</span><span class="hi" lang="hi">' + hi + '</span>'; }
@@ -576,14 +577,14 @@
   var T3 = null, g3 = null;
   function load3D() {
     if (window.__vwNo3d) return;
-    import('./vendor/three.min.js').then(function (m) { T3 = m; try { init3D(); } catch (e) { g3 = null; } }).catch(function () { });
+    import('./vendor/three-full.min.js').then(function (m) { T3 = m; try { init3D(); } catch (e) { g3 = null; } }).catch(function () { });
   }
   function init3D() {
     var views = $('.mv-views'); if (!views) return;
     var cv = document.createElement('canvas'); cv.className = 'mv-3dc';
     var r = new T3.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
     r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); r.setClearColor(0, 0);
-    r.shadowMap.enabled = true; r.shadowMap.type = T3.PCFSoftShadowMap;
+    r.shadowMap.enabled = true; r.shadowMap.type = T3.PCFShadowMap;
     r.toneMapping = 4; r.toneMappingExposure = 1.05; /* ACES filmic */
     var scene = new T3.Scene();
     scene.add(new T3.HemisphereLight(0xfff6ec, 0x7f9a80, 1.5));
@@ -681,7 +682,7 @@
     G.props = new T3.Group(); scene.add(G.props); G.mus = new T3.Group(); scene.add(G.mus);
     var I = { v: new T3.Vector3(), a: new T3.Vector3(), b: new T3.Vector3(), q: new T3.Quaternion(), Y: new T3.Vector3(0, 1, 0), mx: new T3.Matrix4(), x: new T3.Vector3(), y: new T3.Vector3(), z: new T3.Vector3() };
     g3 = { r: r, cv: cv, scene: scene, cams: cams, mat: mat, G: G, T: T3, sph: sph, I: I, exId: null, w: 0, h: 0, lathe: lathe, mesh: mesh, ball: ball };
-    views.appendChild(cv); views.classList.add('is3d'); setLabels();
+    views.appendChild(cv); views.classList.add('is3d'); setLabels(); loadTrainer();
     render();
   }
   function setLabels() { }
@@ -730,10 +731,120 @@
       if (px * E3[0] - py * E3[1] < 0) { px = -px; py = -py; }
       var raw = E3[3] || 0, P = new T.Vector3(px, py, sg * E3[2]).multiplyScalar(1 - raw).add(new T.Vector3(E3[0], -E3[1], sg * E3[2]).normalize().multiplyScalar(raw));
       var arm = ik3(Sh, Tg, UA, FA, P);
-      return { sg: sg, key: key, sh: Sh, e: arm[0], w: arm[1], pn: new T.Vector3(PN[0], -PN[1], sg * PN[2]), hip: W(J.hip, sg * HWD), kn: W(kn, sg * (HWD + 1.2)), an: W(an, sg * (HWD + 2.2)), ff: ff };
+      return { sg: sg, key: key, tg: Tg, pole: P, sh: Sh, e: arm[0], w: arm[1], pn: new T.Vector3(PN[0], -PN[1], sg * PN[2]), hip: W(J.hip, sg * HWD), kn: W(kn, sg * (HWD + 1.2)), an: W(an, sg * (HWD + 2.2)), ff: ff };
     }
     var S = { n: sideJ(1, J.h3, J.e3, J.pn, J.kn, J.an, J.ff, 'n'), f: sideJ(-1, J.h3b, J.e3b, J.pnb, J.kn2b, J.an2b, J.ff2, 'f') };
     return S;
+  }
+  /* ------------------------------------------------------------------ realistic trainer
+     A rigged human (Microsoft Rocketbox "Sports_Male_04", MIT licence) is posed every frame from the same exercise data:
+     the torso and head follow the body line, and arms and legs are solved in 3D from the model's own shoulders and hips
+     to the hand and foot targets, then each bone is turned to point there (twist from the elbow, knee and palm directions). */
+  var TK = 90 / 79.6; /* model leg length -> this figure's leg length */
+  function loadTrainer() {
+    var T = g3.T, man = new T.LoadingManager(), dir = BASE + 'models/trainer/';
+    man.setURLModifier(function (u) { var f = u.replace(/^.*[\\/]/, ''); if (/\.fbx$/i.test(f)) return u; return dir + f.replace(/_specular/i, '_color').replace(/\.tga$/i, '.jpg'); });
+    new T.FBXLoader(man).load(dir + 'Sports_Male_04.fbx', function (o) {
+      try { setupTrainer(o); } catch (e) { if (window.console) console.warn('trainer', e); }
+    }, undefined, function () { });
+  }
+  function setupTrainer(o) {
+    var T = g3.T, B = {}, mats = [];
+    o.scale.setScalar(TK); o.rotation.y = Math.PI / 2; g3.scene.add(o); o.updateMatrixWorld(true);
+    o.traverse(function (c) {
+      if (c.isBone) B[c.name] = c;
+      if (c.isMesh) {
+        c.castShadow = true; c.receiveShadow = true; c.frustumCulled = false;
+        c.material = [].concat(c.material).map(function (m) {
+          if (m.map) { m.map.colorSpace = T.SRGBColorSpace; m.map.anisotropy = 4; }
+          var head = /head/i.test(m.name), n = new T.MeshStandardMaterial({ map: m.map || null, normalMap: m.normalMap || null, roughness: head ? .55 : .68, metalness: 0 });
+          if (n.normalMap) n.normalScale.set(.9, .9); mats.push(n); return n;
+        });
+        if (c.material.length === 1) c.material = c.material[0];
+      }
+    });
+    var root = B.Bip01, rest = {};
+    function wp(b) { return b.getWorldPosition(new T.Vector3()); }
+    Object.keys(B).forEach(function (k) { var b = B[k]; rest[k] = { lq: b.quaternion.clone(), wq: b.getWorldQuaternion(new T.Quaternion()), p: wp(b) }; });
+    function dirOf(a, b) { return rest[b].p.clone().sub(rest[a].p).normalize(); }
+    var X = new T.Vector3(1, 0, 0), Z = new T.Vector3(0, 0, 1), U = new T.Vector3(0, 1, 0);
+    /* rest frame of each driven bone: the direction it points and a side reference (both in world space) */
+    var RF = {
+      Bip01_Pelvis: [dirOf('Bip01_Pelvis', 'Bip01_Spine'), Z], Bip01_Spine: [dirOf('Bip01_Spine', 'Bip01_Spine1'), Z], Bip01_Spine1: [dirOf('Bip01_Spine1', 'Bip01_Spine2'), Z],
+      Bip01_Spine2: [dirOf('Bip01_Spine2', 'Bip01_Neck'), Z], Bip01_Neck: [dirOf('Bip01_Neck', 'Bip01_Head'), Z], Bip01_Head: [U.clone(), Z]
+    };
+    [['R', 1], ['L', -1]].forEach(function (q) {
+      var P = 'Bip01_' + q[0] + '_', med = new T.Vector3(0, 0, -q[1]);
+      RF[P + 'UpperArm'] = [dirOf(P + 'UpperArm', P + 'Forearm'), X]; RF[P + 'Forearm'] = [dirOf(P + 'Forearm', P + 'Hand'), med];
+      RF[P + 'Hand'] = [dirOf(P + 'Hand', P + 'Finger2'), med];
+      RF[P + 'Thigh'] = [dirOf(P + 'Thigh', P + 'Calf'), X]; RF[P + 'Calf'] = [dirOf(P + 'Calf', P + 'Foot'), X]; RF[P + 'Foot'] = [dirOf(P + 'Foot', P + 'Toe0'), new T.Vector3(0, 0, q[1])];
+    });
+    function len(a, b) { return rest[a].p.distanceTo(rest[b].p); }
+    var footFwd = rest.Bip01_R_Toe0.p.clone().sub(rest.Bip01_R_Foot.p);
+    g3.tr = {
+      o: o, B: B, rest: rest, RF: RF, root: root, rootParentQ: root.parent.getWorldQuaternion(new T.Quaternion()),
+      ua: len('Bip01_R_UpperArm', 'Bip01_R_Forearm'), fa: len('Bip01_R_Forearm', 'Bip01_R_Hand'), th: len('Bip01_R_Thigh', 'Bip01_R_Calf'), sh: len('Bip01_R_Calf', 'Bip01_R_Foot'),
+      footDown: -footFwd.y, footFwd: Math.sqrt(footFwd.x * footFwd.x + footFwd.z * footFwd.z), aim: {}, curl: {}
+    };
+    /* hide the simple figure; the realistic one takes over */
+    var F_ = g3.G.fig; (function hide(x) { if (!x) return; if (x.isObject3D) { x.visible = false; return; } if (Array.isArray(x)) x.forEach(hide); else if (typeof x === 'object') Object.keys(x).forEach(function (k) { hide(x[k]); }); })(F_);
+    render();
+  }
+  function poseTrainer(S, hipW, shW, hdW, ty) {
+    var T = g3.T, tr = g3.tr, B = tr.B, rest = tr.rest, A = tr.aim, I = g3.I, Z = new T.Vector3(0, 0, 1);
+    var m1 = new T.Matrix4(), m2 = new T.Matrix4(), q = new T.Quaternion();
+    function basis(m, d, sd) { var x = d.clone().normalize(), y = sd.clone().addScaledVector(x, -sd.dot(x)); if (y.lengthSq() < 1e-6) y.set(-x.y, x.x, 0).add(new T.Vector3(0, 0, 1e-3)); y.normalize(); return m.makeBasis(x, y, new T.Vector3().crossVectors(x, y)); }
+    function aimQ(name) { var a = A[name], rf = tr.RF[name]; basis(m1, a[0], a[1]); basis(m2, rf[0], rf[1]); m1.multiply(m2.transpose()); q.setFromRotationMatrix(m1); return q.clone().multiply(rest[name].wq); }
+    function visit(b, pq) {
+      var r = rest[b.name], wq;
+      if (A[b.name]) wq = aimQ(b.name);
+      else { wq = pq.clone().multiply(r.lq); var c = tr.curl[b.name]; if (c) wq.premultiply(new T.Quaternion().setFromAxisAngle(c[0], c[1])); }
+      b.quaternion.copy(pq.clone().invert().multiply(wq));
+      b.children.forEach(function (ch) { if (ch.isBone) visit(ch, wq); });
+    }
+    function solve() { visit(tr.root, tr.rootParentQ); tr.o.updateMatrixWorld(true); }
+    function wp(n) { return B[n].getWorldPosition(new T.Vector3()); }
+    function perp(v, d) { var r = v.clone().addScaledVector(d, -v.dot(d) / d.lengthSq()); return r; }
+    function ik(S0, Tg, l1, l2, P) {
+      var d = Tg.clone().sub(S0), dist = d.length() || .01, u = d.divideScalar(dist), dd = Math.min(Math.max(dist, Math.abs(l1 - l2) + .5), l1 + l2 - .01);
+      var a = (l1 * l1 - l2 * l2 + dd * dd) / (2 * dd), h = Math.sqrt(Math.max(0, l1 * l1 - a * a)), pp = perp(P, u); if (pp.lengthSq() < 1e-6) pp.set(-u.y, u.x, 0); pp.normalize();
+      var E = S0.clone().addScaledVector(u, a).addScaledVector(pp, h); return [E, E.clone().add(Tg.clone().sub(E).normalize().multiplyScalar(l2))];
+    }
+    /* body: pelvis on the hip point, spine along the hip->shoulder line, neck and head toward the head point */
+    var lat = Z.clone(), K = TK;
+    tr.root.position.copy(tr.root.parent.worldToLocal(hipW.clone()));
+    Object.keys(A).forEach(function (k) { delete A[k]; }); tr.curl = {};
+    ['Bip01_Pelvis', 'Bip01_Spine', 'Bip01_Spine1', 'Bip01_Spine2'].forEach(function (n) { A[n] = [ty.clone(), lat]; });
+    var nk = hdW.clone().sub(shW); A.Bip01_Neck = [nk.clone(), lat]; A.Bip01_Head = [nk.clone(), lat];
+    solve();
+    /* limbs */
+    [['n', 'R'], ['f', 'L']].forEach(function (pair) {
+      var s_ = S[pair[0]], P = 'Bip01_' + pair[1] + '_';
+      var sh0 = wp(P + 'UpperArm'), arm = ik(sh0, s_.tg, tr.ua * K, tr.fa * K, s_.pole), E = arm[0], Wr = arm[1];
+      var crease = s_.pole.clone().negate();
+      A[P + 'UpperArm'] = [E.clone().sub(sh0), crease];
+      var fd = Wr.clone().sub(E), pn = s_.pn.clone(); A[P + 'Forearm'] = [fd.clone(), pn];
+      var along = s_.fixedHand ? s_.along.clone() : fd.clone().normalize(); A[P + 'Hand'] = [along, pn];
+      /* fingers: curl toward the palm; a fist round a handle, relaxed otherwise, flat on the floor */
+      var ax = new T.Vector3().crossVectors(along, perp(pn, along).normalize()).normalize(), flat = s_.fixedHand;
+      ['1', '2', '3', '4'].forEach(function (f) { [[P + 'Finger' + f, s_.gripOn ? 1.15 : flat ? .05 : .2], [P + 'Finger' + f + '1', s_.gripOn ? 1.35 : flat ? .05 : .25], [P + 'Finger' + f + '2', s_.gripOn ? .9 : flat ? .02 : .2]].forEach(function (c) { tr.curl[c[0]] = [ax, c[1]]; }); });
+      tr.curl[P + 'Finger01'] = [ax, s_.gripOn ? .45 : .1]; tr.curl[P + 'Finger02'] = [ax, s_.gripOn ? .5 : .1];
+      /* leg: hip to the ankle target, knee toward where the knee points in the exercise (or the toes) */
+      var hp0 = wp(P + 'Thigh'), mid = s_.hip.clone().lerp(s_.an, .5), kf = s_.kn.clone().sub(mid); kf.z = 0;
+      var toe = s_.toe.clone(), pole = kf.length() > 1.5 ? kf.normalize() : toe.clone();
+      var leg = ik(hp0, s_.an, tr.th * K, tr.sh * K, pole), Kn = leg[0], An = leg[1];
+      A[P + 'Thigh'] = [Kn.clone().sub(hp0), pole]; A[P + 'Calf'] = [An.clone().sub(Kn), toe];
+      var up = new T.Vector3(-toe.y, toe.x, 0); A[P + 'Foot'] = [toe.clone().multiplyScalar(tr.footFwd).addScaledVector(up, -tr.footDown), new T.Vector3(0, 0, s_.sg)];
+      s_.mE = E; s_.mW = Wr; s_.mK = Kn; s_.mA = An; s_.mH = hp0; s_.mS = sh0;
+    });
+    solve();
+    /* hand the real joint positions to the muscle highlights and the props */
+    [['n', 'R'], ['f', 'L']].forEach(function (pair) {
+      var s_ = S[pair[0]], P = 'Bip01_' + pair[1] + '_', h = wp(P + 'Hand'), mb = wp(P + 'Finger2'), al = mb.clone().sub(h), pn = s_.pn.clone();
+      s_.sh = s_.mS; s_.e = wp(P + 'Forearm'); s_.w = h; s_.hip = s_.mH; s_.kn = wp(P + 'Calf'); s_.an = wp(P + 'Foot');
+      s_.grip = h.clone().addScaledVector(al, 1.1).addScaledVector(perp(pn, al).normalize(), s_.gripOn ? 2.6 : 0);
+      s_.across = new T.Vector3().crossVectors(al, pn).normalize(); if (s_.across.lengthSq() < .5) s_.across.set(0, 0, 1);
+    });
   }
   /* framing: the box the figure fills over the whole movement (correct and wrong form), so each camera can hold still and fit it */
   function frameEx(ex) {
@@ -746,7 +857,7 @@
           add(s_.sh, 8); add(s_.e, 5); add(s_.w, 9); add(s_.hip, 10); add(s_.kn, 6); add(s_.an, 5);
           var d = new T.Vector3(Math.cos(rad(s_.ff)), -Math.sin(rad(s_.ff)), 0); add(s_.an.clone().addScaledVector(d, 16), 5);
         });
-        add(new T.Vector3(J.head[0], GROUND - J.head[1], 0), HR + 3);
+        add(new T.Vector3(J.head[0], GROUND - J.head[1], 0), HR + 9);
       });
     });
     (ex.pr || []).forEach(function (p) { if (p && p.k === 'bar') b.y1 = Math.max(b.y1, GROUND - p.y + 8); if (p && p.k === 'box') { b.x0 = Math.min(b.x0, p.x); b.x1 = Math.max(b.x1, p.x + p.w); } });
@@ -816,12 +927,14 @@
       var t2 = along.clone().multiplyScalar(g_ ? .5 : .95).addScaledVector(nrm, g_ ? .85 : .15).normalize();
       ell(f.thumb[1], tb.clone().addScaledVector(t1, 4).addScaledVector(t2, 1.7), t2, 2, 1.05, .95, nrm);
       s_.grip = pc.clone().addScaledVector(nrm, g_ ? 1.6 : 0).addScaledVector(along, 2); s_.across = across;
+      s_.along = along.clone(); s_.nrm = nrm.clone(); s_.fixedHand = onFloor || hfv.lengthSq() > .1; s_.gripOn = g_; s_.toe = new T.Vector3(Math.cos(rad(s_.ff)), -Math.sin(rad(s_.ff)), 0);
       /* trainers: heel-to-toe along the foot angle */
       var dd = new T.Vector3(Math.cos(rad(s_.ff)), -Math.sin(rad(s_.ff)), 0), up = new T.Vector3(-dd.y, dd.x, 0), C0 = s_.an.clone().addScaledVector(dd, 5.6).addScaledVector(up, -3.4);
       ell(f.shoe, C0, dd, 9.6, 5, 4.4, up); ell(f.toe, C0.clone().addScaledVector(dd, 6.2).addScaledVector(up, -.9), dd, 4.6, 4.6, 3, up);
       ell(f.mid, C0.clone().addScaledVector(up, -3.3).addScaledVector(dd, 1.2), dd, 11.6, 5.3, 1.3, up);
       ell(f.sole, C0.clone().addScaledVector(up, -4.4).addScaledVector(dd, 1.2), dd, 11.7, 5.35, .5, up);
     });
+    if (g3.tr) poseTrainer(S, hip, sh, hd, ty);
     var hu = new T.Vector3().subVectors(hd, sh).normalize(), hf = new T.Vector3(hu.y, -hu.x, 0), hz = new T.Vector3().crossVectors(hf, hu);
     I.mx.makeBasis(hf, hu, hz); F_.head.quaternion.setFromRotationMatrix(I.mx); F_.head.position.copy(hd);
     /* props that follow the hands */
@@ -1003,6 +1116,57 @@
     if (!pv.sound) return;
     try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); var o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = f; o.connect(g); g.connect(ac.destination); g.gain.setValueAtTime(.12, ac.currentTime); g.gain.exponentialRampToValueAtTime(.001, ac.currentTime + d); o.start(); o.stop(ac.currentTime + d); } catch (e) { }
   }
+  /* Original workout music, made live with WebAudio (no recording, so nothing to license).
+     124 BPM: kick on every beat, claps on 2 and 4, off-beat hats, a driving bass line and a bright
+     arpeggio over Am - F - C - G. It plays softer during rests. */
+  var mu = { on: true, t: null, next: 0, step: 0, out: null, nb: null };
+  function muCtx() { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); return ac; }
+  function muNoise(c) {
+    if (mu.nb) return mu.nb; var b = c.createBuffer(1, c.sampleRate * .5, c.sampleRate), d = b.getChannelData(0);
+    for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; return (mu.nb = b);
+  }
+  function muNote(c, t, f, d, type, v, cut) {
+    var o = c.createOscillator(), g = c.createGain(), fl = c.createBiquadFilter();
+    o.type = type; o.frequency.value = f; fl.type = 'lowpass'; fl.frequency.setValueAtTime(cut, t); fl.frequency.exponentialRampToValueAtTime(Math.max(200, cut / 4), t + d);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .005); g.gain.exponentialRampToValueAtTime(.001, t + d);
+    o.connect(fl); fl.connect(g); g.connect(mu.out); o.start(t); o.stop(t + d + .02);
+  }
+  function muHit(c, t, kind) {
+    var g = c.createGain();
+    if (kind === 'k') {
+      var o = c.createOscillator(); o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(42, t + .12);
+      g.gain.setValueAtTime(.9, t); g.gain.exponentialRampToValueAtTime(.001, t + .28); o.connect(g); g.connect(mu.out); o.start(t); o.stop(t + .3); return;
+    }
+    var n = c.createBufferSource(), f = c.createBiquadFilter(); n.buffer = muNoise(c);
+    f.type = kind === 'h' ? 'highpass' : 'bandpass'; f.frequency.value = kind === 'h' ? 7000 : 1500;
+    var dur = kind === 'h' ? .05 : .16, v = kind === 'h' ? .18 : .42;
+    g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + dur);
+    n.connect(f); f.connect(g); g.connect(mu.out); n.start(t); n.stop(t + dur + .02);
+  }
+  var MU_CH = [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]];
+  function hz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+  function muStep(c, t, s) {
+    var beat = s % 4, bar = Math.floor(s / 16) % 4, ch = MU_CH[bar], sx = s % 16;
+    if (s % 4 === 0) muHit(c, t, 'k');
+    if (s % 8 === 4) muHit(c, t, 'c');
+    if (beat === 2) muHit(c, t, 'h'); else if (s % 2 && Math.floor(s / 64) % 2) muHit(c, t, 'h');
+    if (s % 2 === 0 && beat !== 0) muNote(c, t, hz(ch[0] - 24), .2, 'sawtooth', .22, 900);
+    if (beat === 0 && sx === 0) [0, 1, 2].forEach(function (j) { muNote(c, t, hz(ch[j]), 1.7, 'triangle', .05, 2400); });
+    var arp = [0, 1, 2, 1, 2, 0, 1, 2][s % 8], oct = (s % 16) > 7 ? 12 : 0;
+    if (Math.floor(s / 32) % 2 || s % 2 === 0) muNote(c, t, hz(ch[arp] + 12 + oct), .16, 'square', .045, 3200);
+  }
+  function muLevel() {
+    if (!mu.out) return; var q = pv.ph[pv.i], v = !mu.on || !pv.run || !q || q.k === 'done' ? 0 : q.k === 'work' ? .32 : .16;
+    mu.out.gain.setTargetAtTime(v, ac.currentTime, .4);
+  }
+  function muStart() {
+    if (!mu.on) return; try {
+      var c = muCtx(); if (!mu.out) { mu.out = c.createGain(); mu.out.gain.value = 0; mu.out.connect(c.destination); }
+      muLevel(); if (mu.t) return; mu.next = c.currentTime + .1;
+      mu.t = setInterval(function () { var sp = 60 / 124 / 4; while (mu.next < c.currentTime + .25) { muStep(c, mu.next, mu.step++); mu.next += sp; } }, 60);
+    } catch (e) { }
+  }
+  function muStop() { if (mu.t) { clearInterval(mu.t); mu.t = null; } if (mu.out) mu.out.gain.setTargetAtTime(0, ac.currentTime, .05); }
   function pvGo(i) {
     var P = pv.ph; pv.i = Math.max(0, Math.min(P.length - 1, i)); var q = P[pv.i], it = pv.st.its[q.x];
     pv.left = q.dur;
@@ -1012,7 +1176,7 @@
     state.playing = q.k === 'work' || q.k === 'warm' || q.k === 'switch';
     if (q.k === 'work') { state.u = 0; state.lastBucket = -1; state.reps = 0; }
     $('#mvPlay').innerHTML = state.playing ? bi('Pause', 'रोकें') : bi('Play', 'चलाएं');
-    pvPaint(); render();
+    pvPaint(); render(); muLevel();
   }
   function pvPaint() {
     var q = pv.ph[pv.i], it = pv.st.its[q.x], e = byId(it.id), dz = doseTxt(it), D = PLAN[plan.day];
@@ -1048,10 +1212,10 @@
     pv.home = document.createComment('stage'); stage.parentNode.insertBefore(pv.home, stage); $('#pvStage').appendChild(stage);
     ov.hidden = false; document.documentElement.classList.add('pv-lock');
     if (ov.requestFullscreen) ov.requestFullscreen().catch(function () { });
-    pvGo(0); $('#pvRun').focus();
+    muStart(); pvGo(0); $('#pvRun').focus();
   }
   function unpresent() {
-    if (!pv.on) return; pv.on = false; var ov = $('#pv'), stage = $('#mvStage');
+    if (!pv.on) return; pv.on = false; muStop(); var ov = $('#pv'), stage = $('#mvStage');
     if (pv.home && stage) { pv.home.parentNode.insertBefore(stage, pv.home); pv.home.remove(); }
     ov.hidden = true; document.documentElement.classList.remove('pv-lock'); state.speed = 1; $('#mvSpd').textContent = '1×';
     if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function () { });
@@ -1063,7 +1227,7 @@
       '<div class="wk-days" id="wkDays" role="tablist" aria-label="Day of the week"></div><div id="wkBox"></div></section>' +
       '<div class="pv" id="pv" role="dialog" aria-modal="true" aria-label="Workout presentation" hidden>' +
       '<div class="pv-top"><div class="pv-day" id="pvDay"></div><div class="pv-stats" id="pvStats"></div><div class="pv-el"><span>' + bi('Time', 'समय') + '</span> <b id="pvEl">0:00</b></div>' +
-      '<button type="button" class="pv-snd" id="pvSnd" aria-pressed="true" title="Sound">🔊</button><button type="button" class="pv-x" id="pvX" aria-label="Exit presentation">✕</button></div>' +
+      '<button type="button" class="pv-snd pv-mu" id="pvMu" aria-pressed="true" title="Music">🎵</button><button type="button" class="pv-snd" id="pvSnd" aria-pressed="true" title="Beeps">🔊</button><button type="button" class="pv-x" id="pvX" aria-label="Exit presentation">✕</button></div>' +
       '<div class="pv-prog"><i id="pvBar"></i></div>' +
       '<div class="pv-main"><div class="pv-stage" id="pvStage"></div><aside class="pv-side"><div class="pv-k" id="pvK"></div><h2 class="pv-name" id="pvName"></h2><div class="pv-dose" id="pvDose"></div>' +
       '<div class="pv-phase" id="pvPhase"></div><div class="pv-time" id="pvTime" aria-live="polite"></div><p class="pv-tip" id="pvTip"></p><div class="pv-next" id="pvNext"></div><ol class="pv-list" id="pvList"></ol></aside></div>' +
@@ -1082,15 +1246,16 @@
       '<div class="mv-ctl"><button class="st-btn sm" type="button" id="mvPlay">' + bi('Pause', 'रोकें') + '</button><input type="range" id="mvScrub" min="0" max="1000" value="0" aria-label="Scrub through the movement"><button class="st-btn sm" type="button" id="mvSpd">1×</button><button class="st-btn sm" type="button" id="mvWrong" hidden></button></div>' +
       '<div class="mv-leg" id="mvLeg"></div>' +
       '<div class="mv-info"><div><h3>' + bi('How to do it', 'कैसे करें') + '</h3><ol id="mvSteps"></ol></div><div><h3>' + bi('Common mistakes', 'आम गलतियां') + '</h3><ul class="bad" id="mvMist"></ul></div></div>' +
-      '<p class="tl-note">' + bi('The same movement is shown from the front, back, left and right so you can check your form from every side. Start light, keep the movement slow, and stop if you feel sharp pain. Not medical advice.', 'एक ही मूवमेंट सामने, पीछे, बाएं और दाएं से दिखाया गया है ताकि आप हर तरफ़ से अपना तरीका जांच सकें। हल्के से शुरू करें, धीरे करें और तेज़ दर्द हो तो रुकें। यह चिकित्सीय सलाह नहीं है।') + '</p></div></div>';
+      '<p class="tl-note">' + bi('The same movement is shown from the front, back, left and right so you can check your form from every side. Start light, keep the movement slow, and stop if you feel sharp pain. Not medical advice.', 'एक ही मूवमेंट सामने, पीछे, बाएं और दाएं से दिखाया गया है ताकि आप हर तरफ़ से अपना तरीका जांच सकें। हल्के से शुरू करें, धीरे करें और तेज़ दर्द हो तो रुकें। यह चिकित्सीय सलाह नहीं है।') + '</p><p class="tl-note mv-credit">' + bi('3D trainer: Microsoft Rocketbox avatar (MIT licence). Workout music in Present mode is generated live in your browser.', '3D ट्रेनर: Microsoft Rocketbox अवतार (MIT लाइसेंस)। प्रेज़ेंट मोड का संगीत आपके ब्राउज़र में ही बनता है।') + '</p></div></div>';
     root.addEventListener('click', function (e) {
       var dy = e.target.closest('[data-day]'); if (dy) { plan.day = +dy.dataset.day; paintPlan(); return; }
       var wt = e.target.closest('[data-watch]'); if (wt) { state.c = byId(wt.dataset.watch).c; setEx(wt.dataset.watch); var mm = $('#mvMain'); if (mm) mm.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
       if (e.target.closest('#wkPresent')) { present(); return; }
       if (e.target.closest('#pvX')) { unpresent(); return; }
-      if (e.target.closest('#pvRun')) { if (pv.ph[pv.i].k === 'done') { pvGo(0); pv.el = 0; } else pv.run = !pv.run; pvPaint(); return; }
+      if (e.target.closest('#pvRun')) { if (pv.ph[pv.i].k === 'done') { pvGo(0); pv.el = 0; } else pv.run = !pv.run; pvPaint(); muLevel(); return; }
       if (e.target.closest('#pvPrev')) { pvGo(pv.i - 1); return; }
       if (e.target.closest('#pvNextB')) { pvGo(pv.i + 1); return; }
+      if (e.target.closest('#pvMu')) { mu.on = !mu.on; var mb = $('#pvMu'); mb.classList.toggle('off', !mu.on); mb.setAttribute('aria-pressed', mu.on); if (mu.on) muStart(); else muLevel(); return; }
       if (e.target.closest('#pvSnd')) { pv.sound = !pv.sound; var sb = $('#pvSnd'); sb.textContent = pv.sound ? '🔊' : '🔇'; sb.setAttribute('aria-pressed', pv.sound); return; }
       var c = e.target.closest('[data-c]'); if (c) { state.c = c.dataset.c; var f = EX.filter(function (x) { return x.c === state.c; })[0]; setEx(f.id); return; }
       var li = e.target.closest('.mv-li'); if (li) { setEx(li.dataset.id); return; }
@@ -1102,7 +1267,7 @@
     document.addEventListener('keydown', function (e) {
       if (!pv.on) return;
       if (e.key === 'Escape') { e.preventDefault(); unpresent(); }
-      else if (e.key === ' ' && !e.target.closest('button')) { e.preventDefault(); pv.run = !pv.run; pvPaint(); }
+      else if (e.key === ' ' && !e.target.closest('button')) { e.preventDefault(); pv.run = !pv.run; pvPaint(); muLevel(); }
       else if (e.key === 'ArrowRight') pvGo(pv.i + 1); else if (e.key === 'ArrowLeft') pvGo(pv.i - 1);
     });
     document.addEventListener('fullscreenchange', function () { if (pv.on && !document.fullscreenElement) { /* keep presenting in the page; Esc again closes */ } render(); });
