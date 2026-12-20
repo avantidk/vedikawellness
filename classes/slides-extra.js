@@ -15,9 +15,9 @@
             <h2 ${ctx.editable(`title.${currentLang}`)} class="text-2xl sm:text-4xl lg:text-5xl font-extrabold anim-text-shimmer mb-1">${slide.title[currentLang]}</h2>
             ${slide.subtitle ? `<p ${ctx.editable(`subtitle.${currentLang}`)} class="text-sm sm:text-lg lg:text-xl muted-text font-semibold">${slide.subtitle[currentLang]}</p>` : ''}
         </div>`;
-    const sexSelect = () => `<select id="vw-sex" onchange="VWW.setSex(this.value)" class="w-full p-2.5 rounded-xl border-2 border-gray-300 bg-white light-surface text-gray-900 font-bold text-sm"><option value="m" ${W.sex === 'm' ? 'selected' : ''}>${T('पुरुष', 'Man')}</option><option value="f" ${W.sex === 'f' ? 'selected' : ''}>${T('महिला', 'Woman')}</option></select>`;
+    const sexSelect = () => `<select id="vw-sex" data-change-action="VWW.setSex" data-args='["$value"]' class="w-full p-2.5 rounded-xl border-2 border-gray-300 bg-white light-surface text-gray-900 font-bold text-sm"><option value="m" ${W.sex === 'm' ? 'selected' : ''}>${T('पुरुष', 'Man')}</option><option value="f" ${W.sex === 'f' ? 'selected' : ''}>${T('महिला', 'Woman')}</option></select>`;
     const tag = (hi, en, tone) => `<p class="font-extrabold text-base sm:text-lg ${tone === 'g' ? 'text-emerald-700 hi-emerald' : tone === 'y' ? 'text-amber-700 hi-amber' : 'text-rose-700 hi-rose'}">${tone === 'g' ? '✅' : tone === 'y' ? '⚠️' : '❌'} ${T(hi, en)}</p>`;
-    const numBox = (id, label, ph) => `<label class="block p-4 rounded-2xl accent-box border border-gray-300/70 shadow-sm"><span class="block text-sm font-extrabold contrast-card-title mb-1.5">${label}</span><input type="number" inputmode="decimal" id="${id}" placeholder="${ph || ''}" oninput="VWW.${id === 'vw-wv' ? 'waist' : 'lipid'}()" class="w-full p-2.5 rounded-xl border-2 border-gray-300 bg-white light-surface text-gray-900 font-bold text-lg"></label>`;
+    const numBox = (id, label, ph) => `<label class="block p-4 rounded-2xl accent-box border border-gray-300/70 shadow-sm"><span class="block text-sm font-extrabold contrast-card-title mb-1.5">${label}</span><input type="number" inputmode="decimal" id="${id}" placeholder="${ph || ''}" data-input-action="VWW.${id === 'vw-wv' ? 'waist' : 'lipid'}" class="w-full p-2.5 rounded-xl border-2 border-gray-300 bg-white light-surface text-gray-900 font-bold text-lg"></label>`;
     const note = (hi, en) => `<p class="text-xs sm:text-sm muted-text font-semibold mt-2">${T(hi, en)}</p>`;
 
     const TONES = { emerald: ['#10b981', '#047857'], amber: ['#f59e0b', '#b45309'], rose: ['#f43f5e', '#be123c'], sky: ['#0ea5e9', '#0369a1'], purple: ['#a855f7', '#7e22ce'], teal: ['#14b8a6', '#0f766e'] };
@@ -36,7 +36,7 @@
         </div>`;
     const G = '#15803d', Y = '#b45309', R = '#be123c';
 
-    /* ---------- state helpers called from inline handlers ---------- */
+    /* ---------- state helpers called from data-action buttons (see engine.js) ---------- */
     W.vote = k => { W[k]++; renderSlide(); };
     W.setSex = v => { W.sex = v; if (document.getElementById('vw-wv')) W.waist(); else W.lipid(); };
     W.lipid = function () {
@@ -130,8 +130,8 @@
             <div class="${s.image ? 'grid grid-cols-1 lg:grid-cols-12 gap-6 items-center max-w-6xl' : 'max-w-3xl'} mx-auto w-full">
                 ${s.image ? `<div class="lg:col-span-5 anim-item anim-delay-1"><div class="vf-photo rounded-3xl overflow-hidden shadow-xl border-4 border-white/80 aspect-[4/3] w-full">${c.renderReplaceableImage(s.image, currentSlide, 'image', 'Desi ghee')}</div></div>` : ''}
                 <div class="${s.image ? 'lg:col-span-7' : ''} grid grid-cols-1 sm:grid-cols-2 gap-5 w-full anim-item anim-delay-2">
-                <button onclick="VWW.vote('yes')" class="p-8 rounded-3xl accent-box border-2 border-emerald-400 shadow-lg hover:-translate-y-1 transition text-center"><span class="block text-6xl mb-2 sym-float">${(s.optionA && s.optionA.emoji) || '👍'}</span><span class="block text-xl font-extrabold contrast-card-title">${s.optionA ? s.optionA.label[currentLang] : T('अच्छा', 'Good')}</span><span class="block text-4xl font-black primary-text mt-1">${W.yes}</span></button>
-                <button onclick="VWW.vote('no')" class="p-8 rounded-3xl accent-box border-2 border-rose-400 shadow-lg hover:-translate-y-1 transition text-center"><span class="block text-6xl mb-2 sym-float">${(s.optionB && s.optionB.emoji) || '👎'}</span><span class="block text-xl font-extrabold contrast-card-title">${s.optionB ? s.optionB.label[currentLang] : T('बुरा', 'Bad')}</span><span class="block text-4xl font-black text-rose-600 mt-1">${W.no}</span></button>
+                <button data-action="VWW.vote" data-arg="yes" class="p-8 rounded-3xl accent-box border-2 border-emerald-400 shadow-lg hover:-translate-y-1 transition text-center"><span class="block text-6xl mb-2 sym-float">${(s.optionA && s.optionA.emoji) || '👍'}</span><span class="block text-xl font-extrabold contrast-card-title">${s.optionA ? s.optionA.label[currentLang] : T('अच्छा', 'Good')}</span><span class="block text-4xl font-black primary-text mt-1">${W.yes}</span></button>
+                <button data-action="VWW.vote" data-arg="no" class="p-8 rounded-3xl accent-box border-2 border-rose-400 shadow-lg hover:-translate-y-1 transition text-center"><span class="block text-6xl mb-2 sym-float">${(s.optionB && s.optionB.emoji) || '👎'}</span><span class="block text-xl font-extrabold contrast-card-title">${s.optionB ? s.optionB.label[currentLang] : T('बुरा', 'Bad')}</span><span class="block text-4xl font-black text-rose-600 mt-1">${W.no}</span></button>
                 </div>
             </div>`,
 
@@ -146,7 +146,7 @@
                     </svg>
                 </div>
                 <p class="text-center font-bold mt-2">🟡 LDL &nbsp; 🟢 HDL</p>
-                <p class="text-center my-2"><input type="range" min="0" max="140" value="0" aria-label="${T('प्लाक', 'Plaque')}" oninput="VWW.artery(+this.value)" class="w-full max-w-md accent-amber-600 cursor-pointer"></p>
+                <p class="text-center my-2"><input type="range" min="0" max="140" value="0" aria-label="${T('प्लाक', 'Plaque')}" data-input-action="VWW.artery" data-args='["$num"]' class="w-full max-w-md accent-amber-600 cursor-pointer"></p>
                 <h3 id="vw-artery-msg" class="text-center text-lg sm:text-xl font-extrabold contrast-card-title">${T('प्लाक बढ़ाने के लिए स्लाइडर खींचें', 'Drag the slider to add plaque')}</h3>
                 ${note('सरल चित्रण', 'Simplified illustration')}
             </div>`,
@@ -224,10 +224,10 @@
                     </div>
                 </div>
                 <div class="vf-ctl">
-                    <div class="vf-kind"><button data-kind="oil" class="${W.kind === 'oil' ? 'on' : ''}" onclick="VWW.setKind('oil')">🫒 ${T('तेल', 'Oil')}</button><button data-kind="ghee" class="${W.kind === 'ghee' ? 'on' : ''}" onclick="VWW.setKind('ghee')">🧈 ${T('घी', 'Ghee')}</button></div>
-                    <button class="vf-step" aria-label="${T('कम', 'Less')}" onclick="VWW.oilStep(-1)">−</button>
-                    <input id="vf-slider" type="range" min="0" max="12" value="${W.tsp}" aria-label="${T('चम्मच', 'Teaspoons')}" oninput="VWW.oil(this.value)" class="vf-range-in">
-                    <button class="vf-step" aria-label="${T('ज़्यादा', 'More')}" onclick="VWW.oilStep(1)">+</button>
+                    <div class="vf-kind"><button data-kind="oil" class="${W.kind === 'oil' ? 'on' : ''}" data-action="VWW.setKind" data-arg="oil">🫒 ${T('तेल', 'Oil')}</button><button data-kind="ghee" class="${W.kind === 'ghee' ? 'on' : ''}" data-action="VWW.setKind" data-arg="ghee">🧈 ${T('घी', 'Ghee')}</button></div>
+                    <button class="vf-step" aria-label="${T('कम', 'Less')}" data-action="VWW.oilStep" data-args="[-1]">−</button>
+                    <input id="vf-slider" type="range" min="0" max="12" value="${W.tsp}" aria-label="${T('चम्मच', 'Teaspoons')}" data-input-action="VWW.oil" data-args='["$value"]' class="vf-range-in">
+                    <button class="vf-step" aria-label="${T('ज़्यादा', 'More')}" data-action="VWW.oilStep" data-args="[1]">+</button>
                 </div>
                 <div id="vf-oil-out" class="vf-out">${W.oilOut()}</div>
             </div>`,
@@ -270,7 +270,7 @@
         'swaps-reveal': (s, c) => {
             const left = s.swaps.filter((_, i) => !W.rev[i]).length;
             return `${head(s, c)}
-            <div class="flex justify-end mb-2 anim-item"><button id="vf-next" onclick="VWW.revealNext()" ${left ? '' : 'disabled'} class="vf-btn">${left ? `👆 ${T('अगला दिखाएँ', 'Reveal next')} (${left})` : `✅ ${T('सब दिख गए', 'All revealed')}`}</button></div>
+            <div class="flex justify-end mb-2 anim-item"><button id="vf-next" data-action="VWW.revealNext" ${left ? '' : 'disabled'} class="vf-btn">${left ? `👆 ${T('अगला दिखाएँ', 'Reveal next')} (${left})` : `✅ ${T('सब दिख गए', 'All revealed')}`}</button></div>
             <div class="space-y-3 anim-item anim-delay-2">
                 ${s.swaps.map((x, i) => `
                 <div class="grid grid-cols-1 sm:grid-cols-11 gap-3 items-center p-3 rounded-2xl accent-box border border-gray-200/60 shadow-sm">
@@ -282,7 +282,7 @@
                     <div class="vf-good sm:col-span-5 relative overflow-hidden flex items-center gap-3 bg-emerald-50 text-emerald-900 p-2.5 rounded-xl border border-emerald-200 ${W.rev[i] ? 'vf-pop' : ''}">
                         <div class="w-14 h-14 rounded-lg shrink-0 bg-white/80 flex items-center justify-center text-3xl">${x.goodEmoji || '🍽️'}</div>
                         <div class="flex items-center gap-2.5">${renderLoopingTickSVG()}<span class="font-bold text-xs sm:text-sm">${L(x.good)}</span></div>
-                        <button class="vf-glass ${W.rev[i] ? 'gone' : ''}" data-i="${i}" ${W.rev[i] ? 'disabled' : ''} onclick="VWW.reveal(${i})" aria-label="${T('दिखाने के लिए टैप करें', 'Tap to reveal')}"><span><i class="fa-solid fa-hand-pointer"></i> ${T('दिखाने के लिए टैप करें', 'Tap to reveal')}</span></button>
+                        <button class="vf-glass ${W.rev[i] ? 'gone' : ''}" data-i="${i}" ${W.rev[i] ? 'disabled' : ''} data-action="VWW.reveal" data-args="[${i}]" aria-label="${T('दिखाने के लिए टैप करें', 'Tap to reveal')}"><span><i class="fa-solid fa-hand-pointer"></i> ${T('दिखाने के लिए टैप करें', 'Tap to reveal')}</span></button>
                     </div>
                 </div>`).join('')}
             </div>`;
@@ -294,7 +294,7 @@
             return `${head(s, c)}
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
                 <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-3 anim-item anim-delay-1">
-                    ${days.map((d, i) => `<button onclick="VWW.day(${i})" aria-pressed="${!!W.days[i]}" class="text-left p-3.5 rounded-2xl border-2 transition shadow-sm flex items-center gap-3 ${W.days[i] ? 'bg-emerald-50 border-emerald-500 text-emerald-950 light-surface vq-glow' : 'accent-box border-gray-300/70 hover:border-emerald-500'}">
+                    ${days.map((d, i) => `<button data-action="VWW.day" data-args="[${i}]" aria-pressed="${!!W.days[i]}" class="text-left p-3.5 rounded-2xl border-2 transition shadow-sm flex items-center gap-3 ${W.days[i] ? 'bg-emerald-50 border-emerald-500 text-emerald-950 light-surface vq-glow' : 'accent-box border-gray-300/70 hover:border-emerald-500'}">
                         <span class="w-9 h-9 rounded-xl ${W.days[i] ? 'bg-emerald-600 text-white' : 'bg-gray-200 text-gray-700'} flex items-center justify-center font-black shrink-0">${W.days[i] ? '<i class="fa-solid fa-check"></i>' : i + 1}</span>
                         <span><span class="block text-[11px] font-extrabold uppercase opacity-70">${T('दिन', 'Day')} ${i + 1}</span><span class="font-bold text-sm sm:text-base">${d[currentLang]}</span></span></button>`).join('')}
                     <div class="sm:col-span-2 text-center font-extrabold primary-text">${n} / ${days.length} ${T('दिन पूरे', 'days done')} ${n === days.length && n ? '🏆' : ''}</div>

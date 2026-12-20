@@ -109,7 +109,7 @@ const VWQuiz = (function () {
                 if (k === correct) { cls = 'border-emerald-500 bg-emerald-50 light-surface text-emerald-950 vq-glow cursor-default'; badge = 'bg-emerald-600 text-white'; mark = '<i class="fa-solid fa-circle-check text-emerald-600 text-xl vq-pop"></i>'; }
                 else if (k === st.picked) { cls = 'border-rose-500 bg-rose-50 light-surface text-rose-950 vq-shake cursor-default'; badge = 'bg-rose-600 text-white'; mark = '<i class="fa-solid fa-circle-xmark text-rose-600 text-xl vq-pop"></i>'; }
             }
-            return `<button ${answered ? 'disabled' : ''} onclick="VWQuiz.pick(${k}, event)" class="vq-opt w-full text-left flex items-center gap-3 p-3.5 sm:p-4 rounded-2xl border-2 transition ${cls}">
+            return `<button ${answered ? 'disabled' : ''} ${vwAct('VWQuiz.pick', k, '$el')} class="vq-opt w-full text-left flex items-center gap-3 p-3.5 sm:p-4 rounded-2xl border-2 transition ${cls}">
                         <span class="w-9 h-9 rounded-xl ${badge} flex items-center justify-center font-black shrink-0">${LETTERS[k]}</span>
                         <span class="flex-grow font-bold text-sm sm:text-base lg:text-lg contrast-card-title">${esc(L2(o))}</span>
                         ${mark}
@@ -130,7 +130,7 @@ const VWQuiz = (function () {
                     <p class="text-sm sm:text-base font-medium leading-relaxed"><span class="font-extrabold">${T('व्याख्या', 'Why')}:</span> ${esc(L2(q.explain))}</p>
                 </div>
                 <div class="mt-4 text-right">
-                    <button onclick="VWQuiz.next()" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl primary-bg text-white font-extrabold text-sm sm:text-base shadow-md hover:opacity-90 transition">
+                    <button data-action="VWQuiz.next" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl primary-bg text-white font-extrabold text-sm sm:text-base shadow-md hover:opacity-90 transition">
                         ${st.i === n - 1 ? T('नतीजा देखें', 'See my score') : T('अगला प्रश्न', 'Next question')} <i class="fa-solid fa-arrow-right"></i>
                     </button>
                 </div>`;
@@ -173,8 +173,8 @@ const VWQuiz = (function () {
                 <h2 class="text-2xl sm:text-3xl font-extrabold ${msg[1]} mb-1">${msg[0]}</h2>
                 <p class="text-sm sm:text-base muted-text font-semibold mb-5">${T('यह सिर्फ़ अभ्यास के लिए है, इसका कोई रिकॉर्ड नहीं रखा जाता।', 'This quiz is only for practice. Nothing is shared or graded.')}</p>
                 <div class="flex flex-wrap items-center justify-center gap-3">
-                    <button onclick="VWQuiz.retry()" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl primary-bg text-white font-extrabold text-sm shadow hover:opacity-90 transition"><i class="fa-solid fa-rotate-right"></i> ${T('फिर से कोशिश करें', 'Try again')}</button>
-                    <button onclick="VWQuiz.review()" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white light-surface text-gray-800 border-2 border-gray-300 font-extrabold text-sm shadow-sm hover:bg-gray-50 transition"><i class="fa-solid fa-book-open"></i> ${T('स्लाइड दोबारा देखें', 'Review the slides')}</button>
+                    <button data-action="VWQuiz.retry" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl primary-bg text-white font-extrabold text-sm shadow hover:opacity-90 transition"><i class="fa-solid fa-rotate-right"></i> ${T('फिर से कोशिश करें', 'Try again')}</button>
+                    <button data-action="VWQuiz.review" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white light-surface text-gray-800 border-2 border-gray-300 font-extrabold text-sm shadow-sm hover:bg-gray-50 transition"><i class="fa-solid fa-book-open"></i> ${T('स्लाइड दोबारा देखें', 'Review the slides')}</button>
                     ${next}
                 </div>
                 <div class="mt-5 p-4 rounded-2xl accent-box border border-gray-300/70 text-left sm:text-center">
@@ -185,8 +185,9 @@ const VWQuiz = (function () {
     }
 
     /* ---------- actions ---------- */
-    function pick(k, ev) {
+    function pick(k, btn) {
         if (st.picked !== null) return;
+        const rect = btn && btn.getBoundingClientRect ? btn.getBoundingClientRect() : null;   // before refresh() redraws the buttons
         const q = Q()[st.i];
         st.picked = k;
         const ok = k === q.answer;
@@ -194,7 +195,6 @@ const VWQuiz = (function () {
         if (ok) st.score++;
         refresh();
         if (ok) {
-            const rect = ev && ev.currentTarget ? ev.currentTarget.getBoundingClientRect() : null;
             burst(rect ? rect.left + rect.width / 2 : innerWidth / 2, rect ? rect.top + rect.height / 2 : innerHeight / 2, 70, 9);
         }
         const fb = document.querySelector('#vw-quiz-box .vq-rise');

@@ -49,6 +49,72 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 /* image addresses: web, site-relative or an uploaded photo (data:image) only; anything else (e.g. javascript:) is dropped */
 const safeImg = u => { u = String(u ?? '').trim(); return /^(https?:\/\/|data:image\/|\.{0,2}\/|[\w-]+\/)/i.test(u) && !/^javascript:/i.test(u) ? u : ''; };
 
+// =========================================================
+// EVENT DELEGATION
+// The page has no inline on...="" handlers (the Content-Security-Policy
+// only lets in scripts it knows by hash). Buttons say what they do instead:
+//   data-action="fn"          on click   (fn or Module.fn)
+//   data-input-action="fn"    on input
+//   data-change-action="fn"   on change
+//   data-arg="text"           one text argument, or
+//   data-args='[...]'         JSON list; "$el" = the element, "$value" = its value,
+//                             "$num" = its value as a number, "$event" = the event
+//   data-edit-guard           a link that does nothing while editing
+//   <img data-fallback="url">           shows url if the photo fails to load
+//   <img data-fallback-hide="self|parent"> hides the photo (or its parent) instead
+// In JS-built HTML use vwAct('fn', ...args) / vwOn('input', 'fn', ...args).
+// =========================================================
+const VW_EVENT_ATTR = { click: 'data-action', input: 'data-input-action', change: 'data-change-action' };
+function vwOn(type, name, ...args) {
+    let a = `${VW_EVENT_ATTR[type]}="${esc(name)}"`;
+    if (args.length) a += ` data-args="${esc(JSON.stringify(args))}"`;
+    return a;
+}
+const vwAct = (name, ...args) => vwOn('click', name, ...args);
+function vwModule(name) {
+    switch (name) {
+        case 'VWExport': return typeof VWExport !== 'undefined' ? VWExport : null;
+        case 'VWQuiz': return typeof VWQuiz !== 'undefined' ? VWQuiz : null;
+        case 'VWArticle': return typeof VWArticle !== 'undefined' ? VWArticle : null;
+        case 'VWInk': return typeof VWInk !== 'undefined' ? VWInk : null;
+        case 'VWW': return window.VWW || null;
+        default: return null;
+    }
+}
+function vwRun(el, attr, e) {
+    const name = el.getAttribute(attr);
+    const parts = name.split('.');
+    const owner = parts.length === 2 ? vwModule(parts[0]) : parts.length === 1 ? window : null;
+    const fn = owner && owner[parts[parts.length - 1]];
+    if (typeof fn !== 'function') { console.warn('Unknown action: ' + name); return; }
+    let args = [];
+    if (el.hasAttribute('data-args')) {
+        try { args = JSON.parse(el.getAttribute('data-args')); } catch (err) { console.warn('Bad data-args on', el); return; }
+        args = args.map(a => a === '$el' ? el : a === '$value' ? el.value : a === '$num' ? +el.value : a === '$event' ? e : a);
+    } else if (el.hasAttribute('data-arg')) args = [el.getAttribute('data-arg')];
+    return fn.apply(owner, args);
+}
+document.addEventListener('click', e => {
+    const t = e.target;
+    if (!t || !t.closest) return;
+    if (isEditMode && t.closest('[data-edit-guard]')) e.preventDefault();
+    const el = t.closest('[data-action]');
+    if (el && !el.disabled) vwRun(el, 'data-action', e);
+});
+['input', 'change'].forEach(type => document.addEventListener(type, e => {
+    const t = e.target, attr = VW_EVENT_ATTR[type];
+    const el = t && t.closest && t.closest('[' + attr + ']');
+    if (el) vwRun(el, attr, e);
+}));
+document.addEventListener('error', e => {
+    const img = e.target;
+    if (!img || img.tagName !== 'IMG') return;
+    const fb = img.getAttribute('data-fallback');
+    if (fb) { img.removeAttribute('data-fallback'); img.src = fb; return; }
+    const hide = img.getAttribute('data-fallback-hide');
+    if (hide) (hide === 'parent' ? img.parentNode : img).style.display = 'none';
+}, true);
+
 // Curated Smart Style Presets
 const SMART_STYLES = [
     { theme: 'theme-ocean', anim: 'bg-anim-waves', font: "'Poppins', 'Noto Sans Devanagari', sans-serif", label: 'Ocean Waves' },
@@ -141,7 +207,7 @@ function updateNestedField(slideIdx, path, value) {
 
 function editable(path) {
     if (!isEditMode) return '';
-    return `contenteditable="true" data-field="${path}" oninput="handleTextEdit(this)"`;
+    return `contenteditable="true" data-field="${path}" ${vwOn('input', 'handleTextEdit', '$el')}`;
 }
 
 // Slide text is plain text but is drawn as HTML: never let typed or imported text add tags.
@@ -161,13 +227,13 @@ function handleTextEdit(el) {
 function renderReplaceableImage(imgUrl, slideIdx, fieldPath, altText, extraClasses = "w-full h-full object-cover") {
     const btnLabel = currentLang === 'hi' ? 'फोटो बदलें' : 'Change Photo';
     const replaceBtn = IS_VIEWER_ONLY ? '' : `
-            <button onclick="openPhotoModal(${slideIdx}, '${fieldPath}')" class="img-replace-btn editor-only" title="Replace this photo">
+            <button ${vwAct('openPhotoModal', slideIdx, fieldPath)} class="img-replace-btn editor-only" title="Replace this photo">
                 <i class="fa-solid fa-camera"></i>
                 <span>${btnLabel}</span>
             </button>`;
     return `
         <div class="img-wrapper w-full h-full">
-            <img src="${esc(safeImg(imgUrl))}" alt="${esc(altText)}" onerror="this.onerror=null;this.src='https://placehold.co/800x600/0369a1/ffffff?text=Vedika+Health+and+Wellness'" class="${extraClasses}">
+            <img src="${esc(safeImg(imgUrl))}" alt="${esc(altText)}" data-fallback="https://placehold.co/800x600/0369a1/ffffff?text=Vedika+Health+and+Wellness" class="${extraClasses}">
             ${replaceBtn}
         </div>
     `;
@@ -236,8 +302,8 @@ function buildSlideHTML(slide) {
     let html = '';
     const reorderControls = isEditMode ? `
         <div class="flex gap-1 mt-1.5 justify-end opacity-80">
-            <button onclick="moveElement(this, -1)" class="px-2 py-0.5 text-xs bg-gray-200 hover:bg-gray-300 text-gray-800 rounded">↑</button>
-            <button onclick="moveElement(this, 1)" class="px-2 py-0.5 text-xs bg-gray-200 hover:bg-gray-300 text-gray-800 rounded">↓</button>
+            <button ${vwAct('moveElement', '$el', -1)} class="px-2 py-0.5 text-xs bg-gray-200 hover:bg-gray-300 text-gray-800 rounded">↑</button>
+            <button ${vwAct('moveElement', '$el', 1)} class="px-2 py-0.5 text-xs bg-gray-200 hover:bg-gray-300 text-gray-800 rounded">↓</button>
         </div>
     ` : '';
 
@@ -255,12 +321,12 @@ function buildSlideHTML(slide) {
                         <i class="fa-solid fa-leaf mr-1.5 text-amber-300 sym-sway"></i>${slide.brandName}
                     </span>
                     <span class="opacity-50">|</span>
-                    <a href="https://vedikawellness.com/" target="_blank" rel="noopener noreferrer" onclick="if(isEditMode) event.preventDefault();" class="text-xs sm:text-base font-semibold hover:underline flex items-center gap-1.5 text-white">
+                    <a href="https://vedikawellness.com/" target="_blank" rel="noopener noreferrer" data-edit-guard class="text-xs sm:text-base font-semibold hover:underline flex items-center gap-1.5 text-white">
                         <i class="fa-solid fa-globe text-amber-200"></i>
                         <span ${editable('website')}>${slide.website}</span>
                     </a>
                     <span class="opacity-50">|</span>
-                    <a href="https://wa.me/918193989452" target="_blank" rel="noopener noreferrer" onclick="if(isEditMode) event.preventDefault();" class="text-xs sm:text-base font-bold hover:underline flex items-center gap-1.5 text-white bg-black/25 px-3 py-0.5 rounded-full">
+                    <a href="https://wa.me/918193989452" target="_blank" rel="noopener noreferrer" data-edit-guard class="text-xs sm:text-base font-bold hover:underline flex items-center gap-1.5 text-white bg-black/25 px-3 py-0.5 rounded-full">
                         <i class="fa-brands fa-whatsapp text-lime-300 text-lg sym-pulse-soft"></i>
                         <span ${editable('phone')}>${slide.phone}</span>
                     </a>
@@ -691,24 +757,24 @@ function buildSlideHTML(slide) {
 
                 <div class="flex flex-wrap items-center gap-2 shrink-0">
                     <div class="inline-flex rounded-xl bg-gray-200 p-1 text-xs sm:text-sm font-bold">
-                        <button onclick="setFoodCategory('all')" class="px-3 py-1 rounded-lg transition ${foodCategoryFilter === 'all' ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-700 hover:text-gray-900'}">
+                        <button data-action="setFoodCategory" data-arg="all" class="px-3 py-1 rounded-lg transition ${foodCategoryFilter === 'all' ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-700 hover:text-gray-900'}">
                             ${T('सभी', 'All')} (${foods.length})
                         </button>
-                        <button onclick="setFoodCategory('veg')" class="px-3 py-1 rounded-lg transition flex items-center gap-1.5 ${foodCategoryFilter === 'veg' ? 'bg-emerald-700 text-white shadow-sm' : 'text-emerald-900 hover:bg-emerald-100'}">
+                        <button data-action="setFoodCategory" data-arg="veg" class="px-3 py-1 rounded-lg transition flex items-center gap-1.5 ${foodCategoryFilter === 'veg' ? 'bg-emerald-700 text-white shadow-sm' : 'text-emerald-900 hover:bg-emerald-100'}">
                             <span class="w-2.5 h-2.5 rounded-full ${foodCategoryFilter === 'veg' ? 'bg-white' : 'bg-emerald-600'}"></span>
                             ${T('शाकाहारी', 'Veg')}
                         </button>
-                        <button onclick="setFoodCategory('nonveg')" class="px-3 py-1 rounded-lg transition flex items-center gap-1.5 ${foodCategoryFilter === 'nonveg' ? 'bg-rose-700 text-white shadow-sm' : 'text-rose-900 hover:bg-rose-100'}">
+                        <button data-action="setFoodCategory" data-arg="nonveg" class="px-3 py-1 rounded-lg transition flex items-center gap-1.5 ${foodCategoryFilter === 'nonveg' ? 'bg-rose-700 text-white shadow-sm' : 'text-rose-900 hover:bg-rose-100'}">
                             <span class="w-2.5 h-2.5 rounded-full ${foodCategoryFilter === 'nonveg' ? 'bg-white' : 'bg-rose-600'}"></span>
                             ${T('मांसाहारी', 'Non-Veg')}
                         </button>
                     </div>
 
                     <div class="inline-flex rounded-xl primary-bg p-1 text-xs sm:text-sm font-bold shadow-md">
-                        <button onclick="setFoodUnitMode('serving')" class="px-3.5 py-1 rounded-lg transition ${foodUnitMode === 'serving' ? 'bg-white text-gray-900 shadow' : 'text-white hover:bg-white/10'}">
+                        <button data-action="setFoodUnitMode" data-arg="serving" class="px-3.5 py-1 rounded-lg transition ${foodUnitMode === 'serving' ? 'bg-white text-gray-900 shadow' : 'text-white hover:bg-white/10'}">
                             <i class="fa-solid fa-bowl-food mr-1"></i>${T('प्रति सर्विंग', 'Per Serving')}
                         </button>
-                        <button onclick="setFoodUnitMode('100g')" class="px-3.5 py-1 rounded-lg transition ${foodUnitMode === '100g' ? 'bg-white text-gray-900 shadow' : 'text-white hover:bg-white/10'}">
+                        <button data-action="setFoodUnitMode" data-arg="100g" class="px-3.5 py-1 rounded-lg transition ${foodUnitMode === '100g' ? 'bg-white text-gray-900 shadow' : 'text-white hover:bg-white/10'}">
                             <i class="fa-solid fa-scale-balanced mr-1"></i>${T('प्रति 100g', 'Per 100g')}
                         </button>
                     </div>
@@ -723,7 +789,7 @@ function buildSlideHTML(slide) {
                         const isSelected = food.id === activeFood.id;
                         const barWidth = Math.max(3, Math.min(100, Math.round(((fStats[barKey] || 0) / barMax) * 100)));
                         return `
-                            <button onclick="selectFoodItem('${food.id}')" class="text-left p-3 rounded-2xl accent-box border-2 transition cursor-pointer ${isSelected ? 'food-card-active' : 'border-gray-300/70 hover:border-sky-500'}">
+                            <button ${vwAct('selectFoodItem', String(food.id))} class="text-left p-3 rounded-2xl accent-box border-2 transition cursor-pointer ${isSelected ? 'food-card-active' : 'border-gray-300/70 hover:border-sky-500'}">
                                 <div class="flex items-center justify-between mb-1.5">
                                     <div class="w-10 h-10 rounded-xl bg-gradient-to-br ${food.color} text-white flex items-center justify-center text-xl shadow-sm">
                                         ${food.emoji}
@@ -749,7 +815,7 @@ function buildSlideHTML(slide) {
                 <div class="lg:col-span-5 p-4 rounded-3xl bg-white light-surface border-2 border-sky-400 shadow-xl space-y-3">
                     <div class="flex items-center gap-3.5 border-b border-gray-200 pb-3">
                         <div class="w-20 h-20 rounded-2xl overflow-hidden shadow-md shrink-0 relative border-2 border-white">
-                            <img src="${esc(safeImg(activeFood.image))}" alt="${esc(activeFood.name[currentLang])}" onerror="this.onerror=null;this.src='https://placehold.co/200x200/0369a1/ffffff?text=${encodeURIComponent(activeFood.emoji)}'" class="w-full h-full object-cover">
+                            <img src="${esc(safeImg(activeFood.image))}" alt="${esc(activeFood.name[currentLang])}" data-fallback="${esc('https://placehold.co/200x200/0369a1/ffffff?text=' + encodeURIComponent(activeFood.emoji))}" class="w-full h-full object-cover">
                             <span class="absolute bottom-1 right-1 bg-white/90 rounded-md px-1 text-sm shadow">${activeFood.emoji}</span>
                         </div>
                         <div class="min-w-0">
@@ -1236,11 +1302,11 @@ function buildSlideHTML(slide) {
                     <div class="p-4 sm:p-5 rounded-2xl bg-sky-50 light-surface border-2 border-sky-400 space-y-3">
                         <p ${editable(`ctaHeading.${currentLang}`)} class="text-xs sm:text-sm lg:text-base font-extrabold uppercase tracking-wide primary-text">${slide.ctaHeading[currentLang]}</p>
                         <div class="flex flex-wrap gap-3">
-                            <a href="https://vedikawellness.com/" target="_blank" rel="noopener noreferrer" onclick="if(isEditMode) event.preventDefault();" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl primary-bg hover:opacity-90 text-white font-extrabold text-sm sm:text-base shadow-md transition">
+                            <a href="https://vedikawellness.com/" target="_blank" rel="noopener noreferrer" data-edit-guard class="inline-flex items-center gap-2 px-6 py-3 rounded-xl primary-bg hover:opacity-90 text-white font-extrabold text-sm sm:text-base shadow-md transition">
                                 <i class="fa-solid fa-globe text-amber-300"></i>
                                 <span ${editable('website')}>${slide.website}</span>
                             </a>
-                            <a href="https://wa.me/918193989452" target="_blank" rel="noopener noreferrer" onclick="if(isEditMode) event.preventDefault();" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-green-700 hover:bg-green-800 text-white font-extrabold text-sm sm:text-base shadow-md transition">
+                            <a href="https://wa.me/918193989452" target="_blank" rel="noopener noreferrer" data-edit-guard class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-green-700 hover:bg-green-800 text-white font-extrabold text-sm sm:text-base shadow-md transition">
                                 <i class="fa-brands fa-whatsapp text-xl"></i>
                                 <span ${editable('phone')}>${slide.phone}</span>
                             </a>
@@ -1518,12 +1584,12 @@ function updateNavigationUI() {
 
     const dotsContainer = $id('slide-dots');
     let dots = slidesData.map((_, index) => `
-        <button onclick="goToSlide(${index})" aria-label="Slide ${index + 1}" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full text-[11px] font-bold transition flex items-center justify-center shrink-0 ${index === currentSlide ? 'primary-bg text-white scale-110 shadow' : 'bg-gray-200/70 text-gray-700 hover:bg-gray-300'}">
+        <button ${vwAct('goToSlide', index)} aria-label="Slide ${index + 1}" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full text-[11px] font-bold transition flex items-center justify-center shrink-0 ${index === currentSlide ? 'primary-bg text-white scale-110 shadow' : 'bg-gray-200/70 text-gray-700 hover:bg-gray-300'}">
             ${index + 1}
         </button>
     `).join('');
     if (hasQuiz()) {
-        dots += `<button onclick="goToSlide(${slidesData.length})" aria-label="Quiz" title="Quiz" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full text-[11px] font-bold transition flex items-center justify-center shrink-0 ${quiz ? 'bg-amber-500 text-white scale-110 shadow' : 'bg-amber-100 text-amber-800 hover:bg-amber-200'}"><i class="fa-solid fa-circle-question"></i></button>`;
+        dots += `<button ${vwAct('goToSlide', slidesData.length)} aria-label="Quiz" title="Quiz" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full text-[11px] font-bold transition flex items-center justify-center shrink-0 ${quiz ? 'bg-amber-500 text-white scale-110 shadow' : 'bg-amber-100 text-amber-800 hover:bg-amber-200'}"><i class="fa-solid fa-circle-question"></i></button>`;
     }
     dotsContainer.innerHTML = dots;
     const active = dotsContainer.children[currentSlide];

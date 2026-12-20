@@ -47,6 +47,28 @@ const VWExport = (function () {
     }
 
     /* ---------------------------------------------------------------- HTML */
+    /* The copied page keeps this site's Content-Security-Policy, but with its own
+       inline scripts allowed by hash and fonts and photos from this site allowed.
+       Where the browser cannot work out hashes (not https), the policy is left out. */
+    async function exportPolicy(doc, inline, base) {
+        const meta = doc.querySelector('meta[http-equiv="Content-Security-Policy"]');
+        if (!meta) return;
+        if (!(window.crypto && crypto.subtle && window.TextEncoder)) { meta.remove(); return; }
+        const enc = new TextEncoder();
+        const hashes = await Promise.all(inline.map(async s => {
+            const d = new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode(s)));
+            let bin = ''; for (let i = 0; i < d.length; i++) bin += String.fromCharCode(d[i]);
+            return `'sha256-${btoa(bin)}'`;
+        }));
+        const origin = new URL(base).origin;
+        meta.setAttribute('content', meta.getAttribute('content').split(';').map(d => {
+            d = d.trim();
+            if (/^script-src\s/.test(d)) return 'script-src ' + hashes.join(' ');
+            if (/^(font-src|img-src)\s/.test(d)) return d + ' ' + origin;
+            return d;
+        }).join('; '));
+    }
+
     async function exportHTML() {
         closeModal();
         showToast(T('HTML फ़ाइल बन रही है…', 'Building your HTML page…'));
@@ -54,13 +76,18 @@ const VWExport = (function () {
             const b = assetBase();
             const [tw, own, fa, eng, extra, quiz, art, ink, qr] = await Promise.all(
                 ['tailwind.css', 'classes.css', 'vendor/fa/all.min.css', 'engine.js', 'slides-extra.js', 'quiz.js', 'article.js', 'annotate.js', 'vendor/qrcode.js'].map(f => getText(b + f)));
-            const faCss = fa.replace(/url\((\.\.\/webfonts\/[^)]+)\)/g, (m, p) => `url(${b}vendor/fa/${p.replace('../', '')})`);
+            const faCss = fa.replace(/url\((['"]?)(?!data:|https?:)([^)'"]+)\1\)/g, (m, q, p) => `url(${new URL(p, b + 'vendor/fa/all.min.css').href})`);
             const state = {
                 slidesData, currentTheme, currentBgAnim, bgFxOpacity, bgFxSpeed, currentLang, fxEnabled,
                 fontFamily: getComputedStyle(document.documentElement).getPropertyValue('--font-family').trim(),
                 colors: prefs.colors || null
             };
-            const topic = Object.assign({}, TOPIC, { slides: slidesData });
+            // photos stored as site paths (/img/…, ../../img/…) would not load from a downloaded file
+            const absImages = o => Array.isArray(o) ? o.map(absImages) : o && typeof o === 'object'
+                ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, /image/i.test(k) && typeof v === 'string' && v && !/^(https?:|data:)/i.test(v) ? new URL(v, location.href).href : absImages(v)]))
+                : o;
+            state.slidesData = absImages(slidesData);
+            const topic = absImages(Object.assign({}, TOPIC, { slides: slidesData }));
             const doc = document.documentElement.cloneNode(true);
             doc.querySelectorAll('script, link[rel="stylesheet"], link[rel="preload"], .editor-only, #export-modal, #save-status, canvas[style*="z-index:70"], .no-export').forEach(el => el.remove());
             doc.querySelector('#slide-content').innerHTML = '';
@@ -75,8 +102,11 @@ const VWExport = (function () {
             style.textContent = tw + '\n' + faCss + '\n' + own;
             head.appendChild(style);
             const cfg = { exported: true, base: b, topic, state };
-            const boot = `<script>window.VW_CLASS=${JSON.stringify(cfg).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029')};<\/script>`;
-            const scripts = [qr, eng, extra, quiz, art, ink].map(s => `<script>${safeScript(s)}<\/script>`).join('\n');
+            const inline = [`window.VW_CLASS=${JSON.stringify(cfg).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029')};`]
+                .concat([qr, eng, extra, quiz, art, ink].map(safeScript));
+            await exportPolicy(doc, inline, b);
+            const [boot, ...rest] = inline.map(s => `<script>${s}<\/script>`);
+            const scripts = rest.join('\n');
             const html = '<!DOCTYPE html>\n<html lang="' + currentLang + '">' + head.parentNode.innerHTML.replace('</body>', '') + boot + '\n' + scripts + '\n</body></html>';
             download(new Blob([html], { type: 'text/html;charset=utf-8' }), fileName('html'));
             showToast(T('HTML पेज डाउनलोड हो गया!', 'HTML page downloaded!'));

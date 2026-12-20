@@ -6,8 +6,9 @@
 
    Scripts may only come from this site. Inline <script> blocks are allowed by
    their SHA-256 hash, which this file works out from each page, so after editing
-   an inline script just run the build again. Class topic pages use many inline
-   onclick="" handlers, so they allow inline scripts instead.
+   an inline script just run the build again. Inline event handlers (onclick="")
+   would need 'unsafe-inline', so the build stops if a page has one: use
+   data-action="" instead (see the EVENT DELEGATION notes in classes/engine.js).
    ===================================================================== */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -46,20 +47,21 @@ let n = 0;
 for (const f of pages(ROOT)) {
   let html = fs.readFileSync(f, 'utf8').replace(META_RE, '');
   if (!/<meta charset="utf-8">/i.test(html)) continue;            // not a full page
-  const inlineHandlers = /<[^>]+\son[a-z]+="/i.test(html);
-  let scriptSrc = "'self'";
-  if (inlineHandlers) scriptSrc += " 'unsafe-inline'";
-  else {
-    const hashes = new Set();
-    for (const m of html.matchAll(/<script(\s[^>]*)?>([\s\S]*?)<\/script>/g)) {
-      const attrs = m[1] || '';
-      if (/\ssrc=/.test(attrs)) continue;
-      const type = (attrs.match(/\stype="([^"]*)"/) || [])[1];
-      if (type && !/^(text|application)\/(java|ecma)script$|^module$/.test(type)) continue;   // JSON data blocks are not run
-      hashes.add(`'sha256-${crypto.createHash('sha256').update(m[2], 'utf8').digest('base64')}'`);
-    }
-    if (hashes.size) scriptSrc += ' ' + [...hashes].join(' ');
+  const handler = html.match(/<[a-z][^>]*\son[a-z]+\s*=/i);
+  if (handler) {
+    console.error(`\n✖ ${path.relative(ROOT, f)}: inline event handler in ${handler[0].slice(0, 120)}…\n  Use data-action="" (see classes/engine.js) so the page needs no 'unsafe-inline'.\n`);
+    process.exit(1);
   }
+  let scriptSrc = "'self'";
+  const hashes = new Set();
+  for (const m of html.matchAll(/<script(\s[^>]*)?>([\s\S]*?)<\/script>/g)) {
+    const attrs = m[1] || '';
+    if (/\ssrc=/.test(attrs)) continue;
+    const type = (attrs.match(/\stype="([^"]*)"/) || [])[1];
+    if (type && !/^(text|application)\/(java|ecma)script$|^module$/.test(type)) continue;   // JSON data blocks are not run
+    hashes.add(`'sha256-${crypto.createHash('sha256').update(m[2], 'utf8').digest('base64')}'`);
+  }
+  if (hashes.size) scriptSrc += ' ' + [...hashes].join(' ');
   html = html.replace(/(<meta charset="utf-8">)\n?/i, `$1\n<meta http-equiv="Content-Security-Policy" content="${policy(scriptSrc)}">\n`);
   fs.writeFileSync(f, html);
   n++;

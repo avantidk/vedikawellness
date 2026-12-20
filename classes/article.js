@@ -134,20 +134,20 @@ const VWArticle = (function () {
     function html() {
         const secs = model();
         const body = secs.filter(s => !s.furniture);
-        const toc = body.map(s => `<a href="#sec-${s.idx}" onclick="VWArticle.jump(event,${s.idx})">${esc(s.title)}</a>`).join('');
+        const toc = body.map(s => `<a href="#sec-${s.idx}" ${vwAct('VWArticle.jump', '$event', s.idx)}>${esc(s.title)}</a>`).join('');
         const sections = body.map((s, n) => {
-            const widgetNote = s.widget ? `<div class="vw-widget"><i class="fa-solid fa-hand-pointer"></i> ${T('यह एक इंटरैक्टिव टूल है। इसे इस्तेमाल करने के लिए स्लाइड मोड में खोलें।', 'This is an interactive tool. Open it in slide mode to try it.')} <button onclick="goToSlide(${s.idx})">${T('स्लाइड खोलें', 'Open slide')}</button></div>` : '';
+            const widgetNote = s.widget ? `<div class="vw-widget"><i class="fa-solid fa-hand-pointer"></i> ${T('यह एक इंटरैक्टिव टूल है। इसे इस्तेमाल करने के लिए स्लाइड मोड में खोलें।', 'This is an interactive tool. Open it in slide mode to try it.')} <button ${vwAct('goToSlide', s.idx)}>${T('स्लाइड खोलें', 'Open slide')}</button></div>` : '';
             return `
                 <section id="sec-${s.idx}" class="vw-sec">
                     <h2><span class="vw-num">${n + 1}</span>${esc(s.title)}</h2>
                     ${s.lead ? `<p class="vw-lead">${esc(s.lead)}</p>` : ''}
-                    ${s.image ? `<figure><img src="${esc(s.image)}" alt="${esc(s.title)}" loading="lazy" onerror="this.parentNode.style.display='none'"></figure>` : ''}
+                    ${s.image ? `<figure><img src="${esc(s.image)}" alt="${esc(s.title)}" loading="lazy" data-fallback-hide="parent"></figure>` : ''}
                     ${renderBlocks(s.blocks)}
                     ${widgetNote}
-                    <button class="vw-viewslide" onclick="goToSlide(${s.idx})"><i class="fa-solid fa-display"></i> ${T('इस भाग को स्लाइड में देखें', 'View this part as a slide')}</button>
+                    <button class="vw-viewslide" ${vwAct('goToSlide', s.idx)}><i class="fa-solid fa-display"></i> ${T('इस भाग को स्लाइड में देखें', 'View this part as a slide')}</button>
                 </section>`;
         }).join('');
-        const cover = TOPIC.image ? `<img class="vw-cover" src="${esc(TOPIC.image)}" alt="" onerror="this.style.display='none'">` : '';
+        const cover = TOPIC.image ? `<img class="vw-cover" src="${esc(TOPIC.image)}" alt="" data-fallback-hide="self">` : '';
         const quiz = hasQuiz() ? `<section class="vw-sec vw-quiz-sec"><h2><span class="vw-num"><i class="fa-solid fa-circle-question"></i></span>${T('अभ्यास क्विज़', 'Practice quiz')}</h2><div id="article-quiz">${VWQuiz.render()}</div></section>` : '';
         return `
             <article class="vw-article" lang="${currentLang}">
@@ -159,7 +159,7 @@ const VWArticle = (function () {
                     <p class="vw-by">${T('द्वारा कोच निखिल कंबोज • वेदिका हेल्थ एंड वेलनेस', 'By Coach Nikhil Kamboj • Vedika Health and Wellness')}</p>
                     <div class="vw-disclaimer"><i class="fa-solid fa-user-shield"></i> ${T('केवल शिक्षा और जागरूकता के लिए। यह डॉक्टर की सलाह का विकल्प नहीं है। स्वास्थ्य समस्या हो तो अपने डॉक्टर से मिलें।', 'For education and awareness only. Not medical advice and not a substitute for your doctor. If you have a health condition, please consult your doctor.')}</div>
                 </header>
-                <nav class="vw-toc" aria-label="${T('विषय सूची', 'Contents')}"><p>${T('इस लेख में', 'In this article')}</p>${toc}${hasQuiz() ? `<a href="#article-quiz" onclick="VWArticle.jumpQuiz(event)">${T('अभ्यास क्विज़', 'Practice quiz')}</a>` : ''}</nav>
+                <nav class="vw-toc" aria-label="${T('विषय सूची', 'Contents')}"><p>${T('इस लेख में', 'In this article')}</p>${toc}${hasQuiz() ? `<a href="#article-quiz" data-action="VWArticle.jumpQuiz" data-args='["$event"]'>${T('अभ्यास क्विज़', 'Practice quiz')}</a>` : ''}</nav>
                 ${sections}
                 ${quiz}
                 <footer class="vw-foot">
