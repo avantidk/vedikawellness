@@ -45,6 +45,7 @@ const setHtmlTag = (html, lang) => html.replace(/<html\b[^>]*>/, tag => {
 function rewriteUrls(html, p) {
   const here = new URL(SITE + p);
   const fix = (tag, attr, val) => {
+    if (tag === 'a' && attr === 'href' && val.startsWith(SITE + '/')) { const u = new URL(val); if (MIRRORED.has(u.pathname)) return '/hi' + u.pathname + u.search + u.hash; }
     if (!val || /^(#|[a-z][a-z0-9+.-]*:|\/\/|\{\{|\$\{)/i.test(val)) return val;
     const u = new URL(val, here);
     if (u.origin !== here.origin) return val;
@@ -63,6 +64,46 @@ function rewriteUrls(html, p) {
   });
 }
 
+/* Structured data on a Hindi copy describes the Hindi URL, in Hindi. */
+const ORG_TYPES = new Set(['Organization', 'LocalBusiness', 'Person', 'HealthAndBeautyBusiness']);
+const strip = s => s.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
+function hindiJsonLd(json, p, html) {
+  let d; try { d = JSON.parse(json); } catch (e) { return json; }
+  const [title, desc] = META[p];
+  const short = title.split(' | ')[0];
+  const local = u => {
+    if (typeof u !== 'string' || !u.startsWith(SITE + '/') || u.startsWith(SITE + '/hi/')) return u;
+    const q = new URL(u); return MIRRORED.has(q.pathname) ? SITE + '/hi' + q.pathname + q.hash : u;
+  };
+  const walk = (o, top) => {
+    if (Array.isArray(o)) return o.forEach(x => walk(x, false));
+    if (!o || typeof o !== 'object') return;
+    const types = [].concat(o['@type'] || []);
+    if (types.some(t => ORG_TYPES.has(t))) return;                 // the business keeps one address
+    for (const k of ['url', 'mainEntityOfPage', 'item', '@id']) if (typeof o[k] === 'string') o[k] = local(o[k]);
+    if (types.includes('ListItem') && typeof o.name === 'string') {
+      const item = typeof o.item === 'string' ? o.item.replace(SITE, '') : '';
+      const pth = item.replace(/^\/hi\//, '/'), CRUMB = { '/': 'होम', '/classes/': 'हेल्थ क्लास', '/studio/': 'वेलनेस स्टूडियो' };
+      o.name = CRUMB[pth] || (META[pth] ? META[pth][0].split(' | ')[0] : o.name);
+    }
+    if (top) {
+      if ('inLanguage' in o) o.inLanguage = 'hi';
+      if (types.some(t => /Article|BlogPosting/.test(t))) { o.headline = short; if (o.description) o.description = desc; }
+      if (types.some(t => /WebApplication|CollectionPage|WebPage/.test(t))) { if (o.name) o.name = short; if (o.description) o.description = desc; }
+      if (types.includes('FAQPage')) {
+        const qa = [...html.matchAll(/<summary>[\s\S]*?<span class="hi" lang="hi">([\s\S]*?)<\/span><\/summary>([\s\S]*?)<\/details>/g)]
+          .map(m => [strip(m[1]), strip([...m[2].matchAll(/<span class="hi" lang="hi">([\s\S]*?)<\/span>/g)].map(x => x[1]).join(' '))]);
+        if (Array.isArray(o.mainEntity) && qa.length === o.mainEntity.length && qa.every(x => x[0] && x[1]))
+          o.mainEntity.forEach((q, i) => { q.name = qa[i][0]; if (q.acceptedAnswer) q.acceptedAnswer.text = qa[i][1]; });
+        else console.warn('⚠ ' + p + ': Hindi FAQ answers not found, FAQ data left in English');
+      }
+    }
+    for (const [k, v] of Object.entries(o)) if (v && typeof v === 'object') walk(v, false);
+  };
+  if (Array.isArray(d)) d.forEach(x => walk(x, true)); else if (d['@graph']) d['@graph'].forEach(x => walk(x, true)); else walk(d, true);
+  return JSON.stringify(d).replace(/</g, '\\u003c');
+}
+
 function hindiCopy(html, p) {
   const [title, desc] = META[p];
   const hiUrl = `${SITE}/hi${p}`;
@@ -74,6 +115,8 @@ function hindiCopy(html, p) {
     .replace(/(<meta property="og:locale" content=")[^"]*/, '$1hi_IN')
     .replace(/(<link rel="canonical" href=")[^"]*/, `$1${hiUrl}`)
     .replace(/(<meta property="og:url" content=")[^"]*/, `$1${hiUrl}`);
+  html = html.replace(/(<meta property="og:site_name" content=")[^"]*/, '$1वेदिका हेल्थ एंड वेलनेस');
+  html = html.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g, (m, a, json, b) => a + hindiJsonLd(json, p, html) + b);
   html = rewriteUrls(html, p);
   // class pages: their scripts load files from CFG.base and slide photos from ../../img/
   html = html.replace(/"base":"\.\.\/"/g, '"base":"/classes/"').replace(/"\.\.\/\.\.\/img\//g, '"/img/');

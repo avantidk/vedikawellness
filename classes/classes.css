@@ -798,5 +798,6 @@ body.vf-fats .max-w-4xl, body.vf-fats .vf-oil { max-width: 72rem; }
 .lesson-static { font-size: 15px; line-height: 1.6; }
 .lesson-static h2 { font-size: 1.15rem; font-weight: 800; margin: 1.2em 0 .35em; }
 .lesson-static p { margin: 0 0 .5em; }
-:root:not([data-lang=hi]) .lesson-static .hi, :root[data-lang=hi] .lesson-static .en { display: none; }
+:root:not([lang=hi]) .lesson-static .hi, :root[lang=hi] .lesson-static .en,
+:root:not([lang=hi]) .topic-h1 .hi, :root[lang=hi] .topic-h1 .en { display: none; }
 #slide-content:has(> .lesson-static) { justify-content: flex-start; }

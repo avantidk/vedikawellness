@@ -18,6 +18,9 @@
   var WA_NUMBER = '918193989452';
   var COACH_EMAIL = 'vedikawellness01@gmail.com';
 
+  // the old admin page (now removed) could keep a GitHub token here: clear it
+  try { localStorage.removeItem('vw-admin'); } catch (e) { /* ignore */ }
+
   /* ---------- Language + theme ---------- */
   $('#langBtn').addEventListener('click', function () {
     var l = isHi() ? 'en' : 'hi';

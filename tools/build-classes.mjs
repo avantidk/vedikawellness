@@ -105,7 +105,7 @@ function topicPage(t, i, topics, v) {
   };
   const syms = (t.symbols && t.symbols.length ? t.symbols : ['fa-leaf', 'fa-seedling', 'fa-heart-pulse', 'fa-bowl-food']);
   const map = {
-    TITLE_EN: esc(t.title.en), DESC_EN: esc(t.summary.en), CANONICAL: url, OG_IMAGE: esc(abs(t.image)),
+    TITLE_EN: esc(t.title.en), TITLE_BI: bi(t.title), DESC_EN: esc(t.summary.en), CANONICAL: url, OG_IMAGE: esc(abs(t.image)),
     JSONLD: safeJSON(jsonld), THEME_CLASS: t.theme || 'theme-wellness', ICON: esc(t.icon || 'fa-leaf'),
     PAGE_SYMBOLS: symbols(syms, PAGE_LEFT, PAGE_DUR, PAGE_DEL, false), SLIDE_SYMBOLS: symbols(syms, SLIDE_LEFT, SLIDE_DUR, SLIDE_DEL, true),
     LESSON_TEXT: lessonText(t), CONFIG_JSON: safeJSON(cfg), ...v

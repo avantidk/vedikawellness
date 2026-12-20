@@ -106,12 +106,12 @@ function loadStateFromBrowser() {
     let src = prefs;
     if (EXPORTED && CFG.state) {
 const s = CFG.state;
-if (Array.isArray(s.slidesData) && s.slidesData.length) slidesData = s.slidesData;
+if (Array.isArray(s.slidesData) && s.slidesData.length) slidesData = cleanSlides(s.slidesData);
 src = { theme: s.currentTheme, bgAnim: s.currentBgAnim, opacity: s.bgFxOpacity, speed: s.bgFxSpeed, font: s.fontFamily, fx: s.fxEnabled, colors: s.colors };
 document.body.classList.add('viewer-only');
     } else if (AUTHOR) {
 const saved = readJSON(EDIT_KEY, null);
-if (saved && Array.isArray(saved.slidesData) && saved.slidesData.length) slidesData = saved.slidesData;
+if (saved && Array.isArray(saved.slidesData) && saved.slidesData.length) slidesData = cleanSlides(saved.slidesData);
     } else {
 document.body.classList.add('viewer-only');
     }
@@ -144,10 +144,18 @@ function editable(path) {
     return `contenteditable="true" data-field="${path}" oninput="handleTextEdit(this)"`;
 }
 
+// Slide text is plain text but is drawn as HTML: never let typed or imported text add tags.
+const plain = v => typeof v === 'string' ? v.replace(/</g, '&lt;').replace(/>/g, '&gt;') : v;
+function cleanSlides(o) {
+    if (Array.isArray(o)) return o.map(cleanSlides);
+    if (o && typeof o === 'object') { const r = {}; for (const k of Object.keys(o)) if (k !== '__proto__' && k !== 'constructor' && k !== 'prototype') r[k] = cleanSlides(o[k]); return r; }
+    return plain(o);
+}
+
 function handleTextEdit(el) {
     const path = el.getAttribute('data-field');
     if (!path) return;
-    updateNestedField(currentSlide, path, el.innerText);
+    updateNestedField(currentSlide, path, plain(el.innerText));
 }
 
 function renderReplaceableImage(imgUrl, slideIdx, fieldPath, altText, extraClasses = "w-full h-full object-cover") {
@@ -159,7 +167,7 @@ function renderReplaceableImage(imgUrl, slideIdx, fieldPath, altText, extraClass
             </button>`;
     return `
         <div class="img-wrapper w-full h-full">
-            <img src="${esc(safeImg(imgUrl))}" alt="${esc(altText)}" onerror="this.onerror=null;this.src='https://placehold.co/800x600/0369a1/ffffff?text=Vedika+Wellness'" class="${extraClasses}">
+            <img src="${esc(safeImg(imgUrl))}" alt="${esc(altText)}" onerror="this.onerror=null;this.src='https://placehold.co/800x600/0369a1/ffffff?text=Vedika+Health+and+Wellness'" class="${extraClasses}">
             ${replaceBtn}
         </div>
     `;
@@ -1395,7 +1403,7 @@ function importBackupJSON(event) {
             const parsed = JSON.parse(e.target.result);
             const slides = parsed.slides || parsed.slidesData;
             if (Array.isArray(slides) && slides.length) {
-                slidesData = slides;
+                slidesData = cleanSlides(slides);
                 if (parsed.theme || parsed.currentTheme) setTheme(parsed.theme || parsed.currentTheme, false);
                 if (parsed.bgAnim || parsed.currentBgAnim) setBgAnimation(parsed.bgAnim || parsed.currentBgAnim, false);
                 currentSlide = 0;

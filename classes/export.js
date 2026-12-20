@@ -75,7 +75,7 @@ const VWExport = (function () {
             style.textContent = tw + '\n' + faCss + '\n' + own;
             head.appendChild(style);
             const cfg = { exported: true, base: b, topic, state };
-            const boot = `<script>window.VW_CLASS=${safeScript(JSON.stringify(cfg))};<\/script>`;
+            const boot = `<script>window.VW_CLASS=${JSON.stringify(cfg).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029')};<\/script>`;
             const scripts = [qr, eng, extra, quiz, art, ink].map(s => `<script>${safeScript(s)}<\/script>`).join('\n');
             const html = '<!DOCTYPE html>\n<html lang="' + currentLang + '">' + head.parentNode.innerHTML.replace('</body>', '') + boot + '\n' + scripts + '\n</body></html>';
             download(new Blob([html], { type: 'text/html;charset=utf-8' }), fileName('html'));
