@@ -197,3 +197,6 @@ const today = new Date().toISOString().slice(0, 10);
 x = x.replace('</urlset>', ALL.map(t => `<url><loc>${SITE}/studio/${t.dir}</loc><lastmod>${today}</lastmod></url>`).join('\n') + '\n</urlset>');
 fs.writeFileSync(sm, x);
 console.log('✔ Studio built: /studio/ hub + ' + ALL.map(t => '/studio/' + t.dir).join(', '));
+
+/* Hindi copies of every page under /hi/ */
+await import('./build-hi.mjs');

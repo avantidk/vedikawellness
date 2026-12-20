@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 {{HEAD_META}}
 <link rel="icon" type="image/webp" href="../img/logo-badge.webp">
-<script>try{var d=document.documentElement,t=localStorage.getItem('vw-theme'),l=localStorage.getItem('vw-lang');if(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';d.dataset.theme=t||'light';d.dataset.lang=l||'en';if(l==='hi')d.lang='hi'}catch(e){}</script>
+<script>try{var d=document.documentElement,t=localStorage.getItem('vw-theme'),l=localStorage.getItem('vw-lang'),p=d.dataset.pageLang,a;if(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';d.dataset.theme=t||'light';if(p==='en'&&l==='hi'&&(a=document.querySelector('link[hreflang=hi]')))location.replace(a.getAttribute('href').replace(/^\w+:\/\/[^\/]+/,'')+location.search+location.hash);if(p)l=p;d.dataset.lang=l||'en';if(l==='hi')d.lang='hi'}catch(e){}</script>
 <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

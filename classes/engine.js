@@ -27,7 +27,11 @@ function readJSON(key, fallback) {
 let prefs = readJSON(PREFS_KEY, {});
 let slidesData = clone(DEFAULT_SLIDES);
 let currentSlide = 0;
-let currentLang = (EXPORTED && CFG.state && CFG.state.currentLang) || prefs.lang || (function () { try { return localStorage.getItem('vw-lang') === 'hi' ? 'hi' : 'en'; } catch (e) { return 'en'; } })();
+// Pages with an English and a Hindi URL (/classes/x/ and /hi/classes/x/) always open in their own language.
+const PAGE_LANG = EXPORTED ? '' : (document.documentElement.dataset.pageLang || '');
+const altLink = l => PAGE_LANG && document.querySelector('link[rel=alternate][hreflang="' + l + '"]');
+(function () { try { const a = PAGE_LANG === 'en' && localStorage.getItem('vw-lang') === 'hi' && altLink('hi'); if (a) location.replace(a.getAttribute('href').replace(/^\w+:\/\/[^\/]+/, '') + location.search + location.hash); } catch (e) {} })();
+let currentLang = PAGE_LANG || (EXPORTED && CFG.state && CFG.state.currentLang) || prefs.lang || (function () { try { return localStorage.getItem('vw-lang') === 'hi' ? 'hi' : 'en'; } catch (e) { return 'en'; } })();
 let isEditMode = false;
 let currentTheme = DEFAULT_THEME;
 let currentBgAnim = DEFAULT_ANIM;
@@ -1553,6 +1557,8 @@ function applyChromeText() {
 }
 
 function toggleLanguage() {
+    const alt = altLink(currentLang === 'hi' ? 'en' : 'hi');
+    if (alt) { try { localStorage.setItem('vw-lang', currentLang === 'hi' ? 'en' : 'hi'); } catch (e) {} location.href = alt.getAttribute('href').replace(/^\w+:\/\/[^\/]+/, '') + location.search + location.hash; return; }
     currentLang = currentLang === 'hi' ? 'en' : 'hi';
     $id('lang-btn-text').textContent = currentLang === 'hi' ? 'English' : 'हिंदी';
     document.documentElement.lang = currentLang;

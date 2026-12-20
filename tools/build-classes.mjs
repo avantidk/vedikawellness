@@ -232,3 +232,6 @@ function main() {
   topics.forEach(t => console.log(`   • /classes/${t.slug}/  (${t.slides.length} slides, ${(t.quiz || []).length} quiz questions)`));
 }
 main();
+
+/* Hindi copies of every page under /hi/ */
+await import('./build-hi.mjs');

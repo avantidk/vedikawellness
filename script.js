@@ -21,8 +21,11 @@
   /* ---------- Language + theme ---------- */
   $('#langBtn').addEventListener('click', function () {
     var l = isHi() ? 'en' : 'hi';
-    root.dataset.lang = l; root.lang = l === 'hi' ? 'hi' : 'en';
     store.set('vw-lang', l);
+    // pages with an English and a Hindi URL: go to the other one
+    var alt = root.dataset.pageLang && $('link[rel=alternate][hreflang=' + l + ']');
+    if (alt) { location.href = alt.getAttribute('href').replace(/^\w+:\/\/[^\/]+/, '') + location.search + location.hash; return; }
+    root.dataset.lang = l; root.lang = l === 'hi' ? 'hi' : 'en';
   });
   $('#themeBtn').addEventListener('click', function () {
     var t = root.dataset.theme === 'dark' ? 'light' : 'dark';
