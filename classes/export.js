@@ -84,7 +84,7 @@ const VWExport = (function () {
             };
             // photos stored as site paths (/img/…, ../../img/…) would not load from a downloaded file
             const absImages = o => Array.isArray(o) ? o.map(absImages) : o && typeof o === 'object'
-                ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, /image/i.test(k) && typeof v === 'string' && v && !/^(https?:|data:)/i.test(v) ? new URL(v, location.href).href : absImages(v)]))
+                ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, /(image|img)$/i.test(k) && typeof v === 'string' && v && !/^(https?:|data:)/i.test(v) ? new URL(v, location.href).href : absImages(v)]))
                 : o;
             state.slidesData = absImages(slidesData);
             const topic = absImages(Object.assign({}, TOPIC, { slides: slidesData }));
@@ -103,7 +103,7 @@ const VWExport = (function () {
             head.appendChild(style);
             const cfg = { exported: true, base: b, topic, state };
             const inline = [`window.VW_CLASS=${JSON.stringify(cfg).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029')};`]
-                .concat([qr, eng, extra, quiz, art, ink].map(safeScript));
+                .concat([qr, eng.replace(/(['"])\/img\//g, `$1${new URL(b).origin}/img/`), extra, quiz, art, ink].map(safeScript));   // engine's own default photos
             await exportPolicy(doc, inline, b);
             const [boot, ...rest] = inline.map(s => `<script>${s}<\/script>`);
             const scripts = rest.join('\n');

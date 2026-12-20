@@ -59,7 +59,7 @@
     "hi": "सरल कदम  |  स्थायी बदलाव  |  एक स्वस्थ आप",
     "en": "Simple Steps  |  Lasting Change  |  A Healthier You"
    },
-   "image": "https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=900&q=80",
+   "image": "/img/photos/1490645935967-10de6ba17061-900.webp",
    "pillars": [
     {
      "icon": "fa-weight-scale",
@@ -204,7 +204,7 @@
     "hi": "क्या खाएं और क्या कम करें? — आसान और सरल भाषा में समझें",
     "en": "What to eat & what to limit? — Explained in simple everyday words"
    },
-   "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=80",
+   "image": "/img/photos/1512621776951-a57141f2eefd-900.webp",
    "cards": [
     {
      "icon": "fa-bolt",
@@ -256,7 +256,7 @@
     "hi": "जैसे गाड़ी चलने के लिए पेट्रोल चाहिए, वैसे ही शरीर के लिए कार्ब्स जरूरी हैं!",
     "en": "Just like a car needs fuel to run, our body needs carbs!"
    },
-   "image": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80",
+   "image": "/img/photos/1509440159596-0249088772ff-800.webp",
    "points": [
     {
      "icon": "fa-battery-full",
@@ -318,7 +318,7 @@
      "en": "Quick Energy, Quick Tiredness"
     },
     "icon": "fa-ice-cream",
-    "image": "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=700&q=80",
+    "image": "/img/photos/1551024601-bec78aea704b-700.webp",
     "desc": {
      "hi": "यह माचिस की तीली की तरह हैं—तुरंत जलते हैं और तुरंत बुझ जाते हैं। इन्हें खाने के थोड़ी देर बाद फिर भूख लग जाती है।",
      "en": "Like a matchstick—burns fast and finishes fast. You feel hungry again very soon."
@@ -334,7 +334,7 @@
      "en": "Long-Lasting Strength"
     },
     "icon": "fa-wheat-awn",
-    "image": "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=700&q=80",
+    "image": "/img/photos/1540420773420-3366772f4999-700.webp",
     "desc": {
      "hi": "यह कोयले की आंच की तरह हैं—धीरे-धीरे और देर तक ऊर्जा देते हैं। पेट लंबे समय तक भरा रहता है।",
      "en": "Like slow-burning coal—gives steady energy for hours and keeps you full."
@@ -356,7 +356,7 @@
     "hi": "मीठी और मैदा वाली चीज़ों का असर समझें",
     "en": "Understand the effect of sugary & refined foods"
    },
-   "image": "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=800&q=80",
+   "image": "/img/photos/1563729784474-d77dbb933a9e-800.webp",
    "points": [
     {
      "icon": "fa-rocket",
@@ -411,7 +411,7 @@
    "items": [
     {
      "status": "good",
-     "image": "https://images.unsplash.com/photo-1619566636858-adf3ef46400b?auto=format&fit=crop&w=500&q=80",
+     "image": "/img/photos/1619566636858-adf3ef46400b-500.webp",
      "title": {
       "hi": "ताजे फल (Fresh Fruits)",
       "en": "Fresh Fruits"
@@ -423,7 +423,7 @@
     },
     {
      "status": "good",
-     "image": "https://images.unsplash.com/photo-1563636619-e9143da7973b?auto=format&fit=crop&w=500&q=80",
+     "image": "/img/photos/1563636619-e9143da7973b-500.webp",
      "title": {
       "hi": "दूध और दही (Milk & Curd)",
       "en": "Milk & Curd"
@@ -435,7 +435,7 @@
     },
     {
      "status": "moderate",
-     "image": "https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?auto=format&fit=crop&w=500&q=80",
+     "image": "/img/photos/1558642452-9d2a7deb7f62-500.webp",
      "title": {
       "hi": "गुड़ और शहद (Jaggery & Honey)",
       "en": "Jaggery & Honey"
@@ -447,7 +447,7 @@
     },
     {
      "status": "limit",
-     "image": "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=500&q=80",
+     "image": "/img/photos/1558961363-fa8fdf82db35-500.webp",
      "title": {
       "hi": "बिस्किट, केक और मैदा",
       "en": "Biscuits, Cake & Maida"
@@ -459,7 +459,7 @@
     },
     {
      "status": "limit",
-     "image": "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=500&q=80",
+     "image": "/img/photos/1622483767028-3f66f32aef97-500.webp",
      "title": {
       "hi": "कोल्ड ड्रिंक्स व पैकेट जूस",
       "en": "Cold Drinks & Packed Juice"
@@ -471,7 +471,7 @@
     },
     {
      "status": "limit",
-     "image": "https://images.unsplash.com/photo-1589119908995-c6837fa14848?auto=format&fit=crop&w=500&q=80",
+     "image": "/img/photos/1589119908995-c6837fa14848-500.webp",
      "title": {
       "hi": "अधिक मीठी मिठाइयाँ",
       "en": "Heavy Sugary Sweets"
@@ -498,7 +498,7 @@
     "hi": "असली सेहत और लंबी उम्र का राज़",
     "en": "The secret to real health and steady fitness"
    },
-   "image": "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=800&q=80",
+   "image": "/img/photos/1586201375761-83865001e31c-800.webp",
    "points": [
     {
      "icon": "fa-clock",
@@ -553,7 +553,7 @@
    "items": [
     {
      "status": "good",
-     "image": "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=500&q=80",
+     "image": "/img/photos/1586201375761-83865001e31c-500.webp",
      "title": {
       "hi": "मोटे अनाज (Millets & Oats)",
       "en": "Millets & Oats"
@@ -565,7 +565,7 @@
     },
     {
      "status": "good",
-     "image": "https://images.unsplash.com/photo-1515543904379-3d757afe72e4?auto=format&fit=crop&w=500&q=80",
+     "image": "/img/photos/1515543904379-3d757afe72e4-500.webp",
      "title": {
       "hi": "दालें, चना और राजमा",
       "en": "Dals, Chana & Rajma"
@@ -577,7 +577,7 @@
     },
     {
      "status": "good",
-     "image": "https://images.unsplash.com/photo-1596097635121-14b63b7a0c19?auto=format&fit=crop&w=500&q=80",
+     "image": "/img/photos/sweet-potato-corn.svg",
      "title": {
       "hi": "शकरकंद और मक्का",
       "en": "Sweet Potato & Corn"
@@ -589,7 +589,7 @@
     },
     {
      "status": "good",
-     "image": "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=500&q=80",
+     "image": "/img/photos/1540420773420-3366772f4999-500.webp",
      "title": {
       "hi": "हरी और रंग-बिरंगी सब्जियां",
       "en": "Colorful Vegetables"
@@ -601,7 +601,7 @@
     },
     {
      "status": "good",
-     "image": "https://images.unsplash.com/photo-1536304929831-ee1ca9d44906?auto=format&fit=crop&w=500&q=80",
+     "image": "/img/photos/1536304929831-ee1ca9d44906-500.webp",
      "title": {
       "hi": "ब्राउन राइस व मल्टीग्रेन रोटी",
       "en": "Brown Rice & Multigrain Roti"
@@ -613,7 +613,7 @@
     },
     {
      "status": "good",
-     "image": "https://images.unsplash.com/photo-1508747703725-719777637510?auto=format&fit=crop&w=500&q=80",
+     "image": "/img/photos/1508747703725-719777637510-500.webp",
      "title": {
       "hi": "सूखे मेवे और बीज",
       "en": "Nuts & Healthy Seeds"
@@ -728,36 +728,36 @@
    },
    "swaps": [
     {
-     "badImg": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=200&q=80",
+     "badImg": "/img/photos/1509440159596-0249088772ff-200.webp",
      "bad": {
       "hi": "सफेद ब्रेड (White Bread)",
       "en": "White Bread"
      },
-     "goodImg": "https://images.unsplash.com/photo-1536304929831-ee1ca9d44906?auto=format&fit=crop&w=200&q=80",
+     "goodImg": "/img/photos/1536304929831-ee1ca9d44906-200.webp",
      "good": {
       "hi": "मल्टीग्रेन या ज्वार-बाजरे की रोटी",
       "en": "Multigrain or Millet Roti"
      }
     },
     {
-     "badImg": "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=200&q=80",
+     "badImg": "/img/photos/1622483767028-3f66f32aef97-200.webp",
      "bad": {
       "hi": "डिब्बाबंद मीठा जूस या सोडा",
       "en": "Packed Sweet Juice / Soda"
      },
-     "goodImg": "https://images.unsplash.com/photo-1619566636858-adf3ef46400b?auto=format&fit=crop&w=200&q=80",
+     "goodImg": "/img/photos/1619566636858-adf3ef46400b-200.webp",
      "good": {
       "hi": "साबुत ताजा फल या नारियल पानी",
       "en": "Whole Fresh Fruit or Coconut Water"
      }
     },
     {
-     "badImg": "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=200&q=80",
+     "badImg": "/img/photos/1558961363-fa8fdf82db35-200.webp",
      "bad": {
       "hi": "शाम की चाय के साथ मैदा बिस्किट",
       "en": "Maida Biscuits with Tea"
      },
-     "goodImg": "https://images.unsplash.com/photo-1515543904379-3d757afe72e4?auto=format&fit=crop&w=200&q=80",
+     "goodImg": "/img/photos/1515543904379-3d757afe72e4-200.webp",
      "good": {
       "hi": "भुना चना, मखाना या मूंगफली",
       "en": "Roasted Chana, Makhana or Peanuts"
@@ -780,7 +780,7 @@
     "hi": "खुशहाल और ऊर्जावान जीवन के लिए",
     "en": "For a happy and energetic life"
    },
-   "image": "https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=800&q=80",
+   "image": "/img/photos/1498837167922-ddd27525d352-800.webp",
    "rules": [
     {
      "num": "01",
@@ -881,7 +881,7 @@
     "hi": "जुड़ने के लिए अभी संपर्क करें:",
     "en": "Connect With Us to Join:"
    },
-   "image": "https://images.unsplash.com/photo-1543362906-acfc16c67564?auto=format&fit=crop&w=900&q=80"
+   "image": "/img/photos/1543362906-acfc16c67564-900.webp"
   }
  ],
  "quiz": [

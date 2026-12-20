@@ -620,7 +620,7 @@ function buildSlideHTML(slide) {
                 ${slide.proteins.map((p, idx) => `
                     <div class="rounded-2xl accent-box border border-gray-300/70 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col justify-between reorder-item">
                         <div class="h-28 sm:h-32 w-full relative">
-                            ${renderReplaceableImage(p.image || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=500&q=80', currentSlide, `proteins.${idx}.image`, p.name[currentLang])}
+                            ${renderReplaceableImage(p.image || '/img/photos/1546069901-ba9599a7e63c-500.webp', currentSlide, `proteins.${idx}.image`, p.name[currentLang])}
                             <span class="absolute bottom-2 left-2 px-3 py-0.5 rounded-full text-xs font-extrabold shadow ${p.badgeColor}">${p.badge[currentLang]}</span>
                             <span class="absolute top-2 left-2 w-8 h-8 rounded-full bg-white/90 text-gray-900 flex items-center justify-center shadow text-sm">
                                 <i class="fa-solid ${p.icon} primary-text"></i>
@@ -920,7 +920,7 @@ function buildSlideHTML(slide) {
                 <!-- Old Age Card -->
                 <div class="rounded-3xl bg-sky-50 light-surface border-2 border-sky-400 shadow-lg overflow-hidden flex flex-col justify-between">
                     <div class="h-36 sm:h-40 w-full relative">
-                        ${renderReplaceableImage(slide.leftCard.image || 'https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=700&q=80', currentSlide, 'leftCard.image', 'Healthy Aging')}
+                        ${renderReplaceableImage(slide.leftCard.image || '/img/photos/1511632765486-a01980e01a18-700.webp', currentSlide, 'leftCard.image', 'Healthy Aging')}
                         <span ${editable(`leftCard.badge.${currentLang}`)} class="absolute bottom-2.5 left-3 px-3.5 py-1 rounded-full bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow">${slide.leftCard.badge[currentLang]}</span>
                     </div>
                     <div class="p-5 flex-grow">
@@ -945,7 +945,7 @@ function buildSlideHTML(slide) {
                 <!-- Pregnancy Card -->
                 <div class="rounded-3xl bg-rose-50 light-surface border-2 border-rose-400 shadow-lg overflow-hidden flex flex-col justify-between">
                     <div class="h-36 sm:h-40 w-full relative">
-                        ${renderReplaceableImage(slide.rightCard.image || 'https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=700&q=80', currentSlide, 'rightCard.image', 'Pregnancy Nutrition')}
+                        ${renderReplaceableImage(slide.rightCard.image || '/img/photos/1490645935967-10de6ba17061-700.webp', currentSlide, 'rightCard.image', 'Pregnancy Nutrition')}
                         <span ${editable(`rightCard.badge.${currentLang}`)} class="absolute bottom-2.5 left-3 px-3.5 py-1 rounded-full bg-rose-700 text-white text-xs sm:text-sm font-extrabold shadow">${slide.rightCard.badge[currentLang]}</span>
                     </div>
                     <div class="p-5 flex-grow">
@@ -1019,7 +1019,7 @@ function buildSlideHTML(slide) {
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 anim-item anim-delay-2">
                 <div class="p-3.5 rounded-2xl bg-red-50 light-surface border-2 border-red-400 flex items-center gap-3.5 shadow-sm">
                     <div class="w-16 h-16 rounded-xl overflow-hidden shrink-0 border-2 border-white shadow">
-                        ${renderReplaceableImage(slide.thaliCompare.oldImg || 'https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=300&q=80', currentSlide, 'thaliCompare.oldImg', 'Typical Thali')}
+                        ${renderReplaceableImage(slide.thaliCompare.oldImg || '/img/photos/1589302168068-964664d93dc0-300.webp', currentSlide, 'thaliCompare.oldImg', 'Typical Thali')}
                     </div>
                     <div class="flex items-start gap-2.5">
                         ${renderLoopingCrossSVG()}
@@ -1031,7 +1031,7 @@ function buildSlideHTML(slide) {
                 </div>
                 <div class="p-3.5 rounded-2xl bg-emerald-50 light-surface border-2 border-emerald-500 flex items-center gap-3.5 shadow-sm">
                     <div class="w-16 h-16 rounded-xl overflow-hidden shrink-0 border-2 border-white shadow">
-                        ${renderReplaceableImage(slide.thaliCompare.newImg || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=300&q=80', currentSlide, 'thaliCompare.newImg', 'Smart Protein Thali')}
+                        ${renderReplaceableImage(slide.thaliCompare.newImg || '/img/photos/1546069901-ba9599a7e63c-300.webp', currentSlide, 'thaliCompare.newImg', 'Smart Protein Thali')}
                     </div>
                     <div class="flex items-start gap-2.5">
                         ${renderLoopingTickSVG()}
@@ -1359,7 +1359,7 @@ function createTemplateSlide(layoutType) {
             tag: { hi: 'नई स्लाइड • Custom', en: 'New Slide • Custom' },
             title: { hi: 'यहाँ अपना शीर्षक लिखें', en: 'Write Your Slide Title Here' },
             subtitle: { hi: 'यहाँ उप-शीर्षक लिखें', en: 'Write your subtitle here' },
-            image: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80',
+            image: '/img/photos/1546069901-ba9599a7e63c-800.webp',
             points: [
                 { icon: 'fa-check', heading: { hi: 'पहला मुख्य बिंदु', en: 'First Key Point' }, text: { hi: 'विवरण यहाँ लिखें।', en: 'Add description here.' } },
                 { icon: 'fa-star', heading: { hi: 'दूसरा मुख्य बिंदु', en: 'Second Key Point' }, text: { hi: 'विवरण यहाँ लिखें।', en: 'Add description here.' } },
@@ -1374,7 +1374,7 @@ function createTemplateSlide(layoutType) {
         title: { hi: '“छोटी रोज़ की आदतें मजबूत सेहत बनाती हैं।”', en: '“Small daily habits build strong health.”' },
         subtitle: { hi: 'यहाँ कोई प्रेरणादायक संदेश या टिप लिखें।', en: 'Add an inspiring message or tip here.' },
         highlight: { hi: 'आज का संकल्प: एक छोटा सुधार आज ही शुरू करें!', en: 'Today’s Action: Start one small improvement today!' },
-        image: 'https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=800&q=80'
+        image: '/img/photos/1490645935967-10de6ba17061-800.webp'
     };
 }
 

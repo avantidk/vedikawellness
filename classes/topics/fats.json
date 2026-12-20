@@ -59,7 +59,7 @@
     "en": "Small daily choices build a strong heart. Start today.",
     "hi": "रोज़ के छोटे फैसले मज़बूत दिल बनाते हैं। आज से शुरू करें।"
    },
-   "image": "https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=900&q=80",
+   "image": "/img/photos/1490645935967-10de6ba17061-900.webp",
    "pillars": [
     {
      "icon": "fa-utensils",
@@ -944,7 +944,7 @@
      "id": "flaxseed",
      "category": "veg",
      "emoji": "🌾",
-     "image": "https://images.unsplash.com/photo-1508061253366-f7da158b6d46?auto=format&fit=crop&w=900&q=80",
+     "image": "/img/photos/1508061253366-f7da158b6d46-900.webp",
      "color": "from-amber-500 to-yellow-600",
      "name": {
       "en": "Flaxseed",
@@ -979,7 +979,7 @@
      "id": "chia",
      "category": "veg",
      "emoji": "🌱",
-     "image": "https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=900&q=80",
+     "image": "/img/photos/1490645935967-10de6ba17061-900.webp",
      "color": "from-slate-500 to-slate-700",
      "name": {
       "en": "Chia",
@@ -1014,7 +1014,7 @@
      "id": "walnut",
      "category": "veg",
      "emoji": "🌰",
-     "image": "https://images.unsplash.com/photo-1508061253366-f7da158b6d46?auto=format&fit=crop&w=900&q=80",
+     "image": "/img/photos/1508061253366-f7da158b6d46-900.webp",
      "color": "from-orange-600 to-amber-700",
      "name": {
       "en": "Walnut",
@@ -1049,7 +1049,7 @@
      "id": "almond",
      "category": "veg",
      "emoji": "🥜",
-     "image": "https://images.unsplash.com/photo-1508061253366-f7da158b6d46?auto=format&fit=crop&w=900&q=80",
+     "image": "/img/photos/1508061253366-f7da158b6d46-900.webp",
      "color": "from-amber-400 to-orange-500",
      "name": {
       "en": "Almond",
@@ -1084,7 +1084,7 @@
      "id": "mustard-oil",
      "category": "veg",
      "emoji": "🛢️",
-     "image": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=900&q=80",
+     "image": "/img/photos/1474979266404-7eaacbcd87c5-900.webp",
      "color": "from-yellow-400 to-amber-500",
      "name": {
       "en": "Mustard oil",
@@ -1119,7 +1119,7 @@
      "id": "salmon",
      "category": "nonveg",
      "emoji": "🐟",
-     "image": "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=900&q=80",
+     "image": "/img/photos/1519708227418-c8fd9a32b7a2-900.webp",
      "color": "from-rose-400 to-orange-500",
      "name": {
       "en": "Salmon",
@@ -1428,7 +1428,7 @@
     "hi": "जुड़ने के लिए अभी संपर्क करें:",
     "en": "Connect With Us to Join:"
    },
-   "image": "https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?auto=format&fit=crop&w=900&q=80"
+   "image": "/img/photos/1476480862126-209bfaa8edc8-900.webp"
   }
  ],
  "quiz": [

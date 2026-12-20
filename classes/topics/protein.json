@@ -59,7 +59,7 @@
     "hi": "सरल कदम  |  सही प्रोटीन  |  एक ऊर्जावान आप",
     "en": "Simple Steps  |  Smart Protein  |  An Energetic You"
    },
-   "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=900&q=80",
+   "image": "/img/photos/1546069901-ba9599a7e63c-900.webp",
    "pillars": [
     {
      "icon": "fa-weight-scale",
@@ -204,7 +204,7 @@
     "hi": "सिर के बाल से पैर के नाखून तक — हर कोशिका को चाहिए प्रोटीन! आसान भाषा में पूरा विज्ञान समझें।",
     "en": "From hair to muscles & immunity — every cell depends on protein. Let’s understand the complete science simply."
    },
-   "image": "https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=900&q=80",
+   "image": "/img/photos/1532550907401-a500c9a57435-900.webp",
    "cards": [
     {
      "icon": "fa-cubes",
@@ -536,7 +536,7 @@
    "proteins": [
     {
      "icon": "fa-bolt",
-     "image": "https://images.unsplash.com/photo-1593095948071-474c5cc2989d?auto=format&fit=crop&w=500&q=80",
+     "image": "/img/photos/1593095948071-474c5cc2989d-500.webp",
      "badge": {
       "hi": "तेज़ पाचन (Fast)",
       "en": "Fast Digesting"
@@ -557,7 +557,7 @@
     },
     {
      "icon": "fa-moon",
-     "image": "https://images.unsplash.com/photo-1563636619-e9143da7973b?auto=format&fit=crop&w=500&q=80",
+     "image": "/img/photos/1563636619-e9143da7973b-500.webp",
      "badge": {
       "hi": "धीमा पाचन (Slow)",
       "en": "Slow Release"
@@ -578,7 +578,7 @@
     },
     {
      "icon": "fa-hand-sparkles",
-     "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=500&q=80",
+     "image": "/img/photos/1512621776951-a57141f2eefd-500.webp",
      "badge": {
       "hi": "स्किन और जोड़",
       "en": "Skin & Joints"
@@ -599,7 +599,7 @@
     },
     {
      "icon": "fa-wheat-awn",
-     "image": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=500&q=80",
+     "image": "/img/photos/1509440159596-0249088772ff-500.webp",
      "badge": {
       "hi": "अनाज प्रोटीन",
       "en": "Grain Protein"
@@ -620,7 +620,7 @@
     },
     {
      "icon": "fa-leaf",
-     "image": "https://images.unsplash.com/photo-1515543904379-3d757afe72e4?auto=format&fit=crop&w=500&q=80",
+     "image": "/img/photos/1515543904379-3d757afe72e4-500.webp",
      "badge": {
       "hi": "वीगन / प्लांट",
       "en": "Plant / Vegan"
@@ -641,7 +641,7 @@
     },
     {
      "icon": "fa-egg",
-     "image": "https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?auto=format&fit=crop&w=500&q=80",
+     "image": "/img/photos/1582722872445-44dc5f7e3c8f-500.webp",
      "badge": {
       "hi": "गोल्ड स्टैंडर्ड",
       "en": "Gold Standard"
@@ -683,7 +683,7 @@
     "hi": "दूध से पनीर बनाते समय अलग होने वाले पौष्टिक पानी को छानकर और सुखाकर बनता है शुद्ध व्हे प्रोटीन!",
     "en": "Made naturally by filtering & drying the nutrient-rich liquid separated during paneer/cheese making!"
    },
-   "image": "https://images.unsplash.com/photo-1593095948071-474c5cc2989d?auto=format&fit=crop&w=800&q=80",
+   "image": "/img/photos/1593095948071-474c5cc2989d-800.webp",
    "aminoProfile": {
     "title": {
      "hi": "व्हे प्रोटीन बनाने वाले मुख्य अमीनो एसिड (Key Building Blocks):",
@@ -766,7 +766,7 @@
     "hi": "गाय और भैंस के दूध में मौजूद कुल प्रोटीन का लगभग 80% हिस्सा कैसीन होता है!",
     "en": "Makes up ~80% of the total protein found in cow & buffalo milk, paneer, and curd!"
    },
-   "image": "https://images.unsplash.com/photo-1563636619-e9143da7973b?auto=format&fit=crop&w=800&q=80",
+   "image": "/img/photos/1563636619-e9143da7973b-800.webp",
    "aminoProfile": {
     "title": {
      "hi": "कैसीन बनाने वाले मुख्य अमीनो एसिड (Key Building Blocks):",
@@ -849,7 +849,7 @@
     "hi": "हमारे शरीर के कुल प्रोटीन का 30% कोलेजन है — 25 की उम्र के बाद हर साल 1% कम होने लगता है!",
     "en": "Makes up ~30% of your body’s total protein — natural production drops ~1% every year after age 25!"
    },
-   "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80",
+   "image": "/img/photos/1512621776951-a57141f2eefd-800.webp",
    "aminoProfile": {
     "title": {
      "hi": "कोलेजन बनाने वाले मुख्य अमीनो एसिड (Triple-Helix Formula):",
@@ -932,7 +932,7 @@
     "hi": "ग्लूटेन दो प्रोटीन (Gliadin + Glutenin) का मेल है जो गेहूँ के आटे को लचीला और रोटी को नरम बनाता है।",
     "en": "Gluten is formed when two wheat proteins (Gliadin + Glutenin) mix with water to give roti its soft stretch."
    },
-   "image": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80",
+   "image": "/img/photos/1509440159596-0249088772ff-800.webp",
    "aminoProfile": {
     "title": {
      "hi": "ग्लूटेन बनाने वाले मुख्य अमीनो एसिड (Gliadin + Glutenin):",
@@ -1015,7 +1015,7 @@
     "hi": "सही कॉम्बिनेशन के साथ शाकाहारी भोजन से भी आप 100% कम्प्लीट प्रोटीन और मसल स्ट्रेंथ पा सकते हैं!",
     "en": "With smart pairing, plant-based diets easily deliver complete amino acids, fibre & strong muscles!"
    },
-   "image": "https://images.unsplash.com/photo-1515543904379-3d757afe72e4?auto=format&fit=crop&w=800&q=80",
+   "image": "/img/photos/1515543904379-3d757afe72e4-800.webp",
    "aminoProfile": {
     "title": {
      "hi": "प्लांट प्रोटीन का अमीनो एसिड समीकरण (Smart Pairing Formula):",
@@ -1096,7 +1096,7 @@
      "id": "paneer",
      "category": "veg",
      "emoji": "🧀",
-     "image": "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=600&q=80",
+     "image": "/img/photos/1631452180519-c014fe946bc7-600.webp",
      "color": "from-amber-400 to-orange-500",
      "name": {
       "hi": "पनीर (लो-फैट / सामान्य)",
@@ -1133,7 +1133,7 @@
      "id": "soya",
      "category": "veg",
      "emoji": "🫘",
-     "image": "https://images.unsplash.com/photo-1515543904379-3d757afe72e4?auto=format&fit=crop&w=600&q=80",
+     "image": "/img/photos/1515543904379-3d757afe72e4-600.webp",
      "color": "from-emerald-500 to-teal-600",
      "name": {
       "hi": "सोया चंक्स (Soya Chunks)",
@@ -1170,7 +1170,7 @@
      "id": "moong",
      "category": "veg",
      "emoji": "🍲",
-     "image": "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=600&q=80",
+     "image": "/img/photos/1546833999-b9f581a1996d-600.webp",
      "color": "from-lime-500 to-green-600",
      "name": {
       "hi": "मूंग दाल (पकी हुई / साबुत)",
@@ -1207,7 +1207,7 @@
      "id": "chana",
      "category": "veg",
      "emoji": "🧆",
-     "image": "https://images.unsplash.com/photo-1515543237350-b3eea1ec8082?auto=format&fit=crop&w=600&q=80",
+     "image": "/img/photos/1515543237350-b3eea1ec8082-600.webp",
      "color": "from-yellow-500 to-amber-600",
      "name": {
       "hi": "काबुली / काला चना (उबला)",
@@ -1244,7 +1244,7 @@
      "id": "tofu",
      "category": "veg",
      "emoji": "🧈",
-     "image": "https://images.unsplash.com/photo-1546069901-d5bfd2cbfb1f?auto=format&fit=crop&w=600&q=80",
+     "image": "/img/photos/1546069901-d5bfd2cbfb1f-600.webp",
      "color": "from-cyan-500 to-sky-600",
      "name": {
       "hi": "टोफू (Soy Paneer)",
@@ -1281,7 +1281,7 @@
      "id": "curd",
      "category": "veg",
      "emoji": "🥣",
-     "image": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=600&q=80",
+     "image": "/img/photos/1488477181946-6428a0291777-600.webp",
      "color": "from-sky-400 to-indigo-500",
      "name": {
       "hi": "ग्रीक योगर्ट / हंग कर्ड",
@@ -1318,7 +1318,7 @@
      "id": "peanuts",
      "category": "veg",
      "emoji": "🥜",
-     "image": "https://images.unsplash.com/photo-1508747703725-719777637510?auto=format&fit=crop&w=600&q=80",
+     "image": "/img/photos/1508747703725-719777637510-600.webp",
      "color": "from-orange-500 to-red-500",
      "name": {
       "hi": "भुनी मूंगफली / बादाम",
@@ -1355,7 +1355,7 @@
      "id": "whey",
      "category": "veg",
      "emoji": "🥤",
-     "image": "https://images.unsplash.com/photo-1593095948071-474c5cc2989d?auto=format&fit=crop&w=600&q=80",
+     "image": "/img/photos/1593095948071-474c5cc2989d-600.webp",
      "color": "from-purple-500 to-fuchsia-600",
      "name": {
       "hi": "व्हे प्रोटीन (Whey Scoop)",
@@ -1392,7 +1392,7 @@
      "id": "eggs",
      "category": "nonveg",
      "emoji": "🥚",
-     "image": "https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?auto=format&fit=crop&w=600&q=80",
+     "image": "/img/photos/1582722872445-44dc5f7e3c8f-600.webp",
      "color": "from-amber-500 to-yellow-600",
      "name": {
       "hi": "उबले अंडे (Whole Eggs)",
@@ -1429,7 +1429,7 @@
      "id": "chicken",
      "category": "nonveg",
      "emoji": "🍗",
-     "image": "https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=600&q=80",
+     "image": "/img/photos/1532550907401-a500c9a57435-600.webp",
      "color": "from-rose-500 to-red-600",
      "name": {
       "hi": "चिकन ब्रेस्ट (पका हुआ)",
@@ -1466,7 +1466,7 @@
      "id": "fish",
      "category": "nonveg",
      "emoji": "🐟",
-     "image": "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=600&q=80",
+     "image": "/img/photos/1519708227418-c8fd9a32b7a2-600.webp",
      "color": "from-blue-500 to-cyan-600",
      "name": {
       "hi": "रोहू / सैल्मन मछली",
@@ -1503,7 +1503,7 @@
      "id": "prawns",
      "category": "nonveg",
      "emoji": "🦐",
-     "image": "https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?auto=format&fit=crop&w=600&q=80",
+     "image": "/img/photos/1565680018434-b513d5e5fd47-600.webp",
      "color": "from-pink-500 to-rose-600",
      "name": {
       "hi": "झींगा / प्रॉन्स (Prawns)",
@@ -1554,7 +1554,7 @@
     "hi": "सिर्फ प्रोटीन खाने से मसल नहीं बनते — सही ट्रेनिंग + सही समय + सही मात्रा जरूरी है!",
     "en": "Protein alone won’t build muscle — combine strength training, leucine trigger & right distribution!"
    },
-   "image": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=80",
+   "image": "/img/photos/1517836357463-d25dfeac3438-800.webp",
    "points": [
     {
      "icon": "fa-bolt",
@@ -1612,7 +1612,7 @@
      "en": "Healthy Aging (50+ Years)"
     },
     "icon": "fa-person-cane",
-    "image": "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=700&q=80",
+    "image": "/img/photos/1511632765486-a01980e01a18-700.webp",
     "title": {
      "hi": "सारकोपीनिया (मसल लॉस) से बचाव",
      "en": "Fight Sarcopenia & Stay Independent"
@@ -1642,7 +1642,7 @@
      "en": "Pregnancy & Lactation"
     },
     "icon": "fa-baby-carriage",
-    "image": "https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=700&q=80",
+    "image": "/img/photos/1490645935967-10de6ba17061-700.webp",
     "title": {
      "hi": "माँ और शिशु के संपूर्ण विकास के लिए",
      "en": "Building a Healthy Baby & Mother"
@@ -1813,7 +1813,7 @@
     }
    ],
    "thaliCompare": {
-    "oldImg": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=300&q=80",
+    "oldImg": "/img/photos/1589302168068-964664d93dc0-300.webp",
     "oldTitle": {
      "hi": "आम भारतीय थाली (~12g प्रोटीन)",
      "en": "Typical Thali (~12g Protein)"
@@ -1822,7 +1822,7 @@
      "hi": "3 रोटी + चावल + आलू की सब्जी + 1 छोटी पतली दाल",
      "en": "3 Rotis + Rice + Aloo Sabzi + 1 Small Watery Dal"
     },
-    "newImg": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=300&q=80",
+    "newImg": "/img/photos/1546069901-ba9599a7e63c-300.webp",
     "newTitle": {
      "hi": "स्मार्ट प्रोटीन थाली (~28–32g प्रोटीन)",
      "en": "Smart Protein Thali (~28–32g Protein)"
@@ -1848,7 +1848,7 @@
     "hi": "याद रखें: सप्लीमेंट कोई दवा या स्टेरॉयड नहीं — यह सिर्फ सुविधाजनक भोजन (Convenient Food) है!",
     "en": "Remember: Supplements are not steroids or medicine — they are simply convenient, concentrated food!"
    },
-   "image": "https://images.unsplash.com/photo-1579722820308-d74e571900a9?auto=format&fit=crop&w=800&q=80",
+   "image": "/img/photos/1579722820308-d74e571900a9-800.webp",
    "points": [
     {
      "icon": "fa-bridge",
@@ -1968,7 +1968,7 @@
     "hi": "मजबूत, ऊर्जावान और सेहतमंद जीवन के लिए आज से अपनाएं",
     "en": "Adopt these simple habits starting today"
    },
-   "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80",
+   "image": "/img/photos/1512621776951-a57141f2eefd-800.webp",
    "rules": [
     {
      "num": "01",
@@ -2069,7 +2069,7 @@
     "hi": "जुड़ने के लिए अभी संपर्क करें:",
     "en": "Connect With Us to Join:"
    },
-   "image": "https://images.unsplash.com/photo-1543362906-acfc16c67564?auto=format&fit=crop&w=900&q=80"
+   "image": "/img/photos/1543362906-acfc16c67564-900.webp"
   }
  ],
  "quiz": [
