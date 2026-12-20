@@ -167,7 +167,7 @@
       msg.textContent = tr('Please enter a valid phone number or email so our coach can reach you.', 'कृपया सही फोन नंबर या ईमेल दें ताकि हमारे कोच आपसे संपर्क कर सकें।');
       return;
     }
-    var lines = ['Hello Vedika Wellness, I would like a free call.', ''];
+    var lines = ['Hello Vedika Health and Wellness, I would like a free call.', ''];
     lines.push('Request: ' + (form.dataset.context || 'Website'));
     if (f.name && f.name.value.trim()) lines.push('Name: ' + f.name.value.trim());
     if (okPhone) lines.push('Phone: ' + phone);
@@ -657,14 +657,14 @@
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { done(true); }, legacy); else legacy();
     }
     /* text to share: the page's own summary when it has one (Health Check, Thali), else the page name and link */
-    function shareText() { return typeof window.VWShareText === 'function' ? window.VWShareText() : page() + ' | Vedika Wellness\n' + url(); }
+    function shareText() { return typeof window.VWShareText === 'function' ? window.VWShareText() : page() + ' | Vedika Health and Wellness\n' + url(); }
     var NETS = {
       wa: function (t) { return 'https://wa.me/?text=' + encodeURIComponent(t); },
       fb: function () { return 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url()); },
-      x: function () { return 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(page() + ' | Vedika Wellness') + '&url=' + encodeURIComponent(url()); },
+      x: function () { return 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(page() + ' | Vedika Health and Wellness') + '&url=' + encodeURIComponent(url()); },
       li: function () { return 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(url()); },
       tg: function (t) { return 'https://t.me/share/url?url=' + encodeURIComponent(url()) + '&text=' + encodeURIComponent(t); },
-      mail: function (t) { return 'mailto:?subject=' + encodeURIComponent(page() + ' | Vedika Wellness') + '&body=' + encodeURIComponent(t); }
+      mail: function (t) { return 'mailto:?subject=' + encodeURIComponent(page() + ' | Vedika Health and Wellness') + '&body=' + encodeURIComponent(t); }
     };
     menu.addEventListener('click', function (e) {
       var n = e.target.closest('.sh-net');

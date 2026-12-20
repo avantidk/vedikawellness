@@ -20,7 +20,7 @@
   "hi": "शुरुआती"
  },
  "icon": "fa-droplet",
- "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=80",
+ "image": "/img/classes/fats-share.jpg",
  "date": "2026-12-18",
  "theme": "theme-vedika",
  "bgAnim": "bg-anim-orbs",
@@ -44,7 +44,7 @@
     "hi": "बेहतर स्वास्थ्य  •  खुशहाल जीवन  •  मजबूत आप",
     "en": "Better Health  •  Happier Life  •  A Stronger You"
    },
-   "brandName": "Vedika Wellness",
+   "brandName": "Vedika Health and Wellness",
    "website": "vedikawellness.com",
    "phone": "+91 8193989452",
    "mainHeadline": {
@@ -1386,7 +1386,7 @@
     "hi": "समुदाय से जुड़ें • Join Our Community",
     "en": "Join Our Healthy Community"
    },
-   "brandName": "Vedika Wellness",
+   "brandName": "Vedika Health and Wellness",
    "website": "vedikawellness.com",
    "phone": "+91 8193989452",
    "badge": {
@@ -1398,8 +1398,8 @@
     "hi": "धन्यवाद! आपका स्वस्थ जीवन अब शुरू होता है"
    },
    "motivation": {
-    "en": "Join Vedika Wellness for simple, practical health habits.",
-    "hi": "सरल, व्यावहारिक सेहत आदतों के लिए वेदिका वेलनेस से जुड़ें।"
+    "en": "Join Vedika Health and Wellness for simple, practical health habits.",
+    "hi": "सरल, व्यावहारिक सेहत आदतों के लिए वेदिका हेल्थ एंड वेलनेस से जुड़ें।"
    },
    "highlights": [
     {

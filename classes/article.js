@@ -156,7 +156,7 @@ const VWArticle = (function () {
                     <p class="vw-kicker">${CLASS_META()}${TOPIC.minutes ? ' • ' + TOPIC.minutes + ' ' + T('मिनट', 'min') : ''}</p>
                     <h1>${esc(L2(TOPIC.title))}</h1>
                     <p class="vw-lead">${esc(L2(TOPIC.summary))}</p>
-                    <p class="vw-by">${T('द्वारा कोच निखिल कंबोज • वेदिका हेल्थ एंड वेलनेस', 'By Coach Nikhil Kamboj • Vedika Health &amp; Wellness')}</p>
+                    <p class="vw-by">${T('द्वारा कोच निखिल कंबोज • वेदिका हेल्थ एंड वेलनेस', 'By Coach Nikhil Kamboj • Vedika Health and Wellness')}</p>
                     <div class="vw-disclaimer"><i class="fa-solid fa-user-shield"></i> ${T('केवल शिक्षा और जागरूकता के लिए। यह डॉक्टर की सलाह का विकल्प नहीं है। स्वास्थ्य समस्या हो तो अपने डॉक्टर से मिलें।', 'For education and awareness only. Not medical advice and not a substitute for your doctor. If you have a health condition, please consult your doctor.')}</div>
                 </header>
                 <nav class="vw-toc" aria-label="${T('विषय सूची', 'Contents')}"><p>${T('इस लेख में', 'In this article')}</p>${toc}${hasQuiz() ? `<a href="#article-quiz" onclick="VWArticle.jumpQuiz(event)">${T('अभ्यास क्विज़', 'Practice quiz')}</a>` : ''}</nav>

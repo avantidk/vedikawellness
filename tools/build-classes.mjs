@@ -28,6 +28,7 @@ const hash = f => crypto.createHash('sha1').update(fs.readFileSync(f)).digest('h
 const safeJSON = o => JSON.stringify(o).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
 const bi = (o, cls = '') => `<span class="en">${esc(o.en)}</span><span class="hi" lang="hi">${esc(o.hi || o.en)}</span>`;
 const SITE = 'https://' + (fs.existsSync(path.join(ROOT, 'CNAME')) ? read(path.join(ROOT, 'CNAME')).trim() : 'vedikawellness.com');
+const abs = u => (u && u.startsWith('/') && !u.startsWith('//') ? SITE + u : u || '');
 const TODAY = new Date().toISOString().slice(0, 10);
 
 /* ---------------------------------------------------------------- topics */
@@ -70,22 +71,44 @@ function symbols(list, left, dur, del, inSlide) {
   return list.slice(0, left.length).map((ic, i) => `        <i class="fa-solid ${esc(ic)} bg-symbol" style="left: ${left[i]}%;${inSlide ? ' bottom: 0;' : ''} --sym-dur: ${dur[i]}s; animation-delay: ${del[i]}s;"></i>`).join('\n');
 }
 
+/* Plain-text copy of the lesson, shown before engine.js draws the slides
+   (and to search engines and readers without JavaScript). */
+function lessonText(t) {
+  const isText = o => o && typeof o === 'object' && !Array.isArray(o) && typeof o.en === 'string';
+  const SKIP = new Set(['tag', 'image', 'icon', 'arrangement', 'type', 'website', 'phone', 'brandName', 'badge', 'num', 'color', 'emoji']);
+  const seen = new Set();
+  const collect = (v, out) => {
+    if (isText(v)) { const k = v.en.trim(); if (k && !seen.has(k)) { seen.add(k); out.push(v); } return; }
+    if (Array.isArray(v)) v.forEach(x => collect(x, out));
+    else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) if (!SKIP.has(k)) collect(x, out);
+  };
+  const parts = [`<p>${bi(t.summary)}</p>`];
+  t.slides.forEach(sl => {
+    const head = [sl.title, sl.heading, sl.tag].find(isText);
+    if (head) seen.add(head.en.trim());
+    const out = []; collect(sl, out);
+    if (!head && !out.length) return;
+    parts.push(`<section>${head ? `<h2>${bi(head)}</h2>` : ''}${out.map(o => `<p>${bi(o)}</p>`).join('')}</section>`);
+  });
+  return `<div class="lesson-static">${parts.join('\n')}</div>`;
+}
+
 function topicPage(t, i, topics, v) {
   const next = topics[i + 1] || null;
   const url = `${SITE}/classes/${t.slug}/`;
   const cfg = { base: '../', topic: t, next: next ? { slug: next.slug, title: next.title } : null };
   const jsonld = {
-    '@context': 'https://schema.org', '@type': 'Article', headline: t.title.en, description: t.summary.en, image: t.image,
+    '@context': 'https://schema.org', '@type': 'Article', headline: t.title.en, description: t.summary.en, image: abs(t.image),
     inLanguage: ['en', 'hi'], dateModified: t.date || TODAY, datePublished: t.date || TODAY, mainEntityOfPage: url,
     author: { '@type': 'Person', name: 'Nikhil Kamboj' },
-    publisher: { '@type': 'Organization', name: 'Vedika Health & Wellness', url: SITE + '/' }
+    publisher: { '@type': 'Organization', name: 'Vedika Health and Wellness', url: SITE + '/' }
   };
   const syms = (t.symbols && t.symbols.length ? t.symbols : ['fa-leaf', 'fa-seedling', 'fa-heart-pulse', 'fa-bowl-food']);
   const map = {
-    TITLE_EN: esc(t.title.en), DESC_EN: esc(t.summary.en), CANONICAL: url, OG_IMAGE: esc(t.image || ''),
+    TITLE_EN: esc(t.title.en), DESC_EN: esc(t.summary.en), CANONICAL: url, OG_IMAGE: esc(abs(t.image)),
     JSONLD: safeJSON(jsonld), THEME_CLASS: t.theme || 'theme-wellness', ICON: esc(t.icon || 'fa-leaf'),
     PAGE_SYMBOLS: symbols(syms, PAGE_LEFT, PAGE_DUR, PAGE_DEL, false), SLIDE_SYMBOLS: symbols(syms, SLIDE_LEFT, SLIDE_DUR, SLIDE_DEL, true),
-    CONFIG_JSON: safeJSON(cfg), ...v
+    LESSON_TEXT: lessonText(t), CONFIG_JSON: safeJSON(cfg), ...v
   };
   return read(T('topic.html')).replace(/\{\{([A-Z_]+)\}\}/g, (m, k) => { if (!(k in map)) throw new Error('Unknown placeholder ' + m); return map[k]; });
 }
@@ -148,13 +171,13 @@ function hubPage(topics, legacy, v) {
   <div class="hc-cover">${a.image ? `<img src="${esc(a.image)}" alt="" width="640" height="427" loading="lazy" decoding="async">` : ''}<span class="hc-tag">${bi(a.category)}</span></div>
   <div class="hc-body" style="padding-top:1.2rem"><div class="hc-meta"><span>📖 ${a.minutes} ${bi({ en: 'min read', hi: 'मिनट पढ़ें' })}</span></div><h3>${bi(a.title)}</h3><p>${bi(a.summary)}</p></div></a>`).join('\n') + `</div></div>` : '';
   const meta = {
-    title: 'Health Classes: Interactive Nutrition Lessons | Vedika',
+    title: 'Health Classes: Interactive Nutrition Lessons',
     desc: 'Free interactive health classes in Hindi and English on protein, carbs and fats: slides or article, a short quiz, and PDF or PowerPoint downloads.'
   };
   const head = `<title>${meta.title}</title>
 <meta name="description" content="${meta.desc}">
 <link rel="canonical" href="${SITE}/classes/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Vedika Health &amp; Wellness"><meta property="og:locale" content="en_IN"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Vedika Health and Wellness"><meta property="og:locale" content="en_IN"><meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="${meta.title}"><meta property="og:description" content="${meta.desc}">
 <meta property="og:url" content="${SITE}/classes/"><meta property="og:image" content="${SITE}/img/hero-thali.webp">
 <meta name="theme-color" content="#2f7a35">

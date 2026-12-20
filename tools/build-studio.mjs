@@ -15,19 +15,19 @@ const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 /* The three core tools: their markup lives in tools/templates/studio-*.html and they share the studio code in script.js */
 const CORE = [
   { dir: 'health-check/', tpl: 'health', g: 1, k: 'health', c: '#0d7a4c', en: 'Health Check (BMI / BMR)', hi: 'हेल्थ चेक (BMI / BMR)', actions: true,
-    title: 'BMI, BMR & Daily Calorie Calculator (Indian Ranges) | Vedika',
+    title: 'BMI, BMR & Daily Calorie Calculator (Indian Ranges)',
     desc: 'Free BMI and BMR calculator with Indian BMI ranges: ideal weight, daily calories for fat loss or gain, water and protein needs, and waist-to-height ratio.',
     h1: ['Health Check: BMI, BMR and daily calories', 'हेल्थ चेक: BMI, BMR और रोज़ की कैलोरी'], sub: ['Enter your details to see your BMI on the Indian scale, BMR, ideal weight, calories, water and protein.', 'अपनी जानकारी भरें और भारतीय मानक पर BMI, BMR, आदर्श वजन, कैलोरी, पानी और प्रोटीन देखें।'],
     card: ['BMI on the Indian scale, BMR, ideal weight and daily calorie targets.', 'भारतीय मानक पर BMI, BMR, आदर्श वजन और रोज़ की कैलोरी।'],
     tags: [['BMI & BMR', 'BMI और BMR'], ['Ideal weight', 'आदर्श वजन'], ['Water & protein', 'पानी और प्रोटीन']] },
   { dir: 'thali-calculator/', tpl: 'plate', g: 1, k: 'plate', c: '#c2410c', en: 'Thali Calorie Calculator', hi: 'थाली कैलोरी कैलकुलेटर', actions: true,
-    title: 'Indian Thali Calorie Calculator: Roti, Dal, Rice | Vedika',
+    title: 'Indian Thali Calorie Calculator: Roti, Dal, Rice',
     desc: 'Build your Indian thali with roti, rice, dal, sabzi and chai and see calories, protein, carbs, fat and fibre. Compare ready-made plates side by side.',
     h1: ['Indian Thali Calorie Calculator', 'भारतीय थाली कैलोरी कैलकुलेटर'], sub: ['Drag or tap foods onto the thali to see calories, protein, carbs, fat and fibre for your plate.', 'भोजन को थाली पर खींचें या टैप करें और अपनी थाली की कैलोरी, प्रोटीन, कार्ब्स, फैट और फाइबर देखें।'],
     card: ['Build an Indian plate and see calories, protein, carbs, fat and fibre.', 'भारतीय थाली बनाएं और कैलोरी, प्रोटीन, कार्ब्स, फैट, फाइबर देखें।'],
     tags: [['Drag & drop thali', 'थाली बनाएं'], ['Macros', 'पोषण'], ['Compare plates', 'थाली तुलना']] },
   { dir: 'nutrition-sheet/', tpl: 'sheet', g: 1, k: 'sheet', c: '#2563eb', en: 'Nutrition Sheet', hi: 'न्यूट्रिशन शीट', actions: false,
-    title: 'Indian Food Nutrition Table: Protein, Fibre, Calories | Vedika',
+    title: 'Indian Food Nutrition Table: Protein, Fibre, Calories',
     desc: 'Searchable table of everyday Indian foods with calories, protein, carbs, fat and fibre. Filter high-protein, high-fibre or low-calorie foods.',
     h1: ['Self-help nutrition sheet', 'सेल्फ-हेल्प न्यूट्रिशन शीट'], sub: ['Search everyday Indian foods, filter high-protein or high-fibre picks and sort by any nutrient.', 'रोज़ के भारतीय भोजन खोजें, हाई-प्रोटीन या हाई-फाइबर चुनें और किसी भी पोषक तत्व से क्रम लगाएं।'],
     card: ['Searchable table of Indian foods: calories, protein, fibre and more.', 'भारतीय भोजन की तालिका: कैलोरी, प्रोटीन, फाइबर और भी।'],
@@ -51,27 +51,27 @@ ICONS.inside = '<path d="M10 3h4v3c0 1 2 2 2 4v10a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V
 const icon = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]}</svg>`;
 const TOOLS = [
   { dir: 'whats-inside/', g: 1, k: 'inside', c: '#c2255c', tags: [['15 drinks','15 पेय'],['Jams & sauces','जैम और सॉस'],['Every ingredient','हर सामग्री'],['Real amounts','असली मात्रा']], root: 'insideRoot', js: 'inside.js', e: '🔍', en: "What's Inside", hi: 'अंदर क्या है',
-    title: "What's Inside Coke, Frooti, Jam & Ketchup? Ingredients | Vedika",
+    title: "What's Inside Coke, Frooti, Jam & Ketchup? Ingredients",
     desc: 'Real ingredient lists of 15 Indian drinks plus jams and sauces, with the sugar, salt, acid and caffeine in each and how much is safe a day.',
     h1: ["What's inside the bottle?", 'बोतल के अंदर क्या है?'], sub: ['Drinks, jams and sauces as you buy them, next to the same pack with every ingredient separated and measured.', 'पेय, जैम और सॉस जैसे आप खरीदते हैं, उनके बगल में वही पैक जिसमें हर सामग्री अलग करके नापी गई है।'],
     card: ['Real ingredient lists and the amount of each, shown in a clear bottle.', 'असली सामग्री सूची और हर चीज़ की मात्रा, एक पारदर्शी बोतल में।'] },
   { dir: 'sugar/', g: 2, k: 'sugar', c: '#db2777', tags: [['16 drinks','16 पेय'],['WHO limit','WHO सीमा'],['Smart swaps','बेहतर विकल्प']], root: 'sugarRoot', js: 'tools.js', e: '🥤', en: 'Sugar in Drinks', hi: 'पेय में छिपी चीनी',
-    title: 'Sugar in Drinks Calculator: Chai, Cola, Juice | Vedika',
+    title: 'Sugar in Drinks Calculator: Chai, Cola, Juice',
     desc: 'Find out how much hidden sugar is in your daily chai, cold drink, juice, lassi and shakes. See teaspoons, calories and sugar per year against the WHO limit.',
     h1: ['How much sugar did you drink today?', 'आज आपने कितनी चीनी पी?'], sub: ['Tap the drinks you had and see the hidden sugar as teaspoons and sugar cubes.', 'जो पेय पिए उन पर टैप करें और छिपी चीनी चम्मच और क्यूब में देखें।'],
     card: ['16 Indian drinks, sugar cubes, WHO limit and smart swaps.', '16 भारतीय पेय, चीनी के क्यूब, WHO सीमा और बेहतर विकल्प।'] },
   { dir: 'salt-bp/', g: 2, k: 'salt', c: '#0891b2', tags: [['Sodium meter','सोडियम मीटर'],['BP log','BP लॉग'],['Trend chart','चार्ट']], root: 'saltRoot', js: 'tools.js', e: '🧂', en: 'Salt & BP Tracker', hi: 'नमक और BP ट्रैकर',
-    title: 'Salt & BP Tracker: Daily Sodium and BP Log | Vedika',
+    title: 'Salt & BP Tracker: Daily Sodium and BP Log',
     desc: 'Count the hidden salt in pickle, papad, snacks and packet foods against the 5 g a day limit, and keep a simple blood pressure log with a chart.',
     h1: ['Salt and blood pressure tracker', 'नमक और ब्लड प्रेशर ट्रैकर'], sub: ['Add what you ate to see your sodium for the day, then log your BP readings and watch the trend.', 'जो खाया उसे जोड़कर दिन का सोडियम देखें, फिर अपनी BP रीडिंग लिखें और रुझान देखें।'],
     card: ['18 foods, sodium meter, and a BP log with chart.', '18 खाद्य, सोडियम मीटर और चार्ट के साथ BP लॉग।'] },
   { dir: 'workout-burn/', g: 2, k: 'burn', c: '#ea580c', tags: [['37 exercises','37 एक्सरसाइज़'],['Reps or minutes','रेप्स या मिनट'],['Your weight','आपका वजन']], root: 'burnRoot', js: 'tools.js', e: '🔥', en: 'Workout Calorie Burn', hi: 'वर्कआउट कैलोरी बर्न',
-    title: 'Workout Calorie Burn Calculator: Reps to Calories | Vedika',
+    title: 'Workout Calorie Burn Calculator: Reps to Calories',
     desc: 'How many calories do 20 push-ups, a Surya Namaskar or 30 minutes of walking burn? Pick exercises, enter reps or minutes and get calories for your weight.',
     h1: ['How many calories did you burn?', 'आपने कितनी कैलोरी बर्न की?'], sub: ['Pick exercises, enter reps or minutes, and build your workout total.', 'एक्सरसाइज़ चुनें, रेप्स या मिनट भरें और अपने वर्कआउट का कुल देखें।'],
     card: ['37 exercises from push-ups to Surya Namaskar.', 'पुश-अप से सूर्य नमस्कार तक 37 एक्सरसाइज़।'] },
   { dir: 'muscle-explorer/', g: 2, k: 'muscle', c: '#7c3aed', tags: [['50 moves','50 मूव'],['Yoga asanas','योगासन'],['Form tips','सही तरीका']], root: 'movesRoot', js: 'workout.js', e: '💪', en: 'Muscle Explorer', hi: 'मसल एक्सप्लोरर',
-    title: 'Muscle Explorer: 50 Exercises & Asanas, Animated | Vedika',
+    title: 'Muscle Explorer: 50 Exercises & Asanas, Animated',
     desc: 'Animated guide to 50 exercises and yoga asanas: see the muscles worked, correct form and common mistakes, plus a weekly workout plan.',
     h1: ['Muscle Explorer: see the move, the muscles and the mistakes', 'मसल एक्सप्लोरर: मूवमेंट, मांसपेशियां और गलतियां'], sub: ['Choose a muscle group and watch the animated figure show the correct form.', 'मांसपेशी समूह चुनें और सही तरीका चलती आकृति में देखें।'],
     card: ['50 animated moves, targeted muscles, steps and mistakes.', '50 एनिमेटेड मूव, काम करने वाली मांसपेशियां, तरीका और गलतियां।'] }
@@ -141,7 +141,7 @@ function shareMenu(full) {
 /* tool pages */
 for (const t of ALL) {
   const url = `${SITE}/studio/${t.dir}`;
-  const ld = { '@context': 'https://schema.org', '@type': 'WebApplication', name: t.en, url, applicationCategory: 'HealthApplication', operatingSystem: 'Any', description: t.desc, offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' }, publisher: { '@type': 'Organization', name: 'Vedika Health & Wellness' } };
+  const ld = { '@context': 'https://schema.org', '@type': 'WebApplication', name: t.en, url, applicationCategory: 'HealthApplication', operatingSystem: 'Any', description: t.desc, offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' }, publisher: { '@type': 'Organization', name: 'Vedika Health and Wellness' } };
   let head = withToolsCss(setMeta(deeper(head0), t, url), '../tools.css');
   head = head.replace('</head>', `<script type="application/ld+json">${JSON.stringify(ld)}</script>\n</head>`);
   const tools = shareMenu(!!(t.tpl && t.actions));
@@ -149,7 +149,7 @@ for (const t of ALL) {
   const body = `<main id="main">
 <section class="st"><div class="container">
 <header class="st-head">
-  <div class="st-head-text"><span class="st-kicker">${bi('Vedika Wellness Studio', 'वेदिका वेलनेस स्टूडियो')}</span>
+  <div class="st-head-text"><span class="st-kicker">${bi('Vedika Health and Wellness Studio', 'वेदिका हेल्थ एंड वेलनेस स्टूडियो')}</span>
   <h1>${bi(t.h1[0], t.h1[1])}</h1>
   <p class="st-sub">${bi(t.sub[0], t.sub[1])}</p></div>
   ${tools}
@@ -176,7 +176,7 @@ const hub = `<main id="main">
 <section class="st st-hub"><div class="container">
 <header class="hub-hero">
   <span class="st-kicker">${bi('Free interactive Indian nutrition tools', 'मुफ्त इंटरैक्टिव भारतीय न्यूट्रिशन टूल')}</span>
-  <h1>${bi('Vedika Wellness Studio', 'वेदिका वेलनेस स्टूडियो')}</h1>
+  <h1>${bi('Vedika Health and Wellness Studio', 'वेदिका हेल्थ एंड वेलनेस स्टूडियो')}</h1>
   <p class="st-sub">${bi('Eight simple tools to check your numbers, understand your plate and build healthier everyday habits.', 'अपने नंबर जांचने, अपनी थाली समझने और रोज़ की अच्छी आदतें बनाने के लिए आठ आसान टूल।')}</p>
   <ul class="hub-facts"><li><b>8</b>${bi('free tools', 'मुफ्त टूल')}</li><li><b>0</b>${bi('sign-ups', 'साइन-अप')}</li><li><b>EN/हिं</b>${bi('both languages', 'दोनों भाषाएं')}</li><li><b>100%</b>${bi('private on your phone', 'आपके फ़ोन पर निजी')}</li></ul>
 </header>
@@ -187,7 +187,7 @@ ${GROUPS.map(g => `<section class="hub-group" aria-labelledby="hg${g.g}">
 <p class="st-disc">${bi('For general awareness only – not medical advice.', 'केवल सामान्य जानकारी के लिए – यह चिकित्सा सलाह नहीं है।')}</p>
 </div></section>
 `;
-const hubMeta = { title: 'Wellness Studio: 8 Free Indian Health Tools | Vedika', desc: 'Free BMI and BMR check, Indian thali calories, nutrition table, sugar in drinks, salt and BP log, workout burn and muscle explorer. No sign-up.' };
+const hubMeta = { title: 'Wellness Studio: 8 Free Indian Health Tools', desc: 'Free BMI and BMR check, Indian thali calories, nutrition table, sugar in drinks, salt and BP log, workout burn and muscle explorer. No sign-up.' };
 fs.writeFileSync(path.join(ROOT, 'studio/index.html'), withToolsCss(setMeta(head0, hubMeta, `${SITE}/studio/`), 'tools.css') + hub + BAND() + tail0);
 
 /* sitemap */

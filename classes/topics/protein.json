@@ -20,7 +20,7 @@
   "hi": "शुरुआती"
  },
  "icon": "fa-dna",
- "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=900&q=80",
+ "image": "/img/classes/protein-share.jpg",
  "date": "2026-12-18",
  "theme": "theme-ocean",
  "bgAnim": "bg-anim-orbs",
@@ -44,7 +44,7 @@
     "hi": "बेहतर स्वास्थ्य  •  खुशहाल जीवन  •  मजबूत आप",
     "en": "Better Health  •  Happier Life  •  A Stronger You"
    },
-   "brandName": "Vedika Wellness",
+   "brandName": "Vedika Health and Wellness",
    "website": "vedikawellness.com",
    "phone": "+91 8193989452",
    "mainHeadline": {
@@ -2027,7 +2027,7 @@
     "hi": "समुदाय से जुड़ें • Join Our Community",
     "en": "Join Our Healthy Community"
    },
-   "brandName": "Vedika Wellness",
+   "brandName": "Vedika Health and Wellness",
    "website": "vedikawellness.com",
    "phone": "+91 8193989452",
    "badge": {

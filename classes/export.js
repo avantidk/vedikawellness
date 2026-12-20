@@ -31,7 +31,7 @@ const VWExport = (function () {
         const m = g.querySelector('[data-net="more"]'); if (m && navigator.share) m.hidden = false;
     }
     function shareTo(net) {
-        const u = pageUrl(), t = pageName() + ' | Vedika Wellness', e = encodeURIComponent;
+        const u = pageUrl(), t = pageName() + ' | Vedika Health and Wellness', e = encodeURIComponent;
         const L = { wa: 'https://wa.me/?text=' + e(t + ' ' + u), fb: 'https://www.facebook.com/sharer/sharer.php?u=' + e(u), x: 'https://twitter.com/intent/tweet?text=' + e(t) + '&url=' + e(u),
             li: 'https://www.linkedin.com/sharing/share-offsite/?url=' + e(u), tg: 'https://t.me/share/url?url=' + e(u) + '&text=' + e(t), mail: 'mailto:?subject=' + e(t) + '&body=' + e(t + '\n' + u) };
         if (net === 'more') { if (navigator.share) navigator.share({ title: t, url: u }).catch(() => {}); }
@@ -175,13 +175,13 @@ const VWExport = (function () {
             const pptx = new PptxGenJS();
             pptx.layout = 'LAYOUT_16x9';
             pptx.title = L2(TOPIC.title);
-            pptx.author = 'Vedika Health & Wellness';
-            pptx.company = 'Vedika Health & Wellness';
+            pptx.author = 'Vedika Health and Wellness';
+            pptx.company = 'Vedika Health and Wellness';
             pptx.defineSlideMaster({
                 title: 'VEDIKA', background: { color: BG },
                 objects: [
                     { rect: { x: 0, y: 0, w: 10, h: 0.12, fill: { color: primary } } },
-                    { text: { text: 'Vedika Health & Wellness  •  vedikawellness.com', options: { x: 0.4, y: 5.28, w: 7, h: 0.28, fontSize: 9, color: MUTED, fontFace: font } } }
+                    { text: { text: 'Vedika Health and Wellness  •  vedikawellness.com', options: { x: 0.4, y: 5.28, w: 7, h: 0.28, fontSize: 9, color: MUTED, fontFace: font } } }
                 ],
                 slideNumber: { x: 9.2, y: 5.28, fontSize: 9, color: MUTED }
             });
@@ -192,7 +192,7 @@ const VWExport = (function () {
             cover.addText(CLASS_LABEL(), { x: 0.6, y: 0.7, w: 8.8, h: 0.4, fontSize: 14, bold: true, color: 'FFFFFF', fontFace: font, charSpacing: 3 });
             cover.addText(L2(TOPIC.title), { x: 0.6, y: 1.3, w: 8.8, h: 1.7, fontSize: 38, bold: true, color: 'FFFFFF', fontFace: font, fit: 'shrink', valign: 'top' });
             cover.addText(L2(TOPIC.summary), { x: 0.6, y: 3.1, w: 8.2, h: 1.1, fontSize: 16, color: 'E2E8F0', fontFace: font, fit: 'shrink', valign: 'top' });
-            cover.addText('Coach Nikhil Kamboj  •  Vedika Health & Wellness', { x: 0.6, y: 4.7, w: 8.8, h: 0.4, fontSize: 13, color: 'FDE68A', bold: true, fontFace: font });
+            cover.addText('Coach Nikhil Kamboj  •  Vedika Health and Wellness', { x: 0.6, y: 4.7, w: 8.8, h: 0.4, fontSize: 13, color: 'FDE68A', bold: true, fontFace: font });
             cover.addText(T('केवल शिक्षा और जागरूकता के लिए। डॉक्टर की सलाह का विकल्प नहीं।', 'For education only. Not a substitute for medical advice.'), { x: 0.6, y: 5.15, w: 8.8, h: 0.3, fontSize: 9, color: 'CBD5E1', fontFace: font });
 
             const secs = VWArticle.model().filter(s => !s.furniture);
