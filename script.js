@@ -684,7 +684,7 @@
     });
   });
 
-  /* ---------- Posts & pages published from /admin/ ---------- */
+  /* ---------- Posts & pages listed in content/posts.json and content/pages.json ---------- */
   function loadJSON(path) {
     return fetch(BASE + path, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; });
   }
