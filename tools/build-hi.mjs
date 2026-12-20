@@ -121,3 +121,6 @@ for (const p of PAGES) {
 x = x.replace('</urlset>', add.join('\n') + '\n</urlset>');
 fs.writeFileSync(sm, x);
 console.log(`✔ Hindi pages built: ${n} page(s) under /hi/`);
+
+/* then the Content-Security-Policy tag on every page */
+await import('./build-csp.mjs');
