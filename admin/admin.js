@@ -1,5 +1,7 @@
 (function () {
   'use strict';
+  /* never run inside a frame: stops another site from framing the logged-in dashboard (clickjacking) */
+  if (window.top !== window.self) { document.documentElement.innerHTML = ''; throw new Error('framed'); }
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
@@ -9,7 +11,8 @@
   var SITE = location.origin + location.pathname.replace(/admin\/(index\.html)?$/, '');
 
   var cfg = null;
-  try { cfg = JSON.parse(localStorage.getItem('vw-admin') || 'null'); } catch (e) { cfg = null; }
+  /* the token lives in sessionStorage (gone when the browser closes) unless "Remember on this device" was ticked */
+  try { cfg = JSON.parse(sessionStorage.getItem('vw-admin') || localStorage.getItem('vw-admin') || 'null'); } catch (e) { cfg = null; }
   var posts = [], pages = [];
   var editing = { post: null, page: null };       // slug being edited (null = new)
   var postImage = { blob: null, existing: '', remove: false };
@@ -97,14 +100,17 @@
   }
 
   /* ---------- tiny markdown -> HTML ---------- */
-  function inline(s, prefix) {
-    s = esc(s);
-    s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, function (_, alt, url) { return '<img src="' + (/^img\//.test(url) ? prefix + url : url) + '" alt="' + alt + '" loading="lazy">'; });
-    s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (_, t, url) {
-      var ext = /^https?:/.test(url);
-      return '<a href="' + url + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + t + '</a>';
-    });
-    s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<em>$2</em>');
+  /* only plain web, mail, phone and site links are allowed: javascript:, data: and the like become "#" */
+  function safeUrl(u) { u = String(u).trim(); return /^(https?:\/\/|mailto:|tel:|#|\/(?!\/)|\.\.?\/|img\/)/i.test(u) ? u : '#'; }
+  function fmt(s) { return s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<em>$2</em>'); }
+  function inline(raw, prefix) {
+    /* links and images are cut out first and built with every value escaped once, so text can never break out of an attribute */
+    var slots = [], put = function (h) { slots.push(h); return '\u0000' + (slots.length - 1) + '\u0000'; };
+    raw = String(raw).replace(/\u0000/g, '');
+    raw = raw.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, function (_, alt, url) { var u = safeUrl(url); if (/^img\//.test(u)) u = prefix + u; return put('<img src="' + esc(u) + '" alt="' + esc(alt) + '" loading="lazy">'); });
+    raw = raw.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (_, t, url) { var u = safeUrl(url), ext = /^https?:/i.test(u); return put('<a href="' + esc(u) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + fmt(esc(t)) + '</a>'); });
+    var s = fmt(esc(raw)), re = /\u0000(\d+)\u0000/g;
+    while (re.test(s)) { re.lastIndex = 0; s = s.replace(re, function (_, i) { return slots[+i]; }); }
     return s;
   }
   function md(text, prefix) {
@@ -135,7 +141,7 @@
     html = html.replace(/(<meta property="og:image" content=")[^"]*(")/, function (_, a, b) { return a + o.image + b; });
     html = html.replace(/(<meta property="og:type" content=")[^"]*(")/, function (_, a, b) { return a + (o.type || 'website') + b; });
     html = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\n?/g, '');
-    if (o.ld) html = html.replace('</head>', function () { return '<script type="application/ld+json">' + JSON.stringify(o.ld) + '</script>\n</head>'; });
+    if (o.ld) html = html.replace('</head>', function () { return '<script type="application/ld+json">' + JSON.stringify(o.ld).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029') + '</script>\n</head>'; });
     return html;
   }
   function fillMain(html, inner) { return html.replace(/<main id="main">[\s\S]*?<\/main>/, function () { return '<main id="main">\n' + inner + '\n</main>'; }); }
@@ -153,8 +159,8 @@
   function seoDesc(d) { d = String(d || '').trim(); return d.length <= 160 ? d : d.slice(0, 157).replace(/\s+\S*$/, '') + '…'; }
   function buildPost(shell, p) {
     var rel = '../../', url = SITE + 'blog/' + p.slug + '/';
-    var img = p.image ? '<img src="' + rel + p.image + '" alt="' + esc(p.title) + '" class="post-img round shadow" width="900" height="600">' : '';
-    var main = '<nav class="crumbs container" aria-label="Breadcrumb"><a href="' + rel + '">Home</a> › <a href="' + rel + 'blog/">Blog</a> › <span>' + esc(p.title) + '</span></nav>\n' +
+    var img = p.image ? '<img src="' + esc(rel + p.image) + '" alt="' + esc(p.title) + '" class="post-img round shadow" width="900" height="600">' : '';
+    var main = '<nav class="crumbs container" aria-label="Breadcrumb"><a href="' + rel + '">Home</a> › <a href="' + rel + 'classes/">Health Classes</a> › <span>' + esc(p.title) + '</span></nav>\n' +
       '<article class="container post"><span class="tagline">' + esc(p.category) + ' · ' + esc(p.date) + '</span><h1>' + esc(p.title) + '</h1>' +
       (p.excerpt ? '<p class="lead">' + esc(p.excerpt) + '</p>' : '') + img +
       '<div class="post-body">' + md(p.md, rel) + '</div>' +
@@ -408,7 +414,7 @@
   $$('[data-go]').forEach(function (b) {
     b.onclick = function () { var v = b.dataset.go; if (v === 'post') resetPost(); if (v === 'page') resetPage(); show(v); };
   });
-  $('#logout').onclick = function () { localStorage.removeItem('vw-admin'); cfg = null; location.reload(); };
+  $('#logout').onclick = function () { localStorage.removeItem('vw-admin'); sessionStorage.removeItem('vw-admin'); cfg = null; location.reload(); };
 
   $('#connectForm').addEventListener('submit', function (e) {
     e.preventDefault();
@@ -416,7 +422,8 @@
     setMsg('#connectMsg', 'Checking…', ''); var old = cfg; cfg = c;
     api('').then(function (r) {
       if (r.permissions && r.permissions.push === false) throw new Error('This token can read but not write. Give it “Contents: Read and write”.');
-      localStorage.setItem('vw-admin', JSON.stringify(c)); return start();
+      localStorage.removeItem('vw-admin'); sessionStorage.removeItem('vw-admin');
+      (($('#cRemember') || {}).checked ? localStorage : sessionStorage).setItem('vw-admin', JSON.stringify(c)); return start();
     }).catch(function (err) { cfg = old; setMsg('#connectMsg', err.message, 'err'); });
   });
 

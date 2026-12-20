@@ -41,7 +41,9 @@ const hasQuiz = () => Array.isArray(TOPIC.quiz) && TOPIC.quiz.length > 0;
 const totalSteps = () => slidesData.length + (hasQuiz() ? 1 : 0);
 const isQuizStep = () => hasQuiz() && currentSlide === slidesData.length;
 const L2 = (obj) => (obj && typeof obj === 'object') ? (obj[currentLang] ?? obj.en ?? obj.hi ?? '') : (obj ?? '');
-const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+/* image addresses: web, site-relative or an uploaded photo (data:image) only; anything else (e.g. javascript:) is dropped */
+const safeImg = u => { u = String(u ?? '').trim(); return /^(https?:\/\/|data:image\/|\.{0,2}\/|[\w-]+\/)/i.test(u) && !/^javascript:/i.test(u) ? u : ''; };
 
 // Curated Smart Style Presets
 const SMART_STYLES = [
@@ -153,7 +155,7 @@ function renderReplaceableImage(imgUrl, slideIdx, fieldPath, altText, extraClass
             </button>`;
     return `
         <div class="img-wrapper w-full h-full">
-            <img src="${imgUrl}" alt="${altText}" onerror="this.src='https://placehold.co/800x600/0369a1/ffffff?text=Vedika+Wellness'" class="${extraClasses}">
+            <img src="${esc(safeImg(imgUrl))}" alt="${esc(altText)}" onerror="this.onerror=null;this.src='https://placehold.co/800x600/0369a1/ffffff?text=Vedika+Wellness'" class="${extraClasses}">
             ${replaceBtn}
         </div>
     `;
@@ -735,7 +737,7 @@ function buildSlideHTML(slide) {
                 <div class="lg:col-span-5 p-4 rounded-3xl bg-white light-surface border-2 border-sky-400 shadow-xl space-y-3">
                     <div class="flex items-center gap-3.5 border-b border-gray-200 pb-3">
                         <div class="w-20 h-20 rounded-2xl overflow-hidden shadow-md shrink-0 relative border-2 border-white">
-                            <img src="${activeFood.image}" alt="${activeFood.name[currentLang]}" onerror="this.src='https://placehold.co/200x200/0369a1/ffffff?text=${encodeURIComponent(activeFood.emoji)}'" class="w-full h-full object-cover">
+                            <img src="${esc(safeImg(activeFood.image))}" alt="${esc(activeFood.name[currentLang])}" onerror="this.onerror=null;this.src='https://placehold.co/200x200/0369a1/ffffff?text=${encodeURIComponent(activeFood.emoji)}'" class="w-full h-full object-cover">
                             <span class="absolute bottom-1 right-1 bg-white/90 rounded-md px-1 text-sm shadow">${activeFood.emoji}</span>
                         </div>
                         <div class="min-w-0">
@@ -1382,6 +1384,7 @@ function exportBackupJSON() {
 function importBackupJSON(event) {
     const file = event.target.files[0];
     if (!file) return;
+    if (!confirm('Only import a backup file that you exported yourself from this page. Continue?')) { event.target.value = ''; return; }
     const reader = new FileReader();
     reader.onload = e => {
         try {

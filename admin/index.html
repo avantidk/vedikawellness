@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https:; connect-src 'self' https://api.github.com; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="description" content="Vedika Wellness admin dashboard – private.">
 <title>Admin | Vedika Wellness</title>
 <link rel="icon" type="image/webp" href="../img/logo-badge.webp">
@@ -27,6 +29,7 @@
       <label>Branch
         <input id="cBranch" type="text" value="main" required>
       </label>
+      <label class="remember"><input id="cRemember" type="checkbox"> Remember on this device (only on your own computer)</label>
       <button class="btn primary block" type="submit">Connect</button>
       <p id="connectMsg" class="msg" role="status"></p>
     </form>
@@ -34,12 +37,12 @@
       <summary>How do I get a token? (one-time, 2 minutes)</summary>
       <ol>
         <li>On GitHub open <b>Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</b>.</li>
-        <li>Give it any name, set an expiry (e.g. 1 year).</li>
+        <li>Give it any name, set a short expiry (30 to 90 days).</li>
         <li><b>Repository access</b> → <i>Only select repositories</i> → choose <code>vedikawellness</code>.</li>
         <li><b>Permissions → Repository permissions → Contents → Read and write</b>.</li>
         <li>Generate, copy the token and paste it above.</li>
       </ol>
-      <p class="muted">The token stays only in this browser. Use <b>Log out</b> on shared computers. Anyone who opens this page without the token can do nothing.</p>
+      <p class="muted">The token stays only in this browser, and is forgotten when the browser closes unless you tick “Remember”. On a shared computer, also delete the token on GitHub (Settings → Developer settings → Personal access tokens) after logging out. Anyone who opens this page without the token can do nothing.</p>
     </details>
   </div>
 </section>

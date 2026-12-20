@@ -148,8 +148,8 @@ function hubPage(topics, legacy, v) {
   <div class="hc-cover">${a.image ? `<img src="${esc(a.image)}" alt="" width="640" height="427" loading="lazy" decoding="async">` : ''}<span class="hc-tag">${bi(a.category)}</span></div>
   <div class="hc-body" style="padding-top:1.2rem"><div class="hc-meta"><span>📖 ${a.minutes} ${bi({ en: 'min read', hi: 'मिनट पढ़ें' })}</span></div><h3>${bi(a.title)}</h3><p>${bi(a.summary)}</p></div></a>`).join('\n') + `</div></div>` : '';
   const meta = {
-    title: 'Health Classes: Interactive Nutrition &amp; Wellness Lessons | Vedika Wellness',
-    desc: 'Free interactive health classes in Hindi and English: slides or article, a 5-question quiz at the end, and downloads as PDF, PowerPoint or web page. Protein, carbohydrates, fats and more.'
+    title: 'Health Classes: Interactive Nutrition Lessons | Vedika',
+    desc: 'Free interactive health classes in Hindi and English on protein, carbs and fats: slides or article, a short quiz, and PDF or PowerPoint downloads.'
   };
   const head = `<title>${meta.title}</title>
 <meta name="description" content="${meta.desc}">

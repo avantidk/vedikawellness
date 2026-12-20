@@ -73,3 +73,4 @@ code{background:var(--gl);padding:.05rem .35rem;border-radius:5px;font-size:.88e
   .row2{grid-template-columns:1fr}
   .ad-top-r .muted{display:none}
 }
+.remember{display:flex;align-items:center;gap:.5rem;font-weight:600;font-size:.88rem;margin:.2rem 0 .8rem}.remember input{width:auto;margin:0}
