@@ -392,5 +392,8 @@ html.pv-lock,html.pv-lock body{overflow:hidden}
 .in-packs button small{font-weight:700;opacity:.75;font-size:.72rem}
 @media(max-width:700px){.in-dds{flex:1 1 100%;display:grid;grid-template-columns:1fr 1fr;gap:.4rem}.in-ddb{min-width:0;width:100%;padding:.35rem .5rem}.in-dde{font-size:1.1rem}.in-ddv{font-size:.88rem}
   .in-dd[data-cat=eats] .in-ddm{left:auto;right:0}.in-ddm{min-width:min(260px,88vw)}}
+.in-dd[data-cat=organic] .in-ddb{min-width:220px}
+.in-safe.whole{grid-template-columns:minmax(0,1fr)}
+@media(max-width:700px){.in-dd[data-cat=organic]{grid-column:1/-1}.in-dd[data-cat=organic] .in-ddm{right:0}}
 .in-srcs{font-size:.78rem;margin:.5rem 0 0;line-height:1.5}.in-srcs a{color:var(--st-brand);font-weight:700;word-break:break-word}
 .in-disc{display:block;margin-top:.45rem;padding:.5rem .65rem;border-radius:10px;background:#fff4e6;border:1px solid #ffd8a8;color:#7a4a12}
