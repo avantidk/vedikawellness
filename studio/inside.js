@@ -588,6 +588,28 @@
     }
     return s;
   }
+  /* real photos in /img/products/. Packs are cut out of Open Food Facts photos (o: barcode); foods are square photos with a
+     credit [who, link, licence]. A product that is not listed here keeps its drawing */
+  var PHOTO = {
+    coke: { o: '8901764012778' }, thums: { o: '8901764042812' }, sprite: { o: '8901764032967' }, limca: { o: '8901764052408' }, maaza: { o: '8901764092206' },
+    fanta: { o: '8901764022272' }, pepsi: { o: '8902080104024' }, dew: { o: '8902080364022' }, mirinda: { o: '8902080204021' }, sevenup: { o: '8902080304097' },
+    slice: { o: '8902080404025' }, appy: { o: '8902579002442' }, frooti: { o: '8902579105013' }, real: { o: '8901888040350' }, sting: { o: '8902080000227' },
+    jam: { o: '8901030831690' }, ketchup: { o: '8901030699085' }, maggi: { o: '8901058117783' },
+    popcorn: { u: 1 }, almonds: { u: 1 }, walnuts: { u: 1 }, banana: { u: 1 }, curd: { u: 1 },
+    chana: { by: ['Joel Kramer', 'https://www.flickr.com/photos/75001512@N00/4103771421'] }, peanuts: { by: ['Peter Zoon', 'https://www.flickr.com/photos/peterzen/7661797436/'] },
+    cashews: { by: ['David (bootbearwdc)', 'https://www.flickr.com/photos/bootbearwdc/21766832'] }, raisins: { by: ['David Harris', 'https://www.flickr.com/photos/davidrossharris/2350853795'] },
+    dates: { by: ['Kathy McGraw', 'https://www.flickr.com/photos/4blogs/6282206735'] }, sprouts: { by: ['Lenore Edman', 'https://www.flickr.com/photos/lenore-m/3835443239'] }
+  };
+  function photo(k, lazy) {
+    var f = PHOTO[k]; if (!f) return '';
+    return '<img class="in-ph ' + (f.o ? 'cut' : 'pic') + '" src="/img/products/' + k + '.webp" alt="' + P[k].name[0] + '"' + (lazy ? ' loading="lazy"' : '') + ' decoding="async">';
+  }
+  function credit(k) {
+    var f = PHOTO[k]; if (!f) return '';
+    function a(t, u) { return '<a href="' + u + '" target="_blank" rel="noopener nofollow">' + t + '</a>'; }
+    return '<span class="in-cred"><b>' + bi('Photo', 'फ़ोटो') + ':</b> ' + (f.o ? a('Open Food Facts', 'https://world.openfoodfacts.org/product/' + f.o) + ', ' + a('CC BY-SA 3.0', 'https://creativecommons.org/licenses/by-sa/3.0/') + ', ' + bi('background removed. The brand belongs to its owner; we are not linked to it. Your pack may look different.', 'बैकग्राउंड हटाया गया। ब्रांड उसके मालिक का है; हमारा उससे कोई संबंध नहीं। आपका पैक अलग दिख सकता है।')
+      : f.u ? a('Unsplash', 'https://unsplash.com/license') : a(f.by[0], f.by[1]) + ', ' + a('CC BY 2.0', 'https://creativecommons.org/licenses/by/2.0/') + ', ' + bi('cropped', 'काटी गई')) + '</span>';
+  }
   /* materials for the clear bottle: sugar is a heap of white crystals, pulp is a thick grainy puree, water is clear */
   var REAL_DEFS =
     '<filter id="fSug" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" seed="4" result="n"/>' +
@@ -880,7 +902,7 @@
       }).join('') + '</select>' + (k && n > 2 ? '<button type="button" class="in-cx" data-cx="' + i + '" aria-label="Remove ' + P[k].name[0] + '">×</button>' : '');
     });
     return '<div class="in-cw" tabindex="0" role="region" aria-label="Product comparison"><table class="in-ct"><thead><tr><th scope="col">' + bi('Product', 'उत्पाद') + '</th>' +
-      cols.map(function (p, i) { return '<th scope="col"><div class="in-ci">' + (p ? bottle('cmp' + i, p, false) : '<span class="in-cadd" aria-hidden="true">+</span>') + '</div>' + (p ? '<b>' + bi(p.name[0], p.name[1]) + '</b>' : '<b class="na">' + bi('Add a product', 'उत्पाद जोड़ें') + '</b>') + '<div class="in-cp">' + pick[i] + '</div></th>'; }).join('') + '</tr></thead><tbody>' +
+      cols.map(function (p, i) { return '<th scope="col"><div class="in-ci">' + (p ? photo(cmp.it[i], true) || bottle('cmp' + i, p, false) : '<span class="in-cadd" aria-hidden="true">+</span>') + '</div>' + (p ? '<b>' + bi(p.name[0], p.name[1]) + '</b>' : '<b class="na">' + bi('Add a product', 'उत्पाद जोड़ें') + '</b>') + '<div class="in-cp">' + pick[i] + '</div></th>'; }).join('') + '</tr></thead><tbody>' +
       line('Amount', 'मात्रा', function (p, i) {
         if (cmp.per) return '<td><b>100 ' + unit(p) + '</b></td>';
         return '<td><select data-cm="' + cmp.it[i] + '" aria-label="Amount of ' + p.name[0] + '">' + p.packs.map(function (m) { return '<option value="' + m + '"' + (m === q[i] ? ' selected' : '') + '>' + m + ' ' + unit(p) + '</option>'; }).join('') + '</select><small>' + measure(p, q[i]) + '</small></td>';
@@ -923,8 +945,8 @@
     $('#inCodes').hidden = $('#inSrcNote').hidden = !!p.whole;
     $('#inKpiH').innerHTML = food ? bi('In this serving', 'इस सर्विंग में') : bi('In this pack', 'इस पैक में');
     $('.in-packs').innerHTML = p.packs.map(function (m) { var tb = measure(p, m); return '<button type="button" data-ml="' + m + '" aria-pressed="' + (m === ml) + '">' + m + ' ' + U + (tb ? ' <small>' + tb + '</small>' : '') + '</button>'; }).join('');
-    $('#inA').innerHTML = bottle('inA', p, false); $('#inB').innerHTML = bottle('inB', p, true);
-    if (!p.whole) $('#inA .in-mlt').textContent = food ? p.net : ml + ' ml';
+    $('#inA').innerHTML = photo(st.p) || bottle('inA', p, false); $('#inB').innerHTML = bottle('inB', p, true);
+    if ($('#inA .in-mlt')) $('#inA .in-mlt').textContent = food ? p.net : ml + ' ml';
     var sug = p.sugar * f, add = p.added * f, tsp = add / 4, kcal = p.kcal * f, walk = Math.round(kcal / 4.5);
     var who = Math.round(add / 25 * 100);
     $('#inKpis').innerHTML = p.whole ?
@@ -939,7 +961,7 @@
       '<div class="in-k"><b>' + fmtG(sug) + '</b><span>' + bi('total sugar' + (p.sugarEst ? ' (estimated from the energy value)' : '') + ' in this ' + (food ? 'serving' : 'pack'), 'इस ' + (food ? 'सर्विंग' : 'पैक') + ' में कुल चीनी' + (p.sugarEst ? ' (ऊर्जा मान से अनुमान)' : '')) + '</span></div>';
     $('#inLabel').innerHTML = bi(p.label, p.labelHi);
     $('#inSrc').innerHTML = '<b>' + bi('Source', 'स्रोत') + ':</b> ' + (p.src || []).map(function (x) { return '<a href="' + x[1] + '" target="_blank" rel="noopener nofollow">' + x[0] + '</a>'; }).join(' · ') +
-      (p.note ? '<span class="in-disc"><b>' + bi('Disclaimer', 'अस्वीकरण') + ':</b> ' + bi(p.note[0], p.note[1]) + '</span>' : '');
+      (p.note ? '<span class="in-disc"><b>' + bi('Disclaimer', 'अस्वीकरण') + ':</b> ' + bi(p.note[0], p.note[1]) + '</span>' : '') + credit(st.p);
     $('#inSafe').innerHTML = p.whole ? wholeHtml(p, ml) : safeHtml(p, ml);
     var tiny = p.ing.filter(function (x) { return !x.bulk && !x.gas; }).reduce(function (a, x) { return a + x.g; }, 0) * f;
     $('#inList').innerHTML = p.ing.map(function (x) {

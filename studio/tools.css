@@ -260,7 +260,7 @@ html.pv-lock,html.pv-lock body{overflow:hidden}
 .in-label{background:var(--st-soft);border-left:4px solid var(--st-brand);border-radius:8px;padding:.7rem .85rem;font-weight:700;line-height:1.5}
 .in-codes{font-size:.85rem;margin:.7rem 0}.in-src{font-size:.78rem;opacity:.75}
 @media(max-width:700px){.in-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.in-stage{gap:.15rem;padding:.7rem .2rem .5rem}.in-arrow{font-size:1.3rem}.in-svg{height:min(46vh,330px)}.in-tabs button{padding:.4rem .7rem}}
-.in-stage{align-items:start}.in-arrow{align-self:center}
+.in-stage{align-items:end}.in-arrow{align-self:center}
 @media(max-width:700px){.in-tabs{flex:1 1 100%;flex-wrap:nowrap}.in-tabs button{flex:1 1 0;min-width:0}.in-tabs button small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}}
 /* What's Inside: compact */
 .in-tabs button{padding:.35rem .75rem;border-radius:12px}.in-tabs button b{font-size:.95rem}.in-tabs button small{font-size:.7rem}
@@ -397,6 +397,13 @@ html.pv-lock,html.pv-lock body{overflow:hidden}
 @media(max-width:700px){.in-svg.bowl{height:min(42vw,250px)}}
 .in-safe.whole{grid-template-columns:minmax(0,1fr)}
 @media(max-width:700px){.in-dd[data-cat=natural]{grid-column:1/-1}.in-dd[data-cat=natural] .in-ddm{right:0}}
+/* What's Inside: real photos */
+.in-ph{display:block;max-width:100%}.in-ph.cut{height:min(50vh,390px);width:auto;object-fit:contain;filter:drop-shadow(0 10px 12px rgba(0,0,0,.22))}
+.in-ph.pic{width:min(100%,290px);aspect-ratio:1;object-fit:cover;border-radius:20px;box-shadow:0 10px 22px rgba(0,0,0,.18)}
+@media(max-width:700px){.in-ph.cut{height:min(64vw,270px)}.in-ph.pic{width:min(94%,42vw)}}
+.in-ci .in-ph.cut{height:150px}.in-ci .in-ph.pic{width:auto;height:136px;border-radius:14px}
+@media(max-width:700px){.in-ci .in-ph.cut{height:120px}.in-ci .in-ph.pic{height:104px}}
+.in-cred{display:block;margin-top:.45rem;opacity:.9}
 /* What's Inside: compare table */
 .in-cmpc{margin-top:1rem}.in-cw{overflow-x:auto;border:1px solid var(--st-line);border-radius:14px;margin:.7rem 0}
 .in-packs2{display:inline-flex;border:1px solid var(--st-line);border-radius:99px;overflow:hidden}
