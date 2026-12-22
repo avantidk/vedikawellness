@@ -364,12 +364,12 @@
         { k: 'pres', c: '#a5d8ff', g: .05, est: 1, n: ['Sodium benzoate (211)', 'सोडियम बेंज़ोएट (211)'], w: ['A preservative.', 'प्रिज़र्वेटिव।'] }
       ]
     },
-    /* whole foods: one natural ingredient, so the clear jar shows what the food itself is made of */
+    /* whole foods: one natural ingredient, so the clear bowl shows what the food itself is made of */
     makhana: {
-      name: ['Makhana', 'मखाना'], kind: ['Popped fox nuts, plain', 'सादा मखाना (फॉक्स नट)'], unit: 'g', shape: 'jar', whole: 'makhana', net: 'plain', meas: [30, 'bowl', 'कटोरी'], packs: [15, 30, 45], def: 30,
+      name: ['Makhana', 'मखाना'], kind: ['Popped fox nuts, plain', 'सादा मखाना (फॉक्स नट)'], unit: 'g', shape: 'bowl', whole: 'makhana', meas: [30, 'bowl', 'कटोरी'], packs: [15, 30, 45], def: 30,
       look: { liquid: '#f3ead9', liquid2: '#e6d8bf', label: '#2f7d4f', labelInk: '#fff', cap: '#8a5a2b' },
       src: [['NIFTEM / Ministry of Food Processing, makhana handbook (minerals)','https://niftem.ac.in/newsite/pmfme/wp-content/uploads/2022/08/makhanawriteup.pdf'],['Table quoting the same handbook (energy, protein, fat, carbohydrate)','https://healthyhold.com/articles/what-is-makhana-called-in-english-benefits-nutrition-and-why-it-became-a-modern-snack-trend']],
-      note: ['Published values for popped makhana differ: protein 8.7 to 9.7 g, fat 0.1 to 0.5 g and carbohydrate 77 to 85 g per 100 g. Fibre is included in the carbohydrate because we found no reliable figure for it. Water is worked out as what remains. "Organic" is a certified claim: look for the Jaivik Bharat, India Organic or PGS-India logo on the pack.', 'फूले मखाने के प्रकाशित आंकड़े अलग-अलग हैं: प्रति 100 g प्रोटीन 8.7 से 9.7 g, वसा 0.1 से 0.5 g और कार्बोहाइड्रेट 77 से 85 g। फाइबर कार्बोहाइड्रेट में शामिल है क्योंकि उसका भरोसेमंद आंकड़ा नहीं मिला। पानी बाकी बचे हिस्से से निकाला गया है। "ऑर्गेनिक" एक प्रमाणित दावा है: पैक पर जैविक भारत, India Organic या PGS-India का लोगो देखें।'],
+      note: ['Published values for popped makhana differ: protein 8.7 to 9.7 g, fat 0.1 to 0.5 g and carbohydrate 77 to 85 g per 100 g. Fibre is included in the carbohydrate because we found no reliable figure for it. Water is worked out as what remains.', 'फूले मखाने के प्रकाशित आंकड़े अलग-अलग हैं: प्रति 100 g प्रोटीन 8.7 से 9.7 g, वसा 0.1 से 0.5 g और कार्बोहाइड्रेट 77 से 85 g। फाइबर कार्बोहाइड्रेट में शामिल है क्योंकि उसका भरोसेमंद आंकड़ा नहीं मिला। पानी बाकी बचे हिस्से से निकाला गया है।'],
       label: 'One ingredient: popped makhana (fox nut, the seed of a water lily). No salt, oil, sugar or additives.',
       labelHi: 'एक ही सामग्री: फूला मखाना (कमल जैसे पानी के पौधे का बीज)। नमक, तेल, चीनी या कोई एडिटिव नहीं।',
       kcal: 358, sugar: 0, added: 0, fat: .5, protein: 8.7,
@@ -383,10 +383,10 @@
       ]
     },
     popcorn: {
-      name: ['Popcorn', 'पॉपकॉर्न'], kind: ['Natural, popped from corn', 'मक्के के दानों से बना, प्राकृतिक'], unit: 'g', shape: 'jar', whole: 'popcorn', net: 'plain', meas: [8, 'cup', 'कप'], packs: [8, 24, 40], def: 24,
+      name: ['Popcorn', 'पॉपकॉर्न'], kind: ['Natural, popped from corn', 'मक्के के दानों से बना, प्राकृतिक'], unit: 'g', shape: 'bowl', whole: 'popcorn', meas: [8, 'cup', 'कप'], packs: [8, 24, 40], def: 24,
       look: { liquid: '#fbeec2', liquid2: '#f3dc94', label: '#e8a200', labelInk: '#3b2a00', cap: '#c92a2a' },
       src: [['USDA FoodData Central, air-popped popcorn','https://fdc.nal.usda.gov/fdc-app.html#/food-details/167959/nutrients']],
-      note: ['These figures are for plain corn kernels popped in hot air, with no oil, butter or salt. Microwave, cinema and packet popcorn is a different food, with much more fat and salt. "Organic" is a certified claim: look for the Jaivik Bharat, India Organic or PGS-India logo on the pack of kernels.', 'ये आंकड़े बिना तेल, मक्खन या नमक के, गर्म हवा में फूले सादे मक्के के हैं। माइक्रोवेव, सिनेमा और पैकेट वाला पॉपकॉर्न अलग है, उसमें वसा और नमक बहुत ज़्यादा होता है। "ऑर्गेनिक" एक प्रमाणित दावा है: दानों के पैक पर जैविक भारत, India Organic या PGS-India का लोगो देखें।'],
+      note: ['These figures are for plain corn kernels popped in hot air, with no oil, butter or salt. Microwave, cinema and packet popcorn is a different food, with much more fat and salt.', 'ये आंकड़े बिना तेल, मक्खन या नमक के, गर्म हवा में फूले सादे मक्के के हैं। माइक्रोवेव, सिनेमा और पैकेट वाला पॉपकॉर्न अलग है, उसमें वसा और नमक बहुत ज़्यादा होता है।'],
       label: 'One ingredient: whole corn kernels (popping corn), popped with heat. No salt, oil, butter or additives.',
       labelHi: 'एक ही सामग्री: साबुत मक्के के दाने, गर्मी से फूले हुए। नमक, तेल, मक्खन या कोई एडिटिव नहीं।',
       kcal: 387, sugar: .9, added: 0, fat: 4.5, protein: 12.9,
@@ -410,7 +410,7 @@
     { k: 'eats', n: ['Eatables', 'खाने की चीज़ें'], e: '🍯', groups: [
       { n: ['Jams', 'जैम'], items: ['jam', 'mapro'] },
       { n: ['Sauces', 'सॉस'], items: ['ketchup', 'maggi'] }] },
-    { k: 'organic', n: ['Organic Products', 'ऑर्गेनिक उत्पाद'], e: '🌿', groups: [
+    { k: 'natural', n: ['Natural Products', 'प्राकृतिक उत्पाद'], e: '🌿', groups: [
       { n: ['Natural snacks', 'प्राकृतिक स्नैक्स'], items: ['makhana', 'popcorn'] }] }
   ];
   var ORDER = [];
@@ -443,8 +443,24 @@
   var SH = {
     bottle: { d: BOT, top: 70, wall: 114, cap: [56, 6, 28, 18] },
     jar: { d: 'M28 92 H112 V104 C119 108 124 116 124 128 V284 C124 297 114 304 100 304 H40 C26 304 16 297 16 284 V128 C16 116 21 108 28 104 Z', top: 110, wall: 120, cap: [22, 66, 96, 28] },
-    sauce: { d: 'M60 34 H80 V52 C80 62 90 70 98 84 C108 100 114 118 114 140 V284 C114 297 104 304 90 304 H50 C36 304 26 297 26 284 V140 C26 118 32 100 42 84 C50 70 60 62 60 52 Z', top: 84, wall: 110, cap: [57, 8, 26, 26] }
+    sauce: { d: 'M60 34 H80 V52 C80 62 90 70 98 84 C108 100 114 118 114 140 V284 C114 297 104 304 90 304 H50 C36 304 26 297 26 284 V140 C26 118 32 100 42 84 C50 70 60 62 60 52 Z', top: 84, wall: 110, cap: [57, 8, 26, 26] },
+    /* the bowl is wide and low, so it has its own view (vy, vh); heap: how high the snack is piled above the rim */
+    bowl: { d: 'M6 200 C8 262 36 300 52 302 H88 C104 300 132 262 134 200 Z', clip: 'M0 130 H140 V200 H0 Z', top: 207, heap: 160, vy: 125, vh: 190, thin: 4.5 }
   };
+  /* the bowl's right wall as [y, x] points, and the share of its volume below each height, so layers keep a true share */
+  (function (b) {
+    var t, i, v = 0; b.pts = [];
+    for (i = 0; i <= 200; i++) { t = i / 200; var u = 1 - t; b.pts.push([302 * u * u * u + 900 * u * u * t + 786 * u * t * t + 200 * t * t * t, 88 * u * u * u + 312 * u * u * t + 396 * u * t * t + 134 * t * t * t, 0]); }
+    b.pts = b.pts.filter(function (q) { return q[0] >= b.top; });
+    b.pts.forEach(function (q, n) { if (n) { var o = b.pts[n - 1], w = (q[1] + o[1]) / 2 - 70; v += w * w * (o[0] - q[0]); } q[2] = v; });
+    b.pts.forEach(function (q) { q[2] /= v; });
+  })(SH.bowl);
+  function wallAt(S, y) { if (!S.pts) return S.wall; return S.pts.reduce(function (a, q) { return Math.abs(q[0] - y) < Math.abs(a[0] - y) ? q : a; })[1]; }
+  /* height at which the pack is filled to share f (0 = base, 1 = full) */
+  function levelY(S, f) {
+    if (S.pts && f > 0 && f < 1) for (var i = 1; i < S.pts.length; i++) if (S.pts[i][2] >= f) { var a = S.pts[i - 1], b = S.pts[i]; return a[0] + (b[0] - a[0]) * (f - a[2]) / (b[2] - a[2]); }
+    return BOT_Y - f * (BOT_Y - S.top);
+  }
   function shp(p) { return SH[p.shape || 'bottle']; }
   function unit(p) { return p.unit || 'ml'; }
   function isFood(p) { return p.unit === 'g'; }
@@ -455,11 +471,12 @@
     if (p.meas) { var c = r1(m / p.meas[0]); return bi(c + ' ' + p.meas[1] + (c > 1 ? 's' : ''), c + ' ' + p.meas[2]); }
     return '';
   }
-  /* a jar full of popped makhana or popcorn */
+  /* a bowl full of popped makhana or popcorn */
   function pieces(p) {
     var s = '', S = shp(p), pop = p.whole === 'popcorn', row = 0;
-    for (var y = BOT_Y - 4; y > S.top + 4; y -= 11, row++) for (var i = 0; i < 9; i++) {
+    for (var y = BOT_Y - 4; y > S.heap; y -= 11, row++) for (var i = 0; i < 9; i++) {
       var n = row * 9 + i, x = 8 + i * 16 + (row % 2) * 8 + (n * 7) % 5 - 2, r = 8 + (n * 5) % 3;
+      if (y < 212 && Math.pow((x - 70) / 56, 2) + Math.pow((y - 208) / 46, 2) > 1) continue; /* rounded heap above the rim */
       s += '<g transform="translate(' + x + ' ' + (y + (n * 3) % 5 - 2) + ') rotate(' + (n * 47) % 360 + ') scale(' + r1(r) / 10 + ')">' + (pop
         ? '<path d="M-3-9C2-13 8-9 7-4 13-3 13 5 7 6 6 12-2 12-4 8-11 10-13 2-9-1-12-7-7-12-3-9z" fill="' + (n % 3 ? '#fffaf0' : '#fff1c9') + '" stroke="#dcbf7a"/><path d="M-3-2C0-5 4-3 3 1M-6 3C-4 6 0 6 1 4" stroke="#e5c983" fill="none"/><circle cx="1" cy="1" r="2" fill="#e0a02c"/>'
         : '<path d="M-10 0C-11-7-4-11 2-10 9-9 12-3 10 3 8 10 0 12-5 9-8 7-10 4-10 0z" fill="' + (n % 3 ? '#fdf9f0' : '#f6eddc') + '" stroke="#cdb893"/><path d="M-5-5l2 1M3-6l2 2M-4 4l2 1M4 3l-1 2" stroke="#a9794a" stroke-width="1.6" stroke-linecap="round"/><circle cx="7" cy="-1" r="1.6" fill="#7a4a25"/>') + '</g>';
@@ -499,22 +516,22 @@
     return sv('<path d="M9 3h6M10 3v5.5L5 18a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3L14 8.5V3" fill="#f8f9fa" stroke="#868e96" stroke-width="1.2"/><path d="M7 15h10l2 3.2a1.5 1.5 0 0 1-1.3 2.3H6.3A1.5 1.5 0 0 1 5 18.2z" fill="' + c + '"/>');
   }
   function bottle(id, p, clear) {
-    var L = p.look, S = shp(p), TOP = S.top, cp = S.cap, s = '<svg class="in-svg" viewBox="' + (clear ? '-24 0 168' : '0 0 140') + ' 320" role="img" aria-label="' + (clear ? 'Separated ingredients' : (p.whole ? p.name[0] + ' in a jar' : 'Bottle as sold')) + '">' +
-      '<defs><clipPath id="cp' + id + '"><path d="' + S.d + '"/></clipPath>' +
+    var L = p.look, S = shp(p), TOP = S.top, cp = S.cap, bowl = p.shape === 'bowl', s = '<svg class="in-svg' + (bowl ? ' bowl' : '') + '" viewBox="' + (clear ? -24 : 0) + ' ' + (S.vy || 0) + ' ' + (clear ? 168 : 140) + ' ' + (S.vh || 320) + '" role="img" aria-label="' + (clear ? 'Separated ingredients' : (p.whole ? p.name[0] + ' in a bowl' : 'Bottle as sold')) + '">' +
+      '<defs><clipPath id="cp' + id + '"><path d="' + S.d + (S.clip || '') + '"/></clipPath>' +
       '<linearGradient id="gl' + id + '" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".0"/><stop offset=".18" stop-color="#fff" stop-opacity=".55"/><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset=".85" stop-color="#fff" stop-opacity="0"/><stop offset=".93" stop-color="#fff" stop-opacity=".25"/></linearGradient>' +
       '<linearGradient id="lq' + id + '" x1="0" x2="1"><stop offset="0" stop-color="' + L.liquid2 + '"/><stop offset=".5" stop-color="' + L.liquid + '"/><stop offset="1" stop-color="' + L.liquid2 + '"/></linearGradient>' +
       '<pattern id="su' + id + '" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#fdfdfb"/><rect x="1" y="1" width="2" height="2" fill="#e6e2d8"/><rect x="4" y="3.5" width="1.6" height="1.6" fill="#ebe7de"/></pattern>' +
       (clear ? REAL_DEFS : '') + '</defs>' +
-      '<rect x="' + cp[0] + '" y="' + cp[1] + '" width="' + cp[2] + '" height="' + cp[3] + '" rx="' + (p.shape === 'jar' ? 6 : 3) + '" fill="' + L.cap + '"/>' + (p.shape === 'jar' ? '<path d="M' + (cp[0] + 4) + ' ' + (cp[1] + 9) + 'h' + (cp[2] - 8) + 'M' + (cp[0] + 4) + ' ' + (cp[1] + 18) + 'h' + (cp[2] - 8) + '" stroke="rgba(0,0,0,.15)" stroke-width="2"/>' : '<path d="M' + cp[0] + ' ' + (cp[1] + 4) + 'h' + cp[2] + 'M' + cp[0] + ' ' + (cp[1] + 8) + 'h' + cp[2] + 'M' + cp[0] + ' ' + (cp[1] + 12) + 'h' + cp[2] + '" stroke="rgba(0,0,0,.18)"/>') +
+      (bowl ? '<path d="M50 300 H90 L94 308 H46 Z" fill="' + (clear ? '#d5e2e8' : '#dfe5e4') + '" stroke="#9fb3bf"/>' : '<rect x="' + cp[0] + '" y="' + cp[1] + '" width="' + cp[2] + '" height="' + cp[3] + '" rx="' + (p.shape === 'jar' ? 6 : 3) + '" fill="' + L.cap + '"/>' + (p.shape === 'jar' ? '<path d="M' + (cp[0] + 4) + ' ' + (cp[1] + 9) + 'h' + (cp[2] - 8) + 'M' + (cp[0] + 4) + ' ' + (cp[1] + 18) + 'h' + (cp[2] - 8) + '" stroke="rgba(0,0,0,.15)" stroke-width="2"/>' : '<path d="M' + cp[0] + ' ' + (cp[1] + 4) + 'h' + cp[2] + 'M' + cp[0] + ' ' + (cp[1] + 8) + 'h' + cp[2] + 'M' + cp[0] + ' ' + (cp[1] + 12) + 'h' + cp[2] + '" stroke="rgba(0,0,0,.18)"/>')) +
       '<g clip-path="url(#cp' + id + ')" class="in-fill">';
     if (!clear) {
       s += '<rect x="0" y="' + TOP + '" width="140" height="' + (BOT_Y - TOP + 4) + '" fill="url(#lq' + id + ')"/>' + (p.whole ? pieces(p) : '');
       if (L.fizz) for (var i = 0; i < 14; i++) s += '<circle class="in-bub" cx="' + (30 + (i * 37) % 80) + '" cy="' + (290 - (i * 53) % 200) + '" r="' + (1 + i % 3 * .6) + '" style="animation-delay:-' + (i * .37) + 's"/>';
-      s += '<rect x="20" y="150" width="100" height="70" fill="' + L.label + '"/><rect x="20" y="150" width="100" height="5" fill="rgba(255,255,255,.35)"/><rect x="20" y="215" width="100" height="5" fill="rgba(0,0,0,.15)"/>' +
-        '<text x="70" y="191" text-anchor="middle" fill="' + L.labelInk + '" font-family="Poppins,sans-serif" font-weight="700" font-size="' + Math.min(p.whole ? 19 : 22, Math.round(150 / sname(p).length)) + '">' + sname(p) + '</text>' +
+      if (!bowl) s += '<rect x="20" y="150" width="100" height="70" fill="' + L.label + '"/><rect x="20" y="150" width="100" height="5" fill="rgba(255,255,255,.35)"/><rect x="20" y="215" width="100" height="5" fill="rgba(0,0,0,.15)"/>' +
+        '<text x="70" y="191" text-anchor="middle" fill="' + L.labelInk + '" font-family="Poppins,sans-serif" font-weight="700" font-size="' + Math.min(22, Math.round(150 / sname(p).length)) + '">' + sname(p) + '</text>' +
         '<text x="70" y="210" text-anchor="middle" fill="' + L.labelInk + '" font-family="Nunito,sans-serif" font-weight="800" font-size="10" class="in-mlt"></text>';
     } else s += '<g class="in-layers"></g>';
-    s += '</g><path d="' + S.d + '" fill="url(#gl' + id + ')" stroke="' + (clear ? '#9fb3bf' : 'rgba(0,0,0,.25)') + '" stroke-width="2"/>' + (clear ? '<g class="in-tags"></g>' : '') + '</svg>' + (clear ? '<div class="in-tagbox" aria-hidden="true"></div>' : '');
+    s += '</g><path d="' + S.d + '" fill="url(#gl' + id + ')" stroke="' + (clear ? '#9fb3bf' : 'rgba(0,0,0,.25)') + '" stroke-width="2"/>' + (bowl ? '<path d="M5 200 H135" stroke="' + (clear ? '#9fb3bf' : '#a9b6b4') + '" stroke-width="3" stroke-linecap="round"/>' : '') + (clear ? '<g class="in-tags"></g>' : '') + '</svg>' + (clear ? '<div class="in-tagbox" aria-hidden="true"></div>' : '');
     return s;
   }
 
@@ -558,10 +575,10 @@
   function layers(p) {
     /* bottom to top: sugar crystals, fruit, every small additive as a thin band, water, the gas on top. Big layers keep
        their true share of the bottle; the small ones get a thin line each so they can be seen at all */
-    var TOP = shp(p).top, THIN = 2.2, H = BOT_Y - TOP, y = BOT_Y, out = [];
+    var S = shp(p), TOP = S.top, THIN = S.thin || 2.2, H = BOT_Y - TOP, y = BOT_Y, out = [];
     var big = p.ing.filter(function (x) { return x.bulk; }), small = p.ing.filter(function (x) { return !x.bulk && !x.gas; }), gas = p.ing.filter(function (x) { return x.gas; });
     var tot = big.reduce(function (a, x) { return a + x.g * x.bulk; }, 0), room = H - THIN * (small.length + gas.length);
-    function put(x, h) { y -= h; out.push({ x: x, y: y, h: h, thin: !x.bulk }); }
+    function put(x, h) { var b = levelY(S, (BOT_Y - y) / H); y -= h; var t = levelY(S, Math.min(1, (BOT_Y - y) / H)); out.push({ x: x, y: t, h: b - t, thin: !x.bulk }); }
     ['salt', 'sugar', 'starch', 'fibre', 'protein', 'fat', 'pulp'].forEach(function (k) { big.forEach(function (x) { if (x.k === k) put(x, x.g * x.bulk / tot * room); }); });
     small.forEach(function (x) { put(x, THIN); });
     big.forEach(function (x) { if (x.k === 'water') put(x, x.g * x.bulk / tot * room); });
@@ -608,25 +625,24 @@
        worked out in screen pixels so the labels never overlap, whatever the size of the bottle on screen */
     var tags = $('#inB .in-tags'), box = $('#inB .in-tagbox'), svg = $('#inB svg'), leg = $('#inLegend'); if (!tags || !box || !svg) return;
     var narrow = window.innerWidth < 700;
-    var pxPerU = (svg.getBoundingClientRect().height || 400) / 320, rowPx = window.innerWidth < 700 ? 19 : 25, GAP = rowPx / pxPerU;
+    var S = shp(p), VY = S.vy || 0, VH = S.vh || 320, pxPerU = (svg.getBoundingClientRect().height || 400) / VH, rowPx = window.innerWidth < 700 ? 19 : 25, GAP = rowPx / pxPerU;
     var items = L.map(function (l) { return { l: l, ly: l.y + l.h / 2 }; }).sort(function (a, b) { return a.ly - b.ly; });
-    var lo = 12, hi = 312;
+    var lo = VY + 12, hi = VY + VH - 8;
     items.forEach(function (it, i) { it.ty = Math.max(it.ly, i ? items[i - 1].ty + GAP : lo); });
     for (var q = items.length - 1; q >= 0; q--) { var cap = q === items.length - 1 ? hi : items[q + 1].ty - GAP; if (items[q].ty > cap) items[q].ty = cap; }
     var t = '', hb = '';
     items.forEach(function (it) {
       var l = it.l, amt = l.x.g * ml / 100, nm = l.x.s || l.x.n[0].replace(/\s*\(.*\)/, ''), nmHi = l.x.n[1].replace(/\s*\(.*\)/, '');
       var am = l.x.k === 'water' && !p.whole ? Math.round(amt) + ' ' + U : (l.x.est ? '~' : '') + fmtG(amt), share = l.thin ? '' : ' · ' + pct(l.x);
-      var wall = l.x.gas ? shp(p).wall - 14 : shp(p).wall;
-      if (!narrow) t += '<path d="M' + wall + ' ' + r1(it.ly) + ' H124 L136 ' + r1(it.ty) + ' H144" fill="none" stroke="#7b8f9b" stroke-width=".7"/>';
+      var wall = r1(wallAt(S, it.ly) - (l.x.gas ? 14 : 0));
+      if (!narrow) t += '<path d="M' + wall + ' ' + r1(it.ly) + ' H' + Math.max(124, wall) + ' L138 ' + r1(it.ty) + ' H144" fill="none" stroke="#7b8f9b" stroke-width=".7"/>';
       t += '<circle cx="' + wall + '" cy="' + r1(it.ly) + '" r="1.6" fill="' + (l.x.k === 'sugar' ? '#fff' : l.x.c) + '" stroke="#55687a" stroke-width=".5"/>';
-      if (false) t += '<path d="M' + wall + ' ' + r1(it.ly) + ' H124 L136 ' + r1(it.ty) + ' H144" fill="none" stroke="#7b8f9b" stroke-width=".7"/><circle cx="' + wall + '" cy="' + r1(it.ly) + '" r="1.6" fill="' + (l.x.k === 'sugar' ? '#fff' : l.x.c) + '" stroke="#55687a" stroke-width=".5"/>';
-      hb += '<div class="in-tag' + (l.thin ? ' thin' : '') + '" style="top:' + r1(it.ty / 320 * 100) + '%">' + ico(l.x) + '<span><b>' + bi(nm, nmHi) + '</b> <em>' + am + share + '</em></span></div>';
+      hb += '<div class="in-tag' + (l.thin ? ' thin' : '') + '" style="top:' + r1((it.ty - VY) / VH * 100) + '%">' + ico(l.x) + '<span><b>' + bi(nm, nmHi) + '</b> <em>' + am + share + '</em></span></div>';
     });
     /* a measuring scale down the left side, in ml (or g) of this pack */
     t += '<path d="M-3 ' + TOP + ' V' + BOT_Y + '" stroke="#8aa0ad" stroke-width=".7"/>';
     [0, .25, .5, .75, 1].forEach(function (f) {
-      var yy = BOT_Y - f * (BOT_Y - TOP);
+      var yy = levelY(S, f);
       t += '<path d="M-6 ' + r1(yy) + ' H0" stroke="#8aa0ad" stroke-width=".7"/><text x="-7" y="' + r1(yy + 2.4) + '" text-anchor="end" class="in-sc">' + Math.round(ml * f) + '</text>';
     });
     t += '<text x="-3" y="' + (TOP - 7) + '" text-anchor="middle" class="in-sc">' + U + '</text>';
@@ -720,7 +736,7 @@
       d.querySelector('.in-ddv').innerHTML = on ? bi(sname(p), p.name[1]) : bi('Choose', 'चुनें');
     });
     $('#inSafeH').innerHTML = food ? bi('How much is safe to eat?', 'कितना खाना सुरक्षित है?') : bi('How much is safe to drink?', 'कितना पीना सुरक्षित है?');
-    $('#inCap').innerHTML = p.whole ? bi('As you eat it', 'जैसा आप खाते हैं') : bi('As you buy it', 'जैसा आप खरीदते हैं');
+    $('#inCap').innerHTML = p.whole ? bi(p.name[0] + ', as you eat it', p.name[1] + ', जैसा आप खाते हैं') : bi('As you buy it', 'जैसा आप खरीदते हैं');
     $('#inListH').innerHTML = p.whole ? bi('What it is made of', 'यह किससे बना है') : bi('Ingredients, measured', 'सामग्री, नाप के साथ');
     $('#inListP').innerHTML = p.whole ? bi('One natural food, split into its nutrients. Amounts for the size you picked.', 'एक प्राकृतिक खाना, उसके पोषक तत्वों में बांटा हुआ। आपके चुने साइज़ के हिसाब से मात्रा।')
       : bi('Amounts for the size you picked. Labels list ingredients from most to least by weight.', 'आपके चुने साइज़ के हिसाब से मात्रा। लेबल पर सामग्री सबसे ज़्यादा से सबसे कम वज़न के क्रम में लिखी होती है।');
@@ -729,7 +745,7 @@
     $('#inKpiH').innerHTML = food ? bi('In this serving', 'इस सर्विंग में') : bi('In this pack', 'इस पैक में');
     $('.in-packs').innerHTML = p.packs.map(function (m) { var tb = measure(p, m); return '<button type="button" data-ml="' + m + '" aria-pressed="' + (m === ml) + '">' + m + ' ' + U + (tb ? ' <small>' + tb + '</small>' : '') + '</button>'; }).join('');
     $('#inA').innerHTML = bottle('inA', p, false); $('#inB').innerHTML = bottle('inB', p, true);
-    $('#inA .in-mlt').textContent = food ? p.net : ml + ' ml';
+    if (!p.whole) $('#inA .in-mlt').textContent = food ? p.net : ml + ' ml';
     var sug = p.sugar * f, add = p.added * f, tsp = add / 4, kcal = p.kcal * f, walk = Math.round(kcal / 4.5);
     var who = Math.round(add / 25 * 100);
     $('#inKpis').innerHTML = p.whole ?
