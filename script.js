@@ -83,7 +83,7 @@
         { k: 'health', href: S + 'health-check/', c: '#0d7a4c', en: 'Health Check', hi: 'हेल्थ चेक', den: 'BMI, BMR & daily calorie needs', dhi: 'BMI, BMR और रोज़ की कैलोरी' },
         { k: 'plate', href: S + 'thali-calculator/', c: '#c2410c', en: 'Thali Calorie Calculator', hi: 'थाली कैलोरी कैलकुलेटर', den: 'Build an Indian plate, see calories & macros', dhi: 'भारतीय थाली बनाएं, कैलोरी देखें' },
         { k: 'sheet', href: S + 'nutrition-sheet/', c: '#2563eb', en: 'Nutrition Sheet', hi: 'न्यूट्रिशन शीट', den: 'Printable self-help nutrition plan', dhi: 'प्रिंट करने लायक पोषण योजना' },
-        { k: 'inside', href: S + 'whats-inside/', c: '#c2255c', en: "What's Inside", hi: 'अंदर क्या है', den: 'Drinks, jams, sauces, makhana and popcorn, measured', dhi: 'पेय, जैम, सॉस, मखाना और पॉपकॉर्न, नाप के साथ' }
+        { k: 'inside', href: S + 'whats-inside/', c: '#c2255c', en: "What's Inside", hi: 'अंदर क्या है', den: 'Drinks, sauces and natural foods, measured and compared', dhi: 'पेय, सॉस और प्राकृतिक चीज़ें, नाप और तुलना के साथ' }
       ] },
       { en: 'Trackers & fitness', hi: 'ट्रैकर और फिटनेस', items: [
         { k: 'sugar', href: S + 'sugar/', c: '#db2777', en: 'Sugar in Drinks', hi: 'पेय में छिपी चीनी', den: 'Hidden sugar in chai, cola & juice', dhi: 'चाय, कोल्ड ड्रिंक, जूस की चीनी' },
