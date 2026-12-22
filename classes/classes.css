@@ -815,13 +815,44 @@ body.vf-fibre #slide-content .vf-card-img img[src*="/img/foods/"] { padding: 0; 
 
 /* Wide, uncropped infographics (Water class) */
 @media (min-width: 1024px) {
-    body.vf-fibre #slide-content .grid > .lg\:col-span-5:has(img[src*="/img/classes/water/"]) { grid-column: span 7 / span 7; }
-    body.vf-fibre #slide-content .grid > .lg\:col-span-5:has(img[src*="/img/classes/water/"]) ~ .lg\:col-span-7 { grid-column: span 5 / span 5; }
+    body.vf-fibre #slide-content .grid > .lg\:col-span-5:has(:is(img[src*="/img/classes/water/"], img[src*="/img/classes/sleep/"])) { grid-column: span 7 / span 7; }
+    body.vf-fibre #slide-content .grid > .lg\:col-span-5:has(:is(img[src*="/img/classes/water/"], img[src*="/img/classes/sleep/"])) ~ .lg\:col-span-7 { grid-column: span 5 / span 5; }
 }
-body.vf-fibre #slide-content img[src*="/img/classes/water/"] { object-fit: contain; background: #f0f9ff; }
+body.vf-fibre #slide-content :is(img[src*="/img/classes/water/"], img[src*="/img/classes/sleep/"]) { object-fit: contain; background: #f0f9ff; }
 @media (min-width: 1024px) {
-    body.vf-fibre #slide-content .vf-photo:has(img[src*="/img/classes/water/"]) { height: min(64vh, 36vw); width: auto; max-width: 100%; margin-inline: auto; }
-    body.vf-fibre #slide-content .grid:has(img[src*="/img/classes/water/"]) { max-width: none; }
-    body.vf-fibre #slide-content .grid:has(img[src*="/img/classes/water/"]) h3 { font-size: 1.6rem; }
-    body.vf-fibre #slide-content .grid:has(img[src*="/img/classes/water/"]) h3 ~ p { font-size: 1.25rem; line-height: 1.45; font-weight: 600; }
+    body.vf-fibre #slide-content .vf-photo:has(:is(img[src*="/img/classes/water/"], img[src*="/img/classes/sleep/"])) { height: min(64vh, 36vw); width: auto; max-width: 100%; margin-inline: auto; }
+    body.vf-fibre #slide-content .grid:has(:is(img[src*="/img/classes/water/"], img[src*="/img/classes/sleep/"])) { max-width: none; }
+    body.vf-fibre #slide-content .grid:has(:is(img[src*="/img/classes/water/"], img[src*="/img/classes/sleep/"])) h3 { font-size: 1.6rem; }
+    body.vf-fibre #slide-content .grid:has(:is(img[src*="/img/classes/water/"], img[src*="/img/classes/sleep/"])) h3 ~ p { font-size: 1.25rem; line-height: 1.45; font-weight: 600; }
 }
+
+/* sleep class widgets */
+.vs-tile{border:3px solid rgba(99,102,241,.35);border-radius:1.5rem;padding:1.6rem .8rem;text-align:center}
+.vs-tile.on{border-color:#4f46e5;box-shadow:0 0 0 4px rgba(99,102,241,.3)}
+.vs-emoji{display:block;font-size:4rem;line-height:1.2}.vs-label{display:block;font-size:1.5rem;font-weight:800}
+.vs-react{text-align:center;font-size:1.7rem;font-weight:800;margin-top:1.2rem;min-height:2.5rem}
+.vs-track{display:flex;gap:.4rem;width:100%}
+.vs-seg{color:#fff;border-radius:1rem;padding:1rem .3rem;min-width:0;opacity:.6;border:4px solid transparent}
+.vs-seg b{display:block;font-size:1.9rem}.vs-seg span{font-weight:700}
+.vs-seg.on{opacity:1;border-color:#facc15}
+.vs-c0{background:#0369a1}.vs-c1{background:#0f766e}.vs-c2{background:#4338ca}.vs-c3{background:#7e22ce}
+.vs-panel{margin-top:1rem;padding:1.4rem;border-radius:1.5rem;text-align:center}
+.vs-panel h3{font-size:2rem;font-weight:800}.vs-panel p{font-size:1.4rem;font-weight:600;margin-top:.5rem}
+.vs-chip{font-weight:800!important}
+.vs-toggle{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-bottom:.8rem}
+.vs-toggle button{padding:.7rem 1.4rem;border-radius:999px;border:2px solid #94a3b8;font-weight:800;font-size:1.2rem}
+.vs-toggle button.on{color:#fff;border-color:transparent}.vs-toggle button.good{background:#4338ca}.vs-toggle button.bad{background:#be123c}
+.vs-meters{display:grid;gap:.55rem;max-width:64rem;margin:0 auto;width:100%}
+.vs-meter{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,3fr);gap:.8rem;align-items:center;font-size:1.2rem;font-weight:800}
+.vs-bar{height:1.5rem;border-radius:999px;background:rgba(148,163,184,.35);overflow:hidden}
+.vs-bar i{display:block;height:100%;border-radius:999px;transition:width .5s}
+.vs-caf{max-width:48rem;margin:0 auto;width:100%;padding:1.2rem;border-radius:1.5rem;text-align:center}
+.vs-slider{width:100%;accent-color:#4338ca;height:2rem}
+.vs-big{font-size:3.4rem;font-weight:900}.vs-big small{font-size:1.2rem;font-weight:800}
+.vs-msg{font-size:1.25rem;font-weight:800;margin:.4rem 0}
+.vs-flips{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;width:100%}
+.vs-flip{flex:1 1 17rem;max-width:22rem;min-height:11rem;border-radius:1.5rem;padding:1.1rem;background:#fff1f2;border:3px solid #be123c;color:#881337;text-align:center}
+.vs-flip.fact{background:#ecfdf5;border-color:#047857;color:#064e3b;animation:vs-turn .35s ease}
+.vs-flip em{display:block;font-style:normal;font-weight:900;margin-bottom:.5rem}.vs-flip span{font-size:1.3rem;font-weight:800;line-height:1.45}
+@keyframes vs-turn{from{transform:rotateY(90deg)}to{transform:none}}
+@media (max-width:640px){.vs-meter{grid-template-columns:1fr auto}.vs-meter span{grid-column:1/-1}.vs-seg b{font-size:1.3rem}}

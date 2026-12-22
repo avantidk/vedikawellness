@@ -1,7 +1,8 @@
 /* =====================================================================
    VEDIKA HEALTH CLASSES - EXTRA SLIDE TYPES
    Interactive tools that any topic can drop into its slide list:
-     poll, artery, lipid-checker, waist-check, oil-counter, challenge
+     poll, hours-poll, sleep-cycle, sleep-compare, caffeine, flip-cards,
+     artery, lipid-checker, waist-check, oil-counter, challenge
    Each one is a function (slide, ctx) -> html, registered on VW_EXTRA.
    Add a new interactive slide type here once and every topic can use it.
    ===================================================================== */
@@ -38,6 +39,20 @@
 
     /* ---------- state helpers called from data-action buttons (see engine.js) ---------- */
     W.vote = k => { W[k]++; renderSlide(); };
+    W.hrs = null; W.stage = 0; W.cmp = 'short'; W.drink = 0; W.hour = 16; W.flip = {};
+    W.pickHours = i => { W.hrs = +i; renderSlide(); };
+    W.pickStage = i => { W.stage = +i; renderSlide(); };
+    W.pickCmp = k => { W.cmp = k; renderSlide(); };
+    W.pickDrink = i => { W.drink = +i; renderSlide(); };
+    W.flipCard = i => { W.flip[i] = !W.flip[i]; renderSlide(); };
+    const clock = h => currentLang === 'hi' ? `${h < 12 ? 'सुबह' : h < 16 ? 'दोपहर' : h < 20 ? 'शाम' : 'रात'} ${h % 12 || 12} बजे` : `${h % 12 || 12} ${h < 12 ? 'AM' : 'PM'}`;
+    W.cafOut = () => {
+        const s = slidesData.find(x => x.type === 'caffeine'), d = s.drinks[W.drink], f = Math.pow(0.5, (23 - W.hour) / 5);
+        return `<p class="vs-big">${Math.round(f * 100)}% <small>≈ ${Math.round(d.mg * f)} mg ${T('रात 11 बजे बाकी', 'left at 11 PM')}</small></p>
+            <div class="vs-bar"><i style="width:${f * 100}%;background:${f > .4 ? '#be123c' : f > .2 ? '#b45309' : '#047857'}"></i></div>
+            <p class="vs-msg">${d.emoji} ${clock(W.hour)}: ${f > .4 ? T('बहुत बाकी है। नींद हल्की हो सकती है।', 'A lot is left. Sleep may be lighter.') : f > .2 ? T('कुछ बाकी है। थोड़ा पहले पिएँ।', 'Some is left. Try drinking earlier.') : T('बेहतर समय।', 'A kinder time to drink it.')}</p>`;
+    };
+    W.caf = v => { W.hour = +v; const o = document.getElementById('vs-caf'); if (o) o.innerHTML = W.cafOut(); const l = document.getElementById('vs-time'); if (l) l.textContent = clock(W.hour); };
     W.setSex = v => { W.sex = v; if (document.getElementById('vw-wv')) W.waist(); else W.lipid(); };
     W.lipid = function () {
         const v = id => parseFloat((document.getElementById(id) || {}).value), m = W.sex === 'm';
@@ -102,14 +117,14 @@
 
 
     /* ---------- fats class only: scale each slide up (or down) to fill the stage ---------- */
-    const FATS = typeof TOPIC !== 'undefined' && ['fats', 'fibre', 'water'].includes(TOPIC.slug);
+    const FATS = typeof TOPIC !== 'undefined' && ['fats', 'fibre', 'water', 'sleep'].includes(TOPIC.slug);
     if (FATS) document.body.classList.add('vf-fats');
     if (FATS && TOPIC.slug !== 'fats') document.body.classList.add('vf-fibre');
     function VWFit() {
         const box = document.getElementById('slide-content');
         if (!FATS || !box) return;
         box.style.zoom = '';
-        if (box.querySelector('img[src*="/img/classes/water/"]')) return; /* infographic slides are sized in CSS */
+        if (box.querySelector('img[src*="/img/classes/water/"], img[src*="/img/classes/sleep/"]')) return; /* infographic slides are sized in CSS */
         const kids = [...box.children].filter(k => k.offsetParent !== null || k.getBoundingClientRect().height);
         if (window.innerWidth < 1024 || typeof isEditMode !== 'undefined' && isEditMode || !kids.length || !slide_ok(kids)) return;
         const cs = getComputedStyle(box), pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
@@ -135,6 +150,42 @@
                 <button data-action="VWW.vote" data-arg="yes" class="p-8 rounded-3xl accent-box border-2 border-emerald-400 shadow-lg hover:-translate-y-1 transition text-center"><span class="block text-6xl mb-2 sym-float">${(s.optionA && s.optionA.emoji) || '👍'}</span><span class="block text-xl font-extrabold contrast-card-title">${s.optionA ? s.optionA.label[currentLang] : T('अच्छा', 'Good')}</span><span class="block text-4xl font-black primary-text mt-1">${W.yes}</span></button>
                 <button data-action="VWW.vote" data-arg="no" class="p-8 rounded-3xl accent-box border-2 border-rose-400 shadow-lg hover:-translate-y-1 transition text-center"><span class="block text-6xl mb-2 sym-float">${(s.optionB && s.optionB.emoji) || '👎'}</span><span class="block text-xl font-extrabold contrast-card-title">${s.optionB ? s.optionB.label[currentLang] : T('बुरा', 'Bad')}</span><span class="block text-4xl font-black text-rose-600 mt-1">${W.no}</span></button>
                 </div>
+            </div>`,
+
+        'hours-poll': (s, c) => `${head(s, c)}
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 max-w-5xl mx-auto w-full anim-item anim-delay-1">
+                ${s.options.map((o, i) => `<button data-action="VWW.pickHours" data-args="[${i}]" aria-pressed="${W.hrs === i}" class="vs-tile accent-box ${W.hrs === i ? 'on' : ''}"><span class="vs-emoji">${o.emoji}</span><span class="vs-label contrast-card-title">${L(o.label)}</span></button>`).join('')}
+            </div>
+            <p class="vs-react primary-text">${W.hrs === null ? '👆' : L(s.options[W.hrs].reaction)}</p>`,
+
+        'sleep-cycle': (s, c) => { const k = s.stages[W.stage]; return `${head(s, c)}
+            <div class="vs-track anim-item anim-delay-1">
+                ${s.stages.map((x, i) => `<button data-action="VWW.pickStage" data-args="[${i}]" aria-pressed="${W.stage === i}" class="vs-seg vs-c${i} ${W.stage === i ? 'on' : ''}" style="flex:${Math.max(parseInt(x.share, 10), 14)}"><b>${x.short}</b><span>${x.share}</span></button>`).join('')}
+            </div>
+            <div class="vs-panel accent-box anim-item anim-delay-2"><h3 class="contrast-card-title">${L(k.title)}</h3><p>${L(k.desc)}</p><p class="vs-chip">🛠️ ${L(k.repair)}</p></div>`; },
+
+        'sleep-compare': (s, c) => `${head(s, c)}
+            <div class="vs-toggle anim-item">
+                <button data-action="VWW.pickCmp" data-arg="short" class="${W.cmp === 'short' ? 'on bad' : ''}">😵 ${T('5.5 घंटे', '5.5 hours')}</button>
+                <button data-action="VWW.pickCmp" data-arg="full" class="${W.cmp === 'full' ? 'on good' : ''}">😴 ${T('8.5 घंटे', '8.5 hours')}</button>
+            </div>
+            <div class="vs-meters anim-item anim-delay-1">
+                ${s.meters.map(m => `<div class="vs-meter"><span class="contrast-card-title">${L(m.label)}</span><div class="vs-bar"><i style="width:${m[W.cmp]}%;background:${W.cmp === 'short' ? '#be123c' : '#047857'}"></i></div><b>${L(m[W.cmp + 'Text'])}</b></div>`).join('')}
+            </div>
+            <p class="text-center text-sm muted-text font-semibold mt-2">${L(s.note)}</p>`,
+
+        'caffeine': (s, c) => `${head(s, c)}
+            <div class="vs-caf accent-box anim-item anim-delay-1">
+                <div class="vs-toggle">${s.drinks.map((d, i) => `<button data-action="VWW.pickDrink" data-args="[${i}]" class="${W.drink === i ? 'on good' : ''}">${d.emoji} ${L(d.label)}</button>`).join('')}</div>
+                <p class="vs-msg">${T('कब पी?', 'When did you drink it?')} <b id="vs-time">${clock(W.hour)}</b></p>
+                <input type="range" min="6" max="22" value="${W.hour}" aria-label="${T('समय', 'Time')}" data-input-action="VWW.caf" data-args='["$value"]' class="vs-slider">
+                <div id="vs-caf">${W.cafOut()}</div>
+            </div>
+            <p class="text-center text-sm muted-text font-semibold mt-2">${L(s.note)}</p>`,
+
+        'flip-cards': (s, c) => `${head(s, c)}
+            <div class="vs-flips anim-item anim-delay-1">
+                ${s.myths.map((m, i) => `<button data-action="VWW.flipCard" data-args="[${i}]" aria-pressed="${!!W.flip[i]}" class="vs-flip ${W.flip[i] ? 'fact' : ''}"><em>${W.flip[i] ? '✅ ' + T('सच', 'Fact') : '❌ ' + T('भ्रम', 'Myth')}</em><span>${L(W.flip[i] ? m.fact : m.myth)}</span></button>`).join('')}
             </div>`,
 
         'artery': (s, c) => `${head(s, c)}

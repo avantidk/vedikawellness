@@ -93,5 +93,24 @@
   "slides": 19,
   "quiz": 5,
   "url": "/classes/water/"
+ },
+ {
+  "slug": "sleep",
+  "title": {
+   "en": "Sleep: The Free Medicine",
+   "hi": "नींद: मुफ़्त की दवा"
+  },
+  "summary": {
+   "en": "Sleep stages, weight and hunger, caffeine calculator, myths, supplements and a simple bedtime routine.",
+   "hi": "नींद के चरण, वज़न और भूख, कैफ़ीन कैलकुलेटर, भ्रम, सप्लीमेंट और सोने की आसान दिनचर्या।"
+  },
+  "category": {
+   "en": "Lifestyle",
+   "hi": "जीवनशैली"
+  },
+  "minutes": 15,
+  "slides": 20,
+  "quiz": 5,
+  "url": "/classes/sleep/"
  }
 ]
