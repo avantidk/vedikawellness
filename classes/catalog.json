@@ -55,5 +55,24 @@
   "slides": 20,
   "quiz": 5,
   "url": "/classes/fats/"
+ },
+ {
+  "slug": "fibre",
+  "title": {
+   "en": "Fibre: The Hidden Superhero",
+   "hi": "फाइबर: पेट का असली सफाईकर्मी"
+  },
+  "summary": {
+   "en": "Soluble vs insoluble fibre, gut health, sugar and cholesterol, Indian food sources, daily target, myths and supplements.",
+   "hi": "घुलनशील-अघुलनशील फाइबर, पेट की सेहत, शुगर और कोलेस्ट्रॉल, देसी भोजन, रोज़ की ज़रूरत, भ्रम और सप्लीमेंट।"
+  },
+  "category": {
+   "en": "Macronutrients",
+   "hi": "मैक्रोन्यूट्रिएंट्स"
+  },
+  "minutes": 14,
+  "slides": 19,
+  "quiz": 5,
+  "url": "/classes/fibre/"
  }
 ]

@@ -801,3 +801,14 @@ body.vf-fats .max-w-4xl, body.vf-fats .vf-oil { max-width: 72rem; }
 :root:not([lang=hi]) .lesson-static .hi, :root[lang=hi] .lesson-static .en,
 :root:not([lang=hi]) .topic-h1 .hi, :root[lang=hi] .topic-h1 .en { display: none; }
 #slide-content:has(> .lesson-static) { justify-content: flex-start; }
+
+/* Fibre class: whole food drawings, bigger text on the dense slides */
+body.vf-fibre #slide-content > * { flex-shrink: 0; }
+body.vf-fibre #slide-content img[src*="/img/foods/"], body.vf-fibre #slide-content img[src*="/img/products/"] { object-fit: contain; padding: 4px; background: #fff; }
+body.vf-fibre #slide-content h3 { font-size: 1.3rem; line-height: 1.3; }
+body.vf-fibre #slide-content .h-32 { height: 10rem; }
+body.vf-fibre #slide-content .p-3 > p { font-size: 1rem; font-weight: 600; }
+body.vf-fibre #slide-content span.font-semibold.text-xs, body.vf-fibre #slide-content span.font-bold.text-xs { font-size: 1.2rem; line-height: 1.4; }
+body.vf-fibre #slide-content p.text-xs, body.vf-fibre #slide-content p.font-bold.text-xs { font-size: 1.05rem; }
+body.vf-fibre .vf-card-img { height: 230px; }
+body.vf-fibre #slide-content .vf-card-img img[src*="/img/foods/"] { padding: 0; }

@@ -102,8 +102,9 @@
 
 
     /* ---------- fats class only: scale each slide up (or down) to fill the stage ---------- */
-    const FATS = typeof TOPIC !== 'undefined' && TOPIC.slug === 'fats';
+    const FATS = typeof TOPIC !== 'undefined' && ['fats', 'fibre'].includes(TOPIC.slug);
     if (FATS) document.body.classList.add('vf-fats');
+    if (FATS && TOPIC.slug === 'fibre') document.body.classList.add('vf-fibre');
     function VWFit() {
         const box = document.getElementById('slide-content');
         if (!FATS || !box) return;
