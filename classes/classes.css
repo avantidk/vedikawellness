@@ -812,3 +812,16 @@ body.vf-fibre #slide-content span.font-semibold.text-xs, body.vf-fibre #slide-co
 body.vf-fibre #slide-content p.text-xs, body.vf-fibre #slide-content p.font-bold.text-xs { font-size: 1.05rem; }
 body.vf-fibre .vf-card-img { height: 230px; }
 body.vf-fibre #slide-content .vf-card-img img[src*="/img/foods/"] { padding: 0; }
+
+/* Wide, uncropped infographics (Water class) */
+@media (min-width: 1024px) {
+    body.vf-fibre #slide-content .grid > .lg\:col-span-5:has(img[src*="/img/classes/water/"]) { grid-column: span 7 / span 7; }
+    body.vf-fibre #slide-content .grid > .lg\:col-span-5:has(img[src*="/img/classes/water/"]) ~ .lg\:col-span-7 { grid-column: span 5 / span 5; }
+}
+body.vf-fibre #slide-content img[src*="/img/classes/water/"] { object-fit: contain; background: #f0f9ff; }
+@media (min-width: 1024px) {
+    body.vf-fibre #slide-content .vf-photo:has(img[src*="/img/classes/water/"]) { height: min(64vh, 36vw); width: auto; max-width: 100%; margin-inline: auto; }
+    body.vf-fibre #slide-content .grid:has(img[src*="/img/classes/water/"]) { max-width: none; }
+    body.vf-fibre #slide-content .grid:has(img[src*="/img/classes/water/"]) h3 { font-size: 1.6rem; }
+    body.vf-fibre #slide-content .grid:has(img[src*="/img/classes/water/"]) h3 ~ p { font-size: 1.25rem; line-height: 1.45; font-weight: 600; }
+}

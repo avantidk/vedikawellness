@@ -102,13 +102,14 @@
 
 
     /* ---------- fats class only: scale each slide up (or down) to fill the stage ---------- */
-    const FATS = typeof TOPIC !== 'undefined' && ['fats', 'fibre'].includes(TOPIC.slug);
+    const FATS = typeof TOPIC !== 'undefined' && ['fats', 'fibre', 'water'].includes(TOPIC.slug);
     if (FATS) document.body.classList.add('vf-fats');
-    if (FATS && TOPIC.slug === 'fibre') document.body.classList.add('vf-fibre');
+    if (FATS && TOPIC.slug !== 'fats') document.body.classList.add('vf-fibre');
     function VWFit() {
         const box = document.getElementById('slide-content');
         if (!FATS || !box) return;
         box.style.zoom = '';
+        if (box.querySelector('img[src*="/img/classes/water/"]')) return; /* infographic slides are sized in CSS */
         const kids = [...box.children].filter(k => k.offsetParent !== null || k.getBoundingClientRect().height);
         if (window.innerWidth < 1024 || typeof isEditMode !== 'undefined' && isEditMode || !kids.length || !slide_ok(kids)) return;
         const cs = getComputedStyle(box), pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);

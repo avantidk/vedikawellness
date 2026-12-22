@@ -74,5 +74,24 @@
   "slides": 19,
   "quiz": 5,
   "url": "/classes/fibre/"
+ },
+ {
+  "slug": "water",
+  "title": {
+   "en": "Water: The Forgotten Nutrient",
+   "hi": "पानी: भूला हुआ पोषक तत्व"
+  },
+  "summary": {
+   "en": "How much you need, thirst and urine colour, ORS, desi drinks, market claims, myths and easy daily habits.",
+   "hi": "कितना पानी चाहिए, प्यास और मूत्र का रंग, ORS, देसी पेय, बाज़ार के दावे, भ्रम और आसान आदतें।"
+  },
+  "category": {
+   "en": "Macronutrients",
+   "hi": "मैक्रोन्यूट्रिएंट्स"
+  },
+  "minutes": 14,
+  "slides": 19,
+  "quiz": 5,
+  "url": "/classes/water/"
  }
 ]
