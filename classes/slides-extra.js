@@ -120,6 +120,7 @@
     const FATS = typeof TOPIC !== 'undefined' && ['fats', 'fibre', 'water', 'sleep'].includes(TOPIC.slug);
     if (FATS) document.body.classList.add('vf-fats');
     if (FATS && TOPIC.slug !== 'fats') document.body.classList.add('vf-fibre');
+    if (typeof TOPIC !== 'undefined' && TOPIC.slug === 'testimonials') document.body.classList.add('vt-wide');
     function VWFit() {
         const box = document.getElementById('slide-content');
         if (!FATS || !box) return;

@@ -859,7 +859,7 @@ body.vf-fibre #slide-content :is(img[src*="/img/classes/water/"], img[src*="/img
 
 /* ===== Before / after testimonial slides ===== */
 .vt-head { display: grid; grid-template-columns: minmax(0, 310px) 1fr; gap: 24px; align-items: center; margin-bottom: 14px; }
-.vt-quote { border-left: 4px solid var(--secondary-color); padding-left: 16px; font: italic 500 1rem/1.55 'Playfair Display', 'Noto Sans Devanagari', serif; }
+.vt-quote { border-left: 4px solid var(--secondary-color); padding-left: 16px; font-family: var(--font-family); font-size: 1.1rem; font-weight: 500; line-height: 1.6; }
 .vt-compare { display: grid; grid-template-columns: 1fr 108px 1fr; gap: 10px; align-items: stretch; }
 .vt-side { display: grid; grid-template-columns: auto 1fr; gap: 14px; padding: 10px; border-radius: 20px; border: 1px solid rgba(148,163,184,.35); min-width: 0; }
 .vt-photo { position: relative; isolation: isolate; height: clamp(250px, 46vh, 400px); aspect-ratio: 7/10; border-radius: 14px; overflow: hidden; background: #07100c; }
@@ -901,3 +901,39 @@ body.vf-fibre #slide-content :is(img[src*="/img/classes/water/"], img[src*="/img
 }
 .print-slide .vt-photo { height: 300px; }
 .print-slide .vt-pp { display: none; }
+
+/* testimonials use the whole window; on desktop the photos run the full slide height */
+body.vt-wide .slide-container { max-width: 100%; }
+@media screen and (min-width: 1100px) and (min-aspect-ratio: 4/3) {
+  body.vt-wide #slide-content .vt-card { --vt-h: min(calc(100dvh - 215px), 44.3vw); max-width: none; display: grid;
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) auto; grid-template-rows: 1fr auto auto auto auto 1fr; column-gap: 14px; row-gap: 10px; }
+  body.present-mode.vt-wide #slide-content .vt-card { --vt-h: min(calc(100dvh - 110px), 44.3vw); }
+  body.vt-wide #slide-content .vt-compare, body.vt-wide #slide-content .vt-side { display: contents; }
+  body.vt-wide #slide-content .vt-photo { grid-row: 1 / -1; align-self: center; height: max(var(--vt-h), 420px); width: auto; }
+  body.vt-wide #slide-content .vt-before .vt-photo { grid-column: 1; }
+  body.vt-wide #slide-content .vt-after .vt-photo { grid-column: 4; }
+  body.vt-wide #slide-content .vt-head { grid-column: 2 / 4; grid-row: 2; grid-template-columns: 1fr; gap: 10px; margin: 0; }
+  body.vt-wide #slide-content .vt-quote { font-size: clamp(1rem, 2.3vh, 1.45rem); }
+  body.vt-wide #slide-content .vt-info { grid-row: 3; padding: 10px 12px; border-radius: 16px; border: 1px solid rgba(148,163,184,.35); }
+  body.vt-wide #slide-content .vt-before .vt-info { grid-column: 2; }
+  body.vt-wide #slide-content .vt-after .vt-info { grid-column: 3; }
+  body.vt-wide #slide-content .vt-info li { font-size: clamp(.9rem, 1.9vh, 1.15rem); }
+  body.vt-wide #slide-content .vt-mid { grid-column: 2 / 4; grid-row: 4; flex-direction: row; }
+  body.vt-wide #slide-content .vt-note { grid-column: 2 / 4; grid-row: 5; margin: 0; }
+}
+@media screen and (min-width: 1100px) and (min-aspect-ratio: 4/3) {
+  body.vt-wide #slide-content { justify-content: safe center; }
+  body.vt-wide #slide-content .vt-delta { display: flex; align-items: baseline; gap: 8px; padding: 6px 14px; margin: 0; }
+}
+@media screen and (min-width: 1100px) and (min-aspect-ratio: 4/3) and (max-height: 850px) {
+  body.vt-wide #slide-content { padding-top: 8px; padding-bottom: 8px; }
+  body.vt-wide #slide-content .vt-card { row-gap: 6px; }
+  body.vt-wide #slide-content .vt-head { gap: 6px; }
+  body.vt-wide #slide-content .vt-head h2 { font-size: 1.7rem; line-height: 1.15; }
+  body.vt-wide #slide-content .vt-quote { font-size: clamp(.9rem, 2.05vh, 1.2rem); line-height: 1.45; }
+  body.vt-wide #slide-content .vt-info { padding: 6px 10px; }
+  body.vt-wide #slide-content .vt-wt { font-size: 1.9rem; }
+  body.vt-wide #slide-content .vt-info h4 { margin: 4px 0; }
+  body.vt-wide #slide-content .vt-info li { font-size: clamp(.82rem, 1.8vh, 1rem); margin-bottom: 2px; }
+  body.vt-wide #slide-content .vt-note { font-size: .72rem; }
+}

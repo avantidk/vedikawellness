@@ -71,7 +71,7 @@
     "en": "Simple Indian food, better sleep, enough water and daily movement",
     "hi": "सादा भारतीय भोजन, अच्छी नींद, पर्याप्त पानी और रोज़ की सक्रियता"
    },
-   "image": "/img/classes/testimonials-pair.jpg",
+   "image": "/img/hero-thali.webp",
    "pillars": [
     {
      "icon": "fa-weight-scale",
@@ -286,6 +286,9 @@
     },
     {
      "image": "/img/classes/testimonials/nikhil-before-8.jpg"
+    },
+    {
+     "image": "/img/classes/testimonials/nikhil-before-9.jpg"
     }
    ],
    "afterPhotos": [
@@ -303,9 +306,6 @@
     },
     {
      "image": "/img/classes/testimonials/nikhil-after-5.jpg"
-    },
-    {
-     "image": "/img/classes/testimonials/nikhil-after-6.jpg"
     }
    ],
    "note": {
@@ -662,31 +662,31 @@
   },
   {
    "q": {
-    "en": "Nikhil struggled to walk 100 m. How far does he now trek in a day?",
-    "hi": "निखिल को 100 मीटर चलना मुश्किल था। अब वे एक दिन में कितना ट्रेक करते हैं?"
+    "en": "Which of these is part of a balanced daily routine?",
+    "hi": "संतुलित दिनचर्या का हिस्सा इनमें से क्या है?"
    },
    "options": [
     {
-     "en": "1 km",
-     "hi": "1 किमी"
+     "en": "Skipping breakfast and dinner",
+     "hi": "नाश्ता और रात का खाना छोड़ना"
     },
     {
-     "en": "5 km",
-     "hi": "5 किमी"
+     "en": "Drinking water only when very thirsty",
+     "hi": "बहुत प्यास लगने पर ही पानी पीना"
     },
     {
-     "en": "10 km",
-     "hi": "10 किमी"
+     "en": "Balanced food, water, sleep and movement",
+     "hi": "संतुलित भोजन, पानी, नींद और सक्रियता"
     },
     {
-     "en": "20+ km",
-     "hi": "20+ किमी"
+     "en": "Staying up late every night",
+     "hi": "रोज़ देर रात तक जागना"
     }
    ],
-   "answer": 3,
+   "answer": 2,
    "explain": {
-    "en": "He reports trekking 20+ km in a day.",
-    "hi": "उनके अनुसार वे एक दिन में 20+ किमी ट्रेक करते हैं।"
+    "en": "All four work together for good health.",
+    "hi": "अच्छी सेहत के लिए चारों साथ काम करते हैं।"
    }
   }
  ]
