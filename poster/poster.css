@@ -1,0 +1,19 @@
+/* Poster Maker page (uses the .st variables from ../style.css) */
+.pm-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:1.4rem;align-items:start;margin-top:1.4rem}
+.pm-card{background:var(--st-card);border:1px solid var(--st-line);border-radius:16px;padding:1.1rem 1.2rem}
+.pm-card h2{font:700 1rem 'Poppins',sans-serif;margin:0 0 .8rem}
+.pm-f{display:block;margin:0 0 .8rem}
+.pm-f>span{display:block;font-weight:700;font-size:.8rem;margin-bottom:.25rem;color:var(--st-muted)}
+.pm-f input[type=text],.pm-f textarea,.pm-f select{width:100%;padding:.55rem .7rem;border:1px solid var(--st-line);border-radius:10px;background:var(--st-bg);color:var(--st-ink);font:inherit}
+.pm-f textarea{min-height:5.2rem;resize:vertical}
+.pm-f input:focus-visible,.pm-f textarea:focus-visible,.pm-f select:focus-visible{outline:2px solid var(--st-brand);outline-offset:1px}
+.pm-row{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.8rem}
+.pm-chip{border:1px solid var(--st-line);background:var(--st-card);color:var(--st-ink);border-radius:99px;padding:.35rem .8rem;font:700 .8rem 'Nunito',sans-serif;cursor:pointer}
+.pm-chip[aria-pressed=true]{background:var(--st-brand);border-color:var(--st-brand);color:#fff}
+.pm-sw{width:34px;height:34px;border-radius:50%;border:3px solid var(--st-card);box-shadow:0 0 0 1px var(--st-line);cursor:pointer;padding:0}
+.pm-sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--st-brand)}
+.pm-prev{position:sticky;top:96px;text-align:center}
+.pm-prev canvas{max-width:100%;max-height:78vh;width:auto;height:auto;border-radius:12px;box-shadow:0 10px 34px rgba(0,0,0,.18);background:#fff}
+.pm-acts{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-top:1rem}
+.pm-note{font-size:.78rem;color:var(--st-muted);margin:.8rem 0 0}
+@media(max-width:860px){.pm-grid{grid-template-columns:1fr}.pm-prev{position:static;order:-1}}

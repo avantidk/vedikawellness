@@ -1,0 +1,6 @@
+{
+  "name": "BroadcastDesk",
+  "description": "Upload photos and videos once and publish them automatically to YouTube, Instagram, Facebook, and TikTok via official OAuth APIs, then track live views, likes, and comments in one workspace.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
