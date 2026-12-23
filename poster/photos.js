@@ -155,6 +155,118 @@ window.PM_PHOTOS=[
 "credit": "\"Goëngarijpsterpoelen (Frysk) Goaiïngarypster Puollen (d.j.b.) 20.jpg\" by Dominicus Johannes Bergsma, CC BY-SA 4.0, via Wikimedia Commons"
 },
 {
+"id": "q084",
+"n": "Sunset 1",
+"cat": "Sunset",
+"attr": "Photo: Basile Morin, CC BY-SA 4.0, Wikimedia Commons",
+"credit": "\"Blue stormy clouds at sunset with water reflection and a pirogue moored to the bank, in Don Det, Laos.jpg\" by Basile Morin, CC BY-SA 4.0, via Wikimedia Commons"
+},
+{
+"id": "q095",
+"n": "Sunset 2",
+"cat": "Sunset",
+"attr": "Photo: Basile Morin, CC BY-SA 4.0, Wikimedia Commons",
+"credit": "\"Colorful sky with orange clouds reflecting in the water of a paddy field, at sunset, Vang Vieng, Laos.jpg\" by Basile Morin, CC BY-SA 4.0, via Wikimedia Commons"
+},
+{
+"id": "q105",
+"n": "Sunset 3",
+"cat": "Sunset",
+"attr": "Photo: Paolo Costa Baldi, CC BY-SA 3.0, Wikimedia Commons",
+"credit": "\"Dawn in Puerto Encantado.jpg\" by Paolo Costa Baldi, CC BY-SA 3.0, via Wikimedia Commons"
+},
+{
+"id": "q111",
+"n": "Sunset 4",
+"cat": "Sunset",
+"attr": "Photo: Dietmar Rabich, CC BY-SA 4.0, Wikimedia Commons",
+"credit": "\"Dülmen, Kirchspiel, Oedlerteich -- 2016 -- 1949.jpg\" by Dietmar Rabich, CC BY-SA 4.0, via Wikimedia Commons"
+},
+{
+"id": "q002",
+"n": "Mountains 1",
+"cat": "Mountains",
+"attr": "Photo: Chensiyuan, CC BY-SA 4.0, Wikimedia Commons",
+"credit": "\"1 lake louise pano 2019.jpg\" by Chensiyuan, CC BY-SA 4.0, via Wikimedia Commons"
+},
+{
+"id": "q008",
+"n": "Mountains 2",
+"cat": "Mountains",
+"attr": "Photo: Flocci Nivis, CC BY-SA 4.0, Wikimedia Commons",
+"credit": "\"20250708 Teide 03.jpg\" by Flocci Nivis, CC BY-SA 4.0, via Wikimedia Commons"
+},
+{
+"id": "q013",
+"n": "Mountains 3",
+"cat": "Mountains",
+"attr": "Photo: Michal Klajban, CC BY-SA 4.0, Wikimedia Commons",
+"credit": "\"A small loch in the saddle between Beinn an Dothaidh and Beinn Dorain, Scotland 01.jpg\" by Michal Klajban, CC BY-SA 4.0, via Wikimedia Commons"
+},
+{
+"id": "q025",
+"n": "Mountains 4",
+"cat": "Mountains",
+"attr": "Photo: Krzysztof Golik, CC BY-SA 4.0, Wikimedia Commons",
+"credit": "\"Blue Lake in Mount Cook National Park.jpg\" by Krzysztof Golik, CC BY-SA 4.0, via Wikimedia Commons"
+},
+{
+"id": "q032",
+"n": "Mountains 5",
+"cat": "Mountains",
+"attr": "Photo: Acroterion, CC BY-SA 4.0, Wikimedia Commons",
+"credit": "\"Catoctin Mountain and farm MD1.jpg\" by Acroterion, CC BY-SA 4.0, via Wikimedia Commons"
+},
+{
+"id": "q054",
+"n": "Beach 1",
+"cat": "Beach",
+"attr": "Photo: Thiago Gomes Gonçalves Derivative work, CC BY-SA 4.0, Wikimedia Commons",
+"credit": "\"Cavalos nas dunas de Jericoacora (edited).jpg\" by Thiago Gomes Gonçalves Derivative work, CC BY-SA 4.0, via Wikimedia Commons"
+},
+{
+"id": "q059",
+"n": "Beach 2",
+"cat": "Beach",
+"attr": "Photo: Dietmar Rabich, CC BY-SA 4.0, Wikimedia Commons",
+"credit": "\"Costa Adeje (Tenerife, Spain), Playa del Veril -- 2026 -- 5279.jpg\" by Dietmar Rabich, CC BY-SA 4.0, via Wikimedia Commons"
+},
+{
+"id": "q072",
+"n": "Beach 3",
+"cat": "Beach",
+"attr": "Photo: Vyacheslav Argenberg, CC BY 4.0, Wikimedia Commons",
+"credit": "\"Havelock Island, Sandy lagoon, Andaman Islands.jpg\" by Vyacheslav Argenberg, CC BY 4.0, via Wikimedia Commons"
+},
+{
+"id": "q120",
+"n": "Nature 1",
+"cat": "Nature",
+"attr": "Photo: Kreuzschnabel, CC BY-SA 3.0, Wikimedia Commons",
+"credit": "\"2013 Cogden Bridge.jpg\" by Kreuzschnabel, CC BY-SA 3.0, via Wikimedia Commons"
+},
+{
+"id": "q123",
+"n": "Nature 2",
+"cat": "Nature",
+"attr": "Photo: Kreuzschnabel, CC BY-SA 3.0, Wikimedia Commons",
+"credit": "\"2014 Yorkshire Dales country road Swaledale Askrigg.jpg\" by Kreuzschnabel, CC BY-SA 3.0, via Wikimedia Commons"
+},
+{
+"id": "q127",
+"n": "Nature 3",
+"cat": "Nature",
+"attr": "Photo: Moahim, CC BY-SA 4.0, Wikimedia Commons",
+"credit": "\"2019 - Parc national des Pyrenees - Vallée de Gavarnie.jpg\" by Moahim, CC BY-SA 4.0, via Wikimedia Commons"
+},
+{
+"id": "q156",
+"n": "Nature 4",
+"cat": "Nature",
+"attr": "Photo: Carlos Perez Couto, CC BY-SA 3.0, Wikimedia Commons",
+"credit": "\"Amanhecer no Hercules --.jpg\" by Carlos Perez Couto, CC BY-SA 3.0, via Wikimedia Commons"
+},
+{
 "id": "p79",
 "n": "Forest 1",
 "cat": "Forest",

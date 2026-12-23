@@ -262,7 +262,7 @@
     pick('pm-qcol', function (v, b) { if (v) { S.qColor = v; setPressed('pm-qcol', v); redraw(); } });
     on('pm-gcustom', 'input', function (e) { S.gColor = e.target.value; setPressed('pm-gcol', ''); redraw(); });
     on('pm-qcustom', 'input', function (e) { S.qColor = e.target.value; setPressed('pm-qcol', ''); redraw(); });
-    pick('pm-bgtype', function (v) { S.bg = v; setPressed('pm-bgtype', v); showBgPanel(); if (v === 'photo' && !photoImg) setPhoto(S.photo || (PHOTOS[0] && PHOTOS[0].id)); redraw(); });
+    pick('pm-bgtype', function (v) { S.bg = v; setPressed('pm-bgtype', v); if ((v === 'photo' || v === 'upload') && S.deco === 'rays') { S.deco = 'none'; setPressed('pm-deco', 'none'); } showBgPanel(); if (v === 'photo' && !photoImg) setPhoto(S.photo || (PHOTOS[0] && PHOTOS[0].id)); redraw(); });
     pick('pm-grads', function (v) { S.grad = v; setPressed('pm-grads', v); redraw(); });
     pick('pm-solids', function (v) { S.solid = v; setPressed('pm-solids', v); redraw(); });
     on('pm-solidcustom', 'input', function (e) { S.solid = e.target.value; setPressed('pm-solids', ''); redraw(); });
