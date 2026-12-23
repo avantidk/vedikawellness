@@ -112,5 +112,24 @@
   "slides": 20,
   "quiz": 5,
   "url": "/classes/sleep/"
+ },
+ {
+  "slug": "testimonials",
+  "title": {
+   "en": "Real People, Real Transformations",
+   "hi": "असली लोग, असली बदलाव"
+  },
+  "summary": {
+   "en": "Before and after stories from our community: what changed with simple food, sleep, water and daily movement. Individual results vary.",
+   "hi": "हमारे समुदाय की पहले और बाद की कहानियाँ: सादे भोजन, नींद, पानी और सक्रियता से क्या बदला। हर व्यक्ति के परिणाम अलग होते हैं।"
+  },
+  "category": {
+   "en": "Community Stories",
+   "hi": "हमारी कहानियाँ"
+  },
+  "minutes": 6,
+  "slides": 6,
+  "quiz": 5,
+  "url": "/classes/testimonials/"
  }
 ]

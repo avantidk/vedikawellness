@@ -140,8 +140,60 @@
     let vfT; window.addEventListener('resize', () => { clearTimeout(vfT); vfT = setTimeout(() => { if (typeof renderSlide === 'function' && FATS) VWFit(); }, 150); });
     window.VWFit = VWFit;
 
+    /* ---------- before / after testimonial: auto slideshow ---------- */
+    const VT = { timer: null, paused: false, ms: 4000 };
+    const vtSide = (s, key) => {
+        const d = s[key], list = s[key + 'Photos'] || [], label = key === 'before' ? T('पहले', 'Before') : T('बाद में', 'After');
+        return `<section class="vt-side vt-${key} accent-box">
+            <div class="vt-photo"><span class="vt-tag">${label}</span>${list.length > 1 ? `<span class="vt-count"><b>1</b> / ${list.length}</span>` : ''}
+                ${list.map((p, i) => `<img class="${i ? '' : 'on'}" src="${p.image}" alt="${esc(L(s.title))} ${label} ${i + 1}" decoding="async">`).join('')}</div>
+            <div class="vt-info">
+                <span class="vt-date muted-text">${L(d.date)}</span>
+                <p class="vt-wt">${d.kg}<small> ${T('किलो', 'kg')}</small></p>
+                <h4>${key === 'before' ? T('परेशानियाँ', 'Problems') : T('राहत और परिणाम', 'Relief and results')}</h4>
+                <ul>${d.items.map(x => `<li class="contrast-card-title">${L(x)}</li>`).join('')}</ul>
+            </div>
+        </section>`;
+    };
+    function vtStop() { clearInterval(VT.timer); VT.timer = null; }
+    function vtStart() {
+        vtStop();
+        const root = document.querySelector('#slide-content .vt-card');
+        if (!root || VT.paused) return;
+        VT.timer = setInterval(() => {
+            if (!root.isConnected) return vtStop();
+            if (document.hidden) return;
+            root.querySelectorAll('.vt-photo').forEach(p => {
+                const imgs = p.querySelectorAll('img');
+                if (imgs.length < 2) return;
+                const i = ([...imgs].findIndex(x => x.classList.contains('on')) + 1) % imgs.length;
+                imgs.forEach((x, k) => x.classList.toggle('on', k === i));
+                const n = p.querySelector('.vt-count b'); if (n) n.textContent = i + 1;
+            });
+        }, VT.ms);
+    }
+    W.vtToggle = () => { VT.paused = !VT.paused; renderSlide(); };
+
     /* ---------- slide renderers ---------- */
     window.VW_EXTRA = {
+        'transformation': (s, c) => { const many = [s.beforePhotos, s.afterPhotos].some(a => (a || []).length > 1); return `
+            <div class="vt-card max-w-6xl mx-auto w-full">
+                <header class="vt-head anim-item">
+                    <div><h2 ${c.editable(`title.${currentLang}`)} class="text-2xl sm:text-4xl font-extrabold anim-text-shimmer">${L(s.title)}</h2>
+                    <p class="muted-text font-bold text-sm sm:text-base">${L(s.role)}</p></div>
+                    <blockquote ${c.editable(`quote.${currentLang}`)} class="vt-quote contrast-card-title">${L(s.quote)}</blockquote>
+                </header>
+                <div class="vt-compare anim-item anim-delay-1">
+                    ${vtSide(s, 'before')}
+                    <div class="vt-mid">
+                        <p class="vt-delta"><small>${T('वज़न घटा', 'Lost')}</small><b>${s.before.kg - s.after.kg} ${T('किलो', 'kg')}</b></p>
+                        ${many ? `<button type="button" class="vt-pp no-export" data-action="VWW.vtToggle">${VT.paused ? '▶ ' + T('चलाएँ', 'Play') : '⏸ ' + T('रोकें', 'Pause')}</button>` : ''}
+                    </div>
+                    ${vtSide(s, 'after')}
+                </div>
+                <p class="vt-note muted-text">ⓘ ${L(s.note)}</p>
+            </div>`; },
+
         'poll': (s, c) => `${head(s, c)}
             <p class="text-center font-bold muted-text mb-4 anim-item">${T('अभी वोट करें। जवाब अंत में।', 'Vote now. We answer at the end.')}</p>
             <div class="${s.image ? 'grid grid-cols-1 lg:grid-cols-12 gap-6 items-center max-w-6xl' : 'max-w-3xl'} mx-auto w-full">
@@ -360,6 +412,8 @@
         },
 
         _after: function (slide) {
+            vtStop();
+            if (slide && slide.type === 'transformation') vtStart();
             if (!slide) { VWFit(); return; }
             setTimeout(VWFit, 0);
             if (slide.type === 'artery') W.artery(0);
