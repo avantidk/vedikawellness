@@ -7,7 +7,7 @@
   var KEY = 'vw-poster-v2';
   var SIZES = { portrait: [1080, 1350], square: [1080, 1080], story: [1080, 1920], wide: [1200, 630] };
   var DEF_FONT = { hi: ['Noto Sans Devanagari', 'Hind'], en: ['Poppins', 'Nunito'] };
-  var BRAND = 'Vedika Health and Wellness  ·  vedikawellness.com  ·  +91 98975 04931';
+  var BRAND = 'vedikawellness.com  ·  +91 98975 04931';
 
   var DEFAULTS = {
     lang: 'hi', size: 'portrait', bg: 'gradient', grad: 'sunrise', solid: '#fff3cd', photo: '', deco: 'rays', overlay: 30,
@@ -159,14 +159,11 @@
     // branding (tiny) + photo credit
     var onLight = base.light && !base.photo;
     if (S.brand) {
-      var bs = (wide ? 17 : 21) * u, by = H - pad * 0.62 - (S.frame ? 16 * u : 0);
+      var bs = (wide ? 15 : 18) * u, by = H - pad * 0.55 - (S.frame ? 16 * u : 0);
       ctx.font = '600 ' + bs + 'px ' + fam('Poppins'); ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
-      var bw = ctx.measureText(BRAND).width, lsz = bs * 1.9, total = bw + lsz + 10 * u, bx = W / 2 - total / 2;
-      ctx.globalAlpha = 0.9; ctx.fillStyle = onLight ? '#3b2a0a' : '#fff';
+      ctx.globalAlpha = 0.85; ctx.fillStyle = onLight ? '#3b2a0a' : '#fff';
       if (!onLight) { ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = 6 * u; }
-      ctx.textAlign = 'left'; ctx.fillText(BRAND, bx + lsz + 10 * u, by);
-      ctx.shadowBlur = 0;
-      if (logo.complete && logo.naturalWidth) { ctx.globalAlpha = 1; ctx.save(); ctx.beginPath(); ctx.arc(bx + lsz / 2, by - bs * 0.35, lsz / 2, 0, 7); ctx.clip(); ctx.drawImage(logo, bx, by - bs * 0.35 - lsz / 2, lsz, lsz); ctx.restore(); }
+      ctx.fillText(BRAND, W / 2, by); ctx.shadowBlur = 0;
       ctx.globalAlpha = 1; ctx.textBaseline = 'top';
     }
     if (S.bg === 'photo' && photoMeta && photoMeta.attr) {
