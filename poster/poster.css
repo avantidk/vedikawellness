@@ -17,3 +17,36 @@
 .pm-acts{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-top:1rem}
 .pm-note{font-size:.78rem;color:var(--st-muted);margin:.8rem 0 0}
 @media(max-width:860px){.pm-grid{grid-template-columns:1fr}.pm-prev{position:static;order:-1}}
+
+/* v2: Good Morning maker */
+.pm-grid{grid-template-columns:minmax(0,5fr) minmax(0,5fr)}
+.pm-ctl{display:flex;flex-direction:column;gap:.8rem}
+.pm-card summary{cursor:pointer;font:700 1rem 'Poppins',sans-serif;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.pm-card summary::after{content:'＋';font-weight:400;color:var(--st-brand)}
+.pm-card[open]>summary::after{content:'－'}
+.pm-card[open]>summary{margin-bottom:.9rem}
+.pm-card summary::-webkit-details-marker{display:none}
+.pm-sub{margin:.4rem 0 .9rem}.pm-sub summary{font:700 .82rem 'Nunito',sans-serif;color:var(--st-brand)}
+.pm-bar{display:flex;gap:.8rem;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:1.2rem}
+.pm-bar .pm-row{margin:0}
+.pm-chip.big{font-size:1rem;padding:.5rem 1.4rem}
+.pm-inl{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.pm-inl select{flex:1;min-width:0;padding:.55rem .7rem;border:1px solid var(--st-line);border-radius:10px;background:var(--st-bg);color:var(--st-ink);font:inherit}
+.pm-ck{display:flex;gap:.5rem;align-items:center;font-weight:700;font-size:.86rem;margin:.55rem 0}
+.pm-sw.sm{width:26px;height:26px}
+.pm-row input[type=color]{width:34px;height:30px;padding:0;border:1px solid var(--st-line);border-radius:8px;background:none;cursor:pointer}
+.pm-f input[type=color]{width:60px;height:36px;padding:0;border:1px solid var(--st-line);border-radius:8px}
+.pm-f input[type=range]{width:100%;accent-color:var(--st-brand)}
+.pm-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:.4rem;max-height:340px;overflow:auto;padding:2px}
+.pm-ph{padding:0;border:3px solid transparent;border-radius:10px;overflow:hidden;cursor:pointer;background:var(--st-soft);aspect-ratio:1}
+.pm-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.pm-ph[aria-pressed=true]{border-color:var(--st-brand)}
+.pm-emo{width:38px;height:38px;border:1px solid var(--st-line);border-radius:10px;background:var(--st-card);font-size:1.25rem;cursor:pointer}
+.pm-emo[aria-pressed=true]{border-color:var(--st-brand);box-shadow:0 0 0 2px var(--st-brand)}
+.pm-qlist{display:flex;flex-direction:column;gap:.35rem;max-height:240px;overflow:auto;margin-top:.5rem}
+.pm-q{text-align:left;border:1px solid var(--st-line);background:var(--st-bg);color:var(--st-ink);border-radius:10px;padding:.45rem .65rem;font:600 .82rem/1.4 'Nunito',sans-serif;cursor:pointer}
+.pm-q:hover{border-color:var(--st-brand)}
+.pm-credit{font-size:.7rem;color:var(--st-muted);min-height:1em;margin:.4rem 0 0}
+.pm-credits{margin-top:1.4rem;font-size:.8rem}.pm-credits ul{margin:0;padding-left:1.1rem;columns:2;color:var(--st-muted)}
+.pm-prev canvas{max-height:82vh}
+@media(max-width:860px){.pm-credits ul{columns:1}.pm-prev canvas{max-height:70vh}}
