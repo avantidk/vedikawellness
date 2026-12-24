@@ -22,7 +22,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Nunito:wght@400;700&family=Montserrat:wght@400;700&family=Raleway:wght@400;700&family=Oswald:wght@400;700&family=Playfair+Display:wght@400;700&family=Merriweather:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&family=Hind:wght@400;700&family=Mukta:wght@400;700&family=Baloo+2:wght@400;700&family=Kalam:wght@400;700&family=Amita:wght@400;700&family=Sahitya:wght@400;700&family=Khand:wght@400;700&family=Laila:wght@400;700&family=Eczar:wght@400;700&family=Caveat:wght@400;700&family=Dancing+Script:wght@400;700&family=Bebas+Neue&family=Abril+Fatface&family=Lobster&family=Pacifico&family=Great+Vibes&family=Satisfy&family=Yatra+One&family=Rozha+One&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/poster/poster.css?v=2">
+<link rel="stylesheet" href="/poster/poster.css?v=3">
 <script src="/hi.js" defer></script>
 </head>
 <body>
@@ -82,10 +82,10 @@
 <label class="pm-ck"><input type="checkbox" id="pm-date"> <span><span class="hi" lang="hi">आज की तारीख दिखाएं</span></span></label>
 </details>
 <details class="pm-card" open><summary><span class="hi" lang="hi">2. बैकग्राउंड</span></summary>
-<div class="pm-row" id="pm-bgtype" role="group"><button type="button" class="pm-chip" data-v="gradient" aria-pressed="true"><span class="hi" lang="hi">रंग</span></button><button type="button" class="pm-chip" data-v="photo" aria-pressed="false"><span class="hi" lang="hi">प्रकृति फोटो</span></button><button type="button" class="pm-chip" data-v="solid" aria-pressed="false"><span class="hi" lang="hi">सादा</span></button><button type="button" class="pm-chip" data-v="upload" aria-pressed="false"><span class="hi" lang="hi">मेरी फोटो</span></button></div>
-<div id="pm-bg-gradient"><div class="pm-row" id="pm-grads"></div></div>
+<div class="pm-row" id="pm-bgtype" role="group"><button type="button" class="pm-chip" data-v="photo" aria-pressed="true"><span class="hi" lang="hi">प्रकृति फोटो (42)</span></button><button type="button" class="pm-chip" data-v="gradient" aria-pressed="false"><span class="hi" lang="hi">रंग</span></button><button type="button" class="pm-chip" data-v="solid" aria-pressed="false"><span class="hi" lang="hi">सादा</span></button><button type="button" class="pm-chip" data-v="upload" aria-pressed="false"><span class="hi" lang="hi">मेरी फोटो</span></button></div>
+<div id="pm-bg-gradient" hidden><div class="pm-row" id="pm-grads"></div></div>
 <div id="pm-bg-solid" hidden><div class="pm-row" id="pm-solids"></div><label class="pm-f"><span><span class="hi" lang="hi">कोई भी रंग चुनें</span></span><input type="color" id="pm-solidcustom" value="#fff3cd"></label></div>
-<div id="pm-bg-photo" hidden><div class="pm-row" id="pm-photocats"></div><div class="pm-photos" id="pm-photos"></div><p class="pm-note"><span class="hi" lang="hi">Wikimedia Commons की मुफ़्त फोटो। क्रेडिट पेज के नीचे देखें।</span></p></div>
+<div id="pm-bg-photo"><div class="pm-row" id="pm-photocats"></div><div class="pm-photos" id="pm-photos"></div><p class="pm-note"><span class="hi" lang="hi">Wikimedia Commons की मुफ़्त फोटो। क्रेडिट पेज के नीचे देखें।</span></p></div>
 <div id="pm-bg-upload" hidden><label class="pm-f"><span><span class="hi" lang="hi">अपने फोन या कंप्यूटर से फोटो चुनें</span></span><input type="file" id="pm-upload" accept="image/png,image/jpeg,image/webp"></label></div>
 <div id="pm-overlay-wrap" hidden><label class="pm-f"><span><span class="hi" lang="hi">फोटो गहरी करें (पढ़ना आसान)</span></span><input type="range" id="pm-overlay" min="0" max="85" value="30"></label></div>
 <div class="pm-f"><span><span class="hi" lang="hi">सजावट</span></span><div class="pm-row" id="pm-deco"></div></div>
@@ -132,6 +132,6 @@
 <script src="/script.js" defer></script>
 <script src="/poster/data.js?v=3" defer></script>
 <script src="/poster/photos.js?v=3" defer></script>
-<script src="/poster/poster.js?v=4" defer></script>
+<script src="/poster/poster.js?v=5" defer></script>
 </body>
 </html>

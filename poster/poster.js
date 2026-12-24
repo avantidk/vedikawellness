@@ -4,13 +4,13 @@
   var D = window.PM_DATA, PHOTOS = window.PM_PHOTOS || [];
   var $ = function (id) { return document.getElementById(id); };
   var cv = $('pmCanvas'), ctx = cv.getContext('2d');
-  var KEY = 'vw-poster-v2';
+  var KEY = 'vw-poster-v3';
   var SIZES = { portrait: [1080, 1350], square: [1080, 1080], story: [1080, 1920], wide: [1200, 630] };
   var DEF_FONT = { hi: ['Noto Sans Devanagari', 'Hind'], en: ['Poppins', 'Nunito'] };
   var BRAND = 'vedikawellness.com  ·  +91 98975 04931';
 
   var DEFAULTS = {
-    lang: 'hi', size: 'portrait', bg: 'gradient', grad: 'sunrise', solid: '#fff3cd', photo: '', deco: 'rays', overlay: 30,
+    lang: 'hi', size: 'portrait', bg: 'photo', grad: 'sunrise', solid: '#fff3cd', photo: '', deco: 'none', overlay: 30,
     layout: 'center', card: 'none', frame: false, shadow: true,
     greeting: D.greetings.hi[0], gFont: 'Noto Sans Devanagari', gSize: 100, gColor: 'auto',
     quote: D.quotes.hi.motivation[0][0], author: '', qFont: 'Hind', qSize: 100, qColor: 'auto', cat: 'motivation', qi: 0,
@@ -310,6 +310,7 @@
 
   var cl = $('pm-credits-list'); PHOTOS.forEach(function (p) { var li = document.createElement('li'); li.textContent = p.n + ': ' + p.credit; cl.appendChild(li); });
   build(); wire(); buildQuoteList(); buildGreetings();
+  if (S.bg === 'photo' && !S.photo && PHOTOS.length) S.photo = PHOTOS[0].id;
   if (S.bg === 'photo' && S.photo) setPhoto(S.photo); else if (S.bg === 'photo') S.bg = 'gradient';
   syncUI(); draw(); ensureFonts().then(draw);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
