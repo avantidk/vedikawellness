@@ -801,6 +801,11 @@ body.vf-fats .max-w-4xl, body.vf-fats .vf-oil { max-width: 72rem; }
 :root:not([lang=hi]) .lesson-static .hi, :root[lang=hi] .lesson-static .en,
 :root:not([lang=hi]) .topic-h1 .hi, :root[lang=hi] .topic-h1 .en { display: none; }
 #slide-content:has(> .lesson-static) { justify-content: flex-start; }
+/* On phones the slide box grows with its content: keep the plain text about one slide tall,
+   so the box does not shrink (and the page jump) when the first slide replaces it */
+@media (max-width: 1023px) and (scripting: enabled) {
+  .lesson-static { max-height: 1150px; overflow: hidden; -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
+}
 
 /* Fibre class: whole food drawings, bigger text on the dense slides */
 body.vf-fibre #slide-content > * { flex-shrink: 0; }

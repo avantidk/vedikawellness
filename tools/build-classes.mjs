@@ -18,6 +18,9 @@ import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
+// first trim Font Awesome to the icons the classes use (tools/build-icons.mjs)
+await import('./build-icons.mjs');
+
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const C = p => path.join(ROOT, 'classes', p);
 const T = p => path.join(ROOT, 'tools', 'templates', p);
@@ -93,6 +96,13 @@ function lessonText(t) {
   return `<div class="lesson-static">${parts.join('\n')}</div>`;
 }
 
+/* The first slide's photo is the biggest thing on screen, but the engine only adds it
+   after all the class scripts have run: tell the browser about it straight away. */
+function preloadFirstImage(t) {
+  const first = JSON.stringify((t.slides || [])[0] || {});
+  const m = first.match(/"(\/img\/[^"]+\.(?:webp|jpe?g|png))"/);
+  return m ? `<link rel="preload" as="image" href="${esc(m[1])}" fetchpriority="high">\n` : '';
+}
 function topicPage(t, i, topics, v) {
   const next = topics[i + 1] || null;
   const url = `${SITE}/classes/${t.slug}/`;
@@ -108,7 +118,7 @@ function topicPage(t, i, topics, v) {
     TITLE_EN: esc(t.title.en), TITLE_BI: bi(t.title), DESC_EN: esc(t.summary.en), CANONICAL: url, OG_IMAGE: esc(abs(t.image)),
     JSONLD: safeJSON(jsonld), THEME_CLASS: t.theme || 'theme-wellness', ICON: esc(t.icon || 'fa-leaf'),
     PAGE_SYMBOLS: symbols(syms, PAGE_LEFT, PAGE_DUR, PAGE_DEL, false), SLIDE_SYMBOLS: symbols(syms, SLIDE_LEFT, SLIDE_DUR, SLIDE_DEL, true),
-    LESSON_TEXT: lessonText(t), CONFIG_JSON: safeJSON(cfg), ...v
+    LESSON_TEXT: lessonText(t), CONFIG_JSON: safeJSON(cfg), PRELOAD: preloadFirstImage(t), ...v
   };
   return read(T('topic.html')).replace(/\{\{([A-Z_]+)\}\}/g, (m, k) => { if (!(k in map)) throw new Error('Unknown placeholder ' + m); return map[k]; });
 }

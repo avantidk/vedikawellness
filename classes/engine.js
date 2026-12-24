@@ -176,6 +176,7 @@ if (Array.isArray(s.slidesData) && s.slidesData.length) slidesData = cleanSlides
 src = { theme: s.currentTheme, bgAnim: s.currentBgAnim, opacity: s.bgFxOpacity, speed: s.bgFxSpeed, font: s.fontFamily, fx: s.fxEnabled, colors: s.colors };
 document.body.classList.add('viewer-only');
     } else if (AUTHOR) {
+document.body.classList.remove('viewer-only');           // the page starts in reader mode
 const saved = readJSON(EDIT_KEY, null);
 if (saved && Array.isArray(saved.slidesData) && saved.slidesData.length) slidesData = cleanSlides(saved.slidesData);
     } else {
