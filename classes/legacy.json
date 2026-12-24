@@ -1,5 +1,59 @@
 [
  {
+  "slug": "diabetes-diet-chart-indian",
+  "href": "../blog/diabetes-diet-chart-indian/",
+  "image": "../img/photos/1498837167922-ddd27525d352-800.webp",
+  "category": {
+   "en": "Lifestyle Support",
+   "hi": "जीवनशैली सहायता"
+  },
+  "minutes": 8,
+  "title": {
+   "en": "Diabetes Diet Chart (Indian): What to Eat for Steady Blood Sugar",
+   "hi": "डायबिटीज़ डाइट चार्ट (भारतीय): स्थिर ब्लड शुगर के लिए क्या खाएं"
+  },
+  "summary": {
+   "en": "You do not have to give up roti, rice or fruit. Steady blood sugar comes from the right plate, the right portions and the right order of eating.",
+   "hi": "रोटी, चावल या फल छोड़ने की ज़रूरत नहीं। स्थिर ब्लड शुगर सही थाली, सही मात्रा और खाने के सही क्रम से आती है।"
+  }
+ },
+ {
+  "slug": "weight-gain-diet-indian",
+  "href": "../blog/weight-gain-diet-indian/",
+  "image": "../img/photos/1508061253366-f7da158b6d46-900.webp",
+  "category": {
+   "en": "Weight Gain",
+   "hi": "वज़न बढ़ाना"
+  },
+  "minutes": 7,
+  "title": {
+   "en": "Weight Gain Diet Plan (Indian): Gain Healthy Weight and Muscle",
+   "hi": "वज़न बढ़ाने का डाइट प्लान (भारतीय): सेहतमंद वज़न और मसल बढ़ाएं"
+  },
+  "summary": {
+   "en": "Gaining weight is not about eating junk food. It is about eating a little more good food, often, with enough protein and some strength training so the weight comes as muscle, not belly fat.",
+   "hi": "वज़न बढ़ाने का मतलब जंक फूड खाना नहीं है। इसका मतलब है अच्छा खाना थोड़ा ज़्यादा और बार-बार खाना, पर्याप्त प्रोटीन के साथ, और थोड़ी स्ट्रेंथ ट्रेनिंग, ताकि वज़न पेट की चर्बी नहीं, मसल बनकर बढ़े।"
+  }
+ },
+ {
+  "slug": "how-to-reduce-belly-fat",
+  "href": "../blog/how-to-reduce-belly-fat/",
+  "image": "../img/photos/1476480862126-209bfaa8edc8-900.webp",
+  "category": {
+   "en": "Weight Loss",
+   "hi": "वज़न घटाना"
+  },
+  "minutes": 7,
+  "title": {
+   "en": "How to Reduce Belly Fat: An Indian Diet and Habit Guide",
+   "hi": "पेट की चर्बी कैसे कम करें: भारतीय डाइट और आदतों की गाइड"
+  },
+  "summary": {
+   "en": "No drink, pill or crunch melts belly fat on its own. What works is a steady calorie gap, more protein and fibre, daily walking, strength training and good sleep. Here is how to do it with everyday Indian food.",
+   "hi": "कोई ड्रिंक, गोली या क्रंच अकेले पेट की चर्बी नहीं पिघलाता। असर करता है लगातार थोड़ी कैलोरी की कमी, ज़्यादा प्रोटीन और फाइबर, रोज़ चलना, स्ट्रेंथ ट्रेनिंग और अच्छी नींद। रोज़ के भारतीय खाने से यह कैसे करें, यहाँ जानें।"
+  }
+ },
+ {
   "slug": "indian-diet-plan-for-weight-loss",
   "href": "../blog/indian-diet-plan-for-weight-loss/",
   "image": "../img/hero-thali.webp",
