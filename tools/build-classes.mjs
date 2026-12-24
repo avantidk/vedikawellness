@@ -179,7 +179,7 @@ function hubPage(topics, legacy, v) {
 <link rel="canonical" href="${SITE}/classes/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Vedika Health and Wellness"><meta property="og:locale" content="en_IN"><meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="${meta.title}"><meta property="og:description" content="${meta.desc}">
-<meta property="og:url" content="${SITE}/classes/"><meta property="og:image" content="${SITE}/img/hero-thali.webp">
+<meta property="og:url" content="${SITE}/classes/"><meta property="og:image" content="${SITE}/img/og/hero-thali.jpg">
 <meta name="theme-color" content="#2f7a35">
 <script type="application/ld+json">${safeJSON({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Health Classes', url: SITE + '/classes/', description: meta.desc, hasPart: topics.map(t => ({ '@type': 'Article', headline: t.title.en, url: `${SITE}/classes/${t.slug}/` })) })}</script>`;
   const top = read(T('site-top.html')).replace('{{HEAD_META}}', head).replace('</head>', `<link rel="stylesheet" href="hub.css?v=${v.V_HUBCSS}">\n</head>`);
