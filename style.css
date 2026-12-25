@@ -788,8 +788,10 @@ td.p{color:#12804a;font-weight:700}td.c{color:#b45f06;font-weight:700}td.f{color
 @keyframes navDot{0%{box-shadow:0 0 0 0 rgba(245,158,11,.65)}80%,100%{box-shadow:0 0 0 9px rgba(245,158,11,0)}}
 @media (prefers-reduced-motion:reduce){.menu a[href$="studio/"],.menu a[href$="classes/"]{animation:none;background-position:0 0}.menu a[href$="studio/"]::after,.menu a[href$="classes/"]::after{animation:none}}
 
-/* ---- Time-is-running bar (below the contact top bar) ---- */
-.timebar{background:linear-gradient(90deg,#7c2d12,#c2410c 50%,#7c2d12);color:#fff;font-size:.9rem}
+/* ---- Time-is-running bar: fixed to the bottom of the screen so it never shifts the page ---- */
+.timebar{position:fixed;left:0;right:0;bottom:0;z-index:45;padding-bottom:env(safe-area-inset-bottom);background:linear-gradient(90deg,#7c2d12,#c2410c 50%,#7c2d12);color:#fff;font-size:.9rem;box-shadow:0 -4px 16px rgba(0,0,0,.18)}
+.has-timebar body{padding-bottom:var(--tb-h,0)}
+.has-timebar .wa-float{bottom:calc(12px + var(--tb-h,0px))}
 .timebar-in{display:flex;align-items:center;justify-content:center;gap:.6rem 1.1rem;flex-wrap:wrap;padding:.5rem 2.2rem .5rem 0;position:relative;min-height:44px}
 .timebar .tb-clock{font-variant-numeric:tabular-nums;font-weight:800;background:rgba(0,0,0,.28);padding:.15rem .6rem;border-radius:8px;letter-spacing:.03em;white-space:nowrap}
 .timebar .tb-ico{display:inline-block;animation:tbSand 2.4s ease-in-out infinite}
@@ -799,7 +801,7 @@ td.p{color:#12804a;font-weight:700}td.c{color:#b45f06;font-weight:700}td.f{color
 @keyframes tbPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}50%{box-shadow:0 0 0 8px rgba(255,255,255,0)}}
 .timebar .tb-x{position:absolute;right:0;top:50%;transform:translateY(-50%);background:none;border:0;color:#fff;opacity:.7;font-size:1.3rem;cursor:pointer;line-height:1;padding:.3rem .5rem}
 .timebar .tb-x:hover{opacity:1}
-@media (max-width:600px){.timebar{font-size:.82rem}.timebar-in{gap:.35rem .7rem;padding-right:2rem}}
+@media (max-width:600px){.timebar{font-size:.82rem}.timebar-in{gap:.35rem .7rem;padding-right:2rem;min-height:40px}.timebar .tb-yr{display:none}}
 @media (prefers-reduced-motion:reduce){.timebar .tb-ico,.timebar .tb-cta{animation:none}}
 @media print{.timebar{display:none!important}}
 

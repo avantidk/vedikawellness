@@ -228,6 +228,19 @@ const VWExport = (function () {
             const secs = VWArticle.model().filter(s => !s.furniture);
             let imgCount = 0;
             for (const sec of secs) {
+                if (sec.type === 'transformation') {
+                    const sl = pptx.addSlide({ masterName: 'VEDIKA' }), s = slidesData[sec.idx];
+                    sl.addText(sec.title + '  •  ' + sec.lead, { x: 0.4, y: 0.25, w: 9.2, h: 0.55, fontSize: 22, bold: true, color: primary, fontFace: font, fit: 'shrink' });
+                    sl.addText(L2(s.quote), { x: 0.4, y: 0.85, w: 9.2, h: 0.85, fontSize: 12, italic: true, color: MUTED, fontFace: font, fit: 'shrink', valign: 'top' });
+                    const sides = [s.before, s.after];
+                    for (let k = 0; k < 2; k++) {
+                        const x = 0.4 + k * 4.7, data = await toDataURL(sec.photos[k].src);
+                        if (data) sl.addImage({ data, x, y: 1.8, w: 2.1, h: 3.0 });
+                        sl.addText([{ text: sec.photos[k].cap, options: { bold: true, breakLine: true } }].concat(sides[k].items.map(t => ({ text: L2(t), options: { bullet: { indent: 10 }, breakLine: true } }))), { x: x + 2.2, y: 1.8, w: 2.25, h: 3.0, fontSize: 12, color: FG, fontFace: font, valign: 'top', fit: 'shrink' });
+                    }
+                    sl.addText(L2(s.note), { x: 0.4, y: 4.9, w: 9.2, h: 0.3, fontSize: 10, color: MUTED, fontFace: font });
+                    continue;
+                }
                 const pages = chunk(bulletsOf(sec), sec.image ? 700 : 1000);
                 let imgData = null;
                 if (sec.image && imgCount < 14) { imgData = await toDataURL(sec.image); if (imgData) imgCount++; }

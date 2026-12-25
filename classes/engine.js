@@ -155,7 +155,7 @@ if (AUTHOR) {
     const badge = document.getElementById('save-status');
     if (badge) {
         badge.innerHTML = '<i class="fa-solid fa-check"></i> Saved';
-        setTimeout(() => { badge.innerHTML = '<i class="fa-solid fa-cloud-check"></i> Auto-Saved'; }, 1200);
+        setTimeout(() => { badge.innerHTML = '<i class="fa-solid fa-circle-check"></i> Auto-Saved'; }, 1200);
     }
 }
     } catch (err) {
@@ -176,6 +176,7 @@ if (Array.isArray(s.slidesData) && s.slidesData.length) slidesData = cleanSlides
 src = { theme: s.currentTheme, bgAnim: s.currentBgAnim, opacity: s.bgFxOpacity, speed: s.bgFxSpeed, font: s.fontFamily, fx: s.fxEnabled, colors: s.colors };
 document.body.classList.add('viewer-only');
     } else if (AUTHOR) {
+document.body.classList.remove('viewer-only');           // the page starts in reader mode
 const saved = readJSON(EDIT_KEY, null);
 if (saved && Array.isArray(saved.slidesData) && saved.slidesData.length) slidesData = cleanSlides(saved.slidesData);
     } else {
@@ -521,7 +522,7 @@ function buildSlideHTML(slide) {
                                 <p ${editable(`stages.${idx}.desc.${currentLang}`)} class="text-sm sm:text-base lg:text-[17px] muted-text leading-relaxed mb-3.5 font-medium">${st.desc[currentLang]}</p>
                             </div>
                             <div class="p-3 rounded-xl bg-white/90 light-surface border border-gray-300/70 text-xs sm:text-sm lg:text-base font-bold secondary-text">
-                                <i class="fa-solid fa-sparkles mr-1.5"></i>
+                                <i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i>
                                 <span ${editable(`stages.${idx}.example.${currentLang}`)}>${st.example[currentLang]}</span>
                             </div>
                             ${reorderControls}

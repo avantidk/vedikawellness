@@ -1,7 +1,8 @@
 /* =====================================================================
    VEDIKA HEALTH CLASSES - EXTRA SLIDE TYPES
    Interactive tools that any topic can drop into its slide list:
-     poll, artery, lipid-checker, waist-check, oil-counter, challenge
+     poll, hours-poll, sleep-cycle, sleep-compare, caffeine, flip-cards,
+     artery, lipid-checker, waist-check, oil-counter, challenge
    Each one is a function (slide, ctx) -> html, registered on VW_EXTRA.
    Add a new interactive slide type here once and every topic can use it.
    ===================================================================== */
@@ -38,6 +39,20 @@
 
     /* ---------- state helpers called from data-action buttons (see engine.js) ---------- */
     W.vote = k => { W[k]++; renderSlide(); };
+    W.hrs = null; W.stage = 0; W.cmp = 'short'; W.drink = 0; W.hour = 16; W.flip = {};
+    W.pickHours = i => { W.hrs = +i; renderSlide(); };
+    W.pickStage = i => { W.stage = +i; renderSlide(); };
+    W.pickCmp = k => { W.cmp = k; renderSlide(); };
+    W.pickDrink = i => { W.drink = +i; renderSlide(); };
+    W.flipCard = i => { W.flip[i] = !W.flip[i]; renderSlide(); };
+    const clock = h => currentLang === 'hi' ? `${h < 12 ? 'सुबह' : h < 16 ? 'दोपहर' : h < 20 ? 'शाम' : 'रात'} ${h % 12 || 12} बजे` : `${h % 12 || 12} ${h < 12 ? 'AM' : 'PM'}`;
+    W.cafOut = () => {
+        const s = slidesData.find(x => x.type === 'caffeine'), d = s.drinks[W.drink], f = Math.pow(0.5, (23 - W.hour) / 5);
+        return `<p class="vs-big">${Math.round(f * 100)}% <small>≈ ${Math.round(d.mg * f)} mg ${T('रात 11 बजे बाकी', 'left at 11 PM')}</small></p>
+            <div class="vs-bar"><i style="width:${f * 100}%;background:${f > .4 ? '#be123c' : f > .2 ? '#b45309' : '#047857'}"></i></div>
+            <p class="vs-msg">${d.emoji} ${clock(W.hour)}: ${f > .4 ? T('बहुत बाकी है। नींद हल्की हो सकती है।', 'A lot is left. Sleep may be lighter.') : f > .2 ? T('कुछ बाकी है। थोड़ा पहले पिएँ।', 'Some is left. Try drinking earlier.') : T('बेहतर समय।', 'A kinder time to drink it.')}</p>`;
+    };
+    W.caf = v => { W.hour = +v; const o = document.getElementById('vs-caf'); if (o) o.innerHTML = W.cafOut(); const l = document.getElementById('vs-time'); if (l) l.textContent = clock(W.hour); };
     W.setSex = v => { W.sex = v; if (document.getElementById('vw-wv')) W.waist(); else W.lipid(); };
     W.lipid = function () {
         const v = id => parseFloat((document.getElementById(id) || {}).value), m = W.sex === 'm';
@@ -102,12 +117,15 @@
 
 
     /* ---------- fats class only: scale each slide up (or down) to fill the stage ---------- */
-    const FATS = typeof TOPIC !== 'undefined' && TOPIC.slug === 'fats';
+    const FATS = typeof TOPIC !== 'undefined' && ['fats', 'fibre', 'water', 'sleep'].includes(TOPIC.slug);
     if (FATS) document.body.classList.add('vf-fats');
+    if (FATS && TOPIC.slug !== 'fats') document.body.classList.add('vf-fibre');
+    if (typeof TOPIC !== 'undefined' && TOPIC.slug === 'testimonials') document.body.classList.add('vt-wide');
     function VWFit() {
         const box = document.getElementById('slide-content');
         if (!FATS || !box) return;
         box.style.zoom = '';
+        if (box.querySelector('img[src*="/img/classes/water/"], img[src*="/img/classes/sleep/"]')) return; /* infographic slides are sized in CSS */
         const kids = [...box.children].filter(k => k.offsetParent !== null || k.getBoundingClientRect().height);
         if (window.innerWidth < 1024 || typeof isEditMode !== 'undefined' && isEditMode || !kids.length || !slide_ok(kids)) return;
         const cs = getComputedStyle(box), pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
@@ -123,8 +141,60 @@
     let vfT; window.addEventListener('resize', () => { clearTimeout(vfT); vfT = setTimeout(() => { if (typeof renderSlide === 'function' && FATS) VWFit(); }, 150); });
     window.VWFit = VWFit;
 
+    /* ---------- before / after testimonial: auto slideshow ---------- */
+    const VT = { timer: null, paused: false, ms: 4000 };
+    const vtSide = (s, key) => {
+        const d = s[key], list = s[key + 'Photos'] || [], label = key === 'before' ? T('पहले', 'Before') : T('बाद में', 'After');
+        return `<section class="vt-side vt-${key} accent-box">
+            <div class="vt-photo"><span class="vt-tag">${label}</span>${list.length > 1 ? `<span class="vt-count"><b>1</b> / ${list.length}</span>` : ''}
+                ${list.map((p, i) => `<img class="${i ? '' : 'on'}" src="${p.image}" alt="${esc(L(s.title))} ${label} ${i + 1}" decoding="async">`).join('')}</div>
+            <div class="vt-info">
+                <span class="vt-date muted-text">${L(d.date)}</span>
+                <p class="vt-wt">${d.kg}<small> ${T('किलो', 'kg')}</small></p>
+                <h4>${key === 'before' ? T('परेशानियाँ', 'Problems') : T('राहत और परिणाम', 'Relief and results')}</h4>
+                <ul>${d.items.map(x => `<li class="contrast-card-title">${L(x)}</li>`).join('')}</ul>
+            </div>
+        </section>`;
+    };
+    function vtStop() { clearInterval(VT.timer); VT.timer = null; }
+    function vtStart() {
+        vtStop();
+        const root = document.querySelector('#slide-content .vt-card');
+        if (!root || VT.paused) return;
+        VT.timer = setInterval(() => {
+            if (!root.isConnected) return vtStop();
+            if (document.hidden) return;
+            root.querySelectorAll('.vt-photo').forEach(p => {
+                const imgs = p.querySelectorAll('img');
+                if (imgs.length < 2) return;
+                const i = ([...imgs].findIndex(x => x.classList.contains('on')) + 1) % imgs.length;
+                imgs.forEach((x, k) => x.classList.toggle('on', k === i));
+                const n = p.querySelector('.vt-count b'); if (n) n.textContent = i + 1;
+            });
+        }, VT.ms);
+    }
+    W.vtToggle = () => { VT.paused = !VT.paused; renderSlide(); };
+
     /* ---------- slide renderers ---------- */
     window.VW_EXTRA = {
+        'transformation': (s, c) => { const many = [s.beforePhotos, s.afterPhotos].some(a => (a || []).length > 1); return `
+            <div class="vt-card max-w-6xl mx-auto w-full">
+                <header class="vt-head anim-item">
+                    <div><h2 ${c.editable(`title.${currentLang}`)} class="text-2xl sm:text-4xl font-extrabold anim-text-shimmer">${L(s.title)}</h2>
+                    <p class="muted-text font-bold text-sm sm:text-base">${L(s.role)}</p></div>
+                    <blockquote ${c.editable(`quote.${currentLang}`)} class="vt-quote contrast-card-title">${L(s.quote)}</blockquote>
+                </header>
+                <div class="vt-compare anim-item anim-delay-1">
+                    ${vtSide(s, 'before')}
+                    <div class="vt-mid">
+                        <p class="vt-delta"><small>${T('वज़न घटा', 'Lost')}</small><b>${s.before.kg - s.after.kg} ${T('किलो', 'kg')}</b></p>
+                        ${many ? `<button type="button" class="vt-pp no-export" data-action="VWW.vtToggle">${VT.paused ? '▶ ' + T('चलाएँ', 'Play') : '⏸ ' + T('रोकें', 'Pause')}</button>` : ''}
+                    </div>
+                    ${vtSide(s, 'after')}
+                </div>
+                <p class="vt-note muted-text">ⓘ ${L(s.note)}</p>
+            </div>`; },
+
         'poll': (s, c) => `${head(s, c)}
             <p class="text-center font-bold muted-text mb-4 anim-item">${T('अभी वोट करें। जवाब अंत में।', 'Vote now. We answer at the end.')}</p>
             <div class="${s.image ? 'grid grid-cols-1 lg:grid-cols-12 gap-6 items-center max-w-6xl' : 'max-w-3xl'} mx-auto w-full">
@@ -133,6 +203,42 @@
                 <button data-action="VWW.vote" data-arg="yes" class="p-8 rounded-3xl accent-box border-2 border-emerald-400 shadow-lg hover:-translate-y-1 transition text-center"><span class="block text-6xl mb-2 sym-float">${(s.optionA && s.optionA.emoji) || '👍'}</span><span class="block text-xl font-extrabold contrast-card-title">${s.optionA ? s.optionA.label[currentLang] : T('अच्छा', 'Good')}</span><span class="block text-4xl font-black primary-text mt-1">${W.yes}</span></button>
                 <button data-action="VWW.vote" data-arg="no" class="p-8 rounded-3xl accent-box border-2 border-rose-400 shadow-lg hover:-translate-y-1 transition text-center"><span class="block text-6xl mb-2 sym-float">${(s.optionB && s.optionB.emoji) || '👎'}</span><span class="block text-xl font-extrabold contrast-card-title">${s.optionB ? s.optionB.label[currentLang] : T('बुरा', 'Bad')}</span><span class="block text-4xl font-black text-rose-600 mt-1">${W.no}</span></button>
                 </div>
+            </div>`,
+
+        'hours-poll': (s, c) => `${head(s, c)}
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 max-w-5xl mx-auto w-full anim-item anim-delay-1">
+                ${s.options.map((o, i) => `<button data-action="VWW.pickHours" data-args="[${i}]" aria-pressed="${W.hrs === i}" class="vs-tile accent-box ${W.hrs === i ? 'on' : ''}"><span class="vs-emoji">${o.emoji}</span><span class="vs-label contrast-card-title">${L(o.label)}</span></button>`).join('')}
+            </div>
+            <p class="vs-react primary-text">${W.hrs === null ? '👆' : L(s.options[W.hrs].reaction)}</p>`,
+
+        'sleep-cycle': (s, c) => { const k = s.stages[W.stage]; return `${head(s, c)}
+            <div class="vs-track anim-item anim-delay-1">
+                ${s.stages.map((x, i) => `<button data-action="VWW.pickStage" data-args="[${i}]" aria-pressed="${W.stage === i}" class="vs-seg vs-c${i} ${W.stage === i ? 'on' : ''}" style="flex:${Math.max(parseInt(x.share, 10), 14)}"><b>${x.short}</b><span>${x.share}</span></button>`).join('')}
+            </div>
+            <div class="vs-panel accent-box anim-item anim-delay-2"><h3 class="contrast-card-title">${L(k.title)}</h3><p>${L(k.desc)}</p><p class="vs-chip">🛠️ ${L(k.repair)}</p></div>`; },
+
+        'sleep-compare': (s, c) => `${head(s, c)}
+            <div class="vs-toggle anim-item">
+                <button data-action="VWW.pickCmp" data-arg="short" class="${W.cmp === 'short' ? 'on bad' : ''}">😵 ${T('5.5 घंटे', '5.5 hours')}</button>
+                <button data-action="VWW.pickCmp" data-arg="full" class="${W.cmp === 'full' ? 'on good' : ''}">😴 ${T('8.5 घंटे', '8.5 hours')}</button>
+            </div>
+            <div class="vs-meters anim-item anim-delay-1">
+                ${s.meters.map(m => `<div class="vs-meter"><span class="contrast-card-title">${L(m.label)}</span><div class="vs-bar"><i style="width:${m[W.cmp]}%;background:${W.cmp === 'short' ? '#be123c' : '#047857'}"></i></div><b>${L(m[W.cmp + 'Text'])}</b></div>`).join('')}
+            </div>
+            <p class="text-center text-sm muted-text font-semibold mt-2">${L(s.note)}</p>`,
+
+        'caffeine': (s, c) => `${head(s, c)}
+            <div class="vs-caf accent-box anim-item anim-delay-1">
+                <div class="vs-toggle">${s.drinks.map((d, i) => `<button data-action="VWW.pickDrink" data-args="[${i}]" class="${W.drink === i ? 'on good' : ''}">${d.emoji} ${L(d.label)}</button>`).join('')}</div>
+                <p class="vs-msg">${T('कब पी?', 'When did you drink it?')} <b id="vs-time">${clock(W.hour)}</b></p>
+                <input type="range" min="6" max="22" value="${W.hour}" aria-label="${T('समय', 'Time')}" data-input-action="VWW.caf" data-args='["$value"]' class="vs-slider">
+                <div id="vs-caf">${W.cafOut()}</div>
+            </div>
+            <p class="text-center text-sm muted-text font-semibold mt-2">${L(s.note)}</p>`,
+
+        'flip-cards': (s, c) => `${head(s, c)}
+            <div class="vs-flips anim-item anim-delay-1">
+                ${s.myths.map((m, i) => `<button data-action="VWW.flipCard" data-args="[${i}]" aria-pressed="${!!W.flip[i]}" class="vs-flip ${W.flip[i] ? 'fact' : ''}"><em>${W.flip[i] ? '✅ ' + T('सच', 'Fact') : '❌ ' + T('भ्रम', 'Myth')}</em><span>${L(W.flip[i] ? m.fact : m.myth)}</span></button>`).join('')}
             </div>`,
 
         'artery': (s, c) => `${head(s, c)}
@@ -307,6 +413,8 @@
         },
 
         _after: function (slide) {
+            vtStop();
+            if (slide && slide.type === 'transformation') vtStart();
             if (!slide) { VWFit(); return; }
             setTimeout(VWFit, 0);
             if (slide.type === 'artery') W.artery(0);

@@ -1,5 +1,113 @@
 [
  {
+  "slug": "diabetes-diet-chart-indian",
+  "href": "../blog/diabetes-diet-chart-indian/",
+  "image": "../img/photos/1498837167922-ddd27525d352-800.webp",
+  "category": {
+   "en": "Lifestyle Support",
+   "hi": "जीवनशैली सहायता"
+  },
+  "minutes": 8,
+  "title": {
+   "en": "Diabetes Diet Chart (Indian): What to Eat for Steady Blood Sugar",
+   "hi": "डायबिटीज़ डाइट चार्ट (भारतीय): स्थिर ब्लड शुगर के लिए क्या खाएं"
+  },
+  "summary": {
+   "en": "You do not have to give up roti, rice or fruit. Steady blood sugar comes from the right plate, the right portions and the right order of eating.",
+   "hi": "रोटी, चावल या फल छोड़ने की ज़रूरत नहीं। स्थिर ब्लड शुगर सही थाली, सही मात्रा और खाने के सही क्रम से आती है।"
+  }
+ },
+ {
+  "slug": "weight-gain-diet-indian",
+  "href": "../blog/weight-gain-diet-indian/",
+  "image": "../img/photos/1508061253366-f7da158b6d46-900.webp",
+  "category": {
+   "en": "Weight Gain",
+   "hi": "वज़न बढ़ाना"
+  },
+  "minutes": 7,
+  "title": {
+   "en": "Weight Gain Diet Plan (Indian): Gain Healthy Weight and Muscle",
+   "hi": "वज़न बढ़ाने का डाइट प्लान (भारतीय): सेहतमंद वज़न और मसल बढ़ाएं"
+  },
+  "summary": {
+   "en": "Gaining weight is not about eating junk food. It is about eating a little more good food, often, with enough protein and some strength training so the weight comes as muscle, not belly fat.",
+   "hi": "वज़न बढ़ाने का मतलब जंक फूड खाना नहीं है। इसका मतलब है अच्छा खाना थोड़ा ज़्यादा और बार-बार खाना, पर्याप्त प्रोटीन के साथ, और थोड़ी स्ट्रेंथ ट्रेनिंग, ताकि वज़न पेट की चर्बी नहीं, मसल बनकर बढ़े।"
+  }
+ },
+ {
+  "slug": "how-to-reduce-belly-fat",
+  "href": "../blog/how-to-reduce-belly-fat/",
+  "image": "../img/photos/1476480862126-209bfaa8edc8-900.webp",
+  "category": {
+   "en": "Weight Loss",
+   "hi": "वज़न घटाना"
+  },
+  "minutes": 7,
+  "title": {
+   "en": "How to Reduce Belly Fat: An Indian Diet and Habit Guide",
+   "hi": "पेट की चर्बी कैसे कम करें: भारतीय डाइट और आदतों की गाइड"
+  },
+  "summary": {
+   "en": "No drink, pill or crunch melts belly fat on its own. What works is a steady calorie gap, more protein and fibre, daily walking, strength training and good sleep. Here is how to do it with everyday Indian food.",
+   "hi": "कोई ड्रिंक, गोली या क्रंच अकेले पेट की चर्बी नहीं पिघलाता। असर करता है लगातार थोड़ी कैलोरी की कमी, ज़्यादा प्रोटीन और फाइबर, रोज़ चलना, स्ट्रेंथ ट्रेनिंग और अच्छी नींद। रोज़ के भारतीय खाने से यह कैसे करें, यहाँ जानें।"
+  }
+ },
+ {
+  "slug": "indian-diet-plan-for-weight-loss",
+  "href": "../blog/indian-diet-plan-for-weight-loss/",
+  "image": "../img/hero-thali.webp",
+  "category": {
+   "en": "Weight Loss",
+   "hi": "वज़न घटाना"
+  },
+  "minutes": 9,
+  "title": {
+   "en": "Indian Diet Plan for Weight Loss: A Simple 7-Day Vegetarian Chart",
+   "hi": "वज़न घटाने के लिए भारतीय डाइट प्लान: 7 दिन का आसान शाकाहारी चार्ट"
+  },
+  "summary": {
+   "en": "No starving, no foreign superfoods. Just roti, dal, sabzi, curd and paneer in the right amounts, at the right times, with enough protein to keep you full.",
+   "hi": "न भूखे रहना, न महंगे विदेशी सुपरफूड। बस रोटी, दाल, सब्ज़ी, दही और पनीर, सही मात्रा में, सही समय पर, और इतने प्रोटीन के साथ कि पेट भरा रहे।"
+  }
+ },
+ {
+  "slug": "pcos-diet-chart-indian",
+  "href": "../blog/pcos-diet-chart-indian/",
+  "image": "../img/photos/1512621776951-a57141f2eefd-900.webp",
+  "category": {
+   "en": "Women's Health",
+   "hi": "महिला स्वास्थ्य"
+  },
+  "minutes": 8,
+  "title": {
+   "en": "PCOS Diet Chart (Indian): What to Eat, What to Limit, and a Sample Day",
+   "hi": "PCOS डाइट चार्ट (भारतीय): क्या खाएं, क्या कम करें, और एक दिन का प्लान"
+  },
+  "summary": {
+   "en": "PCOS is closely linked to insulin. The right Indian thali, with steady carbs, enough protein and lots of fibre, can make periods more regular, cravings calmer and weight easier to manage.",
+   "hi": "PCOS का इंसुलिन से गहरा संबंध है। सही भारतीय थाली, यानी धीरे पचने वाले कार्ब्स, पर्याप्त प्रोटीन और भरपूर फाइबर, पीरियड्स को नियमित, क्रेविंग को शांत और वज़न को आसान बना सकती है।"
+  }
+ },
+ {
+  "slug": "thyroid-diet-indian",
+  "href": "../blog/thyroid-diet-indian/",
+  "image": "../img/photos/1490645935967-10de6ba17061-900.webp",
+  "category": {
+   "en": "Lifestyle Support",
+   "hi": "जीवनशैली सहायता"
+  },
+  "minutes": 7,
+  "title": {
+   "en": "Thyroid Diet for Hypothyroidism: An Indian Food Guide",
+   "hi": "हाइपोथायरॉइडिज़्म में थायरॉइड डाइट: भारतीय भोजन गाइड"
+  },
+  "summary": {
+   "en": "Food cannot replace your thyroid tablet, but the right Indian diet helps you manage weight, tiredness and cholesterol, and makes sure your medicine works properly.",
+   "hi": "खाना थायरॉइड की गोली की जगह नहीं ले सकता, लेकिन सही भारतीय डाइट वज़न, थकान और कोलेस्ट्रॉल संभालने में मदद करती है और यह पक्का करती है कि आपकी दवा ठीक से काम करे।"
+  }
+ },
+ {
   "slug": "carbs-protein-fat-fibre-myths",
   "href": "../blog/carbs-protein-fat-fibre-myths/",
   "image": "../img/hero-thali.webp",

@@ -88,7 +88,15 @@ const VWArticle = (function () {
         if (slide.mainHeadline) { sec.title = textOf(slide.mainHeadline) + ' ' + textOf(slide.subHeadline || ''); used.add('mainHeadline'); used.add('subHeadline'); }
         for (const k of LEAD_KEYS) { if (slide[k] != null && isLang(slide[k])) { sec.lead = textOf(slide[k]); used.add(k); break; } }
         if (!sec.title) sec.title = (slide.tag && textOf(slide.tag)) || '';
-        if (slide.type === 'interactive-foods') {
+        if (slide.type === 'transformation') {
+            sec.lead = textOf(slide.role); sec.image = '';
+            const sides = [[slide.before, slide.beforePhotos, T('पहले', 'Before')], [slide.after, slide.afterPhotos, T('बाद में', 'After')]];
+            sec.photos = sides.map(([d, list, label]) => ({ src: list[0].image, cap: `${label}: ${textOf(d.date)}, ${d.kg} ${T('किलो', 'kg')}` }));
+            sec.blocks.push({ t: 'callout', text: textOf(slide.quote) });
+            sec.blocks.push({ t: 'gallery', items: sides.flatMap(([d, list, label]) => list.map((p, i) => ({ src: p.image, cap: `${label} ${i + 1}` }))) });
+            sides.forEach(([d, list, label]) => sec.blocks.push({ t: 'p', text: `${label} (${textOf(d.date)}, ${d.kg} ${T('किलो', 'kg')})` }, { t: 'list', items: d.items.map(textOf) }));
+            sec.blocks.push({ t: 'p', text: textOf(slide.note), small: true });
+        } else if (slide.type === 'interactive-foods') {
             const st = slide.stats || [{ key: 'protein', label: 'Protein', unit: 'g' }, { key: 'kcal', label: 'Kcal', unit: '' }, { key: 'carbs', label: 'Carbs', unit: 'g' }, { key: 'fat', label: 'Fat', unit: 'g' }, { key: 'fibre', label: 'Fibre', unit: 'g' }];
             sec.blocks.push({
                 t: 'table', head: [T('भोजन', 'Food'), T('मात्रा', 'Serving')].concat(st.map(s => s.label + (s.unit ? ' (' + s.unit + ')' : ''))),
@@ -117,6 +125,7 @@ const VWArticle = (function () {
                 ? `<div class="vw-chips">${b.items.map(i => `<span>${esc(i)}</span>`).join('')}</div>`
                 : `<ul>${b.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>`;
             if (b.t === 'table') return `<div class="vw-table-wrap"><table><thead><tr>${b.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+            if (b.t === 'gallery') return `<div class="vt-gallery">${b.items.map(i => `<figure><img src="${esc(i.src)}" alt="${esc(i.cap)}" loading="lazy"><figcaption>${esc(i.cap)}</figcaption></figure>`).join('')}</div>`;
             if (b.t === 'cards') {
                 const chipsOnly = b.items.every(i => !i.pair && !(i.blocks && i.blocks.length));
                 if (chipsOnly) return `<div class="vw-chips">${b.items.map(i => `<span>${esc(i.head)}${i.badge ? ' <em>' + esc(i.badge) + '</em>' : ''}</span>`).join('')}</div>`;

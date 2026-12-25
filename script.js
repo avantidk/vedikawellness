@@ -722,8 +722,7 @@
   /* ---- "Time is running" bar: live countdown to the end of today, and days left this year ---- */
   (function () {
     try { if (sessionStorage.getItem('vw-timebar') === 'x') return; } catch (e) {}
-    var anchor = document.querySelector('.topbar') || document.getElementById('siteHeader');
-    if (!anchor || document.querySelector('.timebar')) return;
+    if (document.querySelector('.timebar')) return;
     var bar = document.createElement('div');
     bar.className = 'timebar'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', 'Start today');
     bar.innerHTML = '<div class="container timebar-in">' +
@@ -732,7 +731,11 @@
       '<span class="tb-yr"><span class="en"><b id="tbDaysEn"></b> days left this year. Your health cannot wait.</span><span class="hi" lang="hi">इस साल के <b id="tbDaysHi"></b> दिन बचे हैं। सेहत इंतज़ार नहीं करती।</span></span>' +
       '<a class="tb-cta" href="' + BASE + 'book/"><span class="en">Start today →</span><span class="hi" lang="hi">आज ही शुरू करें →</span></a>' +
       '<button class="tb-x" type="button" aria-label="Close">×</button></div>';
-    anchor.parentNode.insertBefore(bar, anchor.nextSibling);
+    // fixed to the bottom of the screen, so adding it never pushes the page down (no layout shift)
+    document.body.appendChild(bar);
+    var root = document.documentElement;
+    function fit() { root.style.setProperty('--tb-h', bar.offsetHeight + 'px'); }
+    root.classList.add('has-timebar'); fit(); window.addEventListener('resize', fit);
     var clock = bar.querySelector('#tbClock');
     function p(n) { return n < 10 ? '0' + n : '' + n; }
     function tick() {
@@ -743,7 +746,7 @@
       bar.querySelector('#tbDaysEn').textContent = left; bar.querySelector('#tbDaysHi').textContent = left;
     }
     tick(); setInterval(tick, 1000);
-    bar.querySelector('.tb-x').addEventListener('click', function () { bar.remove(); try { sessionStorage.setItem('vw-timebar', 'x'); } catch (e) {} });
+    bar.querySelector('.tb-x').addEventListener('click', function () { bar.remove(); root.classList.remove('has-timebar'); window.removeEventListener('resize', fit); try { sessionStorage.setItem('vw-timebar', 'x'); } catch (e) {} });
   })();
 
   /* ---- ambient themes (leaves, clouds, sunlight ...) ---- */

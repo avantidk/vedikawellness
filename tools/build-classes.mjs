@@ -18,6 +18,9 @@ import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
+// first trim Font Awesome to the icons the classes use (tools/build-icons.mjs)
+await import('./build-icons.mjs');
+
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const C = p => path.join(ROOT, 'classes', p);
 const T = p => path.join(ROOT, 'tools', 'templates', p);
@@ -93,6 +96,13 @@ function lessonText(t) {
   return `<div class="lesson-static">${parts.join('\n')}</div>`;
 }
 
+/* The first slide's photo is the biggest thing on screen, but the engine only adds it
+   after all the class scripts have run: tell the browser about it straight away. */
+function preloadFirstImage(t) {
+  const first = JSON.stringify((t.slides || [])[0] || {});
+  const m = first.match(/"(\/img\/[^"]+\.(?:webp|jpe?g|png))"/);
+  return m ? `<link rel="preload" as="image" href="${esc(m[1])}" fetchpriority="high">\n` : '';
+}
 function topicPage(t, i, topics, v) {
   const next = topics[i + 1] || null;
   const url = `${SITE}/classes/${t.slug}/`;
@@ -108,7 +118,7 @@ function topicPage(t, i, topics, v) {
     TITLE_EN: esc(t.title.en), TITLE_BI: bi(t.title), DESC_EN: esc(t.summary.en), CANONICAL: url, OG_IMAGE: esc(abs(t.image)),
     JSONLD: safeJSON(jsonld), THEME_CLASS: t.theme || 'theme-wellness', ICON: esc(t.icon || 'fa-leaf'),
     PAGE_SYMBOLS: symbols(syms, PAGE_LEFT, PAGE_DUR, PAGE_DEL, false), SLIDE_SYMBOLS: symbols(syms, SLIDE_LEFT, SLIDE_DUR, SLIDE_DEL, true),
-    LESSON_TEXT: lessonText(t), CONFIG_JSON: safeJSON(cfg), ...v
+    LESSON_TEXT: lessonText(t), CONFIG_JSON: safeJSON(cfg), PRELOAD: preloadFirstImage(t), ...v
   };
   return read(T('topic.html')).replace(/\{\{([A-Z_]+)\}\}/g, (m, k) => { if (!(k in map)) throw new Error('Unknown placeholder ' + m); return map[k]; });
 }
@@ -172,14 +182,14 @@ function hubPage(topics, legacy, v) {
   <div class="hc-body" style="padding-top:1.2rem"><div class="hc-meta"><span>📖 ${a.minutes} ${bi({ en: 'min read', hi: 'मिनट पढ़ें' })}</span></div><h3>${bi(a.title)}</h3><p>${bi(a.summary)}</p></div></a>`).join('\n') + `</div></div>` : '';
   const meta = {
     title: 'Health Classes: Interactive Nutrition Lessons',
-    desc: 'Free interactive health classes in Hindi and English on protein, carbs and fats: slides or article, a short quiz, and PDF or PowerPoint downloads.'
+    desc: 'Free interactive health classes in Hindi and English on protein, carbs, fats, fibre, water and sleep: slides or article, a short quiz, and PDF or PowerPoint downloads.'
   };
   const head = `<title>${meta.title}</title>
 <meta name="description" content="${meta.desc}">
 <link rel="canonical" href="${SITE}/classes/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Vedika Health and Wellness"><meta property="og:locale" content="en_IN"><meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="${meta.title}"><meta property="og:description" content="${meta.desc}">
-<meta property="og:url" content="${SITE}/classes/"><meta property="og:image" content="${SITE}/img/hero-thali.webp">
+<meta property="og:url" content="${SITE}/classes/"><meta property="og:image" content="${SITE}/img/og/hero-thali.jpg">
 <meta name="theme-color" content="#2f7a35">
 <script type="application/ld+json">${safeJSON({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Health Classes', url: SITE + '/classes/', description: meta.desc, hasPart: topics.map(t => ({ '@type': 'Article', headline: t.title.en, url: `${SITE}/classes/${t.slug}/` })) })}</script>`;
   const top = read(T('site-top.html')).replace('{{HEAD_META}}', head).replace('</head>', `<link rel="stylesheet" href="hub.css?v=${v.V_HUBCSS}">\n</head>`);
