@@ -20,7 +20,7 @@ const CORE = [
     h1: ['Health Check: BMI, BMR and daily calories', 'हेल्थ चेक: BMI, BMR और रोज़ की कैलोरी'], sub: ['Enter your details to see your BMI on the Indian scale, BMR, ideal weight, calories, water and protein.', 'अपनी जानकारी भरें और भारतीय मानक पर BMI, BMR, आदर्श वजन, कैलोरी, पानी और प्रोटीन देखें।'],
     card: ['BMI on the Indian scale, BMR, ideal weight and daily calorie targets.', 'भारतीय मानक पर BMI, BMR, आदर्श वजन और रोज़ की कैलोरी।'],
     tags: [['BMI & BMR', 'BMI और BMR'], ['Ideal weight', 'आदर्श वजन'], ['Water & protein', 'पानी और प्रोटीन']] },
-  { dir: 'thali-calculator/', tpl: 'plate', g: 1, k: 'plate', c: '#c2410c', en: 'Thali Calorie Calculator', hi: 'थाली कैलोरी कैलकुलेटर', actions: true,
+  { dir: 'thali-calculator/', js: ['tips.js', 'thali-inside.js'], tpl: 'plate', g: 1, k: 'plate', c: '#c2410c', en: 'Thali Calorie Calculator', hi: 'थाली कैलोरी कैलकुलेटर', actions: true,
     title: 'Indian Thali Calorie Calculator: Roti, Dal, Rice',
     desc: 'Build your Indian thali with roti, rice, dal, sabzi and chai and see calories, protein, carbs, fat and fibre. Compare ready-made plates side by side.',
     h1: ['Indian Thali Calorie Calculator', 'भारतीय थाली कैलोरी कैलकुलेटर'], sub: ['Drag or tap foods onto the thali to see calories, protein, carbs, fat and fibre for your plate.', 'भोजन को थाली पर खींचें या टैप करें और अपनी थाली की कैलोरी, प्रोटीन, कार्ब्स, फैट और फाइबर देखें।'],
@@ -50,10 +50,10 @@ const ICONS = {
 ICONS.inside = '<path d="M10 3h4v3c0 1 2 2 2 4v10a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V10c0-2 2-3 2-4z"/><path d="M8 13h8"/><circle cx="17.5" cy="16.5" r="2.5"/><path d="m19.3 18.3 2 2"/>';
 const icon = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]}</svg>`;
 const TOOLS = [
-  { dir: 'whats-inside/', g: 1, k: 'inside', c: '#c2255c', tags: [['15 drinks','15 पेय'],['Jams & sauces','जैम और सॉस'],['12 natural foods','12 प्राकृतिक चीज़ें'],['Compare 4','4 की तुलना'],['Every ingredient','हर सामग्री'],['Real amounts','असली मात्रा']], root: 'insideRoot', js: 'inside.js', e: '🔍', en: "What's Inside", hi: 'अंदर क्या है',
-    title: "What's Inside Coke, Frooti, Jam & Ketchup? Ingredients",
-    desc: 'Real ingredient lists of 15 Indian drinks, jams, sauces and 12 natural foods. Compare up to 4 side by side and see how much is safe a day.',
-    h1: ["What's inside the bottle?", 'बोतल के अंदर क्या है?'], sub: ['Drinks, jams, sauces and natural snacks as you buy them, next to the same pack with every ingredient separated and measured. Compare up to four at the bottom.', 'पेय, जैम, सॉस और प्राकृतिक स्नैक्स जैसे आप खरीदते हैं, उनके बगल में वही पैक जिसमें हर सामग्री अलग करके नापी गई है। नीचे चार तक की तुलना करें।'],
+  { dir: 'whats-inside/', g: 1, k: 'inside', c: '#c2255c', tags: [['15 drinks','15 पेय'],['Chips & chocolates','चिप्स और चॉकलेट'],['Health products','हेल्थ प्रोडक्ट'],['12 natural foods','12 प्राकृतिक चीज़ें'],['Compare 4','4 की तुलना'],['Every ingredient','हर सामग्री'],['Safe amounts','सुरक्षित मात्रा']], root: 'insideRoot', js: ['tips.js', 'products.js', 'inside.js'], e: '🔍', en: "What's Inside", hi: 'अंदर क्या है',
+    title: "What's Inside Coke, Kurkure, Maggi & Chyawanprash?",
+    desc: "Real label ingredients of 15 drinks, Maggi, chips, chocolates, chyawanprash, isabgol, Herbalife and natural foods: sugar, salt, oil and how much is okay a day.",
+    h1: ["What's inside the packet?", 'पैकेट के अंदर क्या है?'], sub: ['Drinks, chips, chocolates, noodles, chyawanprash, protein powders and natural foods, next to the same pack with every ingredient separated and measured. Point at any ingredient to see what it does and its safe limit.', 'पेय, चिप्स, चॉकलेट, नूडल्स, च्यवनप्राश, प्रोटीन पाउडर और प्राकृतिक चीज़ें, और उनके बगल में वही पैक जिसमें हर सामग्री अलग करके नापी गई है। किसी भी सामग्री पर माउस ले जाएं या टैप करें: असर और सुरक्षित सीमा देखें।'],
     card: ['Real ingredient lists and the amount of each, shown in a clear bottle.', 'असली सामग्री सूची और हर चीज़ की मात्रा, एक पारदर्शी बोतल में।'] },
   { dir: 'sugar/', g: 2, k: 'sugar', c: '#db2777', tags: [['16 drinks','16 पेय'],['WHO limit','WHO सीमा'],['Smart swaps','बेहतर विकल्प']], root: 'sugarRoot', js: 'tools.js', e: '🥤', en: 'Sugar in Drinks', hi: 'पेय में छिपी चीनी',
     title: 'Sugar in Drinks Calculator: Chai, Cola, Juice',
@@ -159,7 +159,7 @@ ${content}<p class="st-disc">${bi('For general awareness only, not medical advic
 </div></section>
 `;
   let tail = deeper(tail0);
-  if (t.js) tail = tail.replace('<script src="../../script.js" defer></script>', `<script src="../../script.js" defer></script>\n<script src="../${t.js}" defer></script>`);
+  if (t.js) tail = tail.replace('<script src="../../script.js" defer></script>', `<script src="../../script.js" defer></script>\n${[].concat(t.js).map(f => `<script src="../${f}" defer></script>`).join('\n')}`);
   const out = path.join(ROOT, 'studio', t.dir, 'index.html');
   fs.mkdirSync(path.dirname(out), { recursive: true });
   fs.writeFileSync(out, head + body + BAND() + tail);
