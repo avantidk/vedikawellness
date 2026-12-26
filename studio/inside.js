@@ -2,10 +2,11 @@
    separated out and measured. Runs in the browser; nothing is sent anywhere. */
 (function () {
   'use strict';
+  var VW = window.VWStudio;
   function bi(en, hi) { return '<span class="en">' + en + '</span><span class="hi" lang="hi">' + hi + '</span>'; }
   function $(s, r) { return (r || document).querySelector(s); }
   function r1(x) { return Math.round(x * 10) / 10; }
-  function fmtG(g) { return g >= 10 ? Math.round(g) + ' g' : g >= 1 ? r1(g) + ' g' : Math.round(g * 1000) + ' mg'; }
+  function fmtG(g) { return !g ? '0 g' : g >= 10 ? Math.round(g) + ' g' : g >= 1 ? r1(g) + ' g' : Math.round(g * 1000) + ' mg'; }
 
   /* Amounts are per 100 ml of the drink. "g" is grams by weight in the drink, "bulk" turns grams into the space the
      ingredient takes up when you pour it out on its own (sugar crystals are lighter than water, pulp is about the same).
@@ -491,6 +492,8 @@
     one: ['milk, set with a spoon of old curd. No sugar.', 'दूध, जिसे पुराने दही का एक चम्मच डालकर जमाया गया। चीनी नहीं।'], kids: ['Plain curd from about 6 months, without salt or sugar', 'लगभग 6 महीने से सादा दही, बिना नमक या चीनी'], kidsTone: 'ok',
     tip: ['Buy plain curd: flavoured and sweetened ones have added sugar. Fresh homemade curd also has good bacteria. If milk does not suit you, start with a little.', 'सादा दही लें: फ्लेवर वाले और मीठे दही में ऊपर से चीनी होती है। घर के ताज़े दही में अच्छे बैक्टीरिया भी होते हैं। दूध न पचता हो तो थोड़े से शुरू करें।']
   });
+  /* packet foods, chocolates and health products live in products.js */
+  Object.keys(VW.more || {}).forEach(function (k) { P[k] = VW.more[k]; });
   var CATS = [
     { k: 'drinks', n: ['Drinks', 'पेय'], e: '🥤', groups: [
       { n: ['Cold drinks', 'कोल्ड ड्रिंक'], items: ['coke', 'pepsi', 'thums', 'sprite', 'sevenup', 'limca', 'dew', 'fanta', 'mirinda', 'appy'] },
@@ -498,7 +501,17 @@
       { n: ['Energy drinks', 'एनर्जी ड्रिंक'], items: ['sting'] }] },
     { k: 'eats', n: ['Eatables', 'खाने की चीज़ें'], e: '🍯', groups: [
       { n: ['Jams', 'जैम'], items: ['jam', 'mapro'] },
-      { n: ['Sauces', 'सॉस'], items: ['ketchup', 'maggi'] }] },
+      { n: ['Sauces', 'सॉस'], items: ['ketchup', 'maggi'] },
+      { n: ['Noodles', 'नूडल्स'], items: ['noodles'] },
+      { n: ['Biscuits', 'बिस्कुट'], items: ['parleg', 'goodday', 'hideseek'] }] },
+    { k: 'snacks', n: ['Snacks & Chocolates', 'स्नैक्स और चॉकलेट'], e: '🍫', groups: [
+      { n: ['Namkeen and chips', 'नमकीन और चिप्स'], items: ['kurkure', 'lays', 'bhujia'] },
+      { n: ['Chocolates', 'चॉकलेट'], items: ['dairymilk', 'kitkat', 'fivestar', 'munch', 'perk', 'snickers', 'bournville'] }] },
+    { k: 'health', n: ['Health Products', 'हेल्थ प्रोडक्ट'], e: '💪', groups: [
+      { n: ['Ayurvedic and fibre', 'आयुर्वेदिक और फाइबर'], items: ['chyawan', 'isabgol'] },
+      { n: ['Herbalife', 'हर्बालाइफ'], items: ['herba', 'herbap', 'afresh'] },
+      { n: ['Protein powders', 'प्रोटीन पाउडर'], items: ['whey', 'protinex'] },
+      { n: ['Milk and nutrition drinks', 'दूध और न्यूट्रिशन ड्रिंक'], items: ['horlicks', 'bournvita', 'complan', 'ensure'] }] },
     { k: 'natural', n: ['Natural Products', 'प्राकृतिक उत्पाद'], e: '🌿', groups: [
       { n: ['Natural snacks', 'प्राकृतिक स्नैक्स'], items: ['makhana', 'popcorn', 'chana', 'peanuts'] },
       { n: ['Dry fruits and nuts', 'मेवे'], items: ['almonds', 'cashews', 'walnuts', 'raisins', 'dates'] },
@@ -535,6 +548,9 @@
     bottle: { d: BOT, top: 70, wall: 114, cap: [56, 6, 28, 18] },
     jar: { d: 'M28 92 H112 V104 C119 108 124 116 124 128 V284 C124 297 114 304 100 304 H40 C26 304 16 297 16 284 V128 C16 116 21 108 28 104 Z', top: 110, wall: 120, cap: [22, 66, 96, 28] },
     sauce: { d: 'M60 34 H80 V52 C80 62 90 70 98 84 C108 100 114 118 114 140 V284 C114 297 104 304 90 304 H50 C36 304 26 297 26 284 V140 C26 118 32 100 42 84 C50 70 60 62 60 52 Z', top: 84, wall: 110, cap: [57, 8, 26, 26] },
+    /* sealed packets: a snack pouch and a slim chocolate wrapper */
+    pouch: { d: 'M16 46 C22 54 22 62 20 74 C16 130 16 230 20 286 C21 294 18 300 16 304 H124 C122 300 119 294 120 286 C124 230 124 130 120 74 C118 62 118 54 124 46 Z', top: 78, wall: 121, cap: [16, 32, 108, 16] },
+    bar: { d: 'M32 46 C36 52 36 58 35 66 C33 130 33 230 35 290 C36 296 34 300 32 304 H108 C106 300 104 296 105 290 C107 230 107 130 105 66 C104 58 104 52 108 46 Z', top: 68, wall: 106, cap: [32, 32, 76, 16] },
     /* the bowl is wide and low, so it has its own view (vy, vh); heap: how high the snack is piled above the rim */
     bowl: { d: 'M6 200 C8 262 36 300 52 302 H88 C104 300 132 262 134 200 Z', clip: 'M0 130 H140 V200 H0 Z', top: 207, heap: 160, vy: 125, vh: 190, thin: 4.5 }
   };
@@ -595,6 +611,7 @@
     fanta: { o: '8901764022272' }, pepsi: { o: '8902080104024' }, dew: { o: '8902080364022' }, mirinda: { o: '8902080204021' }, sevenup: { o: '8902080304097' },
     slice: { o: '8902080404025' }, appy: { o: '8902579002442' }, frooti: { o: '8902579105013' }, real: { o: '8901888040350' }, sting: { o: '8902080000227' },
     jam: { o: '8901030831690' }, ketchup: { o: '8901030699085' }, maggi: { o: '8901058117783' },
+    kurkure: { o: '8901491001168' }, lays: { o: '8901491503020' }, bhujia: { o: '8904004400762' }, parleg: { o: '8901719134852' }, hideseek: { o: '8901719117183' }, dairymilk: { o: '7622202398698' }, kitkat: { o: '8901058904741' }, fivestar: { o: '7622202318078' }, munch: { o: '8901058005080' }, perk: { o: '7622202334511' }, snickers: { o: '8902433030109' }, bournville: { o: '7622202325960' }, chyawan: { o: '8901207036989' }, isabgol: { o: '8901207006869' }, herba: { o: '00001247' }, herbap: { o: '00001569' }, afresh: { o: '00001291' }, whey: { o: '8906116953181' }, protinex: { o: '8906048500835' }, ensure: { o: '8904145911257' }, horlicks: { o: '8909106052185' }, bournvita: { o: '8901233029900' },
     popcorn: { u: 1 }, almonds: { u: 1 }, walnuts: { u: 1 }, banana: { u: 1 }, curd: { u: 1 },
     chana: { by: ['Joel Kramer', 'https://www.flickr.com/photos/75001512@N00/4103771421'] }, peanuts: { by: ['Peter Zoon', 'https://www.flickr.com/photos/peterzen/7661797436/'] },
     cashews: { by: ['David (bootbearwdc)', 'https://www.flickr.com/photos/bootbearwdc/21766832'] }, raisins: { by: ['David Harris', 'https://www.flickr.com/photos/davidrossharris/2350853795'] },
@@ -636,9 +653,12 @@
     if (k === 'sweet') return sv('<rect x="5" y="7" width="14" height="10" rx="2" fill="' + c + '" stroke="#c2255c" stroke-width="1.2"/><path d="M5 12h14" stroke="#fff" stroke-width="1"/><text x="12" y="11" font-size="4.5" text-anchor="middle" fill="#a61e4d" font-weight="700">0 kcal</text>');
     if (k === 'taur') return sv('<path d="M8 4h8M9 4v5l-4 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-4-9V4" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.2"/><path d="M8 7h8" stroke="#2b8a3e" stroke-width="1"/><path d="M13 12l-3 5h3l-1 3 4-6h-3l1-2z" fill="#fab005"/>');
     if (k === 'vitc') return sv('<circle cx="12" cy="12" r="8.5" fill="#ffc078" stroke="#e8590c" stroke-width="1.2"/><path d="M15 9.2a4 4 0 1 0 0 5.6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>');
-    if (k === 'starch' || k === 'fibre') return sv('<path d="M12 22V8" stroke="#8a6a1f" stroke-width="1.4"/><path d="M12 8c-2-2-2-4 0-6 2 2 2 4 0 6zM12 13c-3 0-5-1.5-5-4.5 3 0 5 1.5 5 4.5zM12 13c3 0 5-1.5 5-4.5-3 0-5 1.5-5 4.5zM12 18c-3 0-5-1.5-5-4.5 3 0 5 1.5 5 4.5zM12 18c3 0 5-1.5 5-4.5-3 0-5 1.5-5 4.5z" fill="' + c + '" stroke="#8a6a1f"/>');
+    if (k === 'starch' || k === 'fibre' || k === 'grain') return sv('<path d="M12 22V8" stroke="#8a6a1f" stroke-width="1.4"/><path d="M12 8c-2-2-2-4 0-6 2 2 2 4 0 6zM12 13c-3 0-5-1.5-5-4.5 3 0 5 1.5 5 4.5zM12 13c3 0 5-1.5 5-4.5-3 0-5 1.5-5 4.5zM12 18c-3 0-5-1.5-5-4.5 3 0 5 1.5 5 4.5zM12 18c3 0 5-1.5 5-4.5-3 0-5 1.5-5 4.5z" fill="' + c + '" stroke="#8a6a1f"/>');
     if (k === 'protein') return sv('<path d="M6 7l6 4 6-4M12 11v7" stroke="#a65a2e" stroke-width="1.6"/><g fill="' + c + '" stroke="#a65a2e" stroke-width="1.2"><circle cx="6" cy="7" r="3"/><circle cx="18" cy="7" r="3"/><circle cx="12" cy="11.5" r="3"/><circle cx="12" cy="18.5" r="3"/></g>');
     if (k === 'fat') return sv('<path d="M12 3c3 4.5 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 3-6.5 6-11z" fill="' + c + '" stroke="#c99700" stroke-width="1.2"/>');
+    if (k === 'herb' || k === 'spice') return ico({ k: 'flav', c: c });
+    if (k === 'milk') return sv('<path d="M7 3h10l-1.4 18H8.4z" fill="#fff" stroke="#8c867a" stroke-width="1.2"/><path d="M7.5 9h9L15.6 20.4H8.4z" fill="#fff3d6"/>');
+    if (k === 'cocoa' || k === 'nut') return sv('<ellipse cx="12" cy="12" rx="6" ry="9" transform="rotate(35 12 12)" fill="' + c + '" stroke="rgba(0,0,0,.45)" stroke-width="1.2"/><path d="M8 17C10 13 13 10 16.5 7" stroke="rgba(255,255,255,.6)" stroke-width="1.3" fill="none"/>');
     if (k === 'nsug') return ico({ k: 'sugar', c: c });
     return sv('<path d="M9 3h6M10 3v5.5L5 18a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3L14 8.5V3" fill="#f8f9fa" stroke="#868e96" stroke-width="1.2"/><path d="M7 15h10l2 3.2a1.5 1.5 0 0 1-1.3 2.3H6.3A1.5 1.5 0 0 1 5 18.2z" fill="' + c + '"/>');
   }
@@ -655,10 +675,10 @@
       s += '<rect x="0" y="' + TOP + '" width="140" height="' + (BOT_Y - TOP + 4) + '" fill="url(#lq' + id + ')"/>' + (p.whole ? pieces(p) : '');
       if (L.fizz) for (var i = 0; i < 14; i++) s += '<circle class="in-bub" cx="' + (30 + (i * 37) % 80) + '" cy="' + (290 - (i * 53) % 200) + '" r="' + (1 + i % 3 * .6) + '" style="animation-delay:-' + (i * .37) + 's"/>';
       if (!bowl) s += '<rect x="20" y="150" width="100" height="70" fill="' + L.label + '"/><rect x="20" y="150" width="100" height="5" fill="rgba(255,255,255,.35)"/><rect x="20" y="215" width="100" height="5" fill="rgba(0,0,0,.15)"/>' +
-        '<text x="70" y="191" text-anchor="middle" fill="' + L.labelInk + '" font-family="Poppins,sans-serif" font-weight="700" font-size="' + Math.min(22, Math.round(150 / sname(p).length)) + '">' + sname(p) + '</text>' +
+        '<text x="70" y="191" text-anchor="middle" fill="' + L.labelInk + '" font-family="Poppins,sans-serif" font-weight="700" font-size="' + Math.min(22, Math.round((p.shape === 'bar' ? 104 : 150) / sname(p).length)) + '">' + sname(p) + '</text>' +
         '<text x="70" y="210" text-anchor="middle" fill="' + L.labelInk + '" font-family="Nunito,sans-serif" font-weight="800" font-size="10" class="in-mlt"></text>';
     } else s += '<g class="in-layers"></g>';
-    s += '</g><path d="' + S.d + '" fill="url(#gl' + id + ')" stroke="' + (clear ? '#9fb3bf' : 'rgba(0,0,0,.25)') + '" stroke-width="2"/>' + (bowl ? '<path d="M5 200 H135" stroke="' + (clear ? '#9fb3bf' : '#a9b6b4') + '" stroke-width="3" stroke-linecap="round"/>' : '') + (clear ? '<g class="in-tags"></g>' : '') + '</svg>' + (clear ? '<div class="in-tagbox" aria-hidden="true"></div>' : '');
+    s += '</g><path d="' + S.d + '" fill="url(#gl' + id + ')" stroke="' + (clear ? '#9fb3bf' : 'rgba(0,0,0,.25)') + '" stroke-width="2"/>' + (bowl ? '<path d="M5 200 H135" stroke="' + (clear ? '#9fb3bf' : '#a9b6b4') + '" stroke-width="3" stroke-linecap="round"/>' : '') + (clear ? '<g class="in-tags"></g>' : '') + '</svg>' + (clear ? '<div class="in-tagbox"></div>' : '');
     return s;
   }
 
@@ -672,18 +692,20 @@
             return '<p class="in-ddh">' + bi(g.n[0], g.n[1]) + '</p>' + g.items.map(function (k) { return '<button type="button" role="menuitemradio" data-p="' + k + '"><b>' + bi(P[k].name[0], P[k].name[1]) + '</b><small>' + bi(P[k].kind[0], P[k].kind[1]) + '</small></button>'; }).join('');
           }).join('') + '</div></div>';
       }).join('') + '</div>' +
-      '<div class="in-packs" role="group" aria-label="Pack size"></div></div>' +
-      '<div class="in-stage"><figure class="in-fig"><div class="in-b" id="inA"></div><figcaption id="inCap"></figcaption></figure>' +
+      '<div class="in-act"><div class="in-packs" role="group" aria-label="Pack size"></div>' + VW.fullBtn() + '</div></div>' +
+      '<div class="in-main"><div class="in-left"><div class="in-stage"><figure class="in-fig"><div class="in-b" id="inA"></div><figcaption id="inCap"></figcaption></figure>' +
       '<div class="in-arrow" aria-hidden="true">→</div>' +
-      '<figure class="in-fig"><div class="in-b in-clear" id="inB"></div><figcaption>' + bi('What is actually inside', 'असल में अंदर क्या है') + ' <button type="button" class="in-mix" id="inMix"></button></figcaption></figure></div><div class="in-legend" id="inLegend"></div>' +
+      '<figure class="in-fig"><div class="in-b in-clear" id="inB"></div><figcaption>' + bi('What is actually inside', 'असल में अंदर क्या है') + ' <button type="button" class="in-mix" id="inMix"></button></figcaption></figure></div><div class="in-legend" id="inLegend"></div></div>' +
+      '<div class="in-side"><h2 id="inKpiH"></h2><div class="in-kpis" id="inKpis"></div><h2 id="inLabelH"></h2><p class="in-label" id="inLabel"></p><p class="in-hint">' + bi('Point at or tap any ingredient to see what it does to your health and its safe limit.', 'किसी भी सामग्री पर माउस ले जाएं या टैप करें: सेहत पर असर और सुरक्षित सीमा देखें।') + '</p></div></div>' +
       '</section>' +
-      '<div class="in-cols"><section class="st-card in-scard"><div class="st-card-h"><h2 id="inSafeH"></h2></div><div id="inSafe"></div></section><section class="st-card in-kcard"><div class="st-card-h"><h2 id="inKpiH"></h2></div><div class="in-kpis" id="inKpis"></div></section><section class="st-card in-lcard"><div class="st-card-h"><h2 id="inListH"></h2><p id="inListP"></p></div><div class="in-list" id="inList"></div></section>' +
-      '<section class="st-card in-bcard"><div class="st-card-h"><h2 id="inLabelH"></h2></div><p class="in-label" id="inLabel"></p><p class="in-srcs" id="inSrc"></p>' +
+      '<div class="in-cols"><section class="st-card in-lcard"><div class="st-card-h"><h2 id="inListH"></h2><p id="inListP"></p></div><div class="in-list" id="inList"></div></section>' +
+      '<section class="st-card in-scard"><div class="st-card-h"><h2 id="inSafeH"></h2></div><div id="inSafe"></div></section>' +
+      '<section class="st-card in-bcard"><div class="st-card-h"><h2>' + bi('Where these numbers come from', 'ये आंकड़े कहां से हैं') + '</h2></div><p class="in-srcs" id="inSrc"></p>' +
       '<div class="in-codes" id="inCodes">' + bi('<b>Numbers like 338 or 330</b> are INS codes, the international ID for a food additive. They are allowed in India by FSSAI in set limits.', '<b>338 या 330 जैसे नंबर</b> INS कोड हैं, यानी खाने में मिलाए जाने वाले पदार्थ की अंतरराष्ट्रीय पहचान। FSSAI तय सीमा में इनकी अनुमति देता है।') + '</div>' +
-      '<p class="in-src" id="inSrcNote">' + bi('Sugar, energy, salt and caffeine are from the pack\'s nutrition table (per 100 ml for drinks, per 100 g for jams and sauces). Amounts marked ~ are not printed on the label; they are typical values or the legal limit. Recipes change, so check the pack in your hand.', 'चीनी, ऊर्जा, नमक और कैफ़ीन पैक की पोषण तालिका से हैं (पेय के लिए प्रति 100 ml, जैम और सॉस के लिए प्रति 100 g)। ~ वाली मात्रा लेबल पर नहीं छपती; ये सामान्य मात्रा या कानूनी सीमा हैं। रेसिपी बदल सकती है, इसलिए अपने हाथ के पैक को देखें।') + '</p></section></div>' +
+      '<p class="in-src" id="inSrcNote">' + bi('Sugar, energy, salt and caffeine are from the pack\'s nutrition table (per 100 ml for drinks, per 100 g for everything else). Amounts marked ~ are not printed on the label; they are typical values or the legal limit. Recipes change, so check the pack in your hand.', 'चीनी, ऊर्जा, नमक और कैफ़ीन पैक की पोषण तालिका से हैं (पेय के लिए प्रति 100 ml, बाकी सब के लिए प्रति 100 g)। ~ वाली मात्रा लेबल पर नहीं छपती; ये सामान्य मात्रा या कानूनी सीमा हैं। रेसिपी बदल सकती है, इसलिए अपने हाथ के पैक को देखें।') + '</p></section></div>' +
       '<section class="st-card in-cmpc" id="compare"><div class="st-card-h"><h2>' + bi('Compare products', 'उत्पादों की तुलना करें') + '</h2><p>' + bi('Pick 2, 3 or 4 products and see everything inside them side by side, and how much to have.', '2, 3 या 4 उत्पाद चुनें और उनके अंदर की हर चीज़ और कितना लेना है, साथ-साथ देखें।') + '</p></div>' +
       '<div class="in-packs2" role="group" aria-label="Compare by"><button type="button" data-cper="0">' + bi('Per serving', 'प्रति सर्विंग') + '</button><button type="button" data-cper="1">' + bi('Per 100 g or ml', 'प्रति 100 g या ml') + '</button></div>' +
-      '<div id="inCmp"></div><p class="in-src">' + bi('Green marks the lowest added sugar and salt, and the highest protein. A dash (–) means our source gives no figure. ~ means an estimate. Drinks: the amount is where sugar reaches the WHO ideal limit of 25 g a day. For general awareness, not medical advice.', 'हरा रंग सबसे कम ऊपर की चीनी और नमक, और सबसे ज़्यादा प्रोटीन दिखाता है। डैश (–) यानी हमारे स्रोत में आंकड़ा नहीं है। ~ यानी अनुमान। पेय: वह मात्रा जिस पर चीनी WHO की रोज़ 25 g की आदर्श सीमा तक पहुंचती है। सामान्य जानकारी के लिए, चिकित्सा सलाह नहीं।') + '</p></section>';
+      '<div id="inCmp"></div><p class="in-src">' + bi('Green marks the lowest added sugar and salt, and the highest protein. A dash (–) means our source gives no figure (cocoa has a little natural caffeine that labels do not print). ~ means an estimate. Drinks: the amount is where sugar reaches the WHO ideal limit of 25 g a day. For general awareness, not medical advice.', 'हरा रंग सबसे कम ऊपर की चीनी और नमक, और सबसे ज़्यादा प्रोटीन दिखाता है। डैश (–) यानी हमारे स्रोत में आंकड़ा नहीं है (कोको में थोड़ा प्राकृतिक कैफ़ीन होता है, जो लेबल पर नहीं छपता)। ~ यानी अनुमान। पेय: वह मात्रा जिस पर चीनी WHO की रोज़ 25 g की आदर्श सीमा तक पहुंचती है। सामान्य जानकारी के लिए, चिकित्सा सलाह नहीं।') + '</p></section>';
     function closeDD(except) { root.querySelectorAll('.in-dd.open').forEach(function (d) { if (d !== except) { d.classList.remove('open'); d.querySelector('.in-ddb').setAttribute('aria-expanded', 'false'); } }); }
     document.addEventListener('click', function (e) { if (!e.target.closest('.in-dd')) closeDD(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDD(); });
@@ -701,13 +723,26 @@
       var m = e.target.closest('[data-ml]'); if (m) { st.ml[st.p] = +m.dataset.ml; paint(true); return; }
       var dd = e.target.closest('[data-dk]'); if (dd) {
         var key = dd.dataset.dk, it = DAY.filter(function (d) { return key === d.k || key === d.k + 'T'; })[0], mx = key.slice(-1) === 'T' ? 6 : it.max;
-        day[key] = Math.max(0, Math.min(mx, (day[key] || 0) + +dd.dataset.dd)); saveDay(); $('#inSafe').innerHTML = safeHtml(P[st.p], st.ml[st.p]); return;
+        day[key] = Math.max(0, Math.min(mx, (day[key] || 0) + +dd.dataset.dd)); saveDay(); paintSafe(); return;
       }
-      if (e.target.closest('#inDayReset')) { DAY.forEach(function (d) { day[d.k] = d.def; if (d.tsp != null) day[d.k + 'T'] = d.tsp; }); saveDay(); $('#inSafe').innerHTML = safeHtml(P[st.p], st.ml[st.p]); return; }
+      if (e.target.closest('#inDayReset')) { DAY.forEach(function (d) { day[d.k] = d.def; if (d.tsp != null) day[d.k + 'T'] = d.tsp; }); saveDay(); paintSafe(); return; }
       if (e.target.closest('#inMix')) { st.sep = st.sep ? 0 : 1; tween(); }
     });
     paint(false); paintCmp();
+    VW.full($('.in-card'), drawLayers);
+    VW.bind(root, '[data-ing],[data-ins]', tipFor);
   }
+
+  /* the note for a name: data-ing = "product|row|amount in g", data-ins = an INS number on the label */
+  function tipFor(el) {
+    if (el.dataset.ins) return VW.html([el.dataset.ins]);
+    var a = el.dataset.ing.split('|'), p = P[a[0]], x = p && p.ing[+a[1]]; if (!x) return '';
+    var ml = +a[2], U = unit(p), amt = x.g * ml / 100;
+    return VW.html(VW.keys(x), { name: x.n, what: x.w, amt: (x.est ? '~' : '') + fmtG(amt), mg: amt * 1000, size: [ml + ' ' + U + ' of ' + sname(p), ml + ' ' + U + ' ' + p.name[1]] });
+  }
+  function ingAttr(k, x, ml) { return ' data-ing="' + k + '|' + P[k].ing.indexOf(x) + '|' + ml + '" tabindex="0" role="button"'; }
+  /* INS numbers on the label open their note too */
+  function insLinks(t) { return t.replace(/\b(\d{3,4}[a-e]?)(?![\d%.])(?!\s*(?:g|ml|kg|mg|kcal)\b)/g, function (m) { var c = VW.codes(m); return c.length ? '<span class="in-ins" data-ins="' + c[0] + '" tabindex="0" role="button">' + m + '</span>' : m; }); }
 
   /* separated layers: heavy and solid things settle to the bottom, the gas sits on top */
   function layers(p) {
@@ -717,7 +752,7 @@
     var big = p.ing.filter(function (x) { return x.bulk; }), small = p.ing.filter(function (x) { return !x.bulk && !x.gas; }), gas = p.ing.filter(function (x) { return x.gas; });
     var tot = big.reduce(function (a, x) { return a + x.g * x.bulk; }, 0), room = H - THIN * (small.length + gas.length);
     function put(x, h) { var b = levelY(S, (BOT_Y - y) / H); y -= h; var t = levelY(S, Math.min(1, (BOT_Y - y) / H)); out.push({ x: x, y: t, h: b - t, thin: !x.bulk }); }
-    ['salt', 'sugar', 'nsug', 'starch', 'fibre', 'protein', 'fat', 'pulp'].forEach(function (k) { big.forEach(function (x) { if (x.k === k) put(x, x.g * x.bulk / tot * room); }); });
+    ['salt', 'sugar', 'nsug', 'starch', 'fibre', 'grain', 'herb', 'nut', 'protein', 'milk', 'cocoa', 'fat', 'pulp'].forEach(function (k) { big.forEach(function (x) { if (x.k === k) put(x, x.g * x.bulk / tot * room); }); });
     small.forEach(function (x) { put(x, THIN); });
     big.forEach(function (x) { if (x.k === 'water') put(x, x.g * x.bulk / tot * room); });
     gas.forEach(function (x) { put(x, THIN); });
@@ -763,19 +798,28 @@
        worked out in screen pixels so the labels never overlap, whatever the size of the bottle on screen */
     var tags = $('#inB .in-tags'), box = $('#inB .in-tagbox'), svg = $('#inB svg'), leg = $('#inLegend'); if (!tags || !box || !svg) return;
     var narrow = window.innerWidth < 700;
-    var S = shp(p), VY = S.vy || 0, VH = S.vh || 320, pxPerU = (svg.getBoundingClientRect().height || 400) / VH, rowPx = window.innerWidth < 700 ? 19 : 25, GAP = rowPx / pxPerU;
-    var items = L.map(function (l) { return { l: l, ly: l.y + l.h / 2 }; }).sort(function (a, b) { return a.ly - b.ly; });
-    var lo = VY + 12, hi = VY + VH - 8;
-    items.forEach(function (it, i) { it.ty = Math.max(it.ly, i ? items[i - 1].ty + GAP : lo); });
-    for (var q = items.length - 1; q >= 0; q--) { var cap = q === items.length - 1 ? hi : items[q + 1].ty - GAP; if (items[q].ty > cap) items[q].ty = cap; }
-    var t = '', hb = '';
-    items.forEach(function (it) {
+    var S = shp(p), VY = S.vy || 0, VH = S.vh || 320, pxPerU = (svg.getBoundingClientRect().height || 400) / VH;
+    var items = L.map(function (l) { return { l: l, ly: l.y + l.h / 2, h: 0 }; }).sort(function (a, b) { return a.ly - b.ly; });
+    var hbs = items.map(function (it) {
       var l = it.l, amt = l.x.g * ml / 100, nm = l.x.s || l.x.n[0].replace(/\s*\(.*\)/, ''), nmHi = l.x.n[1].replace(/\s*\(.*\)/, '');
-      var am = l.x.k === 'water' && !p.whole ? Math.round(amt) + ' ' + U : (l.x.est ? '~' : '') + fmtG(amt), share = l.thin ? '' : ' · ' + pct(l.x);
+      var am = l.x.k === 'water' && !p.whole && amt >= 10 ? Math.round(amt) + ' ' + U : (l.x.est ? '~' : '') + fmtG(amt), share = l.thin ? '' : ' · ' + pct(l.x);
+      return '<div class="in-tag' + (l.thin ? ' thin' : '') + '"' + ingAttr(st.p, l.x, ml) + '>' + ico(l.x) + '<span><b>' + bi(nm, nmHi) + '</b> <em>' + am + share + '</em></span></div>';
+    });
+    if (!narrow) {
+      /* long names wrap to a second line, so each label is measured before it is placed */
+      box.innerHTML = hbs.join('');
+      items.forEach(function (it, i) { it.el = box.children[i]; it.h = (it.el.offsetHeight + 4) / pxPerU; });
+      var gap = function (i) { return (items[i - 1].h + items[i].h) / 2; }, last = items.length - 1;
+      items.forEach(function (it, i) { it.ty = Math.max(it.ly, i ? items[i - 1].ty + gap(i) : VY + it.h / 2); });
+      for (var q = last; q >= 0; q--) items[q].ty = Math.min(items[q].ty, q === last ? VY + VH - items[q].h / 2 : items[q + 1].ty - gap(q + 1));
+      items.forEach(function (it) { it.el.style.top = r1((it.ty - VY) / VH * 100) + '%'; });
+    }
+    var t = '';
+    items.forEach(function (it) {
+      var l = it.l;
       var wall = r1(wallAt(S, it.ly) - (l.x.gas ? 14 : 0));
       if (!narrow) t += '<path d="M' + wall + ' ' + r1(it.ly) + ' H' + Math.max(124, wall) + ' L138 ' + r1(it.ty) + ' H144" fill="none" stroke="#7b8f9b" stroke-width=".7"/>';
       t += '<circle cx="' + wall + '" cy="' + r1(it.ly) + '" r="1.6" fill="' + (l.x.k === 'sugar' ? '#fff' : l.x.c) + '" stroke="#55687a" stroke-width=".5"/>';
-      hb += '<div class="in-tag' + (l.thin ? ' thin' : '') + '" style="top:' + r1((it.ty - VY) / VH * 100) + '%">' + ico(l.x) + '<span><b>' + bi(nm, nmHi) + '</b> <em>' + am + share + '</em></span></div>';
     });
     /* a measuring scale down the left side, in ml (or g) of this pack */
     t += '<path d="M-3 ' + TOP + ' V' + BOT_Y + '" stroke="#8aa0ad" stroke-width=".7"/>';
@@ -785,8 +829,8 @@
     });
     t += '<text x="-3" y="' + (TOP - 7) + '" text-anchor="middle" class="in-sc">' + U + '</text>';
     tags.setAttribute('opacity', r1(u * 100) / 100); tags.innerHTML = t;
-    if (narrow) { box.innerHTML = ''; if (leg) { leg.style.opacity = u; leg.innerHTML = hb; } }
-    else { box.style.opacity = u; box.innerHTML = hb; if (leg) leg.innerHTML = ''; }
+    if (narrow) { box.innerHTML = ''; if (leg) { leg.style.opacity = u; leg.innerHTML = hbs.join(''); } }
+    else { box.style.opacity = u; if (leg) leg.innerHTML = ''; }
   }
   function tween() {
     cancelAnimationFrame(anim.raf); var a = anim.u, b = st.sep, t0 = performance.now();
@@ -794,64 +838,81 @@
     (function step(t) { var k = Math.min(1, (t - t0) / 900), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; anim.u = a + (b - a) * e; drawLayers(); if (k < 1) anim.raf = requestAnimationFrame(step); })(t0);
   }
 
-  /* How much is safe: WHO free-sugar limits (sugar in fruit drinks and juices counts as free sugar too) and caffeine limits */
+  /* the four boxes beside the picture: whatever matters most in this product, plus its calories */
+  function kpis(p, f) {
+    var U = isFood(p) ? ['serving', 'सर्विंग'] : ['pack', 'पैक'], kc = p.kcal * f, walk = Math.round(kc / 4.5), add = p.added * f, c = [], caff = p.ing.filter(function (x) { return x.k === 'caff'; })[0], fib = p.fibre != null ? p.fibre : null;
+    function k(b, en, hi, cls, extra) { c.push('<div class="in-k ' + (cls || '') + '"><b>' + b + '</b><span>' + bi(en, hi) + '</span>' + (extra || '') + '</div>'); }
+    function cubes(n) { return '<i class="in-tsp">' + new Array(Math.min(30, Math.round(n)) + 1).join('<em></em>') + '</i>'; }
+    if (add >= 1) { k(r1(add / 4), 'teaspoons of added sugar', 'चम्मच ऊपर से मिली चीनी', 'sug', cubes(add / 4)); k(Math.round(add / 25 * 100) + '%', 'of the WHO daily ideal for sugar (25 g)', 'WHO की रोज़ की आदर्श चीनी सीमा (25 g) का'); }
+    if (p.fat * f >= 2.5) k(r1(p.fat * f / 4.5), 'teaspoons of fat (' + fmtG(p.fat * f) + ')', 'चम्मच वसा (' + fmtG(p.fat * f) + ')', p.oily ? 'sug' : '');
+    k(Math.round(kc), 'kcal, about ' + walk + ' min of brisk walking', 'kcal, लगभग ' + walk + ' मिनट तेज़ चलना');
+    if (p.salt * f >= .3) k(Math.round(p.salt * f / 5 * 100) + '%', 'of the day\'s salt limit (' + fmtG(p.salt * f) + ')', 'रोज़ की नमक सीमा का (' + fmtG(p.salt * f) + ')');
+    if (fib != null && fib * f >= 1) k(fmtG(fib * f), 'fibre', 'फाइबर');
+    if (p.protein * f >= 1.5) k(fmtG(p.protein * f), 'protein', 'प्रोटीन');
+    if (caff && caff.g * f >= .02) k(fmtG(caff.g * f), 'caffeine; a cup of chai has ~40 mg', 'कैफ़ीन; एक कप चाय में ~40 mg');
+    if (c.length < 4 && p.sugar != null) k(fmtG(p.sugar * f), 'total sugar' + (p.sugarEst ? ' (estimated from the energy value)' : '') + ' in this ' + U[0], 'इस ' + U[1] + ' में कुल चीनी' + (p.sugarEst ? ' (ऊर्जा मान से अनुमान)' : ''));
+    return c.slice(0, 4).join('');
+  }
+  /* sugar that counts towards the WHO limit. In juice and fruit drinks the fruit's own sugar counts too; milk sugar does not */
+  function free(p) { return p.free != null ? p.free : p.sugar; }
+  function paintSafe() {
+    var p = P[st.p], ml = st.ml[st.p], d = $('#inSafe .in-more'), open = d && d.open;
+    $('#inSafe').innerHTML = p.whole ? wholeHtml(p, ml) : safeHtml(p, ml);
+    if (open) $('#inSafe .in-more').open = true;
+  }
+  function round5(v) { return v >= 100 ? Math.round(v / 10) * 10 : v >= 20 ? Math.round(v / 5) * 5 : Math.round(v); }
+  /* How much is okay: one plain answer first, then what the chosen size uses up of a day's limits, then who should not
+     have it. The sum with the rest of the day's food is optional and folded away. Limits: WHO (sugar, salt), FSSAI label
+     values for a 2,000 kcal day (saturated fat, calories), EFSA (caffeine) */
   function safeHtml(p, ml) {
-    var sg = p.sugar, packG = sg * ml / 100, packK = p.kcal * ml / 100, caff = 0, U = unit(p), food = isFood(p);
-    /* what one portion is called: a pack of a drink, a serving of jam or sauce */
-    var pk = food ? ['serving', 'सर्विंग'] : ['pack', 'पैक'], One = food ? ['One serving', 'एक सर्विंग'] : ['One pack', 'एक पैक'];
+    var U = unit(p), food = isFood(p), fr = free(p) || 0, n1 = p.name[0], n2 = p.name[1], f = ml / 100, caff = 0;
     p.ing.forEach(function (x) { if (x.k === 'caff') caff = x.g * 1000; });
-    /* the usual day */
-    var base = 0, baseK = 0, teaCaff = 0, rows = '';
+    var none = '<b class="no">' + bi('None', 'बिल्कुल नहीं') + '</b>';
+    function amt(g) { return g + ' ' + U; }
+    function size(g) { var m = food ? measure(p, g) : ''; if (m) return m; var n = g / ml; return n > .92 && n < 1.08 ? bi('about one ' + ml + ' ml pack', 'लगभग एक ' + ml + ' ml पैक') : n < 1 ? bi('less than one ' + ml + ' ml pack', 'एक ' + ml + ' ml पैक से कम') : bi('about ' + r1(n) + ' packs of ' + ml + ' ml', ml + ' ml के लगभग ' + r1(n) + ' पैक'); }
+    /* a day's most: set per product (por), or the amount at which its sugar alone reaches 25 g */
+    var P0 = p.por, max = P0 ? P0.a[0] : p.tbsp || round5(25 / fr * 100), over = ml > max * 1.05;
+    var why = P0 ? [P0.a[1], P0.a[2]] : p.tbsp ? ['One tablespoon is plenty. It already has ' + fmtG(fr * p.tbsp / 100) + ' of sugar.', 'एक बड़ा चम्मच काफ़ी है। इसी में ' + fmtG(fr * p.tbsp / 100) + ' चीनी है।'] : ['That much already has 25 g (6 teaspoons) of sugar, the most WHO suggests for a whole day. So have it only when nothing else that day is sweet.', 'इतने में ही 25 g (6 चम्मच) चीनी है, यानी WHO की पूरे दिन की आदर्श सीमा। इसलिए तभी लें जब उस दिन और कुछ मीठा न हो।'];
+    var h = '<div class="in-ans ' + (over ? 'over' : 'ok') + '"><span>' + bi('An adult: at most', 'एक बड़ा व्यक्ति: ज़्यादा से ज़्यादा') + '</span><b>' + amt(max) + '</b><em>' + size(max) + '</em><p>' + bi(why[0], why[1]) + '</p>' +
+      (over ? '<p class="in-over">' + bi('The ' + amt(ml) + ' you picked is ' + r1(ml / max) + ' times that.', 'आपने जो ' + amt(ml) + ' चुना है, वह इसका ' + r1(ml / max) + ' गुना है।') + '</p>' : '') + '</div>';
+
+    /* bars: share of one day's limit */
+    function bar(ic, en, hi, have, lim, show, limT) {
+      var pc = have / lim * 100, t = pc > 100 ? 'over' : pc > 40 ? 'warn' : 'ok';
+      return '<div class="in-u ' + t + '"><span aria-hidden="true">' + ic + '</span><div><p><b>' + bi(en, hi) + '</b><small>' + show + ' / ' + limT + '</small></p><i><u style="width:' + Math.max(1.5, Math.min(100, pc)) + '%"></u></i></div><strong>' + (pc > 0 && pc < 1 ? '<1' : Math.round(pc)) + '%</strong></div>';
+    }
+    h += '<h3 class="in-h3">' + bi(amt(ml) + ' uses up this much of one day\'s limit', amt(ml) + ' से एक दिन की सीमा का इतना हिस्सा पूरा होता है') + '</h3>' +
+      bar('🍬', 'Sugar', 'चीनी', fr * f, 25, fmtG(fr * f), '25 g') +
+      (p.sat != null ? bar('🧈', 'Saturated fat', 'सैचुरेटेड वसा', p.sat * f, 22, fmtG(p.sat * f), '22 g') : '') +
+      (p.salt != null ? bar('🧂', 'Salt', 'नमक', p.salt * f, 5, fmtG(p.salt * f), '5 g') : '') +
+      (caff ? bar('☕', 'Caffeine', 'कैफ़ीन', caff * f, 400, fmtG(caff * f / 1000), '400 mg') : '') +
+      bar('🔥', 'Calories', 'कैलोरी', p.kcal * f, 2000, Math.round(p.kcal * f) + ' kcal', '2,000');
+
+    /* children */
+    function who(ic, en, hi, v, sEn, sHi, t) { return '<div class="in-sr ' + t + '"><span class="in-si" aria-hidden="true">' + ic + '</span><div><b>' + bi(en, hi) + '</b><small>' + bi(sEn, sHi) + '</small></div><span class="in-sv">' + v + '</span></div>'; }
+    var kid = P0 ? P0.c : p.noKids ? [0, 'The label says it is not for children', 'लेबल के अनुसार बच्चों के लिए नहीं'] : p.tbsp ? [Math.round(p.tbsp / 2), 'Half a tablespoon, now and then', 'आधा बड़ा चम्मच, कभी-कभार'] : [round5(max / 2), 'A rare treat, not a daily drink', 'कभी-कभार, रोज़ का पेय नहीं'];
+    var tiny = (P0 && P0.t) || ['No added sugar at this age', 'इस उम्र में ऊपर से मिली चीनी बिल्कुल नहीं'];
+    h += '<h3 class="in-h3">' + bi('For children', 'बच्चों के लिए') + '</h3>' + who('🧒', '2 to 18 years', '2 से 18 साल', kid[0] ? '<b>' + amt(kid[0]) + '</b><small>' + (food ? measure(p, kid[0]) : bi('at most', 'ज़्यादा से ज़्यादा')) + '</small>' : none, kid[1], kid[2], kid[0] ? 'warn' : 'over') + who('👶', 'Under 2 years', '2 साल से छोटे', none, tiny[0], tiny[1], 'over');
+    if (p.warn) h += who('🚫', 'Warning', 'चेतावनी', '', p.warn[0], p.warn[1], 'over');
+    var tip = p.tip || (food ? ['Better every day: fresh fruit, homemade chutney, peanut butter without added sugar.', 'रोज़ के लिए बेहतर: ताज़ा फल, घर की चटनी, बिना चीनी वाला पीनट बटर।'] : ['Better every day: water, plain nimbu pani, chaas, coconut water.', 'रोज़ के लिए बेहतर: पानी, बिना चीनी का नींबू पानी, छाछ, नारियल पानी।']);
+    h += '<p class="in-swap">🌿 ' + bi(tip[0], tip[1]) + '</p>';
+    return h + (fr * f >= 1 ? dayHtml(p, ml, fr) : '');
+  }
+  /* optional: add the sugar in the rest of the day's food */
+  function dayHtml(p, ml, fr) {
+    var base = 0, rows = '', U = unit(p), pack = fr * ml / 100;
     DAY.forEach(function (d) {
-      var n = day[d.k] || 0, tsp = d.tsp != null ? day[d.k + 'T'] : null, g = n * (tsp != null ? tsp * 4 : d.sug), kc = n * d.kcal + (tsp != null ? n * tsp * 16 : 0);
-      base += g; baseK += kc; if (d.caff) teaCaff += n * d.caff;
+      var n = day[d.k] || 0, tsp = d.tsp != null ? day[d.k + 'T'] : null, g = n * (tsp != null ? tsp * 4 : d.sug); if (tsp == null && !d.sug) return; /* rice, roti, dal and sabji have almost no free sugar */
+      base += g;
       var step = function (key, val, lab) { return '<span class="in-step"><button type="button" data-dk="' + key + '" data-dd="-1" aria-label="Less">−</button><output>' + val + '</output><button type="button" data-dk="' + key + '" data-dd="1" aria-label="More">+</button>' + (lab ? '<small>' + lab + '</small>' : '') + '</span>'; };
-      rows += '<div class="in-dr' + (n ? '' : ' off') + (tsp != null ? ' two' : '') + '"><span class="in-de" aria-hidden="true">' + d.e + '</span><span class="in-dn"><b>' + bi(d.n[0], d.n[1]) + '</b><small>' + bi(n + ' ' + d.u[0] + (n === 1 ? '' : 's'), n + ' ' + d.u[1]) + '</small></span>' +
-        '<span class="in-dc">' + step(d.k, n) + (tsp != null ? step(d.k + 'T', tsp, bi('tsp/cup', 'चम्मच/कप')) : '') + '</span><span class="in-dg ' + (g ? 'has' : '') + '">' + (g ? r1(g) + ' g' : '0 g') + '</span></div>';
+      rows += '<div class="in-dr' + (n ? '' : ' off') + (tsp != null ? ' two' : '') + '"><span class="in-de" aria-hidden="true">' + d.e + '</span><span class="in-dn"><b>' + bi(d.n[0], d.n[1]) + '</b><small>' + bi(n + ' ' + d.u[0] + (n === 1 ? '' : 's'), n + ' ' + d.u[1]) + '</small></span><span class="in-dc">' + step(d.k, n) + (tsp != null ? step(d.k + 'T', tsp, bi('tsp/cup', 'चम्मच/कप')) : '') + '</span><span class="in-dg ' + (g ? 'has' : '') + '">' + (g ? r1(g) + ' g' : '0 g') + '</span></div>';
     });
-    var leftI = 25 - base, leftM = 50 - base, withPack = base + packG;
-    function mlFor(g) { if (g <= 0) return 0; var v = g / sg * 100; return food ? Math.round(v) : v >= 100 ? Math.round(v / 10) * 10 : Math.round(v / 5) * 5; }
-    function fmt(g) {
-      var v = mlFor(g); if (!v) return '<b class="no">' + bi('None', 'बिल्कुल नहीं') + '</b><small>' + bi('limit already used', 'सीमा पहले ही पूरी') + '</small>';
-      if (p.tbsp) { var tb = r1(v / p.tbsp); return '<b>' + v + ' g</b><small>' + bi('= ' + tb + ' tbsp', '= ' + tb + ' बड़ा चम्मच') + '</small>'; }
-      var n = r1(v / ml); return '<b>' + v + ' ' + U + '</b><small>' + bi('= ' + n + ' pack' + (n > 1 ? 's' : ''), '= ' + n + ' पैक') + '</small>';
-    }
-    function row(ic, who, whoHi, v, exEn, exHi, tone) { return '<div class="in-sr ' + (tone || '') + '"><span class="in-si" aria-hidden="true">' + ic + '</span><div><b>' + bi(who, whoHi) + '</b>' + (exEn ? '<small>' + bi(exEn, exHi) + '</small>' : '') + '</div><span class="in-sv">' + v + '</span></div>'; }
-    var scale = Math.max(55, withPack * 1.08), w = function (g) { return r1(Math.max(0, g) / scale * 100); };
-    var verdictEn, verdictHi, tone;
-    if (base >= 50) { tone = 'over'; verdictEn = 'Your usual day is already above the 50 g maximum, before any ' + sname(p) + '.'; verdictHi = p.name[1] + ' से पहले ही आपका दिन 50 g की अधिकतम सीमा से ऊपर है।'; }
-    else if (base >= 25) { tone = 'warn'; verdictEn = 'Your usual day already uses up the ideal 25 g. Anything sweet takes you further over.'; verdictHi = 'आपका दिन पहले ही 25 g की आदर्श सीमा पूरी कर चुका है। कोई भी मीठी चीज़ इसे और बढ़ाएगी।'; }
-    else if (withPack > 50) { tone = 'over'; verdictEn = One[0] + ' takes your day to ' + fmtG(withPack) + ': above even the 50 g maximum.'; verdictHi = One[1] + ' से आपका दिन ' + fmtG(withPack) + ' पर पहुंचता है: 50 g की अधिकतम सीमा से भी ऊपर।'; }
-    else if (withPack > 25) { tone = 'warn'; verdictEn = One[0] + ' takes your day to ' + fmtG(withPack) + ': over the ideal 25 g, under the 50 g maximum.'; verdictHi = One[1] + ' से आपका दिन ' + fmtG(withPack) + ' पर पहुंचता है: 25 g की आदर्श सीमा से ऊपर, 50 g से नीचे।'; }
-    else { tone = 'ok'; verdictEn = One[0] + ' keeps your day at ' + fmtG(withPack) + ', inside the ideal 25 g.'; verdictHi = One[1] + ' के साथ भी आपका दिन ' + fmtG(withPack) + ' पर है, 25 g की आदर्श सीमा के अंदर।'; }
-    var h = '<div class="in-safe">' +
-      '<div class="in-day"><div class="in-dh"><b>' + bi('Your usual day', 'आपका रोज़ का खाना') + '</b><button type="button" class="in-mix" id="inDayReset">' + bi('Reset', 'रीसेट') + '</button></div>' + rows +
-      '<p class="in-dnote">' + bi('Rice, chapati, dal and sabji have almost no <b>free sugar</b>: their carbs are starch, which WHO does not count in the sugar limit. The sugar you stir into tea and milk does count.', 'चावल, चपाती, दाल और सब्ज़ी में लगभग कोई <b>फ्री शुगर</b> नहीं होती: इनके कार्ब स्टार्च हैं, जिन्हें WHO चीनी की सीमा में नहीं गिनता। चाय और दूध में डाली चीनी गिनी जाती है।') + '</p></div>' +
-      '<div class="in-res">' +
-      '<div class="in-stack"><div class="in-sbar2"><i class="b" style="width:' + w(base) + '%"></i><i class="d" style="width:' + w(packG) + '%"></i>' +
-      '<em style="left:' + w(25) + '%"><span>' + bi('25 g ideal', '25 g आदर्श') + '</span></em><em style="left:' + w(50) + '%"><span>' + bi('50 g max', '50 g अधिकतम') + '</span></em></div>' +
-      '<div class="in-key"><span><i class="b"></i>' + bi('Your day: ' + fmtG(base), 'आपका दिन: ' + fmtG(base)) + '</span><span><i class="d"></i>' + bi('+ ' + ml + ' ' + U + ' ' + sname(p) + ': ' + fmtG(packG), '+ ' + ml + ' ' + U + ' ' + p.name[1] + ': ' + fmtG(packG)) + '</span></div></div>' +
-      '<p class="in-verdict ' + tone + '">' + bi(verdictEn, verdictHi) + '</p>' +
-      '<p class="in-s2">' + bi('How much ' + p.name[0] + ' still fits in your day:', 'आपके दिन में अभी कितना ' + p.name[1] + ' बचता है:') + '</p>' +
-      row('🧑', 'Adults, ideal', 'बड़े, आदर्श', fmt(leftI), Math.max(0, r1(leftI)) + ' g of the 25 g left', '25 g में से ' + Math.max(0, r1(leftI)) + ' g बचा', 'ok') +
-      row('⚠️', 'Adults, upper limit', 'बड़े, अधिकतम सीमा', fmt(leftM), Math.max(0, r1(leftM)) + ' g of the 50 g left', '50 g में से ' + Math.max(0, r1(leftM)) + ' g बचा', 'warn') +
-      (p.noKids ? row('🧒', 'Children 2 to 18', 'बच्चे 2 से 18 साल', '<b class="no">' + bi('None', 'बिल्कुल नहीं') + '</b>', 'The label says it is not for children', 'लेबल के अनुसार बच्चों के लिए नहीं', 'over')
-        : row('🧒', 'Children 2 to 18', 'बच्चे 2 से 18 साल', fmt(leftI), 'Same 25 g limit; better only as a rare treat', 'वही 25 g सीमा; कभी-कभार ही बेहतर', 'warn')) +
-      row('👶', 'Under 2 years', '2 साल से छोटे', '<b class="no">' + bi('None', 'बिल्कुल नहीं') + '</b>', 'No added sugar or sweet drinks at all', 'कोई चीनी या मीठा पेय नहीं', 'over');
-    if (caff) {
-      var cPack = caff * ml / 100;
-      h += row('☕', 'Caffeine', 'कैफ़ीन', '<b>' + r1(cPack) + ' mg</b><small>' + bi('in this ' + pk[0], 'इस ' + pk[1] + ' में') + '</small>', 'Your tea already has ~' + teaCaff + ' mg of the 400 mg adult limit; for a 30 kg child the limit is 75 mg', 'आपकी चाय में पहले से ~' + teaCaff + ' mg है, बड़ों की सीमा 400 mg; 30 kg के बच्चे के लिए सीमा 75 mg', cPack > 75 ? 'warn' : 'ok');
-    }
-    if (p.salt >= .5) {
-      var sPack = p.salt * ml / 100;
-      h += row('🧂', 'Salt', 'नमक', '<b>' + r1(sPack) + ' g</b><small>' + bi('in this ' + pk[0], 'इस ' + pk[1] + ' में') + '</small>', Math.round(sPack / 5 * 100) + '% of the 5 g a day WHO limit. Dal, sabji and roti dough already bring most of that', 'WHO की रोज़ 5 g सीमा का ' + Math.round(sPack / 5 * 100) + '%। दाल, सब्ज़ी और आटे से पहले ही इसका ज़्यादातर हिस्सा आ जाता है', sPack >= 1 ? 'warn' : 'ok');
-    }
-    if (p.warn) h += row('🚫', 'Label warning', 'लेबल की चेतावनी', '', p.warn[0], p.warn[1], 'over');
-    var dayK = baseK + packK;
-    h += '<div class="in-syr">' + bi('<b>Calories:</b> your usual day ≈ ' + Math.round(baseK).toLocaleString('en-IN') + ' kcal. ' + One[0] + ' adds ' + Math.round(packK) + ' kcal (' + Math.round(packK / dayK * 100) + '% of the day), almost all of it from sugar.', '<b>कैलोरी:</b> आपका रोज़ का खाना ≈ ' + Math.round(baseK).toLocaleString('en-IN') + ' kcal। ' + One[1] + ' ' + Math.round(packK) + ' kcal (दिन का ' + Math.round(packK / dayK * 100) + '%) जोड़ता है, लगभग सब चीनी से।') +
-      '<br>' + bi('<b>' + One[0] + ' every day for a year</b> = ' + r1(packG * 365 / 1000) + ' kg of sugar, enough for about ' + r1(packK * 365 / 7700) + ' kg of body fat if not burned off.', '<b>साल भर रोज़ ' + One[1] + '</b> = ' + r1(packG * 365 / 1000) + ' kg चीनी, जो न जलाने पर लगभग ' + r1(packK * 365 / 7700) + ' kg चर्बी बन सकती है।') + '</div>' +
-      '<p class="in-snote">' + bi((food ? 'Safe habit: use a thin layer, not a thick spread; one tablespoon is plenty. Cutting one teaspoon from each cup of tea and milk frees 8 g a day. Better everyday choices: fresh fruit, homemade green or tomato chutney, peanut butter without added sugar.' : 'Safe habit: keep sweet drinks for now and then, not daily. Cutting one teaspoon from each cup of tea and milk frees 8 g a day. Better everyday drinks: water, plain nimbu pani, chaas, coconut water.'), (food ? 'सही आदत: पतली परत लगाएं, मोटी नहीं; एक बड़ा चम्मच काफ़ी है। चाय और दूध के हर कप से एक चम्मच चीनी कम करने से रोज़ 8 g बचते हैं। रोज़ के लिए बेहतर: ताज़ा फल, घर की हरी या टमाटर की चटनी, बिना चीनी वाला पीनट बटर।' : 'सही आदत: मीठे पेय कभी-कभार, रोज़ नहीं। चाय और दूध के हर कप से एक चम्मच चीनी कम करने से रोज़ 8 g बचते हैं। रोज़ के लिए बेहतर: पानी, बिना चीनी का नींबू पानी, छाछ, नारियल पानी।')) + '</p></div></div>';
-    return h;
+    var tot = base + pack, sc = Math.max(55, tot * 1.08), w = function (g) { return r1(g / sc * 100); }, t = tot > 50 ? 'over' : tot > 25 ? 'warn' : 'ok';
+    var v = tot > 50 ? ['above even the 50 g maximum', '50 g की अधिकतम सीमा से भी ऊपर'] : tot > 25 ? ['over the ideal 25 g, under the 50 g maximum', '25 g की आदर्श सीमा से ऊपर, 50 g से नीचे'] : ['inside the ideal 25 g', '25 g की आदर्श सीमा के अंदर'];
+    return '<details class="in-more"><summary>' + bi('Add the other sweet things I had today', 'आज मैंने और जो मीठा लिया, वह भी जोड़ें') + '</summary><div class="in-day"><div class="in-dh"><b>' + bi('Sugar from my day', 'मेरे दिन की चीनी') + '</b><button type="button" class="in-mix" id="inDayReset">' + bi('Reset', 'रीसेट') + '</button></div>' + rows + '</div>' +
+      '<div class="in-stack"><div class="in-sbar2"><i class="b" style="width:' + w(base) + '%"></i><i class="d" style="width:' + w(pack) + '%"></i><em style="left:' + w(25) + '%"><span>' + bi('25 g ideal', '25 g आदर्श') + '</span></em><em style="left:' + w(50) + '%"><span>' + bi('50 g max', '50 g अधिकतम') + '</span></em></div>' +
+      '<div class="in-key"><span><i class="b"></i>' + bi('Your day: ' + fmtG(base), 'आपका दिन: ' + fmtG(base)) + '</span><span><i class="d"></i>' + ml + ' ' + U + ' ' + bi(sname(p), p.name[1]) + ': ' + fmtG(pack) + '</span></div></div>' +
+      '<p class="in-verdict ' + t + '">' + bi('Together: ' + fmtG(tot) + ' of sugar, ' + v[0] + '.', 'कुल मिलाकर: ' + fmtG(tot) + ' चीनी, ' + v[1] + '।') + '</p></details>';
   }
   /* whole foods have no added sugar, so the sugar limits do not apply: show a sensible portion instead */
   function wholeHtml(p, g) {
@@ -877,6 +938,10 @@
       return [[m(p.eat) + ' <small>' + bi('a day', 'रोज़') + '</small>'], [m(h) + ' <small>' + bi('a day', 'रोज़') + '</small>'], ['<small>' + bi(p.kids[0], p.kids[1]) + '</small>', p.noTiny ? 'no' : '']];
     }
     var none = ['<b class="no">' + bi('None', 'बिल्कुल नहीं') + '</b>', 'no'], rare = '<small>' + bi('A rare treat, not daily', 'कभी-कभार, रोज़ नहीं') + '</small>';
+    if (p.por) {
+      var q = p.por, sm = function (a) { var m = measure(p, a[0]); return a[0] + ' g<br><small>' + (m ? m + ' ' : '') + (p.health ? bi('a day', 'रोज़') : bi('now and then', 'कभी-कभार')) + '</small>'; };
+      return [[sm(q.a)], q.c[0] ? [sm(q.c)] : none, none];
+    }
     if (isFood(p)) return [[p.tbsp + ' g<br><small>' + bi('1 tbsp, now and then', '1 बड़ा चम्मच, कभी-कभार') + '</small>'], [r1(p.tbsp / 2) + ' g<br><small>' + bi('half a tbsp, now and then', 'आधा बड़ा चम्मच, कभी-कभार') + '</small>'], none];
     var v = Math.floor(25 / p.sugar * 10) * 10;
     return [[bi('Up to ' + v + ' ml', v + ' ml तक') + '<br><small>' + bi('only if nothing else sweet that day', 'तभी जब उस दिन और कुछ मीठा न हो') + '</small>'], p.noKids ? none : [bi('Up to ' + v + ' ml', v + ' ml तक') + '<br>' + rare], none];
@@ -915,10 +980,10 @@
       num('Fat', 'वसा', function (p) { return p.fat; }, g) +
       num('Fibre', 'फाइबर', function (p) { return of(p, 'fibre'); }, g) +
       num('Added salt', 'ऊपर से मिला नमक', function (p) { return p.whole ? 0 : p.salt; }, g, -1) +
-      num('Caffeine', 'कैफ़ीन', function (p) { return of(p, 'caff') || 0; }, function (x) { return x ? fmtG(x) : '0'; }) +
+      num('Caffeine', 'कैफ़ीन', function (p) { return of(p, 'caff') || (of(p, 'cocoa') ? null : 0); }, function (x) { return x ? fmtG(x) : '0'; }) +
       head('Everything inside', 'अंदर की हर चीज़') +
       line('Ingredients and amounts', 'सामग्री और मात्रा', function (p, i) {
-        return '<td class="ing"><ul>' + p.ing.map(function (x) { return '<li><i style="background:' + x.c + '"></i><span>' + bi(x.n[0], x.n[1]) + '</span><b>' + (x.est ? '~' : '') + fmtG(x.g * q[i] / 100) + '</b></li>'; }).join('') + '</ul></td>';
+        return '<td class="ing"><ul>' + p.ing.map(function (x) { return '<li' + ingAttr(cmp.it[i], x, q[i]) + '><i style="background:' + x.c + '"></i><span>' + bi(x.n[0], x.n[1]) + '</span><b>' + (x.est ? '~' : '') + fmtG(x.g * q[i] / 100) + '</b></li>'; }).join('') + '</ul></td>';
       }) +
       head('How much to have', 'कितना लें') + er('Adults', 'बड़े', 0) + er('Children', 'बच्चे', 1) + er('Small children', 'छोटे बच्चे', 2) +
       '</tbody></table></div>';
@@ -936,40 +1001,36 @@
       var on = d.dataset.cat === cat.k; d.classList.toggle('on', on);
       d.querySelector('.in-ddv').innerHTML = on ? bi(sname(p), p.name[1]) : bi('Choose', 'चुनें');
     });
-    $('#inSafeH').innerHTML = food ? bi('How much is safe to eat?', 'कितना खाना सुरक्षित है?') : bi('How much is safe to drink?', 'कितना पीना सुरक्षित है?');
+$('#inSafeH').innerHTML = bi('How much ' + p.name[0] + ' is okay in a day?', 'दिन में कितना ' + p.name[1] + ' ठीक है?');
     $('#inCap').innerHTML = p.whole ? bi(p.name[0] + ', as you eat it', p.name[1] + ', जैसा आप खाते हैं') : bi('As you buy it', 'जैसा आप खरीदते हैं');
     $('#inListH').innerHTML = p.whole ? bi('What it is made of', 'यह किससे बना है') : bi('Ingredients, measured', 'सामग्री, नाप के साथ');
     $('#inListP').innerHTML = p.whole ? bi('One natural food, split into its nutrients. Amounts for the size you picked.', 'एक प्राकृतिक खाना, उसके पोषक तत्वों में बांटा हुआ। आपके चुने साइज़ के हिसाब से मात्रा।')
       : bi('Amounts for the size you picked. Labels list ingredients from most to least by weight.', 'आपके चुने साइज़ के हिसाब से मात्रा। लेबल पर सामग्री सबसे ज़्यादा से सबसे कम वज़न के क्रम में लिखी होती है।');
-    $('#inLabelH').innerHTML = p.whole ? bi('What should be in the pack', 'पैक में क्या होना चाहिए') : bi('What the label says', 'लेबल पर क्या लिखा है');
+    $('#inLabelH').innerHTML = p.whole ? bi('What should be in the pack', 'पैक में क्या होना चाहिए') : bi('What is written on the label', 'लेबल पर क्या लिखा है');
     $('#inCodes').hidden = $('#inSrcNote').hidden = !!p.whole;
     $('#inKpiH').innerHTML = food ? bi('In this serving', 'इस सर्विंग में') : bi('In this pack', 'इस पैक में');
     $('.in-packs').innerHTML = p.packs.map(function (m) { var tb = measure(p, m); return '<button type="button" data-ml="' + m + '" aria-pressed="' + (m === ml) + '">' + m + ' ' + U + (tb ? ' <small>' + tb + '</small>' : '') + '</button>'; }).join('');
     $('#inA').innerHTML = photo(st.p) || bottle('inA', p, false); $('#inB').innerHTML = bottle('inB', p, true);
     if ($('#inA .in-mlt')) $('#inA .in-mlt').textContent = food ? p.net : ml + ' ml';
-    var sug = p.sugar * f, add = p.added * f, tsp = add / 4, kcal = p.kcal * f, walk = Math.round(kcal / 4.5);
-    var who = Math.round(add / 25 * 100);
+    var kcal = p.kcal * f, walk = Math.round(kcal / 4.5);
     $('#inKpis').innerHTML = p.whole ?
       '<div class="in-k"><b>0</b><span>' + bi('teaspoons of added sugar', 'चम्मच ऊपर से मिली चीनी') + '</span></div>' +
       '<div class="in-k"><b>' + fmtG(p.protein * f) + '</b><span>' + bi('protein', 'प्रोटीन') + '</span></div>' +
       '<div class="in-k"><b>' + Math.round(kcal) + '</b><span>' + bi('kcal, about ' + walk + ' min of brisk walking', 'kcal, लगभग ' + walk + ' मिनट तेज़ चलना') + '</span></div>' +
       '<div class="in-k"><b>' + fmtG(p.fat * f) + '</b><span>' + bi('natural fat', 'प्राकृतिक वसा') + '</span></div>' +
       p.ing.filter(function (x) { return x.k === 'fibre' || x.k === 'nsug'; }).map(function (x) { return '<div class="in-k"><b>' + fmtG(x.g * f) + '</b><span>' + bi(x.n[0].toLowerCase(), x.n[1]) + '</span></div>'; }).join('') :
-      '<div class="in-k sug"><b>' + r1(tsp) + '</b><span>' + bi('teaspoons of added sugar', 'चम्मच ऊपर से मिली चीनी') + '</span><i class="in-tsp">' + new Array(Math.min(30, Math.round(tsp)) + 1).join('<em></em>') + '</i></div>' +
-      '<div class="in-k"><b>' + who + '%</b><span>' + bi('of the WHO daily ideal (25 g)', 'WHO की रोज़ की आदर्श सीमा (25 g) का') + '</span></div>' +
-      '<div class="in-k"><b>' + Math.round(kcal) + '</b><span>' + bi('kcal, about ' + walk + ' min of brisk walking', 'kcal, लगभग ' + walk + ' मिनट तेज़ चलना') + '</span></div>' +
-      '<div class="in-k"><b>' + fmtG(sug) + '</b><span>' + bi('total sugar' + (p.sugarEst ? ' (estimated from the energy value)' : '') + ' in this ' + (food ? 'serving' : 'pack'), 'इस ' + (food ? 'सर्विंग' : 'पैक') + ' में कुल चीनी' + (p.sugarEst ? ' (ऊर्जा मान से अनुमान)' : '')) + '</span></div>';
-    $('#inLabel').innerHTML = bi(p.label, p.labelHi);
+      kpis(p, f);
+    $('#inLabel').innerHTML = bi(insLinks(p.label), insLinks(p.labelHi));
     $('#inSrc').innerHTML = '<b>' + bi('Source', 'स्रोत') + ':</b> ' + (p.src || []).map(function (x) { return '<a href="' + x[1] + '" target="_blank" rel="noopener nofollow">' + x[0] + '</a>'; }).join(' · ') +
       (p.note ? '<span class="in-disc"><b>' + bi('Disclaimer', 'अस्वीकरण') + ':</b> ' + bi(p.note[0], p.note[1]) + '</span>' : '') + credit(st.p);
-    $('#inSafe').innerHTML = p.whole ? wholeHtml(p, ml) : safeHtml(p, ml);
+    paintSafe();
     var tiny = p.ing.filter(function (x) { return !x.bulk && !x.gas; }).reduce(function (a, x) { return a + x.g; }, 0) * f;
     $('#inList').innerHTML = p.ing.map(function (x) {
-      var amt = x.g * f, show = x.k === 'water' && !p.whole ? Math.round(amt) + ' ' + U : (x.est ? '~' : '') + fmtG(amt), extra = '';
+      var amt = x.g * f, show = x.k === 'water' && !p.whole && amt >= 10 ? Math.round(amt) + ' ' + U : (x.est ? '~' : '') + fmtG(amt), extra = '';
       if (x.k === 'sugar' || x.k === 'salt') extra = bi(r1(amt / (x.k === 'salt' ? 6 : 4)) + ' tsp', r1(amt / (x.k === 'salt' ? 6 : 4)) + ' चम्मच');
       if (x.k === 'caff') extra = bi('a cup of chai has ~40 mg', 'एक कप चाय में ~40 mg');
       if (x.k === 'pulp' && x.n[0] === 'Mango pulp') { var mg = amt / 120, me = mg < .35 ? 'a quarter of a small mango' : mg < .75 ? 'half a small mango' : r1(mg) + ' small mango' + (mg >= 1.5 ? 'es' : ''), mh = mg < .35 ? 'एक छोटे आम का चौथाई' : mg < .75 ? 'आधा छोटा आम' : r1(mg) + ' छोटे आम'; extra = bi('≈ ' + me, '≈ ' + mh); }
-      return '<div class="in-row"><i style="background:' + x.c + '"></i><div><b>' + bi(x.n[0], x.n[1]) + '</b><small>' + bi(x.w[0], x.w[1]) + '</small></div><span><b>' + show + '</b>' + (extra ? '<small>' + extra + '</small>' : '') + '</span></div>';
+      return '<div class="in-row"' + ingAttr(st.p, x, ml) + '><i style="background:' + x.c + '"></i><div><b>' + bi(x.n[0], x.n[1]) + '</b><small>' + bi(x.w[0], x.w[1]) + '</small></div><span><b>' + show + '</b>' + (extra ? '<small>' + extra + '</small>' : '') + '</span></div>';
     }).join('') + (function () {
       var big = p.ing.filter(function (x) { return x.bulk || x.gas; });
       var en = big.map(function (x) { return x.gas ? 'gas' : (x.s || x.n[0]).replace(/\s*\(.*\)/, '').toLowerCase(); }), hi = big.map(function (x) { return x.gas ? 'गैस' : x.n[1].replace(/\s*\(.*\)/, ''); });

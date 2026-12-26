@@ -434,6 +434,8 @@
       var t = totals(en);
       $('#plateTotals').innerHTML = [['k', Math.round(t.k), 'kcal'], ['', r1(t.p) + 'g', tr('Protein', 'प्रोटीन')], ['', r1(t.cb) + 'g', tr('Carbs', 'कार्ब्स')], ['', r1(t.f) + 'g', tr('Fat', 'फैट')], ['', r1(t.fi) + 'g', tr('Fibre', 'फाइबर')]]
         .map(function (x) { return '<div class="st-tot ' + x[0] + '"><b>' + x[1] + '</b><span>' + x[2] + '</span></div>'; }).join('');
+      /* the "what's inside your thali" picture (studio/thali-inside.js) listens for this */
+      window.VWPlate = items; document.dispatchEvent(new CustomEvent('vw-plate'));
       var v = $('#plateVerdict'), tips = [], cls = '', head;
       if (!en.length) { v.className = 'st-verdict'; v.innerHTML = bi('Empty plate — add some Indian foods to begin.', 'खाली थाली — शुरू करने के लिए भोजन जोड़ें।'); return; }
       if (t.p < 18) tips.push(bi('Protein is low. Add grilled paneer, soya chunks, moong dal, sprouts or boiled eggs.', 'प्रोटीन कम है। पनीर, सोया चंक्स, मूंग दाल, स्प्राउट्स या उबले अंडे जोड़ें।'));
