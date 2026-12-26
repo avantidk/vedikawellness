@@ -114,6 +114,25 @@
   "url": "/classes/sleep/"
  },
  {
+  "slug": "sugar",
+  "title": {
+   "en": "Sugar: The Sweet Truth",
+   "hi": "चीनी: मीठा सच"
+  },
+  "summary": {
+   "en": "Natural vs added sugar, how much is OK, sugar in packets, white sugar vs gur vs honey, myths and easy swaps.",
+   "hi": "प्राकृतिक और ऐडेड शुगर, कितनी ठीक है, पैकेट में कितनी चीनी, सफ़ेद चीनी बनाम गुड़ बनाम शहद, भ्रम और आसान बदलाव।"
+  },
+  "category": {
+   "en": "Macronutrients",
+   "hi": "मैक्रोन्यूट्रिएंट्स"
+  },
+  "minutes": 15,
+  "slides": 21,
+  "quiz": 5,
+  "url": "/classes/sugar/"
+ },
+ {
   "slug": "testimonials",
   "title": {
    "en": "Real People, Real Transformations",

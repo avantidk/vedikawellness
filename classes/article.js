@@ -11,7 +11,7 @@ const VWArticle = (function () {
     const T = (hi, en) => currentLang === 'hi' ? hi : en;
 
     // keys that carry layout/styling, media or branding rather than reader text
-    const SKIP = new Set(['type', 'arrangement', 'icon', 'color', 'badgeColor', 'accentTheme', 'tag', 'id', 'image', 'beforeImg', 'afterImg',
+    const SKIP = new Set(['kind', 'aria', 'curve', 'type', 'arrangement', 'icon', 'color', 'badgeColor', 'accentTheme', 'tag', 'id', 'image', 'beforeImg', 'afterImg',
         'goodImg', 'badImg', 'goodEmoji', 'badEmoji', 'emoji', 'category', 'status', 'num', 'step', 'foods', 'stats', 'barKey', 'barMax',
         'noMacroBar', 'brandName', 'website', 'phone', 'pillars', 'credentials', 'coachName', 'beforeLabel', 'afterLabel', 'tone', 'key',
         'min', 'max', 'unit', 'article', 'widget']);

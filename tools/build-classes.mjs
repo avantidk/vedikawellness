@@ -78,7 +78,7 @@ function symbols(list, left, dur, del, inSlide) {
    (and to search engines and readers without JavaScript). */
 function lessonText(t) {
   const isText = o => o && typeof o === 'object' && !Array.isArray(o) && typeof o.en === 'string';
-  const SKIP = new Set(['tag', 'image', 'icon', 'arrangement', 'type', 'website', 'phone', 'brandName', 'badge', 'num', 'color', 'emoji']);
+  const SKIP = new Set(['tag', 'image', 'icon', 'arrangement', 'type', 'website', 'phone', 'brandName', 'badge', 'num', 'color', 'emoji', 'aria', 'curve']);
   const seen = new Set();
   const collect = (v, out) => {
     if (isText(v)) { const k = v.en.trim(); if (k && !seen.has(k)) { seen.add(k); out.push(v); } return; }
@@ -182,7 +182,7 @@ function hubPage(topics, legacy, v) {
   <div class="hc-body" style="padding-top:1.2rem"><div class="hc-meta"><span>📖 ${a.minutes} ${bi({ en: 'min read', hi: 'मिनट पढ़ें' })}</span></div><h3>${bi(a.title)}</h3><p>${bi(a.summary)}</p></div></a>`).join('\n') + `</div></div>` : '';
   const meta = {
     title: 'Health Classes: Interactive Nutrition Lessons',
-    desc: 'Free interactive health classes in Hindi and English on protein, carbs, fats, fibre, water and sleep: slides or article, a short quiz, and PDF or PowerPoint downloads.'
+    desc: 'Free interactive health classes in Hindi and English on protein, carbs, fats, fibre, water, sleep and sugar: slides or article, a short quiz, and PDF or PowerPoint downloads.'
   };
   const head = `<title>${meta.title}</title>
 <meta name="description" content="${meta.desc}">

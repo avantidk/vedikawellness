@@ -2,7 +2,10 @@
    VEDIKA HEALTH CLASSES - EXTRA SLIDE TYPES
    Interactive tools that any topic can drop into its slide list:
      poll, hours-poll, sleep-cycle, sleep-compare, caffeine, flip-cards,
-     artery, lipid-checker, waist-check, oil-counter, challenge
+     artery, lipid-checker, waist-check, oil-counter, challenge,
+     sugar-sort, sugar-body, sugar-limit, sugar-day, sugar-inside, sugar-compare,
+     sugar-label, sources
+   Any of these slides can carry a "source" text: it is printed under the slide.
    Each one is a function (slide, ctx) -> html, registered on VW_EXTRA.
    Add a new interactive slide type here once and every topic can use it.
    ===================================================================== */
@@ -116,8 +119,81 @@
     W.day = i => { W.days[i] = !W.days[i]; const n = Object.values(W.days).filter(Boolean).length; renderSlide(); if (n === 7) VWQuiz.celebrate(); };
 
 
+    /* ---------- sugar class: state and drawing ---------- */
+    const TSP = 4;                                                    /* 1 level teaspoon of sugar = about 4 g */
+    const one = n => (Math.round(n * 10) / 10).toString();
+    const bySl = type => slidesData.find(x => x.type === type) || {};
+    const put = (id, html) => { const e = document.getElementById(id); if (e) e.innerHTML = html; };
+    const mark = (attr, val, cls) => document.querySelectorAll(`#slide-content [${attr}]`).forEach(b => { b.className = b.getAttribute(attr) === String(val) ? 'on ' + cls : ''; });
+    const cubes = (n, warnAt, cls) => Array.from({ length: Math.ceil(n - 0.05) }, (_, i) => `<i class="sg-cube${i >= warnAt ? ' over' : ''}${n - i < 0.75 ? ' half' : ''} ${cls || ''}" style="--i:${i}"></i>`).join('');
+    W.sort = {}; W.body = 'fruit'; W.lim = 1; W.dayN = {}; W.ins = 0; W.sw = 'tsp'; W.lab = {}; W.labBad = {};
+
+    W.sortOut = s => {
+        const done = s.items.filter((_, i) => W.sort[i]).length, ok = s.items.filter((x, i) => W.sort[i] === x.kind).length;
+        return `<div class="sg-sort">${s.items.map((x, i) => {
+            const a = W.sort[i], right = a === x.kind;
+            return `<div class="sg-card accent-box ${a ? (right ? 'ok' : 'no') : ''}"><div class="sg-cimg"><img src="${x.image}" alt="${esc(L(x.name))}" loading="lazy">${a ? `<span class="sg-stamp ${x.kind}">${x.kind === 'n' ? '🌿 ' + T('प्राकृतिक', 'Natural') : '🥄 ' + T('ऐडेड', 'Added')}</span>` : ''}</div>
+                <b class="contrast-card-title">${L(x.name)}</b>
+                ${a ? `<p class="sg-why">${right ? '✅' : '❌'} ${L(x.why)}</p>` : `<div class="sg-ab"><button data-action="VWW.sortPick" data-args="[${i},&quot;n&quot;]">🌿 ${T('प्राकृतिक', 'Natural')}</button><button data-action="VWW.sortPick" data-args="[${i},&quot;a&quot;]">🥄 ${T('ऐडेड', 'Added')}</button></div>`}</div>`;
+        }).join('')}</div>
+        <p class="vs-react primary-text">${done ? `${ok} / ${done} ${T('सही', 'right')} ${done === s.items.length ? (ok === done ? '🏆' : '👏') : ''}` : '👆 ' + T('हर चीज़ के लिए चुनें', 'Choose for each food')}</p>`;
+    };
+    W.sortPick = (i, k) => { const s = bySl('sugar-sort'); if (W.sort[i]) return; W.sort[i] = k; put('sg-sort', W.sortOut(s)); VWFit(); if (s.items.every((x, j) => W.sort[j] === x.kind)) VWQuiz.celebrate(); };
+
+    W.bodyPick = k => { W.body = k; mark('data-b', k, k === 'fruit' ? 'sg-g' : 'bad'); put('sg-body', W.bodyOut(bySl('sugar-body'))); };
+    W.bodyOut = s => {
+        const f = W.body === 'fruit', d = s[W.body], col = f ? '#16a34a' : '#e11d48', n = f ? 5 : 14, dur = f ? 7 : 3;
+        const path = 'M60 150C120 150 130 150 190 150S300 150 350 150S430 150 480 150';
+        const lab = (x, y, t) => `<text x="${x}" y="${y}" text-anchor="middle" class="sg-t">${t}</text>`;
+        const ends = [['M480 150C540 150 560 60 625 60', 60], ['M480 150H625', 150], ['M480 150C540 150 560 240 625 240', 240]];
+        const busy = f ? 0 : 2;
+        return `<div class="sg-journey accent-box"><svg viewBox="0 0 815 300" role="img" aria-label="${esc(L(d.aria))}">
+            <path d="${path}" class="sg-tube"/>${ends.map((e, i) => `<path d="${e[0]}" class="sg-tube thin" ${i === busy ? `style="stroke:${col};stroke-opacity:.45"` : ''}/>`).join('')}
+            <circle cx="60" cy="150" r="42" fill="#fff" stroke="${col}" stroke-width="5"/><text x="60" y="166" text-anchor="middle" font-size="44">${f ? '🍎' : '🥤'}</text>
+            <rect x="180" y="96" width="112" height="108" rx="44" fill="#fde68a" stroke="#d97706" stroke-width="4"/>
+            ${f ? `<g class="sg-net">${[0, 1, 2, 3].map(i => `<path d="M${200 + i * 24} 104V196M186 ${120 + i * 20}H286"/>`).join('')}</g>` : ''}
+            <rect x="372" y="104" width="112" height="92" rx="46" fill="#fecaca" stroke="#dc2626" stroke-width="4"/><text x="428" y="164" text-anchor="middle" font-size="40">🩸</text>
+            ${[['💪', T('मसल', 'Muscles')], ['🫀', T('लिवर', 'Liver')], ['🟡', T('चर्बी', 'Fat store')]].map((o, i) => `<g ${i === busy ? 'class="sg-pulse"' : ''}><circle cx="650" cy="${ends[i][1]}" r="34" fill="#fff" stroke="${i === busy ? col : '#94a3b8'}" stroke-width="4"/>${i === 1 ? `<path d="M628 142q6-14 26-12q20 2 19 14q-2 16-22 19q-10 2-15 8q-10-10-8-29z" fill="#9a3412"/>` : `<text x="650" y="${ends[i][1] + 12}" text-anchor="middle" font-size="32">${o[0]}</text>`}</g><text x="692" y="${ends[i][1] + 7}" class="sg-t">${o[1]}</text>`).join('')}
+            ${lab(60, 222, T('मुँह', 'Mouth'))}${lab(236, 232, f ? T('फाइबर = ब्रेक', 'Fibre = brake') : T('कोई ब्रेक नहीं', 'No brake'))}${lab(428, 226, T('खून', 'Blood'))}
+            <g class="sg-dots">${Array.from({ length: n }, (_, i) => `<rect x="-7" y="-7" width="14" height="14" rx="3" fill="#fff" stroke="${col}" stroke-width="3"><animateMotion dur="${dur}s" begin="-${(i * dur / n).toFixed(2)}s" repeatCount="indefinite" path="${path}${ends[f ? i % 2 : [2, 1, 2, 0][i % 4]][0].slice(8)}"/></rect>`).join('')}</g>
+        </svg></div>
+        <div class="sg-low"><div class="sg-curve accent-box"><p class="contrast-card-title">${T('खून में शुगर, खाने के बाद', 'Blood sugar after you have it')}</p><svg viewBox="0 0 400 130" role="img" aria-label="${esc(L(d.curve))}"><rect x="0" y="62" width="400" height="44" fill="#bbf7d0" opacity=".6"/><path pathLength="100" class="sg-line" stroke="${col}" d="${f ? 'M8 98C70 98 90 64 160 64S290 92 392 96' : 'M8 98C50 98 62 10 112 10S190 118 250 116S330 100 392 98'}"/></svg><small class="muted-text">${T('समझाने के लिए चित्र, माप नहीं', 'A picture to explain, not a measurement')}</small></div>
+        <div class="sg-pts">${d.points.map(p => `<p class="accent-box contrast-card-title"><span>${p.emoji}</span>${L(p.text)}</p>`).join('')}</div></div>`;
+    };
+
+    W.limPick = i => { W.lim = i; mark('data-l', i, 'sg-l' + i); put('sg-lim', W.limOut(bySl('sugar-limit'))); };
+    W.limOut = s => { const l = s.levels[W.lim]; return `<p class="sg-huge sg-c${W.lim}">${L(l.big)}</p><div class="sg-row">${l.tsp ? cubes(l.tsp, 6) : '<span class="sg-zero">🚫🥄</span>'}</div><p class="vs-msg contrast-card-title">${L(l.text)}</p><p class="muted-text sg-small">${T('1 डली = 1 छोटा चम्मच ≈ 4 g', '1 cube = 1 teaspoon ≈ 4 g')}</p>`; };
+
+    W.dayAdd = (i, d) => { const s = bySl('sugar-day'); W.dayN[i] = Math.max(0, Math.min(9, (W.dayN[i] || 0) + d)); put('sg-n' + i, W.dayN[i]); put('sg-jar', W.dayOut(s)); };
+    W.dayOut = s => {
+        const g = s.items.reduce((a, x, i) => a + (W.dayN[i] || 0) * x.g, 0), t = g / TSP, pct = Math.min(100, g / 75 * 100), k = g <= 25 ? 0 : g <= 50 ? 1 : 2;
+        const msg = !g ? T('👈 अपना आज का दिन जोड़ें', '👈 Add what you had today') : [T('😊 बढ़िया! सीमा के भीतर', '😊 Great! Inside the limit'), T('😐 25 g की सीमा पार', '😐 Over the 25 g target'), T('😮 50 g से भी ज़्यादा!', '😮 Even over 50 g!')][k];
+        return `<div class="sg-jarbox"><div class="sg-jar"><i class="sg-fill k${k}" style="height:${pct}%"></i><u style="bottom:33.3%"><b>25 g</b></u><u style="bottom:66.6%"><b>50 g</b></u></div>
+            <div><p class="sg-huge sg-c${k === 2 ? 2 : k + 1}">${one(t)} <small>${T('चम्मच', 'tsp')}</small></p><p class="vs-msg contrast-card-title">= ${one(g)} g ${T('ऐडेड शुगर', 'added sugar')}</p></div></div>
+            <p class="vs-msg contrast-card-title">${msg}</p><div class="sg-row sm">${cubes(Math.min(t, 30), 25 / TSP)}</div>`;
+    };
+
+    W.inPick = i => { W.ins = i; mark('data-p', i, ''); put('sg-in', W.inOut(bySl('sugar-inside'))); };
+    W.inOut = s => {
+        const p = s.products[W.ins], g = p.per100 * p.amount / 100, t = g / TSP, day = Math.round(g / 25 * 100);
+        return `<div class="sg-see"><div class="sg-packimg"><img src="${p.image}" alt="${esc(L(p.name))}"></div><div class="sg-glass" role="img" aria-label="${one(t)} ${T('चम्मच चीनी', 'teaspoons of sugar')}"><div class="sg-heap">${cubes(t, 25 / TSP, 'drop')}</div></div></div>
+            <div class="sg-facts"><h3>${L(p.name)} <small>${L(p.serve)}</small></h3><p class="sg-huge">${one(t)} <small>${T('चम्मच ऐडेड शुगर', 'tsp added sugar')}</small></p>
+            <div class="sg-meter"><i style="--w:${Math.min(day, 100)}%" class="${day > 100 ? 'k2' : day > 40 ? 'k1' : 'k0'}"></i></div><p class="vs-msg">${one(g)} g = ${T(`दिन की 25 g सीमा का ${day}%`, `${day}% of the 25 g daily target`)}</p></div>`;
+    };
+
+    W.swPick = m => { W.sw = m; mark('data-m', m, 'sg-g'); put('sg-sw', W.swOut(bySl('sugar-compare'))); };
+    W.swOut = s => {
+        const k = W.sw === 'tsp' ? .05 : 1;
+        const bar = (lab, v, w, c) => `<div class="sg-b"><span class="contrast-card-title">${lab}</span><b class="contrast-card-title">${v}</b><div class="vs-bar"><i style="width:${Math.min(100, w)}%;background:${c}"></i></div></div>`;
+        return s.items.map(x => { const fe = x.iron * k, need = fe / 19 * 100; return `<div class="sg-sweet accent-box"><div class="sg-cimg"><img src="${x.image}" alt="${esc(L(x.name))}" loading="lazy"><span class="sg-stamp a">🥄 ${T('ऐडेड शुगर', 'Added sugar')}</span></div><h3 class="contrast-card-title">${L(x.name)}</h3><p class="muted-text">${L(x.what)}</p>
+            ${bar(T('कैलोरी', 'Calories'), Math.round(x.kcal * k) + ' kcal', x.kcal / 4, '#ea580c')}${bar(T('दिन के आयरन का', 'Of daily iron need'), (need < 1 ? '<1' : Math.round(need)) + '%', need, '#0f766e')}</div>`; }).join('');
+    };
+
+    W.labPick = i => { const s = bySl('sugar-label'); if (s.words[i].sugar) W.lab[i] = 1; else W.labBad[i] = 1; put('sg-lab', W.labOut(s)); if (s.words.every((w, j) => !w.sugar || W.lab[j]) && s.words[i].sugar) VWQuiz.celebrate(); };
+    W.labOut = s => { const all = s.words.filter(w => w.sugar).length, n = Object.keys(W.lab).length; return `<p class="sg-pt">🍪 ${L(s.packTitle)}</p><p class="sg-ing"><b>${T('सामग्री', 'INGREDIENTS')}:</b> ${s.words.map((w, i) => `<button data-action="VWW.labPick" data-args="[${i}]" class="${W.lab[i] ? 'hit' : W.labBad[i] ? 'miss' : ''}">${L(w)}</button>`).join(' ')}</p><p class="sg-score">🔎 ${n} / ${all} ${T('छिपी शुगर मिली', 'hidden sugars found')} ${n === all ? '🏆' : ''}</p>`; };
+
     /* ---------- fats class only: scale each slide up (or down) to fill the stage ---------- */
-    const FATS = typeof TOPIC !== 'undefined' && ['fats', 'fibre', 'water', 'sleep'].includes(TOPIC.slug);
+    const FATS = typeof TOPIC !== 'undefined' && ['fats', 'fibre', 'water', 'sleep', 'sugar'].includes(TOPIC.slug);
     if (FATS) document.body.classList.add('vf-fats');
     if (FATS && TOPIC.slug !== 'fats') document.body.classList.add('vf-fibre');
     if (typeof TOPIC !== 'undefined' && TOPIC.slug === 'testimonials') document.body.classList.add('vt-wide');
@@ -394,6 +470,54 @@
             </div>`;
         },
 
+        /* ---------- sugar class widgets (sg-*): styles in classes.css ---------- */
+        'sugar-sort': (s, c) => `${head(s, c)}<div id="sg-sort">${W.sortOut(s)}</div>`,
+
+        'sugar-body': (s, c) => `${head(s, c)}
+            <div class="vs-toggle anim-item">
+                <button data-action="VWW.bodyPick" data-arg="fruit" data-b="fruit" class="${W.body === 'fruit' ? 'on sg-g' : ''}">🍎 ${T('पूरा फल', 'Whole fruit')}</button>
+                <button data-action="VWW.bodyPick" data-arg="drink" data-b="drink" class="${W.body === 'drink' ? 'on bad' : ''}">🥤 ${T('मीठी ड्रिंक', 'Sugary drink')}</button>
+            </div>
+            <div id="sg-body" class="anim-item anim-delay-1">${W.bodyOut(s)}</div>`,
+
+        'sugar-limit': (s, c) => `${head(s, c)}
+            <div class="vs-toggle anim-item">${s.levels.map((l, i) => `<button data-action="VWW.limPick" data-args="[${i}]" data-l="${i}" class="${W.lim === i ? 'on sg-l' + i : ''}">${l.emoji} ${L(l.label)}</button>`).join('')}</div>
+            <div id="sg-lim" class="sg-panel accent-box anim-item anim-delay-1">${W.limOut(s)}</div>`,
+
+        'sugar-day': (s, c) => `${head(s, c)}
+            <div class="sg-day anim-item anim-delay-1">
+                <div class="sg-items">${s.items.map((x, i) => `<div class="sg-item accent-box">
+                    <span class="sg-pic">${x.image ? `<img src="${x.image}" alt="" loading="lazy">` : x.emoji}</span>
+                    <span class="sg-name"><b class="contrast-card-title">${L(x.name)}</b><small class="muted-text">${L(x.serve)} • ${x.g} g</small></span>
+                    <span class="sg-step"><button data-action="VWW.dayAdd" data-args="[${i},-1]" aria-label="${T('घटाएँ', 'Less')}: ${esc(L(x.name))}">−</button><output id="sg-n${i}">${W.dayN[i] || 0}</output><button data-action="VWW.dayAdd" data-args="[${i},1]" aria-label="${T('बढ़ाएँ', 'More')}: ${esc(L(x.name))}">+</button></span>
+                </div>`).join('')}</div>
+                <div id="sg-jar" class="sg-panel accent-box" aria-live="polite">${W.dayOut(s)}</div>
+            </div>`,
+
+        'sugar-inside': (s, c) => `${head(s, c)}
+            <div class="sg-in anim-item anim-delay-1">
+                <div class="sg-shelf">${s.products.map((p, i) => `<button data-action="VWW.inPick" data-args="[${i}]" data-p="${i}" class="${W.ins === i ? 'on' : ''}" aria-label="${esc(L(p.name))}"><img src="${p.image}" alt="" loading="lazy"><span>${L(p.name)}</span></button>`).join('')}</div>
+                <div id="sg-in" class="sg-window" aria-live="polite">${W.inOut(s)}</div>
+            </div>
+            <p class="sg-more"><a href="https://vedikawellness.com${currentLang === 'hi' ? '/hi' : ''}/studio/whats-inside/" target="_blank" rel="noopener" class="vf-btn">🔍 ${T('हर सामग्री देखें: “अंदर क्या है” टूल', 'See every ingredient: open “What’s Inside”')}</a></p>`,
+
+        'sugar-compare': (s, c) => `${head(s, c)}
+            <div class="vs-toggle anim-item">
+                <button data-action="VWW.swPick" data-arg="tsp" data-m="tsp" class="${W.sw === 'tsp' ? 'on sg-g' : ''}">🥄 ${T('1 चम्मच (5 g)', '1 teaspoon (5 g)')}</button>
+                <button data-action="VWW.swPick" data-arg="big" data-m="big" class="${W.sw === 'big' ? 'on sg-g' : ''}">⚖️ 100 g</button>
+            </div>
+            <div id="sg-sw" class="sg-sw anim-item anim-delay-1">${W.swOut(s)}</div>
+            <div class="mt-4 p-3.5 sm:p-4 rounded-2xl primary-bg text-white text-sm sm:text-base lg:text-[17px] font-bold shadow-md flex items-center gap-3 anim-item anim-delay-3"><i class="fa-solid fa-lightbulb text-amber-300 text-xl shrink-0"></i><span ${c.editable(`takeaway.${currentLang}`)}>${L(s.takeaway)}</span></div>`,
+
+        'sugar-label': (s, c) => `${head(s, c)}
+            <div class="sg-lab anim-item anim-delay-1">
+                <div id="sg-lab" class="sg-pack">${W.labOut(s)}</div>
+                <div class="sg-tips">${s.tips.map(t => `<div class="sg-tip accent-box"><span>${t.emoji}</span><div><b class="contrast-card-title">${L(t.title)}</b><p class="muted-text">${L(t.text)}</p></div></div>`).join('')}</div>
+            </div>`,
+
+        'sources': (s, c) => `${head(s, c)}
+            <div class="sg-srcs anim-item anim-delay-1">${s.items.map(x => `<a class="accent-box" href="${esc(x.url)}" target="_blank" rel="noopener"><b class="primary-text">${esc(x.org)}</b><span class="contrast-card-title">${L(x.title)}</span></a>`).join('')}</div>`,
+
         'challenge': (s, c) => {
             const days = s.days || [];
             const n = days.filter((_, i) => W.days[i]).length;
@@ -426,4 +550,10 @@
             }
         }
     };
+
+    /* "source" line under any extra slide */
+    Object.keys(VW_EXTRA).filter(k => k !== '_after').forEach(k => {
+        const draw = VW_EXTRA[k];
+        VW_EXTRA[k] = (s, c) => draw(s, c) + (s.source ? `<p class="sg-source muted-text">📚 ${T('स्रोत', 'Source')}: ${L(s.source)}</p>` : '');
+    });
 })();

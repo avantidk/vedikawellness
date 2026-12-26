@@ -1,0 +1,2175 @@
+{
+ "slug": "sugar",
+ "order": 7,
+ "title": {
+  "en": "Sugar: The Sweet Truth",
+  "hi": "चीनी: मीठा सच"
+ },
+ "summary": {
+  "en": "Natural vs added sugar, how much is OK, sugar in packets, white sugar vs gur vs honey, myths and easy swaps.",
+  "hi": "प्राकृतिक और ऐडेड शुगर, कितनी ठीक है, पैकेट में कितनी चीनी, सफ़ेद चीनी बनाम गुड़ बनाम शहद, भ्रम और आसान बदलाव।"
+ },
+ "category": {
+  "en": "Macronutrients",
+  "hi": "मैक्रोन्यूट्रिएंट्स"
+ },
+ "categoryKey": "macronutrients",
+ "minutes": 15,
+ "level": {
+  "en": "Beginner",
+  "hi": "शुरुआती"
+ },
+ "icon": "fa-cubes-stacked",
+ "image": "/img/classes/sugar-share.jpg",
+ "date": "2026-12-26",
+ "theme": "theme-coral",
+ "bgAnim": "bg-anim-bubbles",
+ "symbols": [
+  "fa-cubes-stacked",
+  "fa-candy-cane",
+  "fa-apple-whole",
+  "fa-cookie-bite",
+  "fa-mug-hot"
+ ],
+ "emoji": "🍬",
+ "cover": {
+  "from": "#be123c",
+  "to": "#fda4af",
+  "emojis": [
+   "🍬",
+   "🍎",
+   "🍫",
+   "🥤",
+   "🍯",
+   "🍪"
+  ]
+ },
+ "slides": [
+  {
+   "type": "front-branding",
+   "arrangement": "default",
+   "tag": {
+    "en": "Welcome • Intro",
+    "hi": "स्वागत है • Welcome"
+   },
+   "topTagline": {
+    "hi": "बेहतर स्वास्थ्य  •  खुशहाल जीवन  •  मजबूत आप",
+    "en": "Better Health  •  Happier Life  •  A Stronger You"
+   },
+   "brandName": "Vedika Health and Wellness",
+   "website": "vedikawellness.com",
+   "phone": "+91 8193989452",
+   "mainHeadline": {
+    "en": "Sugar:",
+    "hi": "चीनी:"
+   },
+   "subHeadline": {
+    "en": "The Sweet Truth",
+    "hi": "मीठा सच"
+   },
+   "subCaption": {
+    "en": "Natural or added? Your body can tell the difference",
+    "hi": "प्राकृतिक या ऐडेड? शरीर फ़र्क समझता है"
+   },
+   "image": "/img/sugar/cover.webp",
+   "pillars": [
+    {
+     "icon": "fa-weight-scale",
+     "color": "bg-sky-100 text-sky-700",
+     "label": {
+      "en": "Weight Loss / Gain",
+      "hi": "वज़न घटाना / बढ़ाना"
+     }
+    },
+    {
+     "icon": "fa-utensils",
+     "color": "bg-amber-100 text-amber-700",
+     "label": {
+      "en": "Diet Plan",
+      "hi": "डाइट प्लान"
+     }
+    },
+    {
+     "icon": "fa-heart-pulse",
+     "color": "bg-rose-100 text-rose-700",
+     "label": {
+      "en": "Health Awareness",
+      "hi": "स्वास्थ्य जागरूकता"
+     }
+    },
+    {
+     "icon": "fa-clipboard-check",
+     "color": "bg-emerald-100 text-emerald-700",
+     "label": {
+      "en": "Full Body Check",
+      "hi": "फुल बॉडी चेक"
+     }
+    },
+    {
+     "icon": "fa-user-check",
+     "color": "bg-teal-100 text-teal-700",
+     "label": {
+      "en": "Personal Coaching",
+      "hi": "पर्सनल कोचिंग"
+     }
+    },
+    {
+     "icon": "fa-chalkboard-user",
+     "color": "bg-purple-100 text-purple-700",
+     "label": {
+      "en": "Online / Offline Classes",
+      "hi": "ऑनलाइन / ऑफलाइन क्लास"
+     }
+    },
+    {
+     "icon": "fa-spa",
+     "color": "bg-indigo-100 text-indigo-700",
+     "label": {
+      "en": "Yoga / Naturopathy",
+      "hi": "योग / प्राकृतिक चिकित्सा"
+     }
+    },
+    {
+     "icon": "fa-leaf",
+     "color": "bg-orange-100 text-orange-700",
+     "label": {
+      "en": "Body Detox",
+      "hi": "बॉडी डिटॉक्स"
+     }
+    }
+   ]
+  },
+  {
+   "type": "disclaimer",
+   "arrangement": "default",
+   "tag": {
+    "hi": "महत्वपूर्ण सूचना • Disclaimer",
+    "en": "Important Notice • Disclaimer"
+   },
+   "title": {
+    "hi": "महत्वपूर्ण अस्वीकरण (Disclaimer)",
+    "en": "Important Educational Disclaimer"
+   },
+   "subtitle": {
+    "hi": "कृपया इस सत्र को शुरू करने से पहले ध्यान दें",
+    "en": "Please read carefully before we begin today’s session"
+   },
+   "points": [
+    {
+     "icon": "fa-user-shield",
+     "title": {
+      "hi": "मैं कोई डॉक्टर नहीं हूँ (Not a Doctor)",
+      "en": "I Am Not a Doctor"
+     },
+     "desc": {
+      "hi": "मैं एक सर्टिफाइड फिटनेस और वेलनेस कोच हूँ, न कि कोई चिकित्सा डॉक्टर।",
+      "en": "I am a Certified Fitness Trainer & Wellness Coach, not a licensed medical doctor."
+     }
+    },
+    {
+     "icon": "fa-ban",
+     "title": {
+      "hi": "किसी बीमारी का इलाज या निदान नहीं",
+      "en": "No Diagnosis or Cure"
+     },
+     "desc": {
+      "hi": "मैं यहाँ किसी भी बीमारी का निदान (Diagnose), उपचार या इलाज (Cure) करने के लिए नहीं हूँ।",
+      "en": "I am not here to diagnose, treat, prevent, or cure any disease or health condition."
+     }
+    },
+    {
+     "icon": "fa-graduation-cap",
+     "title": {
+      "hi": "केवल शिक्षा और जागरूकता के लिए",
+      "en": "For Educational Purpose Only"
+     },
+     "desc": {
+      "hi": "यह सत्र केवल सामान्य स्वास्थ्य, पोषण और जीवनशैली की जानकारी देने के उद्देश्य से है।",
+      "en": "This session is strictly for general health education and nutrition awareness purposes only."
+     }
+    },
+    {
+     "icon": "fa-comments",
+     "title": {
+      "hi": "स्वास्थ्य समस्या होने पर डॉक्टर से सलाह लें",
+      "en": "Consult Your Doctor"
+     },
+     "desc": {
+      "hi": "यदि आपको किडनी, लिवर या अन्य कोई स्वास्थ्य समस्या है, तो कृपया अपने डॉक्टर से परामर्श अवश्य लें।",
+      "en": "If you have kidney, liver, or any medical condition, please consult your doctor before diet changes."
+     }
+    }
+   ]
+  },
+  {
+   "type": "hours-poll",
+   "arrangement": "default",
+   "tag": {
+    "en": "Quick Poll • Warm-up",
+    "hi": "झटपट पोल • शुरुआत"
+   },
+   "title": {
+    "en": "How much sugar do you eat in a day?",
+    "hi": "आप दिन में कितनी चीनी खाते हैं?"
+   },
+   "subtitle": {
+    "en": "Chai, biscuits, mithai, cold drinks: count it all",
+    "hi": "चाय, बिस्किट, मिठाई, कोल्ड ड्रिंक: सब जोड़ें"
+   },
+   "options": [
+    {
+     "emoji": "🥄",
+     "label": {
+      "en": "0–3 spoons",
+      "hi": "0–3 चम्मच"
+     },
+     "reaction": {
+      "en": "Superb! Let us check for hidden sugar.",
+      "hi": "शानदार! चलिए छिपी चीनी भी देखें।"
+     }
+    },
+    {
+     "emoji": "☕",
+     "label": {
+      "en": "4–6 spoons",
+      "hi": "4–6 चम्मच"
+     },
+     "reaction": {
+      "en": "Close to the healthy limit.",
+      "hi": "सेहतमंद सीमा के आसपास।"
+     }
+    },
+    {
+     "emoji": "🍬",
+     "label": {
+      "en": "7–12 spoons",
+      "hi": "7–12 चम्मच"
+     },
+     "reaction": {
+      "en": "Above the target. Easy to fix!",
+      "hi": "लक्ष्य से ज़्यादा। सुधारना आसान है!"
+     }
+    },
+    {
+     "emoji": "🤷",
+     "label": {
+      "en": "No idea",
+      "hi": "पता नहीं"
+     },
+     "reaction": {
+      "en": "Most people don’t know. You will, soon!",
+      "hi": "ज़्यादातर लोगों को पता नहीं होता। आपको अभी पता चलेगा!"
+     }
+    }
+   ]
+  },
+  {
+   "type": "vf-cards",
+   "arrangement": "default",
+   "tag": {
+    "en": "Two Kinds",
+    "hi": "दो तरह की चीनी"
+   },
+   "title": {
+    "en": "Natural or added?",
+    "hi": "प्राकृतिक या ऐडेड?"
+   },
+   "subtitle": {
+    "en": "One comes inside food. The other is put in.",
+    "hi": "एक खाने के अंदर होती है। दूसरी ऊपर से डाली जाती है।"
+   },
+   "cards": [
+    {
+     "tone": "emerald",
+     "emoji": "🌿",
+     "badge": {
+      "en": "Natural",
+      "hi": "प्राकृतिक"
+     },
+     "title": {
+      "en": "Nature packed it",
+      "hi": "कुदरत ने पैक की"
+     },
+     "text": {
+      "en": "Already inside whole fruit, vegetables and plain milk.",
+      "hi": "पूरे फल, सब्ज़ी और सादे दूध में पहले से मौजूद।"
+     },
+     "image": "/img/photos/1619566636858-adf3ef46400b-500.webp"
+    },
+    {
+     "tone": "rose",
+     "emoji": "🥄",
+     "badge": {
+      "en": "Added",
+      "hi": "ऐडेड"
+     },
+     "title": {
+      "en": "Someone put it in",
+      "hi": "किसी ने ऊपर से डाली"
+     },
+     "text": {
+      "en": "White sugar, brown sugar, gur, honey and syrups. At home or in a factory.",
+      "hi": "सफ़ेद चीनी, ब्राउन शुगर, गुड़, शहद और सिरप। घर में या फ़ैक्ट्री में।"
+     },
+     "image": "/img/sugar/white.webp"
+    }
+   ],
+   "takeaway": {
+    "en": "The sweet part is nearly the same. The packing is different: fruit brings fibre, water and vitamins.",
+    "hi": "मिठास लगभग एक जैसी है। फ़र्क पैकिंग का है: फल साथ में फाइबर, पानी और विटामिन लाता है।"
+   },
+   "source": {
+    "en": "US FDA, Added Sugars on the label",
+    "hi": "US FDA, लेबल पर ऐडेड शुगर"
+   }
+  },
+  {
+   "type": "sugar-sort",
+   "arrangement": "default",
+   "tag": {
+    "en": "Game Time",
+    "hi": "खेल का समय"
+   },
+   "title": {
+    "en": "Natural or added? You decide",
+    "hi": "प्राकृतिक या ऐडेड? आप बताएँ"
+   },
+   "subtitle": {
+    "en": "Two of these fool most people",
+    "hi": "इनमें से दो ज़्यादातर लोगों को चकमा देते हैं"
+   },
+   "items": [
+    {
+     "kind": "n",
+     "image": "/img/products/banana.webp",
+     "name": {
+      "en": "Banana",
+      "hi": "केला"
+     },
+     "why": {
+      "en": "Whole fruit, with fibre",
+      "hi": "पूरा फल, फाइबर के साथ"
+     }
+    },
+    {
+     "kind": "a",
+     "image": "/img/products/coke.webp",
+     "name": {
+      "en": "Cola",
+      "hi": "कोला"
+     },
+     "why": {
+      "en": "Sugar mixed in water",
+      "hi": "पानी में घुली चीनी"
+     }
+    },
+    {
+     "kind": "a",
+     "image": "/img/photos/1558642452-9d2a7deb7f62-500.webp",
+     "name": {
+      "en": "Honey in chai",
+      "hi": "चाय में शहद"
+     },
+     "why": {
+      "en": "Surprise! It counts as added",
+      "hi": "चौंक गए? यह भी ऐडेड है"
+     }
+    },
+    {
+     "kind": "n",
+     "image": "/img/products/curd.webp",
+     "name": {
+      "en": "Plain dahi",
+      "hi": "सादा दही"
+     },
+     "why": {
+      "en": "Only milk’s own sugar",
+      "hi": "सिर्फ दूध की अपनी चीनी"
+     }
+    },
+    {
+     "kind": "a",
+     "image": "/img/products/ketchup.webp",
+     "name": {
+      "en": "Ketchup",
+      "hi": "केचप"
+     },
+     "why": {
+      "en": "About a quarter is added sugar",
+      "hi": "करीब एक चौथाई ऐडेड शुगर"
+     }
+    },
+    {
+     "kind": "n",
+     "image": "/img/products/dates.webp",
+     "name": {
+      "en": "Dates",
+      "hi": "खजूर"
+     },
+     "why": {
+      "en": "Natural, but dense. Take 2",
+      "hi": "प्राकृतिक, पर गाढ़ी। 2 लें"
+     }
+    },
+    {
+     "kind": "a",
+     "image": "/img/sugar/jaggery.webp",
+     "name": {
+      "en": "Gur in kheer",
+      "hi": "खीर में गुड़"
+     },
+     "why": {
+      "en": "Surprise! Gur is added too",
+      "hi": "चौंक गए? गुड़ भी ऐडेड है"
+     }
+    },
+    {
+     "kind": "a",
+     "image": "/img/products/parleg.webp",
+     "name": {
+      "en": "Glucose biscuit",
+      "hi": "ग्लूकोज़ बिस्किट"
+     },
+     "why": {
+      "en": "One fourth is sugar",
+      "hi": "एक चौथाई चीनी"
+     }
+    }
+   ],
+   "source": {
+    "en": "US FDA and WHO definitions; pack labels",
+    "hi": "US FDA और WHO की परिभाषा; पैक के लेबल"
+   }
+  },
+  {
+   "type": "photo-grid",
+   "arrangement": "default",
+   "tag": {
+    "en": "Where It Is Found",
+    "hi": "कहाँ मिलती है"
+   },
+   "title": {
+    "en": "Where do we find them?",
+    "hi": "ये कहाँ मिलती हैं?"
+   },
+   "subtitle": {
+    "en": "Green tag: natural. Red tag: added.",
+    "hi": "हरा निशान: प्राकृतिक। लाल निशान: ऐडेड।"
+   },
+   "items": [
+    {
+     "image": "/img/photos/1619566636858-adf3ef46400b-500.webp",
+     "status": "good",
+     "title": {
+      "en": "Whole fruit",
+      "hi": "पूरे फल"
+     },
+     "desc": {
+      "en": "Banana, apple, guava, orange",
+      "hi": "केला, सेब, अमरूद, संतरा"
+     }
+    },
+    {
+     "image": "/img/photos/1563636619-e9143da7973b-800.webp",
+     "status": "good",
+     "title": {
+      "en": "Plain milk and dahi",
+      "hi": "सादा दूध और दही"
+     },
+     "desc": {
+      "en": "Without extra sugar",
+      "hi": "ऊपर से चीनी डाले बिना"
+     }
+    },
+    {
+     "image": "/img/photos/sweet-potato-corn.svg",
+     "status": "good",
+     "title": {
+      "en": "Vegetables",
+      "hi": "सब्ज़ियाँ"
+     },
+     "desc": {
+      "en": "Sweet potato, carrot, corn",
+      "hi": "शकरकंद, गाजर, मक्का"
+     }
+    },
+    {
+     "image": "/img/photos/1558961363-fa8fdf82db35-500.webp",
+     "status": "limit",
+     "title": {
+      "en": "Biscuits and chocolate",
+      "hi": "बिस्किट और चॉकलेट"
+     },
+     "desc": {
+      "en": "The daily tea-time habit",
+      "hi": "रोज़ चाय के साथ की आदत"
+     }
+    },
+    {
+     "image": "/img/sugar/gulab.webp",
+     "status": "limit",
+     "title": {
+      "en": "Mithai and cold drinks",
+      "hi": "मिठाई और कोल्ड ड्रिंक"
+     },
+     "desc": {
+      "en": "Parties and festivals",
+      "hi": "पार्टी और त्योहार"
+     }
+    },
+    {
+     "image": "/img/products/jam.webp",
+     "status": "limit",
+     "title": {
+      "en": "The sneaky ones",
+      "hi": "छुपे रुस्तम"
+     },
+     "desc": {
+      "en": "Jam, ketchup, health drinks, packed juice",
+      "hi": "जैम, केचप, हेल्थ ड्रिंक, पैक जूस"
+     }
+    }
+   ]
+  },
+  {
+   "type": "vf-cards",
+   "arrangement": "default",
+   "tag": {
+    "en": "Good Side, Bad Side",
+    "hi": "फ़ायदे और नुकसान"
+   },
+   "title": {
+    "en": "Pros and cons of each",
+    "hi": "दोनों के फ़ायदे और नुकसान"
+   },
+   "cards": [
+    {
+     "tone": "emerald",
+     "emoji": "🌿",
+     "badge": {
+      "en": "Natural",
+      "hi": "प्राकृतिक"
+     },
+     "title": {
+      "en": "In fruit, milk, vegetables",
+      "hi": "फल, दूध, सब्ज़ी में"
+     },
+     "image": "/img/photos/1488477181946-6428a0291777-600.webp",
+     "sub": [
+      {
+       "head": {
+        "en": "👍 Slow, steady energy",
+        "hi": "👍 धीमी, लगातार ऊर्जा"
+       },
+       "text": {
+        "en": "Fibre and protein slow it down",
+        "hi": "फाइबर और प्रोटीन रफ़्तार घटाते हैं"
+       }
+      },
+      {
+       "head": {
+        "en": "👍 Vitamins and a full tummy",
+        "hi": "👍 विटामिन और भरा पेट"
+       },
+       "text": {
+        "en": "Hard to overeat whole fruit",
+        "hi": "पूरा फल ज़्यादा खाना मुश्किल"
+       }
+      },
+      {
+       "head": {
+        "en": "👎 Juice loses the fibre",
+        "hi": "👎 जूस में फाइबर नहीं"
+       },
+       "text": {
+        "en": "Dried fruit is easy to overeat",
+        "hi": "सूखे मेवे ज़्यादा खा जाते हैं"
+       }
+      }
+     ]
+    },
+    {
+     "tone": "rose",
+     "emoji": "🥄",
+     "badge": {
+      "en": "Added",
+      "hi": "ऐडेड"
+     },
+     "title": {
+      "en": "In sweets, drinks, packets",
+      "hi": "मिठाई, ड्रिंक, पैकेट में"
+     },
+     "image": "/img/photos/1551024601-bec78aea704b-700.webp",
+     "sub": [
+      {
+       "head": {
+        "en": "👍 Taste and quick energy",
+        "hi": "👍 स्वाद और तुरंत ऊर्जा"
+       },
+       "text": {
+        "en": "Also keeps jam and pickle fresh",
+        "hi": "जैम और अचार को टिकाए भी रखती है"
+       }
+      },
+      {
+       "head": {
+        "en": "👎 Empty calories",
+        "hi": "👎 खाली कैलोरी"
+       },
+       "text": {
+        "en": "Energy, but almost no nutrition",
+        "hi": "ऊर्जा है, पोषण लगभग नहीं"
+       }
+      },
+      {
+       "head": {
+        "en": "👎 Easy to overdo",
+        "hi": "👎 ज़्यादा हो जाती है"
+       },
+       "text": {
+        "en": "Bad for teeth and weight",
+        "hi": "दाँत और वज़न के लिए बुरी"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "sugar-body",
+   "arrangement": "default",
+   "tag": {
+    "en": "Inside Your Body",
+    "hi": "शरीर के अंदर"
+   },
+   "title": {
+    "en": "Where does the sugar go?",
+    "hi": "चीनी जाती कहाँ है?"
+   },
+   "subtitle": {
+    "en": "Tap and watch the journey",
+    "hi": "दबाएँ और सफ़र देखें"
+   },
+   "fruit": {
+    "title": {
+     "en": "Whole fruit",
+     "hi": "पूरा फल"
+    },
+    "aria": {
+     "en": "Sugar from fruit moves slowly to muscles and liver",
+     "hi": "फल की चीनी धीरे-धीरे मसल और लिवर तक जाती है"
+    },
+    "curve": {
+     "en": "A low, gentle hill",
+     "hi": "छोटी, हल्की चढ़ाई"
+    },
+    "points": [
+     {
+      "emoji": "🐢",
+      "text": {
+       "en": "Fibre slows it down",
+       "hi": "फाइबर रफ़्तार घटाता है"
+      }
+     },
+     {
+      "emoji": "🔋",
+      "text": {
+       "en": "Energy for longer",
+       "hi": "देर तक ऊर्जा"
+      }
+     },
+     {
+      "emoji": "😌",
+      "text": {
+       "en": "You feel full",
+       "hi": "पेट भरा लगता है"
+      }
+     }
+    ]
+   },
+   "drink": {
+    "title": {
+     "en": "Sugary drink",
+     "hi": "मीठी ड्रिंक"
+    },
+    "aria": {
+     "en": "Sugar from a drink rushes in and the extra is stored as fat",
+     "hi": "ड्रिंक की चीनी तेज़ी से आती है और बची हुई चर्बी बनती है"
+    },
+    "curve": {
+     "en": "A sharp rise and a fast fall",
+     "hi": "तेज़ चढ़ाई और तेज़ गिरावट"
+    },
+    "points": [
+     {
+      "emoji": "🚀",
+      "text": {
+       "en": "Rushes into the blood",
+       "hi": "खून में दौड़ पड़ती है"
+      }
+     },
+     {
+      "emoji": "🎢",
+      "text": {
+       "en": "Up fast, down fast: hungry again",
+       "hi": "तेज़ ऊपर, तेज़ नीचे: फिर भूख"
+      }
+     },
+     {
+      "emoji": "🎈",
+      "text": {
+       "en": "Extra gets stored as fat",
+       "hi": "बची हुई चर्बी बन जाती है"
+      }
+     }
+    ]
+   },
+   "source": {
+    "en": "ICMR-NIN and WHO advice: whole fruit over juice and sugary drinks",
+    "hi": "ICMR-NIN और WHO की सलाह: जूस और मीठी ड्रिंक से बेहतर पूरा फल"
+   }
+  },
+  {
+   "type": "vf-cards",
+   "arrangement": "default",
+   "tag": {
+    "en": "Too Much, Too Often",
+    "hi": "ज़्यादा और रोज़"
+   },
+   "title": {
+    "en": "What extra sugar does",
+    "hi": "ज़्यादा चीनी क्या करती है"
+   },
+   "cards": [
+    {
+     "tone": "sky",
+     "emoji": "🦷",
+     "badge": {
+      "en": "Teeth",
+      "hi": "दाँत"
+     },
+     "title": {
+      "en": "Cavities",
+      "hi": "कीड़ा लगना"
+     },
+     "text": {
+      "en": "Mouth germs love sugar.",
+      "hi": "मुँह के कीटाणु चीनी पर पलते हैं।"
+     },
+     "icon": "fa-tooth"
+    },
+    {
+     "tone": "amber",
+     "emoji": "⚖️",
+     "badge": {
+      "en": "Weight",
+      "hi": "वज़न"
+     },
+     "title": {
+      "en": "Belly fat",
+      "hi": "पेट की चर्बी"
+     },
+     "text": {
+      "en": "Sweet drinks add calories, not fullness.",
+      "hi": "मीठी ड्रिंक से कैलोरी बढ़ती है, पेट नहीं भरता।"
+     },
+     "icon": "fa-weight-scale"
+    },
+    {
+     "tone": "rose",
+     "emoji": "🩸",
+     "badge": {
+      "en": "Blood sugar",
+      "hi": "ब्लड शुगर"
+     },
+     "title": {
+      "en": "Diabetes risk",
+      "hi": "डायबिटीज़ का खतरा"
+     },
+     "text": {
+      "en": "Weight gain and daily sweet drinks raise it.",
+      "hi": "बढ़ता वज़न और रोज़ की मीठी ड्रिंक इसे बढ़ाते हैं।"
+     },
+     "icon": "fa-droplet"
+    },
+    {
+     "tone": "purple",
+     "emoji": "🎢",
+     "badge": {
+      "en": "Mood",
+      "hi": "मूड"
+     },
+     "title": {
+      "en": "Energy crash",
+      "hi": "अचानक थकान"
+     },
+     "text": {
+      "en": "Quick high, then tired and hungry.",
+      "hi": "थोड़ी देर जोश, फिर थकान और भूख।"
+     },
+     "icon": "fa-battery-quarter"
+    }
+   ],
+   "takeaway": {
+    "en": "One mithai at a wedding is fine. The daily habit is what counts.",
+    "hi": "शादी की एक मिठाई ठीक है। असर रोज़ की आदत का होता है।"
+   },
+   "source": {
+    "en": "WHO guideline on sugars, 2015 (teeth and weight)",
+    "hi": "WHO की शुगर गाइडलाइन, 2015 (दाँत और वज़न)"
+   }
+  },
+  {
+   "type": "sugar-limit",
+   "arrangement": "default",
+   "tag": {
+    "en": "How Much Is OK?",
+    "hi": "कितनी ठीक है?"
+   },
+   "title": {
+    "en": "Your daily sugar limit",
+    "hi": "रोज़ की चीनी की सीमा"
+   },
+   "subtitle": {
+    "en": "Added sugar only. Whole fruit is not counted.",
+    "hi": "सिर्फ ऐडेड शुगर। पूरा फल इसमें नहीं गिनते।"
+   },
+   "levels": [
+    {
+     "emoji": "👶",
+     "tsp": 0,
+     "label": {
+      "en": "Under 2 years",
+      "hi": "2 साल से छोटे"
+     },
+     "big": {
+      "en": "ZERO",
+      "hi": "शून्य"
+     },
+     "text": {
+      "en": "No added sugar. No honey before age 1.",
+      "hi": "कोई ऐडेड शुगर नहीं। 1 साल से पहले शहद भी नहीं।"
+     }
+    },
+    {
+     "emoji": "🎯",
+     "tsp": 6,
+     "label": {
+      "en": "Best target",
+      "hi": "सही लक्ष्य"
+     },
+     "big": {
+      "en": "6 spoons (25 g)",
+      "hi": "6 चम्मच (25 g)"
+     },
+     "text": {
+      "en": "For an average adult, all day, all foods together.",
+      "hi": "औसत वयस्क के लिए, पूरे दिन का, सब मिलाकर।"
+     }
+    },
+    {
+     "emoji": "🛑",
+     "tsp": 12,
+     "label": {
+      "en": "Upper limit",
+      "hi": "ऊपरी सीमा"
+     },
+     "big": {
+      "en": "12 spoons (50 g)",
+      "hi": "12 चम्मच (50 g)"
+     },
+     "text": {
+      "en": "Never cross this line.",
+      "hi": "यह लाइन पार न करें।"
+     }
+    }
+   ],
+   "source": {
+    "en": "ICMR-NIN 2024: under 5% of calories, none below age 2. WHO: under 10%, better under 5%. Based on 2,000 kcal. Diabetes? Follow your doctor.",
+    "hi": "ICMR-NIN 2024: कैलोरी के 5% से कम, 2 साल से पहले नहीं। WHO: 10% से कम, बेहतर 5% से कम। 2,000 kcal पर आधारित। डायबिटीज़ है तो डॉक्टर की सुनें।"
+   }
+  },
+  {
+   "type": "sugar-day",
+   "arrangement": "default",
+   "tag": {
+    "en": "Try It • Your Day",
+    "hi": "करके देखें • आपका दिन"
+   },
+   "title": {
+    "en": "Count your spoons",
+    "hi": "अपने चम्मच गिनें"
+   },
+   "subtitle": {
+    "en": "Tap + for everything you had today",
+    "hi": "आज जो भी लिया, उसके लिए + दबाएँ"
+   },
+   "items": [
+    {
+     "g": 8,
+     "image": "/img/sugar/chai.webp",
+     "name": {
+      "en": "Chai",
+      "hi": "चाय"
+     },
+     "serve": {
+      "en": "1 cup, 2 spoons",
+      "hi": "1 कप, 2 चम्मच"
+     },
+     "info": {
+      "en": "8 g sugar, about 2 teaspoons",
+      "hi": "8 g चीनी, करीब 2 चम्मच"
+     }
+    },
+    {
+     "g": 5,
+     "image": "/img/products/parleg.webp",
+     "name": {
+      "en": "Glucose biscuits",
+      "hi": "ग्लूकोज़ बिस्किट"
+     },
+     "serve": {
+      "en": "20 g, small stack",
+      "hi": "20 g, थोड़े से"
+     },
+     "info": {
+      "en": "5 g sugar, about 1.2 teaspoons",
+      "hi": "5 g चीनी, करीब 1.2 चम्मच"
+     }
+    },
+    {
+     "g": 10.7,
+     "image": "/img/products/hideseek.webp",
+     "name": {
+      "en": "Choco-chip biscuits",
+      "hi": "चोको-चिप बिस्किट"
+     },
+     "serve": {
+      "en": "33 g",
+      "hi": "33 g"
+     },
+     "info": {
+      "en": "10.7 g sugar, about 2.7 teaspoons",
+      "hi": "10.7 g चीनी, करीब 2.7 चम्मच"
+     }
+    },
+    {
+     "g": 10.9,
+     "image": "/img/products/dairymilk.webp",
+     "name": {
+      "en": "Milk chocolate",
+      "hi": "मिल्क चॉकलेट"
+     },
+     "serve": {
+      "en": "23 g bar",
+      "hi": "23 g बार"
+     },
+     "info": {
+      "en": "10.9 g sugar, about 2.7 teaspoons",
+      "hi": "10.9 g चीनी, करीब 2.7 चम्मच"
+     }
+    },
+    {
+     "g": 31.8,
+     "image": "/img/products/coke.webp",
+     "name": {
+      "en": "Cola",
+      "hi": "कोला"
+     },
+     "serve": {
+      "en": "300 ml",
+      "hi": "300 ml"
+     },
+     "info": {
+      "en": "31.8 g sugar, about 8 teaspoons",
+      "hi": "31.8 g चीनी, करीब 8 चम्मच"
+     }
+    },
+    {
+     "g": 21.3,
+     "image": "/img/products/frooti.webp",
+     "name": {
+      "en": "Mango drink",
+      "hi": "मैंगो ड्रिंक"
+     },
+     "serve": {
+      "en": "160 ml pack",
+      "hi": "160 ml पैक"
+     },
+     "info": {
+      "en": "21.3 g sugar, about 5.3 teaspoons",
+      "hi": "21.3 g चीनी, करीब 5.3 चम्मच"
+     }
+    },
+    {
+     "g": 17.5,
+     "image": "/img/products/real.webp",
+     "name": {
+      "en": "Packed juice",
+      "hi": "पैक जूस"
+     },
+     "serve": {
+      "en": "180 ml",
+      "hi": "180 ml"
+     },
+     "info": {
+      "en": "17.5 g sugar, about 4.4 teaspoons",
+      "hi": "17.5 g चीनी, करीब 4.4 चम्मच"
+     }
+    },
+    {
+     "g": 15,
+     "image": "/img/sugar/gulab.webp",
+     "name": {
+      "en": "Gulab jamun",
+      "hi": "गुलाब जामुन"
+     },
+     "serve": {
+      "en": "1 piece, about",
+      "hi": "1 पीस, लगभग"
+     },
+     "info": {
+      "en": "15 g sugar, about 3.8 teaspoons",
+      "hi": "15 g चीनी, करीब 3.8 चम्मच"
+     }
+    },
+    {
+     "g": 12.6,
+     "image": "/img/products/jam.webp",
+     "name": {
+      "en": "Jam",
+      "hi": "जैम"
+     },
+     "serve": {
+      "en": "1 big spoon",
+      "hi": "1 बड़ा चम्मच"
+     },
+     "info": {
+      "en": "12.6 g sugar, about 3.1 teaspoons",
+      "hi": "12.6 g चीनी, करीब 3.1 चम्मच"
+     }
+    },
+    {
+     "g": 3.9,
+     "image": "/img/products/ketchup.webp",
+     "name": {
+      "en": "Ketchup",
+      "hi": "केचप"
+     },
+     "serve": {
+      "en": "1 big spoon",
+      "hi": "1 बड़ा चम्मच"
+     },
+     "info": {
+      "en": "3.9 g sugar, about 1 teaspoons",
+      "hi": "3.9 g चीनी, करीब 1 चम्मच"
+     }
+    }
+   ],
+   "source": {
+    "en": "Pack labels (Open Food Facts, brand websites). Chai and gulab jamun are home estimates.",
+    "hi": "पैक के लेबल (Open Food Facts, ब्रांड वेबसाइट)। चाय और गुलाब जामुन घरेलू अनुमान हैं।"
+   }
+  },
+  {
+   "type": "sugar-inside",
+   "arrangement": "default",
+   "tag": {
+    "en": "What’s Inside?",
+    "hi": "अंदर क्या है?"
+   },
+   "title": {
+    "en": "What’s inside the packet?",
+    "hi": "पैकेट के अंदर क्या है?"
+   },
+   "subtitle": {
+    "en": "Tap a product and watch the sugar fall",
+    "hi": "कोई चीज़ दबाएँ और चीनी गिरती देखें"
+   },
+   "products": [
+    {
+     "per100": 25,
+     "amount": 90,
+     "image": "/img/products/parleg.webp",
+     "name": {
+      "en": "Parle-G",
+      "hi": "पारले-जी"
+     },
+     "serve": {
+      "en": "90 g pack",
+      "hi": "90 g पैक"
+     },
+     "info": {
+      "en": "About 5.6 teaspoons of added sugar (22.5 g)",
+      "hi": "करीब 5.6 चम्मच ऐडेड शुगर (22.5 g)"
+     }
+    },
+    {
+     "per100": 32.3,
+     "amount": 100,
+     "image": "/img/products/hideseek.webp",
+     "name": {
+      "en": "Hide & Seek",
+      "hi": "हाइड एंड सीक"
+     },
+     "serve": {
+      "en": "100 g pack",
+      "hi": "100 g पैक"
+     },
+     "info": {
+      "en": "About 8.1 teaspoons of added sugar (32.3 g)",
+      "hi": "करीब 8.1 चम्मच ऐडेड शुगर (32.3 g)"
+     }
+    },
+    {
+     "per100": 47.4,
+     "amount": 23,
+     "image": "/img/products/dairymilk.webp",
+     "name": {
+      "en": "Dairy Milk",
+      "hi": "डेयरी मिल्क"
+     },
+     "serve": {
+      "en": "23 g bar",
+      "hi": "23 g बार"
+     },
+     "info": {
+      "en": "About 2.7 teaspoons of added sugar (10.9 g)",
+      "hi": "करीब 2.7 चम्मच ऐडेड शुगर (10.9 g)"
+     }
+    },
+    {
+     "per100": 28.9,
+     "amount": 22,
+     "image": "/img/products/kitkat.webp",
+     "name": {
+      "en": "KitKat",
+      "hi": "किटकैट"
+     },
+     "serve": {
+      "en": "22 g, 2 fingers",
+      "hi": "22 g, 2 फिंगर"
+     },
+     "info": {
+      "en": "About 1.6 teaspoons of added sugar (6.4 g)",
+      "hi": "करीब 1.6 चम्मच ऐडेड शुगर (6.4 g)"
+     }
+    },
+    {
+     "per100": 52.6,
+     "amount": 18,
+     "image": "/img/products/fivestar.webp",
+     "name": {
+      "en": "5 Star",
+      "hi": "5 स्टार"
+     },
+     "serve": {
+      "en": "18 g bar",
+      "hi": "18 g बार"
+     },
+     "info": {
+      "en": "About 2.4 teaspoons of added sugar (9.5 g)",
+      "hi": "करीब 2.4 चम्मच ऐडेड शुगर (9.5 g)"
+     }
+    },
+    {
+     "per100": 51,
+     "amount": 22,
+     "image": "/img/products/snickers.webp",
+     "name": {
+      "en": "Snickers",
+      "hi": "स्निकर्स"
+     },
+     "serve": {
+      "en": "22 g bar",
+      "hi": "22 g बार"
+     },
+     "info": {
+      "en": "About 2.8 teaspoons of added sugar (11.2 g)",
+      "hi": "करीब 2.8 चम्मच ऐडेड शुगर (11.2 g)"
+     }
+    },
+    {
+     "per100": 10.6,
+     "amount": 300,
+     "image": "/img/products/coke.webp",
+     "name": {
+      "en": "Coke",
+      "hi": "कोक"
+     },
+     "serve": {
+      "en": "300 ml",
+      "hi": "300 ml"
+     },
+     "info": {
+      "en": "About 8 teaspoons of added sugar (31.8 g)",
+      "hi": "करीब 8 चम्मच ऐडेड शुगर (31.8 g)"
+     }
+    },
+    {
+     "per100": 13.3,
+     "amount": 300,
+     "image": "/img/products/frooti.webp",
+     "name": {
+      "en": "Frooti",
+      "hi": "फ्रूटी"
+     },
+     "serve": {
+      "en": "300 ml",
+      "hi": "300 ml"
+     },
+     "info": {
+      "en": "About 10 teaspoons of added sugar (39.9 g)",
+      "hi": "करीब 10 चम्मच ऐडेड शुगर (39.9 g)"
+     }
+    },
+    {
+     "per100": 9.7,
+     "amount": 180,
+     "image": "/img/products/real.webp",
+     "name": {
+      "en": "Real juice",
+      "hi": "रियल जूस"
+     },
+     "serve": {
+      "en": "180 ml",
+      "hi": "180 ml"
+     },
+     "info": {
+      "en": "About 4.4 teaspoons of added sugar (17.5 g)",
+      "hi": "करीब 4.4 चम्मच ऐडेड शुगर (17.5 g)"
+     }
+    },
+    {
+     "per100": 32,
+     "amount": 20,
+     "image": "/img/products/bournvita.webp",
+     "name": {
+      "en": "Bournvita",
+      "hi": "बॉर्नवीटा"
+     },
+     "serve": {
+      "en": "20 g serving",
+      "hi": "20 g सर्विंग"
+     },
+     "info": {
+      "en": "About 1.6 teaspoons of added sugar (6.4 g)",
+      "hi": "करीब 1.6 चम्मच ऐडेड शुगर (6.4 g)"
+     }
+    },
+    {
+     "per100": 63,
+     "amount": 20,
+     "image": "/img/products/jam.webp",
+     "name": {
+      "en": "Kissan Jam",
+      "hi": "किसान जैम"
+     },
+     "serve": {
+      "en": "1 big spoon, 20 g",
+      "hi": "1 बड़ा चम्मच, 20 g"
+     },
+     "info": {
+      "en": "About 3.1 teaspoons of added sugar (12.6 g)",
+      "hi": "करीब 3.1 चम्मच ऐडेड शुगर (12.6 g)"
+     }
+    },
+    {
+     "per100": 25.8,
+     "amount": 15,
+     "image": "/img/products/ketchup.webp",
+     "name": {
+      "en": "Kissan Ketchup",
+      "hi": "किसान केचप"
+     },
+     "serve": {
+      "en": "1 big spoon, 15 g",
+      "hi": "1 बड़ा चम्मच, 15 g"
+     },
+     "info": {
+      "en": "About 1 teaspoons of added sugar (3.9 g)",
+      "hi": "करीब 1 चम्मच ऐडेड शुगर (3.9 g)"
+     }
+    }
+   ],
+   "source": {
+    "en": "Printed pack labels (Open Food Facts) and brand websites. Recipes change, so check your pack.",
+    "hi": "छपे हुए पैक लेबल (Open Food Facts) और ब्रांड वेबसाइट। रेसिपी बदलती है, अपना पैक देखें।"
+   }
+  },
+  {
+   "type": "sugar-compare",
+   "arrangement": "default",
+   "tag": {
+    "en": "White, Brown, Gur, Honey",
+    "hi": "सफ़ेद, ब्राउन, गुड़, शहद"
+   },
+   "title": {
+    "en": "Which sweetener wins?",
+    "hi": "कौन सा मीठा जीतता है?"
+   },
+   "subtitle": {
+    "en": "Switch between 1 spoon and 100 g",
+    "hi": "1 चम्मच और 100 g बदलकर देखें"
+   },
+   "items": [
+    {
+     "kcal": 387,
+     "iron": 0.05,
+     "image": "/img/sugar/white.webp",
+     "name": {
+      "en": "White sugar",
+      "hi": "सफ़ेद चीनी"
+     },
+     "what": {
+      "en": "Cleaned till only sugar is left",
+      "hi": "इतनी साफ़ कि सिर्फ चीनी बची"
+     },
+     "info": {
+      "en": "In 100 g: 387 kcal, 0.05 mg iron",
+      "hi": "100 g में: 387 kcal, 0.05 mg आयरन"
+     }
+    },
+    {
+     "kcal": 380,
+     "iron": 0.71,
+     "image": "/img/sugar/brown.webp",
+     "name": {
+      "en": "Brown sugar",
+      "hi": "ब्राउन शुगर"
+     },
+     "what": {
+      "en": "Mostly white sugar + molasses",
+      "hi": "ज़्यादातर सफ़ेद चीनी + शीरा"
+     },
+     "info": {
+      "en": "In 100 g: 380 kcal, 0.7 mg iron",
+      "hi": "100 g में: 380 kcal, 0.7 mg आयरन"
+     }
+    },
+    {
+     "kcal": 354,
+     "iron": 4.6,
+     "image": "/img/sugar/jaggery.webp",
+     "name": {
+      "en": "Jaggery (gur)",
+      "hi": "गुड़"
+     },
+     "what": {
+      "en": "Boiled cane juice, less refined",
+      "hi": "पका हुआ गन्ने का रस, कम रिफाइंड"
+     },
+     "info": {
+      "en": "In 100 g: 354 kcal, 4.6 mg iron",
+      "hi": "100 g में: 354 kcal, 4.6 mg आयरन"
+     }
+    },
+    {
+     "kcal": 304,
+     "iron": 0.42,
+     "image": "/img/photos/1558642452-9d2a7deb7f62-500.webp",
+     "name": {
+      "en": "Honey",
+      "hi": "शहद"
+     },
+     "what": {
+      "en": "Sugar + water, made by bees",
+      "hi": "चीनी + पानी, मधुमक्खी का बनाया"
+     },
+     "info": {
+      "en": "In 100 g: 304 kcal, 0.4 mg iron",
+      "hi": "100 g में: 304 kcal, 0.4 mg आयरन"
+     }
+    }
+   ],
+   "takeaway": {
+    "en": "Gur has a little more iron, but one spoon gives only about 1% of a man’s daily need. Choose for taste, count it as sugar.",
+    "hi": "गुड़ में आयरन थोड़ा ज़्यादा है, पर एक चम्मच से पुरुष की रोज़ की ज़रूरत का करीब 1% ही मिलता है। स्वाद के लिए चुनें, गिनें चीनी में ही।"
+   },
+   "source": {
+    "en": "Gur: NIN Indian Food Tables 2017. Others: USDA. Iron need: 19 mg a day (men), ICMR-NIN 2020; women need more.",
+    "hi": "गुड़: NIN फूड टेबल 2017। बाकी: USDA। आयरन: 19 mg रोज़ (पुरुष), ICMR-NIN 2020; महिलाओं को ज़्यादा चाहिए।"
+   }
+  },
+  {
+   "type": "sugar-label",
+   "arrangement": "default",
+   "tag": {
+    "en": "Label Detective",
+    "hi": "लेबल जासूस"
+   },
+   "title": {
+    "en": "Find the hidden sugars",
+    "hi": "छिपी हुई चीनी ढूँढें"
+   },
+   "subtitle": {
+    "en": "Sugar has many names. Tap the ones you spot.",
+    "hi": "चीनी के कई नाम हैं। जो दिखे उसे दबाएँ।"
+   },
+   "packTitle": {
+    "en": "Sample biscuit packet",
+    "hi": "बिस्किट का नमूना पैकेट"
+   },
+   "words": [
+    {
+     "en": "Maida",
+     "hi": "मैदा"
+    },
+    {
+     "sugar": 1,
+     "en": "Sugar",
+     "hi": "चीनी"
+    },
+    {
+     "en": "Palm oil",
+     "hi": "पाम तेल"
+    },
+    {
+     "sugar": 1,
+     "en": "Invert syrup",
+     "hi": "इनवर्ट सिरप"
+    },
+    {
+     "en": "Milk solids",
+     "hi": "दूध पाउडर"
+    },
+    {
+     "sugar": 1,
+     "en": "Liquid glucose",
+     "hi": "लिक्विड ग्लूकोज़"
+    },
+    {
+     "en": "Salt",
+     "hi": "नमक"
+    },
+    {
+     "sugar": 1,
+     "en": "Dextrose",
+     "hi": "डेक्सट्रोज़"
+    },
+    {
+     "en": "Raising agent",
+     "hi": "फुलाने वाला पाउडर"
+    },
+    {
+     "sugar": 1,
+     "en": "Honey",
+     "hi": "शहद"
+    },
+    {
+     "en": "Cocoa",
+     "hi": "कोको"
+    },
+    {
+     "sugar": 1,
+     "en": "Fruit juice concentrate",
+     "hi": "फलों का गाढ़ा रस"
+    }
+   ],
+   "tips": [
+    {
+     "emoji": "🥇",
+     "title": {
+      "en": "First 3 names matter",
+      "hi": "पहले 3 नाम देखें"
+     },
+     "text": {
+      "en": "The biggest ingredient comes first.",
+      "hi": "जो सबसे ज़्यादा है, वह पहले लिखा होता है।"
+     }
+    },
+    {
+     "emoji": "🏷️",
+     "title": {
+      "en": "“Sugar free”",
+      "hi": "“शुगर फ्री”"
+     },
+     "text": {
+      "en": "Means 0.5 g or less in 100 g.",
+      "hi": "मतलब 100 g में 0.5 g या कम।"
+     }
+    },
+    {
+     "emoji": "🤔",
+     "title": {
+      "en": "“No added sugar”",
+      "hi": "“नो ऐडेड शुगर”"
+     },
+     "text": {
+      "en": "Can still be sweet from juice or dates.",
+      "hi": "फिर भी जूस या खजूर से मीठा हो सकता है।"
+     }
+    }
+   ],
+   "source": {
+    "en": "FSSAI labelling and claims rules",
+    "hi": "FSSAI के लेबल और दावों के नियम"
+   }
+  },
+  {
+   "type": "vf-cards",
+   "arrangement": "default",
+   "tag": {
+    "en": "Wait, Really?",
+    "hi": "सच में?"
+   },
+   "title": {
+    "en": "3 surprising facts",
+    "hi": "3 चौंकाने वाली बातें"
+   },
+   "cards": [
+    {
+     "tone": "amber",
+     "emoji": "🇮🇳",
+     "badge": {
+      "en": "History",
+      "hi": "इतिहास"
+     },
+     "title": {
+      "en": "India gave sugar its name",
+      "hi": "चीनी को नाम भारत ने दिया"
+     },
+     "text": {
+      "en": "“Sugar” comes from Sanskrit “sharkara”. “Candy” comes from “khand”.",
+      "hi": "“Sugar” शब्द संस्कृत के “शर्करा” से आया। “Candy” आया “खांड” से।"
+     },
+     "image": "/img/sugar/laddoo.webp"
+    },
+    {
+     "tone": "rose",
+     "emoji": "🍅",
+     "badge": {
+      "en": "Kitchen",
+      "hi": "रसोई"
+     },
+     "title": {
+      "en": "Ketchup is 1/4 sugar",
+      "hi": "केचप में 1/4 चीनी"
+     },
+     "text": {
+      "en": "One big spoon hides about 1 spoon of sugar.",
+      "hi": "एक बड़े चम्मच में करीब 1 छोटा चम्मच चीनी।"
+     },
+     "image": "/img/products/ketchup.webp"
+    },
+    {
+     "tone": "sky",
+     "emoji": "🥤",
+     "badge": {
+      "en": "Party bottle",
+      "hi": "पार्टी बोतल"
+     },
+     "title": {
+      "en": "20 spoons in one bottle",
+      "hi": "एक बोतल में 20 चम्मच"
+     },
+     "text": {
+      "en": "That is a 750 ml cola: over 3 days of sugar.",
+      "hi": "750 ml कोला में: 3 दिन से ज़्यादा की चीनी।"
+     },
+     "image": "/img/photos/1622483767028-3f66f32aef97-500.webp"
+    }
+   ],
+   "source": {
+    "en": "Pack labels; word history from standard dictionaries",
+    "hi": "पैक के लेबल; शब्दों का इतिहास शब्दकोशों से"
+   }
+  },
+  {
+   "type": "flip-cards",
+   "arrangement": "default",
+   "tag": {
+    "en": "Myth or Fact",
+    "hi": "भ्रम या सच"
+   },
+   "title": {
+    "en": "6 sugar myths",
+    "hi": "चीनी के 6 भ्रम"
+   },
+   "subtitle": {
+    "en": "Tap a card to flip it",
+    "hi": "कार्ड पलटने के लिए दबाएँ"
+   },
+   "myths": [
+    {
+     "myth": {
+      "en": "Gur is safe in diabetes.",
+      "hi": "डायबिटीज़ में गुड़ चलता है।"
+     },
+     "fact": {
+      "en": "Gur raises blood sugar too. Ask your doctor.",
+      "hi": "गुड़ भी शुगर बढ़ाता है। डॉक्टर से पूछें।"
+     }
+    },
+    {
+     "myth": {
+      "en": "Brown sugar is healthy.",
+      "hi": "ब्राउन शुगर सेहतमंद है।"
+     },
+     "fact": {
+      "en": "Almost the same as white sugar.",
+      "hi": "लगभग सफ़ेद चीनी जैसी ही है।"
+     }
+    },
+    {
+     "myth": {
+      "en": "Fruit is bad because it is sweet.",
+      "hi": "फल मीठे हैं, इसलिए बुरे हैं।"
+     },
+     "fact": {
+      "en": "Whole fruit is good for most people. Skip the juice.",
+      "hi": "पूरा फल ज़्यादातर लोगों के लिए अच्छा है। जूस छोड़ें।"
+     }
+    },
+    {
+     "myth": {
+      "en": "Sugar makes kids hyper.",
+      "hi": "चीनी से बच्चे उछल-कूद करते हैं।"
+     },
+     "fact": {
+      "en": "Studies did not find this. Teeth and weight are the real worry.",
+      "hi": "शोध में यह नहीं मिला। असली चिंता दाँत और वज़न है।"
+     }
+    },
+    {
+     "myth": {
+      "en": "Only sweets cause diabetes.",
+      "hi": "डायबिटीज़ सिर्फ मिठाई से होती है।"
+     },
+     "fact": {
+      "en": "Weight, family history and inactivity matter too.",
+      "hi": "वज़न, परिवार का इतिहास और कम चलना भी कारण हैं।"
+     }
+    },
+    {
+     "myth": {
+      "en": "Sugar-free tablets help weight loss.",
+      "hi": "शुगर-फ्री गोली से वज़न घटता है।"
+     },
+     "fact": {
+      "en": "WHO says: don’t use them for weight control.",
+      "hi": "WHO कहता है: वज़न घटाने के लिए इनका सहारा न लें।"
+     }
+    }
+   ],
+   "source": {
+    "en": "JAMA 1995 (kids), WHO 2023 (sweeteners), ICMR-NIN 2024",
+    "hi": "JAMA 1995 (बच्चे), WHO 2023 (स्वीटनर), ICMR-NIN 2024"
+   }
+  },
+  {
+   "type": "swaps-reveal",
+   "arrangement": "default",
+   "tag": {
+    "en": "Smart Indian Swaps",
+    "hi": "आसान देसी बदलाव"
+   },
+   "title": {
+    "en": "Same joy, less sugar",
+    "hi": "मज़ा वही, चीनी कम"
+   },
+   "subtitle": {
+    "en": "Tap to reveal the better choice",
+    "hi": "बेहतर विकल्प देखने के लिए टैप करें"
+   },
+   "swaps": [
+    {
+     "badEmoji": "🥤",
+     "goodEmoji": "🍋",
+     "bad": {
+      "en": "Cold drink",
+      "hi": "कोल्ड ड्रिंक"
+     },
+     "good": {
+      "en": "Nimbu pani with salt, or chaas",
+      "hi": "नमक वाला नींबू पानी, या छाछ"
+     }
+    },
+    {
+     "badEmoji": "🍪",
+     "goodEmoji": "🫘",
+     "bad": {
+      "en": "Biscuits with chai",
+      "hi": "चाय के साथ बिस्किट"
+     },
+     "good": {
+      "en": "Roasted chana or makhana",
+      "hi": "भुना चना या मखाना"
+     }
+    },
+    {
+     "badEmoji": "🍫",
+     "goodEmoji": "🌰",
+     "bad": {
+      "en": "Big chocolate bar",
+      "hi": "बड़ी चॉकलेट"
+     },
+     "good": {
+      "en": "1 dark square + a few nuts",
+      "hi": "1 टुकड़ा डार्क चॉकलेट + थोड़े मेवे"
+     }
+    },
+    {
+     "badEmoji": "🧃",
+     "goodEmoji": "🍊",
+     "bad": {
+      "en": "Packed juice",
+      "hi": "पैक जूस"
+     },
+     "good": {
+      "en": "A whole orange",
+      "hi": "पूरा संतरा"
+     }
+    },
+    {
+     "badEmoji": "🍧",
+     "goodEmoji": "🥣",
+     "bad": {
+      "en": "Flavoured yoghurt",
+      "hi": "फ्लेवर वाला दही"
+     },
+     "good": {
+      "en": "Plain dahi + banana",
+      "hi": "सादा दही + केला"
+     }
+    }
+   ]
+  },
+  {
+   "type": "challenge",
+   "arrangement": "default",
+   "tag": {
+    "en": "Class Activity",
+    "hi": "क्लास एक्टिविटी"
+   },
+   "title": {
+    "en": "7-day less-sugar challenge",
+    "hi": "7 दिन कम चीनी चुनौती"
+   },
+   "subtitle": {
+    "en": "Tick one each day",
+    "hi": "हर दिन एक पूरा करें"
+   },
+   "days": [
+    {
+     "en": "Half a spoon less in chai",
+     "hi": "चाय में आधा चम्मच कम"
+    },
+    {
+     "en": "No cold drink today",
+     "hi": "आज कोल्ड ड्रिंक नहीं"
+    },
+    {
+     "en": "Fruit instead of dessert",
+     "hi": "मीठे की जगह फल"
+    },
+    {
+     "en": "Read 3 packet labels",
+     "hi": "3 पैकेट के लेबल पढ़ें"
+    },
+    {
+     "en": "Chana, not biscuits",
+     "hi": "बिस्किट नहीं, चना"
+    },
+    {
+     "en": "Share one mithai with family",
+     "hi": "एक मिठाई सबके साथ बाँटें"
+    },
+    {
+     "en": "A full day under 6 spoons",
+     "hi": "पूरा दिन 6 चम्मच से कम"
+    }
+   ]
+  },
+  {
+   "type": "conclusion",
+   "arrangement": "default",
+   "tag": {
+    "en": "4 Golden Rules",
+    "hi": "4 सुनहरे नियम"
+   },
+   "title": {
+    "en": "4 golden rules",
+    "hi": "4 सुनहरे नियम"
+   },
+   "subtitle": {
+    "en": "Start with your next cup of chai",
+    "hi": "अगली चाय से शुरू करें"
+   },
+   "image": "/img/sugar/chai.webp",
+   "rules": [
+    {
+     "num": "01",
+     "title": {
+      "en": "Eat it, don’t drink it",
+      "hi": "खाएँ, पिएँ नहीं"
+     },
+     "desc": {
+      "en": "Whole fruit over juice and cola.",
+      "hi": "जूस और कोला से बेहतर पूरा फल।"
+     }
+    },
+    {
+     "num": "02",
+     "title": {
+      "en": "6 spoons a day",
+      "hi": "दिन में 6 चम्मच"
+     },
+     "desc": {
+      "en": "Gur and honey count too.",
+      "hi": "गुड़ और शहद भी गिनें।"
+     }
+    },
+    {
+     "num": "03",
+     "title": {
+      "en": "Turn the packet",
+      "hi": "पैकेट पलटें"
+     },
+     "desc": {
+      "en": "Read “added sugar” first.",
+      "hi": "पहले “ऐडेड शुगर” पढ़ें।"
+     }
+    },
+    {
+     "num": "04",
+     "title": {
+      "en": "Treat, not habit",
+      "hi": "कभी-कभी, रोज़ नहीं"
+     },
+     "desc": {
+      "en": "Enjoy mithai on special days.",
+      "hi": "मिठाई का मज़ा ख़ास दिनों पर।"
+     }
+    }
+   ],
+   "closing": {
+    "en": "Keep the sweetness in your words, and a little less in your chai.",
+    "hi": "मिठास बातों में रखें, चाय में थोड़ी कम।"
+   }
+  },
+  {
+   "type": "sources",
+   "arrangement": "default",
+   "tag": {
+    "en": "Sources",
+    "hi": "स्रोत"
+   },
+   "title": {
+    "en": "Where this comes from",
+    "hi": "यह जानकारी कहाँ से है"
+   },
+   "subtitle": {
+    "en": "Tap to read more",
+    "hi": "पढ़ने के लिए दबाएँ"
+   },
+   "items": [
+    {
+     "org": "ICMR-NIN",
+     "url": "https://www.nin.res.in/dietaryguidelines/pdfjs/locale/DGI07052024P.pdf",
+     "title": {
+      "en": "Dietary Guidelines for Indians, 2024",
+      "hi": "भारतीयों के लिए आहार गाइडलाइन, 2024"
+     }
+    },
+    {
+     "org": "WHO",
+     "url": "https://www.who.int/publications/i/item/9789241549028",
+     "title": {
+      "en": "Sugars intake for adults and children, 2015",
+      "hi": "बड़ों और बच्चों के लिए शुगर गाइडलाइन, 2015"
+     }
+    },
+    {
+     "org": "WHO",
+     "url": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet",
+     "title": {
+      "en": "Healthy diet fact sheet",
+      "hi": "स्वस्थ आहार"
+     }
+    },
+    {
+     "org": "WHO",
+     "url": "https://www.who.int/news/item/15-05-2023-who-advises-not-to-use-non-sugar-sweeteners-for-weight-control-in-newly-released-guideline",
+     "title": {
+      "en": "Advice on sugar substitutes, 2023",
+      "hi": "शुगर के विकल्पों पर सलाह, 2023"
+     }
+    },
+    {
+     "org": "FSSAI",
+     "url": "https://fssai.gov.in/upload/uploadfiles/files/Compendium_Advertising_Claims_Regulations_16_11_2021.pdf",
+     "title": {
+      "en": "Advertising and Claims Regulations",
+      "hi": "विज्ञापन और दावों के नियम"
+     }
+    },
+    {
+     "org": "US FDA",
+     "url": "https://www.fda.gov/food/nutrition-facts-label/added-sugars-nutrition-facts-label",
+     "title": {
+      "en": "Added sugars on the label",
+      "hi": "लेबल पर ऐडेड शुगर"
+     }
+    },
+    {
+     "org": "NIN",
+     "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf",
+     "title": {
+      "en": "Indian Food Composition Tables, 2017",
+      "hi": "भारतीय खाद्य तालिका, 2017"
+     }
+    },
+    {
+     "org": "JAMA",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/7474248/",
+     "title": {
+      "en": "Sugar and children’s behaviour, 1995",
+      "hi": "चीनी और बच्चों का व्यवहार, 1995"
+     }
+    },
+    {
+     "org": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/",
+     "title": {
+      "en": "Photos of the printed pack labels",
+      "hi": "पैक के छपे लेबल की फ़ोटो"
+     }
+    }
+   ]
+  },
+  {
+   "type": "community-closing",
+   "arrangement": "default",
+   "tag": {
+    "hi": "समुदाय से जुड़ें • Join Our Community",
+    "en": "Join Our Healthy Community"
+   },
+   "brandName": "Vedika Health and Wellness",
+   "website": "vedikawellness.com",
+   "phone": "+91 8193989452",
+   "badge": {
+    "hi": "एक कदम मजबूत कल की ओर",
+    "en": "One Step Towards a Stronger Tomorrow"
+   },
+   "title": {
+    "en": "Thank you! Your healthier life starts now",
+    "hi": "धन्यवाद! आपका स्वस्थ जीवन अब शुरू होता है"
+   },
+   "motivation": {
+    "en": "Join Vedika Health and Wellness for simple, practical health habits.",
+    "hi": "सरल, व्यावहारिक सेहत आदतों के लिए वेदिका हेल्थ एंड वेलनेस से जुड़ें।"
+   },
+   "highlights": [
+    {
+     "icon": "fa-weight-scale",
+     "text": {
+      "en": "Weight Loss / Gain",
+      "hi": "वज़न घटाना / बढ़ाना"
+     }
+    },
+    {
+     "icon": "fa-utensils",
+     "text": {
+      "en": "Diet Plan",
+      "hi": "डाइट प्लान"
+     }
+    },
+    {
+     "icon": "fa-heart-pulse",
+     "text": {
+      "en": "Health Awareness",
+      "hi": "स्वास्थ्य जागरूकता"
+     }
+    },
+    {
+     "icon": "fa-clipboard-check",
+     "text": {
+      "en": "Full Body Check",
+      "hi": "फुल बॉडी चेक"
+     }
+    },
+    {
+     "icon": "fa-user-check",
+     "text": {
+      "en": "Personal Coaching",
+      "hi": "पर्सनल कोचिंग"
+     }
+    },
+    {
+     "icon": "fa-chalkboard-user",
+     "text": {
+      "en": "Online / Offline Classes",
+      "hi": "ऑनलाइन / ऑफलाइन क्लास"
+     }
+    },
+    {
+     "icon": "fa-spa",
+     "text": {
+      "en": "Yoga / Naturopathy",
+      "hi": "योग / प्राकृतिक चिकित्सा"
+     }
+    },
+    {
+     "icon": "fa-leaf",
+     "text": {
+      "en": "Body Detox",
+      "hi": "बॉडी डिटॉक्स"
+     }
+    }
+   ],
+   "ctaHeading": {
+    "hi": "जुड़ने के लिए अभी संपर्क करें:",
+    "en": "Connect With Us to Join:"
+   },
+   "image": "/img/photos/1511632765486-a01980e01a18-700.webp"
+  }
+ ],
+ "quiz": [
+  {
+   "q": {
+    "en": "Which one is natural sugar?",
+    "hi": "इनमें प्राकृतिक चीनी किसमें है?"
+   },
+   "options": [
+    {
+     "en": "Cola",
+     "hi": "कोला"
+    },
+    {
+     "en": "Whole apple",
+     "hi": "पूरा सेब"
+    },
+    {
+     "en": "Honey in chai",
+     "hi": "चाय में शहद"
+    },
+    {
+     "en": "Ketchup",
+     "hi": "केचप"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "en": "Whole fruit carries its own sugar, with fibre.",
+    "hi": "पूरे फल में अपनी चीनी होती है, फाइबर के साथ।"
+   }
+  },
+  {
+   "q": {
+    "en": "Best daily target for added sugar (adult)?",
+    "hi": "वयस्क के लिए ऐडेड शुगर का सही लक्ष्य?"
+   },
+   "options": [
+    {
+     "en": "About 6 teaspoons",
+     "hi": "करीब 6 चम्मच"
+    },
+    {
+     "en": "20 teaspoons",
+     "hi": "20 चम्मच"
+    },
+    {
+     "en": "15 teaspoons",
+     "hi": "15 चम्मच"
+    },
+    {
+     "en": "No limit",
+     "hi": "कोई सीमा नहीं"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "en": "About 25 g, or 6 small spoons, for the whole day.",
+    "hi": "करीब 25 g, यानी पूरे दिन में 6 छोटे चम्मच।"
+   }
+  },
+  {
+   "q": {
+    "en": "Is gur an added sugar?",
+    "hi": "क्या गुड़ ऐडेड शुगर है?"
+   },
+   "options": [
+    {
+     "en": "No, eat freely",
+     "hi": "नहीं, जितना चाहें खाएँ"
+    },
+    {
+     "en": "Only in winter",
+     "hi": "सिर्फ सर्दियों में"
+    },
+    {
+     "en": "Yes, count it",
+     "hi": "हाँ, इसे भी गिनें"
+    },
+    {
+     "en": "Only if white",
+     "hi": "सिर्फ सफ़ेद हो तो"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "en": "Gur has slightly more minerals, but it is still sugar.",
+    "hi": "गुड़ में खनिज थोड़े ज़्यादा हैं, पर है वह चीनी ही।"
+   }
+  },
+  {
+   "q": {
+    "en": "Why is whole fruit better than juice?",
+    "hi": "जूस से पूरा फल बेहतर क्यों?"
+   },
+   "options": [
+    {
+     "en": "It is costlier",
+     "hi": "महंगा होता है"
+    },
+    {
+     "en": "It has no sugar",
+     "hi": "इसमें चीनी नहीं"
+    },
+    {
+     "en": "It is cold",
+     "hi": "ठंडा होता है"
+    },
+    {
+     "en": "Fibre slows the sugar",
+     "hi": "फाइबर चीनी की रफ़्तार घटाता है"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "en": "Fibre is the brake. Juice loses most of it.",
+    "hi": "फाइबर ब्रेक है। जूस में वह ज़्यादातर निकल जाता है।"
+   }
+  },
+  {
+   "q": {
+    "en": "Which name on a label is also sugar?",
+    "hi": "लेबल पर कौन सा नाम भी चीनी है?"
+   },
+   "options": [
+    {
+     "en": "Salt",
+     "hi": "नमक"
+    },
+    {
+     "en": "Dextrose",
+     "hi": "डेक्सट्रोज़"
+    },
+    {
+     "en": "Cocoa",
+     "hi": "कोको"
+    },
+    {
+     "en": "Maida",
+     "hi": "मैदा"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "en": "Dextrose, syrup and glucose are all sugar.",
+    "hi": "डेक्सट्रोज़, सिरप और ग्लूकोज़, सब चीनी हैं।"
+   }
+  }
+ ]
+}
