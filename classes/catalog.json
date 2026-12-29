@@ -114,6 +114,25 @@
   "url": "/classes/sleep/"
  },
  {
+  "slug": "muscles",
+  "title": {
+   "en": "Muscles: More Than Strength",
+   "hi": "मसल्स: सिर्फ ताकत नहीं"
+  },
+  "summary": {
+   "en": "How muscles move you, soak up sugar and guard your joints, with an arm simulator, a chair test and a protein planner.",
+   "hi": "मसल्स कैसे चलाती हैं, शुगर सोखती हैं और जोड़ बचाती हैं: बाजू सिमुलेटर, कुर्सी टेस्ट और प्रोटीन प्लानर के साथ।"
+  },
+  "category": {
+   "en": "Lifestyle",
+   "hi": "जीवनशैली"
+  },
+  "minutes": 18,
+  "slides": 23,
+  "quiz": 5,
+  "url": "/classes/muscles/"
+ },
+ {
   "slug": "sugar",
   "title": {
    "en": "Sugar: The Sweet Truth",

@@ -4,7 +4,8 @@
      poll, hours-poll, sleep-cycle, sleep-compare, caffeine, flip-cards,
      artery, lipid-checker, waist-check, oil-counter, challenge,
      sugar-sort, sugar-body, sugar-limit, sugar-day, sugar-inside, sugar-compare,
-     sugar-label, sources
+     sugar-label, sources,
+     ms-auto, ms-arm, ms-sponge, ms-heart, ms-age, ms-chair, ms-protein
    Any of these slides can carry a "source" text: it is printed under the slide.
    Each one is a function (slide, ctx) -> html, registered on VW_EXTRA.
    Add a new interactive slide type here once and every topic can use it.
@@ -193,7 +194,106 @@
     W.labOut = s => { const all = s.words.filter(w => w.sugar).length, n = Object.keys(W.lab).length; return `<p class="sg-pt">🍪 ${L(s.packTitle)}</p><p class="sg-ing"><b>${T('सामग्री', 'INGREDIENTS')}:</b> ${s.words.map((w, i) => `<button data-action="VWW.labPick" data-args="[${i}]" class="${W.lab[i] ? 'hit' : W.labBad[i] ? 'miss' : ''}">${L(w)}</button>`).join(' ')}</p><p class="sg-score">🔎 ${n} / ${all} ${T('छिपी शुगर मिली', 'hidden sugars found')} ${n === all ? '🏆' : ''}</p>`; };
 
     /* ---------- fats class only: scale each slide up (or down) to fill the stage ---------- */
-    const FATS = typeof TOPIC !== 'undefined' && ['fats', 'fibre', 'water', 'sleep', 'sugar'].includes(TOPIC.slug);
+    /* ---------- muscles class: state and drawing (ms-*) ---------- */
+    const r0 = Math.round, num = n => n.toLocaleString('en-IN');
+    W.auto = {}; W.bend = 25; W.kg = 5; W.act = 'sit'; W.hAge = 40; W.mAge = 70; W.mTrain = 'no';
+    W.chair = { age: 0, sex: 'm', n: 0, left: 30, on: false, done: false }; W.pMeal = 0; W.pKg = 60; W.pOld = 0; W.pAdd = {};
+    let msTimer = null, msRaf = 0;
+    const msStop = () => { clearInterval(msTimer); msTimer = null; cancelAnimationFrame(msRaf); msRaf = 0; if (W.chair.on) { W.chair.on = false; W.chair.left = 30; W.chair.n = 0; put('ms-chair', W.chairOut()); } };
+
+    /* game: who is the boss, you or autopilot? */
+    W.autoOut = s => {
+        const done = s.items.filter((_, i) => W.auto[i]).length, ok = s.items.filter((x, i) => W.auto[i] === x.kind || (W.auto[i] && x.kind === 'b')).length;
+        const lab = { v: '🎮 ' + T('आप', 'You'), a: '🤖 ' + T('अपने आप', 'Autopilot'), b: '🤝 ' + T('दोनों!', 'Both!') };
+        return `<div class="ms-game">${s.items.map((x, i) => {
+            const a = W.auto[i], right = a === x.kind || x.kind === 'b';
+            return `<div class="sg-card accent-box ${a ? (right ? 'ok' : 'no') : ''}"><div class="ms-emo">${x.emoji}${a ? `<span class="sg-stamp ${x.kind === 'v' ? 'n' : 'a'}">${lab[x.kind]}</span>` : ''}</div><b class="contrast-card-title">${L(x.name)}</b>
+                ${a ? `<p class="sg-why">${right ? '✅' : '❌'} ${L(x.why)}</p>` : `<div class="sg-ab"><button data-action="VWW.autoPick" data-args="[${i},&quot;v&quot;]">${lab.v}</button><button data-action="VWW.autoPick" data-args="[${i},&quot;a&quot;]">${lab.a}</button></div>`}</div>`;
+        }).join('')}</div><p class="vs-react primary-text">${done ? `${ok} / ${done} ${T('सही', 'right')} ${done === s.items.length ? (ok === done ? '🏆' : '👏') : ''}` : '👆 ' + T('कौन चलाता है? चुनें', 'Who is in charge? Choose')}</p>`;
+    };
+    W.autoPick = (i, k) => { const s = bySl('ms-auto'); if (W.auto[i]) return; W.auto[i] = k; put('ms-auto', W.autoOut(s)); VWFit(); if (s.items.every((x, j) => W.auto[j] && (x.kind === 'b' || W.auto[j] === x.kind))) VWQuiz.celebrate(); };
+
+    /* arm: hand is about 35 cm from the elbow, the biceps pulls about 4 cm from it, so it pulls ~9 times the load */
+    W.armOut = () => {
+        const b = W.bend / 100, th = (8 + b * 112) * Math.PI / 180, ex = 210, ey = 262, len = 178;
+        const P = d => [ex + Math.sin(th) * d, ey + Math.cos(th) * d], h = P(len), ins = P(36), deg = -th * 180 / Math.PI;
+        const belly = (x1, y1, x2, y2, w, fill) => { const dx = x2 - x1, dy = y2 - y1, n = Math.hypot(dx, dy), nx = -dy / n, ny = dx / n, q = (t, k) => `${(x1 + dx * t + nx * k).toFixed(1)} ${(y1 + dy * t + ny * k).toFixed(1)}`; return `<path d="M${x1} ${y1}C${q(.25, w)} ${q(.75, w)} ${x2.toFixed(1)} ${y2.toFixed(1)}C${q(.75, -w * .45)} ${q(.25, -w * .45)} ${x1} ${y1}Z" fill="${fill}" stroke="#7f1d1d" stroke-width="3"/>`; };
+        const work = b * (.45 + Math.min(1, W.kg / 10) * .55), red = `hsl(${r0(4)} ${r0(45 + work * 45)}% ${r0(66 - work * 24)}%)`, plate = 13 + W.kg * 1.9;
+        return `<svg viewBox="0 0 480 470" role="img" aria-label="${T('बाजू का चित्र: बाइसेप्स और ट्राइसेप्स', 'Arm drawing: biceps and triceps')}">
+            <path d="M205 60L${ex} ${ey}L${h[0].toFixed(1)} ${h[1].toFixed(1)}" fill="none" stroke="#f3c9a5" stroke-width="86" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M205 60L${ex} ${ey}" stroke="#fffbeb" stroke-width="17" stroke-linecap="round"/><path d="M${ex} ${ey}L${P(150)[0].toFixed(1)} ${P(150)[1].toFixed(1)}" stroke="#fffbeb" stroke-width="14" stroke-linecap="round"/><circle cx="${ex}" cy="${ey}" r="14" fill="#fffbeb" stroke="#d6d3d1" stroke-width="3"/>
+            ${belly(ex - 14, ey + 6, 192, 66, -(30 - b * 11), `hsl(210 ${r0(70 - b * 25)}% ${r0(50 + b * 18)}%)`)}
+            ${belly(220, 66, ins[0], ins[1], -(24 + b * 30), red)}
+            <g transform="translate(${h[0].toFixed(1)} ${h[1].toFixed(1)}) rotate(${deg.toFixed(1)})"><circle r="24" fill="#f3c9a5" stroke="#d6a27a" stroke-width="3"/>${W.kg ? `<rect x="-46" y="-7" width="92" height="14" rx="6" fill="#475569"/><rect x="${-46 - plate / 2}" y="${-plate}" width="${plate / 1.6}" height="${plate * 2}" rx="6" fill="#1e293b"/><rect x="${46 - plate / 8}" y="${-plate}" width="${plate / 1.6}" height="${plate * 2}" rx="6" fill="#1e293b"/>` : ''}</g>
+            <text x="330" y="54" class="sg-t ms-lab" style="fill:#dc2626">${T('बाइसेप्स', 'Biceps')}</text><path d="M322 62L262 128" stroke="#dc2626" stroke-width="3"/><text x="18" y="96" class="sg-t ms-lab" style="fill:#2563eb">${T('ट्राइसेप्स', 'Triceps')}</text><path d="M100 106L166 150" stroke="#2563eb" stroke-width="3"/></svg>`;
+    };
+    W.armInfo = () => { const up = W.bend > 50, pull = r0(W.kg * 35 / 4); return `<p class="ms-tag" style="--c:#dc2626">💪 ${T('बाइसेप्स', 'Biceps')}: ${up ? T('सिकुड़ा = खींच रहा है', 'SHORT = pulling') : T('लंबा और ढीला', 'long and relaxed')}</p><p class="ms-tag" style="--c:#2563eb">🦾 ${T('ट्राइसेप्स', 'Triceps')}: ${up ? T('लंबा = आराम में', 'LONG = resting') : T('बाजू सीधी करता है', 'straightens the arm')}</p>
+        <div class="ms-big accent-box"><p class="contrast-card-title">${T('हाथ में', 'In your hand')} <b>${W.kg} kg</b></p><p class="contrast-card-title">${T('बाइसेप्स का खिंचाव', 'Biceps pulls like')}</p><p class="sg-huge">~${pull} kg</p><small class="muted-text">${T('हाथ लंबा लीवर है, इसलिए लगभग 9 गुना ज़ोर। सरल मॉडल।', 'Your forearm is a long lever, so about 9 times the load. Simplified model.')}</small></div>`; };
+    W.armDraw = () => { put('ms-arm', W.armOut()); put('ms-info', W.armInfo()); const r = document.getElementById('ms-bend'); if (r) r.value = W.bend; };
+    W.armBend = v => { cancelAnimationFrame(msRaf); W.bend = +v; W.armDraw(); };
+    W.armKg = k => { W.kg = k; mark('data-kg', k, 'sg-g'); W.armDraw(); };
+    W.armGo = () => { cancelAnimationFrame(msRaf); const t0 = performance.now(), step = t => { if (!document.getElementById('ms-arm')) return; const p = (t - t0) / 1800; W.bend = p >= 3 ? 0 : r0((1 - Math.cos(p * 2 * Math.PI)) * 50); W.armDraw(); if (p < 3) msRaf = requestAnimationFrame(step); }; msRaf = requestAnimationFrame(step); };
+
+    /* sugar sponge: how many "doors" are open in the muscle */
+    W.actPick = k => { W.act = k; mark('data-act', k, k === 'sit' ? 'bad' : 'sg-g'); put('ms-sponge', W.actOut(bySl('ms-sponge'))); };
+    W.actOut = s => {
+        const k = ['sit', 'walk', 'squat'].indexOf(W.act), d = s.modes[k], open = [1, 3, 5][k], col = ['#e11d48', '#d97706', '#059669'][k], X = i => 170 + i * 118, order = [2, 0, 4, 1, 3].slice(0, open);
+        const cube = (path, dur, beg) => `<rect x="-9" y="-9" width="18" height="18" rx="4" fill="#fff" stroke="#f59e0b" stroke-width="4"><animateMotion dur="${dur}s" begin="-${beg}s" repeatCount="indefinite" path="${path}"/></rect>`;
+        return `<div class="sg-journey accent-box"><svg viewBox="0 0 815 330" role="img" aria-label="${esc(L(d.aria))}">
+            <rect x="10" y="24" width="795" height="104" rx="50" fill="#fecaca" stroke="#dc2626" stroke-width="5"/><text x="32" y="16" class="sg-t">🩸 ${T('खून', 'Blood')}</text>
+            <rect x="60" y="178" width="700" height="130" rx="60" fill="${['#fca5a5', '#f87171', '#ef4444'][k]}" stroke="#991b1b" stroke-width="5" class="${k ? 'sg-pulse soft' : ''}"/>${[0, 1, 2, 3].map(i => `<path d="M100 ${204 + i * 26}H720" stroke="#991b1b" stroke-width="2" opacity=".35"/>`).join('')}
+            <text x="410" y="296" text-anchor="middle" class="sg-t" style="fill:#fff;font-size:24px">💪 ${T('मसल', 'MUSCLE')}</text>
+            ${[0, 1, 2, 3, 4].map(i => order.includes(i) ? `<g><rect x="${X(i) - 24}" y="164" width="48" height="26" fill="#bbf7d0"/><rect x="${X(i) - 34}" y="148" width="12" height="46" rx="4" fill="#059669"/><rect x="${X(i) + 22}" y="148" width="12" height="46" rx="4" fill="#059669"/></g>` : `<rect x="${X(i) - 28}" y="164" width="56" height="26" rx="6" fill="#64748b"/>`).join('')}
+            <g class="sg-dots">${Array.from({ length: [9, 6, 3][k] }, (_, i) => cube(`M40 ${56 + i % 3 * 20}H780`, 5, (i * 5 / [9, 6, 3][k]).toFixed(2))).join('')}${order.map((o, i) => cube(`M40 76H${X(o) - 30}Q${X(o)} 76 ${X(o)} 110V225`, 3, i * .7) + cube(`M40 76H${X(o) - 30}Q${X(o)} 76 ${X(o)} 110V225`, 3, i * .7 + 1.5)).join('')}</g></svg></div>
+        <div class="sg-low"><div class="sg-curve accent-box"><p class="contrast-card-title">${T('खाने के बाद ब्लड शुगर', 'Blood sugar after the meal')}</p><svg viewBox="0 0 400 130" role="img" aria-label="${esc(L(d.curve))}"><rect x="0" y="62" width="400" height="44" fill="#bbf7d0" opacity=".6"/><path pathLength="100" class="sg-line" stroke="${col}" d="${['M8 98C60 98 80 12 140 12S260 78 392 88', 'M8 98C60 98 80 40 140 40S260 88 392 96', 'M8 98C60 98 80 58 140 58S260 94 392 98'][k]}"/></svg><small class="muted-text">${T('समझाने के लिए चित्र, माप नहीं', 'A picture to explain, not a measurement')}</small></div>
+        <div class="sg-pts">${d.points.map(p => `<p class="accent-box contrast-card-title"><span>${p.emoji}</span>${L(p.text)}</p>`).join('')}</div></div>`;
+    };
+
+    /* heart: 100,000 beats a day, about 70 ml a beat = 7,000 litres a day */
+    W.heartOut = () => { const days = W.hAge * 365.25, beats = days * 1e5, pools = days * 7000 / 2.5e6; const hi = currentLang === 'hi';
+        return `<div class="ms-stats"><p class="accent-box"><b>${hi ? (beats / 1e7).toFixed(0) + ' करोड़' : (beats / 1e9).toFixed(1) + ' billion'}</b><span class="contrast-card-title">${T('धड़कनें अब तक', 'beats so far')}</span></p><p class="accent-box"><b>~${Math.max(1, r0(pools))}</b><span class="contrast-card-title">${T('ओलंपिक स्विमिंग पूल जितना खून', 'Olympic pools of blood pumped')}</span></p></div><div class="ms-pools">${Array.from({ length: Math.max(1, r0(pools)) }, () => '<i></i>').join('')}</div>`; };
+    W.heartAge = v => { W.hAge = +v; put('ms-hout', W.heartOut()); put('ms-hage', W.hAge); };
+    const heartRun = () => { let n = 0; msTimer = setInterval(() => { if (!document.getElementById('ms-live')) return msStop(); n++; put('ms-live', n); }, 857); };
+
+    /* muscle by age: 3-8% lost per decade after 30 when inactive */
+    W.ageOut = () => {
+        const dec = (W.mAge - 30) / 10, keep = p => Math.pow(1 - p / 100, dec) * 100, lo = r0(keep(8)), hi = r0(keep(3)), tr = W.mTrain === 'yes';
+        const mid = tr ? keep(1) : (lo + hi) / 2, R = 122, mr = Math.sqrt(mid / 100) * 104, x = a => 40 + (a - 30) / 60 * 340, y = p => 14 + (100 - p) * 3.6;
+        const pts = p => Array.from({ length: 13 }, (_, i) => `${x(30 + i * 5)} ${y(Math.pow(1 - p / 100, i / 2) * 100).toFixed(1)}`);
+        const m = tr ? ['💪', T('मसल का बड़ा हिस्सा बचा रहता है। सीढ़ियाँ, सामान, नाती-पोते: सब आसान।', 'You keep far more of it. Stairs, shopping bags, grandkids: still easy.')] : W.mAge < 45 ? ['🙂', T('अभी फ़र्क महसूस नहीं होता। यही जाल है।', 'You don’t feel it yet. That is the trap.')] : W.mAge < 65 ? ['😮‍💨', T('सीढ़ियाँ और भारी थैले मुश्किल लगने लगते हैं।', 'Stairs and heavy bags start to feel harder.')] : ['⚠️', T('कुर्सी से उठना कठिन, गिरने का खतरा ज़्यादा।', 'Getting out of a chair is hard. Falls are more likely.')];
+        return `<div class="ms-agebox"><div class="accent-box ms-thigh"><p class="contrast-card-title">${T('जाँघ के अंदर का दृश्य', 'Inside your thigh')}</p><svg viewBox="0 0 270 270" role="img" aria-label="${T('जाँघ की काट', 'Thigh cross-section')}"><circle cx="135" cy="135" r="${R}" fill="#fde047" stroke="#e0a070" stroke-width="7"/><circle class="ms-m" cx="135" cy="135" r="${mr.toFixed(1)}" fill="#dc2626"/>${[0, 60, 120, 180, 240, 300].map(a => `<path d="M135 135L${(135 + Math.cos(a * Math.PI / 180) * mr).toFixed(1)} ${(135 + Math.sin(a * Math.PI / 180) * mr).toFixed(1)}" stroke="#fecaca" stroke-width="4"/>`).join('')}<circle cx="135" cy="135" r="20" fill="#fffbeb" stroke="#a8a29e" stroke-width="4"/></svg><p class="muted-text sg-small">🔴 ${T('मसल', 'Muscle')} &nbsp; 🟡 ${T('चर्बी', 'Fat')} &nbsp; ⚪ ${T('हड्डी', 'Bone')}</p></div>
+            <div class="accent-box ms-agechart"><p class="contrast-card-title">${T('30 की उम्र की तुलना में मसल', 'Muscle left, compared with age 30')}</p><svg viewBox="0 0 400 200" role="img" aria-label="${T('उम्र के साथ मसल का ग्राफ़', 'Graph of muscle with age')}"><path d="M${pts(3).join('L')}L${pts(8).reverse().join('L')}Z" fill="#fb7185" opacity="${tr ? .3 : .75}"/><path d="M${pts(1).join('L')}" fill="none" stroke="#059669" stroke-width="${tr ? 8 : 4}" stroke-dasharray="${tr ? 'none' : '7 7'}"/><path d="M${x(W.mAge)} 8V172" stroke="#0ea5e9" stroke-width="4"/><circle cx="${x(W.mAge)}" cy="${y(mid).toFixed(1)}" r="9" fill="#0ea5e9" stroke="#fff" stroke-width="3"/>${[30, 45, 60, 75, 90].map(a => `<text x="${x(a)}" y="194" text-anchor="middle" class="sg-t">${a}</text>`).join('')}</svg>
+            <p class="sg-huge ${tr ? 'sg-c1' : 'sg-c2'}">${tr ? T('बहुत कम नुकसान', 'Much less loss') : W.mAge === 30 ? '100%' : `${lo}–${hi}%`}</p><p class="vs-msg contrast-card-title">${m[0]} ${m[1]}</p></div></div>`;
+    };
+    W.agePick = v => { W.mAge = +v; put('ms-age', W.ageOut()); put('ms-agen', W.mAge); };
+    W.ageMode = k => { W.mTrain = k; mark('data-tr', k, k === 'yes' ? 'sg-g' : 'bad'); put('ms-age', W.ageOut()); };
+
+    /* 30-second chair stand: CDC STEADI below-average scores [men, women] */
+    const CHAIR = [['<60', 0, 0], ['60–64', 14, 12], ['65–69', 12, 11], ['70–74', 12, 10], ['75–79', 11, 10], ['80–84', 10, 9], ['85–89', 8, 8], ['90–94', 7, 4]];
+    W.chairOut = () => {
+        const c = W.chair, up = c.on && c.n % 2 === 1, a = CHAIR[c.age], cut = a[c.sex === 'm' ? 1 : 2], C = 2 * Math.PI * 88;
+        const body = `<svg viewBox="0 0 200 220" class="ms-sit ${c.on ? 'go' : ''}" aria-hidden="true"><path d="M52 60V206M52 134H112V206" stroke="#92400e" stroke-width="11" fill="none" stroke-linecap="round"/><g fill="none" stroke="#0f766e" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"><g class="s1"><path d="M78 122V72M78 122H132V204M80 84L112 104"/><circle cx="80" cy="42" r="16" fill="#f3c9a5" stroke="none"/></g><g class="s2"><path d="M126 118V62M126 118V204M126 76L104 108"/><circle cx="128" cy="30" r="16" fill="#f3c9a5" stroke="none"/></g></g></svg>`;
+        const res = !c.done ? '' : cut ? (c.n < cut ? `<p class="vs-msg" style="color:#be123c">⚠️ ${T(`आपकी उम्र के औसत से कम (${cut} से नीचे)। पैर मज़बूत करने का समय। डॉक्टर या कोच से बात करें।`, `Below average for your age (under ${cut}). Time to build leg strength. Talk to your doctor or coach.`)}</p>` : `<p class="vs-msg" style="color:#047857">🏆 ${T(`बढ़िया! आपकी उम्र की सीमा ${cut} है।`, `Great! The line for your age is ${cut}.`)}</p>`) : `<p class="vs-msg" style="color:#047857">📝 ${T('यह आपका स्कोर है। 4 हफ़्ते बाद फिर जाँचें और इसे हराएँ।', 'This is your score. Test again in 4 weeks and beat it.')}</p>`;
+        return `<div class="accent-box ms-chairfig">${body}</div><div class="accent-box ms-chairmain"><div class="ms-ring"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="88" fill="none" stroke="rgba(148,163,184,.35)" stroke-width="16"/><circle cx="100" cy="100" r="88" fill="none" stroke="#059669" stroke-width="16" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - c.left / 30)}" transform="rotate(-90 100 100)"/></svg><p class="contrast-card-title"><b>${c.left}</b><small>${T('सेकंड', 'seconds')}</small></p></div>
+            <div><p class="sg-huge sg-c1" aria-live="polite">${c.n} <small>${T('बार खड़े हुए', 'stands')}</small></p>${c.on || c.done ? `<div class="ms-cbtn"><button class="vf-btn" data-action="VWW.chairTap" data-args="[1]">+1 ${T('खड़े हुए', 'Stood up')}</button><button class="vf-btn" data-action="VWW.chairTap" data-args="[-1]" aria-label="${T('एक घटाएँ', 'Remove one')}">−1</button></div>` : ''}${c.on ? '' : `<button class="vf-btn ms-start" data-action="VWW.chairGo">▶ ${c.done ? T('फिर से', 'Try again') : T('30 सेकंड शुरू करें', 'Start 30 seconds')}</button>`}</div>${res}</div>`;
+    };
+    W.chairTap = d => { W.chair.n = Math.max(0, W.chair.n + d); put('ms-chair', W.chairOut()); };
+    W.chairSet = (k, v) => { W.chair[k] = k === 'age' ? +v : v; put('ms-chair', W.chairOut()); };
+    W.chairGo = () => { clearInterval(msTimer); Object.assign(W.chair, { n: 0, left: 30, on: true, done: false }); put('ms-chair', W.chairOut()); VWFit(); msTimer = setInterval(() => { const c = W.chair; if (!document.getElementById('ms-chair')) return msStop(); if (--c.left <= 0) { clearInterval(msTimer); msTimer = null; c.left = 0; c.on = false; c.done = true; const cut = CHAIR[c.age][c.sex === 'm' ? 1 : 2]; if (cut && c.n >= cut) VWQuiz.celebrate(); } put('ms-chair', W.chairOut()); if (c.done) VWFit(); }, 1000); };
+
+    /* protein over three meals */
+    W.pTap = i => { const k = W.pMeal; (W.pAdd[k] = W.pAdd[k] || []).push(i); put('ms-prot', W.pOut(bySl('ms-protein'))); };
+    W.pDrop = (m, j) => { W.pAdd[m].splice(j, 1); put('ms-prot', W.pOut(bySl('ms-protein'))); };
+    W.pGo = m => { W.pMeal = m; put('ms-prot', W.pOut(bySl('ms-protein'))); };
+    W.pSet = (k, v) => { W[k] = +v; put('ms-kg', W.pKg + ' kg'); mark('data-old', W.pOld, 'sg-g'); put('ms-prot', W.pOut(bySl('ms-protein'))); };
+    W.pOut = s => {
+        const need = r0(W.pKg * (W.pOld ? 1 : .83)), third = need / 3, sum = m => (W.pAdd[m] || []).reduce((a, i) => a + s.foods[i].g, 0), all = [0, 1, 2].map(sum), tot = all.reduce((a, b) => a + b, 0);
+        const names = [['🌅', T('नाश्ता', 'Breakfast')], ['☀️', T('दोपहर', 'Lunch')], ['🌙', T('रात', 'Dinner')]], low = all.findIndex(g => g < third * .8);
+        return `<div class="ms-meals">${names.map((n, m) => `<div class="ms-meal accent-box ${W.pMeal === m ? 'on' : ''}"><button data-action="VWW.pGo" data-args="[${m}]" aria-pressed="${W.pMeal === m}"><span>${n[0]}</span><b class="contrast-card-title">${n[1]}</b></button><div class="ms-tube"><i style="height:${Math.min(100, all[m] / third * 75)}%" class="${all[m] >= third * .8 ? 'ok' : ''}"></i><u></u></div><b class="contrast-card-title">${all[m]} g</b><div class="ms-chips">${(W.pAdd[m] || []).map((i, j) => `<button data-action="VWW.pDrop" data-args="[${m},${j}]" aria-label="${T('हटाएँ', 'Remove')}: ${esc(L(s.foods[i].name))}">${s.foods[i].emoji}</button>`).join('')}</div></div>`).join('')}</div>
+            <p class="sg-huge ${tot >= need ? 'sg-c1' : 'sg-c2'}">${tot} <small>/ ${need} g</small></p><p class="vs-msg contrast-card-title">${!tot ? T('👇 खाने पर दबाएँ, थाली में जुड़ेगा', '👇 Tap a food to add it to the meal') : tot >= need ? (low < 0 ? T('🏆 पूरा, और तीनों समय बराबर बँटा!', '🏆 Done, and nicely spread over 3 meals!') : T(`👍 पूरा हुआ। अब ${names[low][1]} में थोड़ा बढ़ाएँ।`, `👍 Target met. Now lift ${names[low][1].toLowerCase()} a little.`)) : T(`${need - tot} g और चाहिए`, `${need - tot} g to go`)}</p>`;
+    };
+
+    const FATS = typeof TOPIC !== 'undefined' && ['fats', 'fibre', 'water', 'sleep', 'sugar', 'muscles'].includes(TOPIC.slug);
     if (FATS) document.body.classList.add('vf-fats');
     if (FATS && TOPIC.slug !== 'fats') document.body.classList.add('vf-fibre');
     if (typeof TOPIC !== 'undefined' && TOPIC.slug === 'testimonials') document.body.classList.add('vt-wide');
@@ -515,6 +615,39 @@
                 <div class="sg-tips">${s.tips.map(t => `<div class="sg-tip accent-box"><span>${t.emoji}</span><div><b class="contrast-card-title">${L(t.title)}</b><p class="muted-text">${L(t.text)}</p></div></div>`).join('')}</div>
             </div>`,
 
+        /* ---------- muscles class widgets (ms-*): styles in classes.css ---------- */
+        'ms-auto': (s, c) => `${head(s, c)}<div id="ms-auto">${W.autoOut(s)}</div>`,
+
+        'ms-arm': (s, c) => `${head(s, c)}
+            <div class="ms-two anim-item anim-delay-1"><div id="ms-arm" class="ms-armbox">${W.armOut()}</div>
+                <div class="ms-side"><div class="vs-toggle">${[0, 2, 5, 10].map(k => `<button data-action="VWW.armKg" data-args="[${k}]" data-kg="${k}" class="${W.kg === k ? 'on sg-g' : ''}">${k} kg</button>`).join('')}</div>
+                <label class="ms-slide contrast-card-title"><span>${T('कोहनी मोड़ें', 'Bend the elbow')}</span><input id="ms-bend" type="range" min="0" max="100" value="${W.bend}" data-input-action="VWW.armBend" data-args='["$value"]' class="vf-range-in"></label>
+                <button class="vf-btn" data-action="VWW.armGo">▶ ${T('3 कर्ल दिखाएँ', 'Play 3 curls')}</button><div id="ms-info" aria-live="polite">${W.armInfo()}</div></div></div>`,
+
+        'ms-sponge': (s, c) => `${head(s, c)}
+            <div class="vs-toggle anim-item">${['sit', 'walk', 'squat'].map((k, i) => `<button data-action="VWW.actPick" data-arg="${k}" data-act="${k}" class="${W.act === k ? 'on ' + (i ? 'sg-g' : 'bad') : ''}">${s.modes[i].emoji} ${L(s.modes[i].title)}</button>`).join('')}</div>
+            <div id="ms-sponge" class="ms-sponge anim-item anim-delay-1">${W.actOut(s)}</div>`,
+
+        'ms-heart': (s, c) => `${head(s, c)}
+            <div class="ms-two anim-item anim-delay-1"><div class="ms-heartbox"><svg viewBox="0 0 200 190" class="ms-heart" role="img" aria-label="${T('धड़कता दिल', 'Beating heart')}"><path d="M100 178C20 120 8 84 12 54C18 12 76 4 100 46C124 4 182 12 188 54C192 84 180 120 100 178Z" fill="#e11d48"/><path d="M38 58c2-18 16-26 30-22" stroke="#fff" stroke-width="9" stroke-linecap="round" fill="none" opacity=".6"/></svg><p><b id="ms-live">0</b> ${T('धड़कनें, जब से यह स्लाइड खुली', 'beats since this slide opened')}</p></div>
+                <div class="ms-side"><label class="ms-slide contrast-card-title"><span>${T('आपकी उम्र', 'Your age')}: <b id="ms-hage">${W.hAge}</b></span><input type="range" min="1" max="90" value="${W.hAge}" data-input-action="VWW.heartAge" data-args='["$value"]' class="vf-range-in"></label><div id="ms-hout">${W.heartOut()}</div><p class="muted-text sg-small">${T('1 खाना = 1 ओलंपिक पूल (25 लाख लीटर)। हिसाब: दिन में 1,00,000 धड़कन, हर बार 70 ml।', '1 tile = 1 Olympic pool (2.5 million litres). Maths: 100,000 beats a day, 70 ml each.')}</p></div></div>`,
+
+        'ms-age': (s, c) => `${head(s, c)}
+            <div class="vs-toggle anim-item"><button data-action="VWW.ageMode" data-arg="no" data-tr="no" class="${W.mTrain === 'no' ? 'on bad' : ''}">🛋️ ${T('बैठे रहना', 'Mostly sitting')}</button><button data-action="VWW.ageMode" data-arg="yes" data-tr="yes" class="${W.mTrain === 'yes' ? 'on sg-g' : ''}">🏋️ ${T('हफ़्ते में 2 बार ताकत', 'Strength 2x a week')}</button></div>
+            <label class="ms-slide contrast-card-title anim-item"><span>${T('उम्र', 'Age')}: <b id="ms-agen">${W.mAge}</b></span><input type="range" min="30" max="90" step="5" value="${W.mAge}" data-input-action="VWW.agePick" data-args='["$value"]' class="vf-range-in"></label>
+            <div id="ms-age" class="anim-item anim-delay-1">${W.ageOut()}</div>`,
+
+        'ms-chair': (s, c) => `${head(s, c)}
+            <div class="ms-csel anim-item"><label class="contrast-card-title">${T('उम्र', 'Age')} <select data-change-action="VWW.chairSet" data-args='["age","$value"]'>${CHAIR.map((a, i) => `<option value="${i}" ${W.chair.age === i ? 'selected' : ''}>${i ? a[0] : T('60 से कम', 'Under 60')}</option>`).join('')}</select></label><label class="contrast-card-title">${T('लिंग', 'Sex')} <select data-change-action="VWW.chairSet" data-args='["sex","$value"]'><option value="m" ${W.chair.sex === 'm' ? 'selected' : ''}>${T('पुरुष', 'Man')}</option><option value="f" ${W.chair.sex === 'f' ? 'selected' : ''}>${T('महिला', 'Woman')}</option></select></label></div>
+            <div id="ms-chair" class="ms-chair anim-item anim-delay-1">${W.chairOut()}</div>
+            <div class="ms-steps anim-item anim-delay-2">${s.steps.map((x, i) => `<p class="accent-box contrast-card-title"><b>${i + 1}</b>${L(x)}</p>`).join('')}</div>
+            <p class="vs-msg contrast-card-title text-center">🛟 ${L(s.safety)}</p>`,
+
+        'ms-protein': (s, c) => `${head(s, c)}
+            <div class="ms-pctl anim-item"><label class="ms-slide contrast-card-title"><span>${T('वज़न', 'Weight')}: <b id="ms-kg">${W.pKg} kg</b></span><input type="range" min="35" max="110" value="${W.pKg}" data-input-action="VWW.pSet" data-args='["pKg","$value"]' class="vf-range-in"></label><div class="vs-toggle">${[T('60 से कम', 'Under 60'), T('60 या ज़्यादा', '60 or older')].map((l, i) => `<button data-action="VWW.pSet" data-args='["pOld",${i}]' data-old="${i}" class="${W.pOld === i ? 'on sg-g' : ''}">${l}</button>`).join('')}</div></div>
+            <div class="ms-pgrid anim-item anim-delay-1"><div id="ms-prot" class="sg-panel accent-box" aria-live="polite">${W.pOut(s)}</div>
+            <div class="ms-foods">${s.foods.map((f, i) => `<button class="accent-box" data-action="VWW.pTap" data-args="[${i}]"><img src="${f.image}" alt="" loading="lazy"><b class="contrast-card-title">${L(f.name)}</b><small class="muted-text">${L(f.serve)} • <strong>${f.g} g</strong></small></button>`).join('')}</div></div>`,
+
         'sources': (s, c) => `${head(s, c)}
             <div class="sg-srcs anim-item anim-delay-1">${s.items.map(x => `<a class="accent-box" href="${esc(x.url)}" target="_blank" rel="noopener"><b class="primary-text">${esc(x.org)}</b><span class="contrast-card-title">${L(x.title)}</span></a>`).join('')}</div>`,
 
@@ -537,10 +670,11 @@
         },
 
         _after: function (slide) {
-            vtStop();
+            vtStop(); msStop();
             if (slide && slide.type === 'transformation') vtStart();
             if (!slide) { VWFit(); return; }
             setTimeout(VWFit, 0);
+            if (slide.type === 'ms-heart') heartRun();
             if (slide.type === 'artery') W.artery(0);
             if (slide.type === 'oil-counter') requestAnimationFrame(() => requestAnimationFrame(() => { W.oilApply(false); W.setKind(W.kind); }));
             if (slide.type === 'lipid-checker') W.lipid();
