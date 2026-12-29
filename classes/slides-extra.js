@@ -196,7 +196,7 @@
     /* ---------- fats class only: scale each slide up (or down) to fill the stage ---------- */
     /* ---------- muscles class: state and drawing (ms-*) ---------- */
     const r0 = Math.round, num = n => n.toLocaleString('en-IN');
-    W.auto = {}; W.bend = 25; W.kg = 5; W.act = 'sit'; W.hAge = 40; W.mAge = 70; W.mTrain = 'no';
+    W.auto = {}; W.bend = 25; W.kg = 5; W.act = 'sit'; W.hAge = 40; W.mAge = 70;
     W.chair = { age: 0, sex: 'm', n: 0, left: 30, on: false, done: false }; W.pMeal = 0; W.pKg = 60; W.pOld = 0; W.pAdd = {};
     let msTimer = null, msRaf = 0;
     const msStop = () => { clearInterval(msTimer); msTimer = null; cancelAnimationFrame(msRaf); msRaf = 0; if (W.chair.on) { W.chair.on = false; W.chair.left = 30; W.chair.n = 0; put('ms-chair', W.chairOut()); } };
@@ -256,17 +256,26 @@
     const heartRun = () => { let n = 0; msTimer = setInterval(() => { if (!document.getElementById('ms-live')) return msStop(); n++; put('ms-live', n); }, 857); };
 
     /* muscle by age: 3-8% lost per decade after 30 when inactive */
+    /* both lives side by side; the thigh drawings exaggerate the loss (x1.8) so the gap is easy to see */
     W.ageOut = () => {
-        const dec = (W.mAge - 30) / 10, keep = p => Math.pow(1 - p / 100, dec) * 100, lo = r0(keep(8)), hi = r0(keep(3)), tr = W.mTrain === 'yes';
-        const mid = tr ? keep(1) : (lo + hi) / 2, R = 122, mr = Math.sqrt(mid / 100) * 104, x = a => 40 + (a - 30) / 60 * 340, y = p => 14 + (100 - p) * 3.6;
-        const pts = p => Array.from({ length: 13 }, (_, i) => `${x(30 + i * 5)} ${y(Math.pow(1 - p / 100, i / 2) * 100).toFixed(1)}`);
-        const m = tr ? ['💪', T('मसल का बड़ा हिस्सा बचा रहता है। सीढ़ियाँ, सामान, नाती-पोते: सब आसान।', 'You keep far more of it. Stairs, shopping bags, grandkids: still easy.')] : W.mAge < 45 ? ['🙂', T('अभी फ़र्क महसूस नहीं होता। यही जाल है।', 'You don’t feel it yet. That is the trap.')] : W.mAge < 65 ? ['😮‍💨', T('सीढ़ियाँ और भारी थैले मुश्किल लगने लगते हैं।', 'Stairs and heavy bags start to feel harder.')] : ['⚠️', T('कुर्सी से उठना कठिन, गिरने का खतरा ज़्यादा।', 'Getting out of a chair is hard. Falls are more likely.')];
-        return `<div class="ms-agebox"><div class="accent-box ms-thigh"><p class="contrast-card-title">${T('जाँघ के अंदर का दृश्य', 'Inside your thigh')}</p><svg viewBox="0 0 270 270" role="img" aria-label="${T('जाँघ की काट', 'Thigh cross-section')}"><circle cx="135" cy="135" r="${R}" fill="#fde047" stroke="#e0a070" stroke-width="7"/><circle class="ms-m" cx="135" cy="135" r="${mr.toFixed(1)}" fill="#dc2626"/>${[0, 60, 120, 180, 240, 300].map(a => `<path d="M135 135L${(135 + Math.cos(a * Math.PI / 180) * mr).toFixed(1)} ${(135 + Math.sin(a * Math.PI / 180) * mr).toFixed(1)}" stroke="#fecaca" stroke-width="4"/>`).join('')}<circle cx="135" cy="135" r="20" fill="#fffbeb" stroke="#a8a29e" stroke-width="4"/></svg><p class="muted-text sg-small">🔴 ${T('मसल', 'Muscle')} &nbsp; 🟡 ${T('चर्बी', 'Fat')} &nbsp; ⚪ ${T('हड्डी', 'Bone')}</p></div>
-            <div class="accent-box ms-agechart"><p class="contrast-card-title">${T('30 की उम्र की तुलना में मसल', 'Muscle left, compared with age 30')}</p><svg viewBox="0 0 400 200" role="img" aria-label="${T('उम्र के साथ मसल का ग्राफ़', 'Graph of muscle with age')}"><path d="M${pts(3).join('L')}L${pts(8).reverse().join('L')}Z" fill="#fb7185" opacity="${tr ? .3 : .75}"/><path d="M${pts(1).join('L')}" fill="none" stroke="#059669" stroke-width="${tr ? 8 : 4}" stroke-dasharray="${tr ? 'none' : '7 7'}"/><path d="M${x(W.mAge)} 8V172" stroke="#0ea5e9" stroke-width="4"/><circle cx="${x(W.mAge)}" cy="${y(mid).toFixed(1)}" r="9" fill="#0ea5e9" stroke="#fff" stroke-width="3"/>${[30, 45, 60, 75, 90].map(a => `<text x="${x(a)}" y="194" text-anchor="middle" class="sg-t">${a}</text>`).join('')}</svg>
-            <p class="sg-huge ${tr ? 'sg-c1' : 'sg-c2'}">${tr ? T('बहुत कम नुकसान', 'Much less loss') : W.mAge === 30 ? '100%' : `${lo}–${hi}%`}</p><p class="vs-msg contrast-card-title">${m[0]} ${m[1]}</p></div></div>`;
+        const dec = (W.mAge - 30) / 10, keep = p => Math.pow(1 - p / 100, dec) * 100, lo = r0(keep(8)), hi = r0(keep(3)), start = W.mAge === 30;
+        const x = a => 34 + (a - 30) / 60 * 330, y = p => 16 + (100 - p) * 4, pts = p => Array.from({ length: 13 }, (_, i) => `${x(30 + i * 5)} ${y(Math.pow(1 - p / 100, i / 2) * 100).toFixed(1)}`);
+        const lvl = start ? 0 : W.mAge < 50 ? 0 : W.mAge < 65 ? 1 : 2;
+        const card = tr => {
+            const loss = 100 - (tr ? keep(1) : (lo + hi) / 2), mr = 106 * (1 - loss * 1.8 / 100), s = tr ? (W.mAge >= 80 ? 1 : 0) : lvl, spoke = [0, 60, 120, 180, 240, 300].map(a => `<path d="M135 135L${(135 + Math.cos(a * Math.PI / 180) * mr).toFixed(1)} ${(135 + Math.sin(a * Math.PI / 180) * mr).toFixed(1)}" stroke="#fecaca" stroke-width="4"/>`).join('');
+            const say = [['✅', T('आसान', 'Easy')], ['⚠️', T('मेहनत लगे', 'Takes effort')], ['❌', T('मुश्किल', 'Harder')]][s];
+            return `<div class="ms-life ${tr ? 'yes' : 'no'}"><h3>${tr ? '🏋️ ' + T('हफ़्ते में 2 बार ताकत', 'Strength 2x a week') : '🛋️ ' + T('बैठे रहना', 'Mostly sitting')}</h3>
+                <svg viewBox="0 0 270 270" role="img" aria-label="${tr ? T('जाँघ: मसल ज़्यादा बची', 'Thigh: most muscle kept') : T('जाँघ: मसल कम, चर्बी ज़्यादा', 'Thigh: less muscle, more fat')}"><circle cx="135" cy="135" r="122" fill="#fde047" stroke="#e0a070" stroke-width="7"/><circle cx="135" cy="135" r="${mr.toFixed(1)}" fill="${tr || start ? '#dc2626' : '#e58a8a'}"/>${spoke}<circle cx="135" cy="135" r="20" fill="#fffbeb" stroke="#a8a29e" stroke-width="4"/></svg>
+                <p class="ms-keep">${start ? T('शुरुआत: 100%', 'Start: 100%') : tr ? T('ज़्यादातर मसल बची', 'Keeps most muscle') : T(`${lo}–${hi}% मसल बची`, `${lo}–${hi}% muscle left`)}</p>
+                <ul>${[['🪜', T('सीढ़ियाँ', 'Stairs')], ['🛍️', T('भारी थैले', 'Heavy bags')], ['🪑', T('कुर्सी से उठना', 'Getting up')]].map(a => `<li><span>${a[0]} ${a[1]}</span><b>${say[0]} ${say[1]}</b></li>`).join('')}</ul></div>`;
+        };
+        return `<div class="ms-lives">${card(false)}<div class="accent-box ms-gap"><p class="contrast-card-title">${T('30 की उम्र की तुलना में मसल', 'Muscle left, compared with age 30')}</p><svg viewBox="0 0 400 216" role="img" aria-label="${T('उम्र के साथ मसल: बैठे रहने पर तेज़ गिरावट, ताकत की कसरत पर धीमी', 'Muscle with age: falls fast when sitting, slowly with strength work')}">
+                <path d="M${pts(3).join('L')}L${pts(8).reverse().join('L')}Z" fill="#fb7185" opacity=".45"/><path d="M${pts(5.5).join('L')}" fill="none" stroke="#e11d48" stroke-width="7" stroke-linecap="round"/><path d="M${pts(1).join('L')}" fill="none" stroke="#059669" stroke-width="7" stroke-linecap="round"/>
+                <path d="M${x(W.mAge)} 8V184" stroke="#0ea5e9" stroke-width="3" stroke-dasharray="6 5"/><circle cx="${x(W.mAge)}" cy="${y(keep(1)).toFixed(1)}" r="10" fill="#059669" stroke="#fff" stroke-width="3"/><circle cx="${x(W.mAge)}" cy="${y(keep(5.5)).toFixed(1)}" r="10" fill="#e11d48" stroke="#fff" stroke-width="3"/>
+                ${[30, 45, 60, 75, 90].map(a => `<text x="${x(a)}" y="208" text-anchor="middle" class="sg-t">${a}</text>`).join('')}</svg>
+                <p class="ms-key"><span style="--c:#059669">${T('ताकत की कसरत', 'Strength work')}</span><span style="--c:#e11d48">${T('बैठे रहना', 'Sitting')}</span></p><p class="muted-text sg-small">🔴 ${T('मसल', 'Muscle')} 🟡 ${T('चर्बी', 'Fat')} ⚪ ${T('हड्डी', 'Bone')}<br>${T('जाँघ का फ़र्क समझाने के लिए बढ़ाकर दिखाया है', 'Thigh drawings exaggerate the gap to make it clear')}</p></div>${card(true)}</div>`;
     };
     W.agePick = v => { W.mAge = +v; put('ms-age', W.ageOut()); put('ms-agen', W.mAge); };
-    W.ageMode = k => { W.mTrain = k; mark('data-tr', k, k === 'yes' ? 'sg-g' : 'bad'); put('ms-age', W.ageOut()); };
 
     /* 30-second chair stand: CDC STEADI below-average scores [men, women] */
     const CHAIR = [['<60', 0, 0], ['60–64', 14, 12], ['65–69', 12, 11], ['70–74', 12, 10], ['75–79', 11, 10], ['80–84', 10, 9], ['85–89', 8, 8], ['90–94', 7, 4]];
@@ -633,7 +642,6 @@
                 <div class="ms-side"><label class="ms-slide contrast-card-title"><span>${T('आपकी उम्र', 'Your age')}: <b id="ms-hage">${W.hAge}</b></span><input type="range" min="1" max="90" value="${W.hAge}" data-input-action="VWW.heartAge" data-args='["$value"]' class="vf-range-in"></label><div id="ms-hout">${W.heartOut()}</div><p class="muted-text sg-small">${T('1 खाना = 1 ओलंपिक पूल (25 लाख लीटर)। हिसाब: दिन में 1,00,000 धड़कन, हर बार 70 ml।', '1 tile = 1 Olympic pool (2.5 million litres). Maths: 100,000 beats a day, 70 ml each.')}</p></div></div>`,
 
         'ms-age': (s, c) => `${head(s, c)}
-            <div class="vs-toggle anim-item"><button data-action="VWW.ageMode" data-arg="no" data-tr="no" class="${W.mTrain === 'no' ? 'on bad' : ''}">🛋️ ${T('बैठे रहना', 'Mostly sitting')}</button><button data-action="VWW.ageMode" data-arg="yes" data-tr="yes" class="${W.mTrain === 'yes' ? 'on sg-g' : ''}">🏋️ ${T('हफ़्ते में 2 बार ताकत', 'Strength 2x a week')}</button></div>
             <label class="ms-slide contrast-card-title anim-item"><span>${T('उम्र', 'Age')}: <b id="ms-agen">${W.mAge}</b></span><input type="range" min="30" max="90" step="5" value="${W.mAge}" data-input-action="VWW.agePick" data-args='["$value"]' class="vf-range-in"></label>
             <div id="ms-age" class="anim-item anim-delay-1">${W.ageOut()}</div>`,
 
