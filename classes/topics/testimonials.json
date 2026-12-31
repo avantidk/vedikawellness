@@ -405,23 +405,27 @@
     "hi": "व्यवसायी • देहरादून"
    },
    "quote": {
-    "en": "In July 2026, back pain and low energy made it hard to stand for long, and there was no wish to work. By December, 13 kg lighter, Shekhar is happy, free of pain and has full energy for a 15–16 hour working day.",
-    "hi": "जुलाई 2026 में कमर दर्द और कम ऊर्जा के कारण देर तक खड़े रहना मुश्किल था और काम करने का मन नहीं होता था। दिसंबर तक 13 किलो वज़न घटा। अब शेखर खुश हैं, दर्द नहीं है और 15–16 घंटे काम करने की पूरी ऊर्जा है।"
+    "en": "Back pain, poor sleep, gas and low energy left Shekhar with no wish to work. Now 12 kg lighter, Shekhar is happy, pain-free and full of energy for a 15–16 hour day.",
+    "hi": "जुलाई 2026 में शेखर को कमर दर्द, नींद की परेशानी, गैस की समस्या और कम ऊर्जा थी, काम करने का मन नहीं होता था। दिसंबर तक 12 किलो वज़न घटा। अब शेखर खुश हैं, दर्द नहीं है और 15–16 घंटे काम करने की पूरी ऊर्जा है।"
    },
    "before": {
     "date": {
      "en": "July 2026",
      "hi": "जुलाई 2026"
     },
-    "kg": 85,
+    "kg": 75,
     "items": [
      {
-      "en": "Back pain",
-      "hi": "कमर दर्द"
+      "en": "Back pain, can't stand long",
+      "hi": "कमर दर्द, देर तक खड़े रहना मुश्किल"
      },
      {
-      "en": "Unable to stand for long",
-      "hi": "देर तक खड़े रहना मुश्किल"
+      "en": "Difficulty sleeping",
+      "hi": "नींद आने में परेशानी"
+     },
+     {
+      "en": "Gas problem",
+      "hi": "गैस की समस्या"
      },
      {
       "en": "Low energy, no wish to work",
@@ -434,14 +438,14 @@
      "en": "Dec 2026",
      "hi": "दिसंबर 2026"
     },
-    "kg": 72,
+    "kg": 63,
     "items": [
      {
       "en": "No back pain",
       "hi": "कमर दर्द नहीं"
      },
      {
-      "en": "Full energy for 15–16 hrs of work",
+      "en": "Energy for 15–16 hrs of work",
       "hi": "15–16 घंटे काम की पूरी ऊर्जा"
      },
      {
