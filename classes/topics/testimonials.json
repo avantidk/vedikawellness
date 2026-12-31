@@ -390,6 +390,103 @@
    }
   },
   {
+   "type": "transformation",
+   "arrangement": "default",
+   "tag": {
+    "en": "Story: Shekhar Upadhyay",
+    "hi": "कहानी: शेखर उपाध्याय"
+   },
+   "title": {
+    "en": "Shekhar Upadhyay",
+    "hi": "शेखर उपाध्याय"
+   },
+   "role": {
+    "en": "Businessman • Dehradun",
+    "hi": "व्यवसायी • देहरादून"
+   },
+   "quote": {
+    "en": "In July 2026, back pain and low energy made it hard to stand for long, and there was no wish to work. By December, 13 kg lighter, Shekhar is happy, free of pain and has full energy for a 15–16 hour working day.",
+    "hi": "जुलाई 2026 में कमर दर्द और कम ऊर्जा के कारण देर तक खड़े रहना मुश्किल था और काम करने का मन नहीं होता था। दिसंबर तक 13 किलो वज़न घटा। अब शेखर खुश हैं, दर्द नहीं है और 15–16 घंटे काम करने की पूरी ऊर्जा है।"
+   },
+   "before": {
+    "date": {
+     "en": "July 2026",
+     "hi": "जुलाई 2026"
+    },
+    "kg": 85,
+    "items": [
+     {
+      "en": "Back pain",
+      "hi": "कमर दर्द"
+     },
+     {
+      "en": "Unable to stand for long",
+      "hi": "देर तक खड़े रहना मुश्किल"
+     },
+     {
+      "en": "Low energy, no wish to work",
+      "hi": "कम ऊर्जा, काम का मन नहीं"
+     }
+    ]
+   },
+   "after": {
+    "date": {
+     "en": "Dec 2026",
+     "hi": "दिसंबर 2026"
+    },
+    "kg": 72,
+    "items": [
+     {
+      "en": "No back pain",
+      "hi": "कमर दर्द नहीं"
+     },
+     {
+      "en": "Full energy for 15–16 hrs of work",
+      "hi": "15–16 घंटे काम की पूरी ऊर्जा"
+     },
+     {
+      "en": "Energetic and happy",
+      "hi": "ऊर्जावान और खुश"
+     }
+    ]
+   },
+   "beforePhotos": [
+    {
+     "image": "/img/classes/testimonials/shekhar-before-1.jpg"
+    },
+    {
+     "image": "/img/classes/testimonials/shekhar-before-2.jpg"
+    },
+    {
+     "image": "/img/classes/testimonials/shekhar-before-3.jpg"
+    },
+    {
+     "image": "/img/classes/testimonials/shekhar-before-4.jpg"
+    },
+    {
+     "image": "/img/classes/testimonials/shekhar-before-5.jpg"
+    },
+    {
+     "image": "/img/classes/testimonials/shekhar-before-6.jpg"
+    }
+   ],
+   "afterPhotos": [
+    {
+     "image": "/img/classes/testimonials/shekhar-after-1.jpg"
+    },
+    {
+     "image": "/img/classes/testimonials/shekhar-after-2.jpg"
+    },
+    {
+     "image": "/img/classes/testimonials/shekhar-after-3.jpg"
+    }
+   ],
+   "note": {
+    "en": "Individual results may vary from person to person. Every body is different.",
+    "hi": "हर व्यक्ति के परिणाम अलग हो सकते हैं। हर शरीर अलग है।"
+   }
+  },
+  {
    "type": "conclusion",
    "arrangement": "default",
    "tag": {
@@ -569,8 +666,8 @@
    ],
    "answer": 1,
    "explain": {
-    "en": "Both rest on simple daily habits.",
-    "hi": "दोनों का आधार रोज़ की सादी आदतें हैं।"
+    "en": "All of them rest on simple daily habits.",
+    "hi": "सबका आधार रोज़ की सादी आदतें हैं।"
    }
   },
   {
