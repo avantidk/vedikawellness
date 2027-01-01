@@ -14,13 +14,13 @@ const VWArticle = (function () {
     const SKIP = new Set(['kind', 'aria', 'curve', 'type', 'arrangement', 'icon', 'color', 'badgeColor', 'accentTheme', 'tag', 'id', 'image', 'beforeImg', 'afterImg',
         'goodImg', 'badImg', 'goodEmoji', 'badEmoji', 'emoji', 'category', 'status', 'num', 'step', 'foods', 'stats', 'barKey', 'barMax',
         'noMacroBar', 'brandName', 'website', 'phone', 'pillars', 'credentials', 'coachName', 'beforeLabel', 'afterLabel', 'tone', 'key',
-        'min', 'max', 'unit', 'article', 'widget']);
+        'min', 'max', 'unit', 'article', 'widget', 'scene', 'hue', 'at', 'urban', 'rural', 'pts', 'mn', 'home', 'pct', 'people']);
     const TITLE_KEYS = ['title', 'heading', 'mainHeadline', 'badge'];
     const LEAD_KEYS = ['subtitle', 'subCaption', 'motivation'];
     const CALLOUT = new Set(['takeaway', 'closing', 'highlight', 'bottomTip', 'note', 'target', 'story', 'ctaHeading']);
     const ITEM_HEAD = ['title', 'heading', 'name', 'label', 'badge', 'myth', 'bad', 'c1', 'text'];
     // slides that are presentation furniture - they are replaced by the article header / footer
-    const FURNITURE = new Set(['front-branding', 'coach-results', 'disclaimer', 'community-closing']);
+    const FURNITURE = new Set(['front-branding', 'brand-vibrant', 'coach-results', 'disclaimer', 'community-closing']);
     const WIDGETS = new Set(['poll', 'artery', 'lipid-checker', 'waist-check', 'oil-counter', 'challenge']);
 
     const isLang = o => o && typeof o === 'object' && !Array.isArray(o) && (typeof o.en === 'string' || Array.isArray(o.en) || typeof o.hi === 'string');

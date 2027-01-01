@@ -182,7 +182,7 @@ function hubPage(topics, legacy, v) {
   <div class="hc-body" style="padding-top:1.2rem"><div class="hc-meta"><span>📖 ${a.minutes} ${bi({ en: 'min read', hi: 'मिनट पढ़ें' })}</span></div><h3>${bi(a.title)}</h3><p>${bi(a.summary)}</p></div></a>`).join('\n') + `</div></div>` : '';
   const meta = {
     title: 'Health Classes: Interactive Nutrition Lessons',
-    desc: 'Free interactive health classes in Hindi and English on protein, carbs, fats, fibre, water, sleep, muscles and sugar: slides or article, a short quiz, and PDF or PowerPoint downloads.'
+    desc: 'Free interactive health classes in Hindi and English on protein, carbs, fats, fibre, water, sleep, muscles, sugar and diabetes: slides or article, a short quiz, and PDF or PowerPoint downloads.'
   };
   const head = `<title>${meta.title}</title>
 <meta name="description" content="${meta.desc}">

@@ -6,6 +6,8 @@
      sugar-sort, sugar-body, sugar-limit, sugar-day, sugar-inside, sugar-compare,
      sugar-label, sources,
      ms-auto, ms-arm, ms-sponge, ms-heart, ms-age, ms-chair, ms-protein
+     brand-vibrant (cover), db-stats, db-rise, db-world, db-sugar, db-key, db-resist, db-reason, db-belly,
+     db-body, db-remit, db-plate, db-med, db-risk
    Any of these slides can carry a "source" text: it is printed under the slide.
    Each one is a function (slide, ctx) -> html, registered on VW_EXTRA.
    Add a new interactive slide type here once and every topic can use it.
@@ -302,7 +304,115 @@
             <p class="sg-huge ${tot >= need ? 'sg-c1' : 'sg-c2'}">${tot} <small>/ ${need} g</small></p><p class="vs-msg contrast-card-title">${!tot ? T('👇 खाने पर दबाएँ, थाली में जुड़ेगा', '👇 Tap a food to add it to the meal') : tot >= need ? (low < 0 ? T('🏆 पूरा, और तीनों समय बराबर बँटा!', '🏆 Done, and nicely spread over 3 meals!') : T(`👍 पूरा हुआ। अब ${names[low][1]} में थोड़ा बढ़ाएँ।`, `👍 Target met. Now lift ${names[low][1].toLowerCase()} a little.`)) : T(`${need - tot} g और चाहिए`, `${need - tot} g to go`)}</p>`;
     };
 
-    const FATS = typeof TOPIC !== 'undefined' && ['fats', 'fibre', 'water', 'sleep', 'sugar', 'muscles'].includes(TOPIC.slug);
+    /* ---------- diabetes class: state and drawing (db-*) ---------- */
+    W.rise = 'pct'; W.sug = 90; W.sugM = 'fast'; W.key = 0; W.keyOn = true; W.res = 0; W.belly = 96; W.bSex = 'm'; W.lost = 8; W.plate = 'old'; W.med = 'met'; W.risk = {}; W.organ = 0;
+    const dbMark = (a, v) => document.querySelectorAll(`#slide-content [${a}]`).forEach(b => { const on = b.getAttribute(a) === String(v); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    const people = col => `<svg class="db-people" viewBox="0 0 400 210" role="img" aria-label="${T('100 लोगों का चित्र', '100 people drawn as icons')}">${Array.from({ length: 100 }, (_, i) => `<g transform="translate(${i % 20 * 20 + 3} ${Math.floor(i / 20) * 42 + 3})" fill="${col(i)}" class="db-pop" style="--i:${i}"><circle cx="7" cy="6" r="5.6"/><path d="M0 19a7 7 0 0 1 14 0v9h-3v9H3v-9H0z"/></g>`).join('')}</svg>`;
+
+    /* rise in India: % of adults by survey, or number of people (IDF) */
+    W.riseOut = s => {
+        const txt = (x, y, t, c, a, z) => `<text x="${x}" y="${y}" text-anchor="${a || 'middle'}" style="fill:${c};font-size:${z || 25}px;font-weight:900">${t}</text>`;
+        if (W.rise === 'pct') {
+            const X = y => 80 + (y - 1972) / 51 * 760, Y = p => 330 - p * 17, line = k => 'M' + s[k].map(p => `${X(p[0]).toFixed(0)} ${Y(p[1]).toFixed(0)}`).join('L'), area = k => `${line(k)}L840 330L80 330Z`;
+            return `<svg viewBox="0 0 920 385" role="img" aria-label="${T('शहरों में डायबिटीज़ 2.1% से 16.4%, गाँवों में 1.5% से 8.9%', 'Diabetes in cities from 2.1% to 16.4%, in villages from 1.5% to 8.9%')}">
+                <defs><linearGradient id="dbg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e11d48" stop-opacity=".55"/><stop offset="1" stop-color="#e11d48" stop-opacity=".04"/></linearGradient><linearGradient id="dbg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f59e0b" stop-opacity=".6"/><stop offset="1" stop-color="#f59e0b" stop-opacity=".05"/></linearGradient></defs>
+                ${[5, 10, 15].map(p => `<path d="M80 ${Y(p)}H860" class="db-grid"/><text x="66" y="${Y(p) + 6}" text-anchor="end" class="sg-t">${p}%</text>`).join('')}<path d="M80 330H860" stroke="#64748b" stroke-width="3"/>
+                <path d="${area('urban')}" fill="url(#dbg1)" class="db-fade"/><path d="${area('rural')}" fill="url(#dbg2)" class="db-fade"/>
+                <path pathLength="100" d="${line('urban')}" class="sg-line" stroke="#e11d48"/><path pathLength="100" d="${line('rural')}" class="sg-line" stroke="#d97706"/>
+                ${s.urban.map((p, i) => `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="9" fill="#fff" stroke="#e11d48" stroke-width="5"/>${txt(X(p[0]) + (i ? -8 : 6), Y(p[1]) - 19, p[1] + '%', 'var(--db-red)', i === 3 ? 'end' : 'middle', i === 3 ? 40 : 26)}<text x="${X(p[0])}" y="362" text-anchor="middle" class="sg-t" style="font-size:22px">${p[0]}</text>`).join('')}
+                ${s.rural.map((p, i) => `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="8" fill="#fff" stroke="#d97706" stroke-width="5"/>${i ? txt(X(p[0]) - 8, Y(p[1]) - 17, p[1] + '%', 'var(--db-amb)', i === 2 ? 'end' : 'middle', i === 2 ? 32 : 22) : ''}`).join('')}</svg>
+                <p class="ms-key"><span style="--c:#e11d48">🏙️ ${T('शहर: 2.1% से 16.4%', 'Cities: 2.1% to 16.4%')}</span><span style="--c:#d97706">🌾 ${T('गाँव: 1.5% से 8.9%', 'Villages: 1.5% to 8.9%')}</span></p><p class="sg-small muted-text">${L(s.pctNote)}</p>`;
+        }
+        return `<svg viewBox="0 0 920 385" role="img" aria-label="${T('भारत में डायबिटीज़ वाले लोग, करोड़ में', 'People with diabetes in India, in crore')}"><path d="M60 330H880" stroke="#64748b" stroke-width="3"/>
+            ${s.people.map((p, i) => { const h = p[1] * 17, x = 100 + i * 205, f = i === 3; return `<rect x="${x}" y="${330 - h}" width="130" height="${h}" rx="14" class="db-grow" style="--i:${i}" fill="${['#fb923c', '#f97316', '#e11d48', '#fecdd3'][i]}" ${f ? 'stroke="#e11d48" stroke-width="4" stroke-dasharray="10 7"' : ''}/>${txt(x + 65, 320 - h, p[1] + T(' करोड़', ' crore'), 'var(--db-red)', 'middle', 27)}<text x="${x + 65}" y="364" text-anchor="middle" class="sg-t" style="font-size:24px">${p[0]}${f ? T(' अनुमान', ' forecast') : ''}</text>`; }).join('')}</svg><p class="sg-small muted-text">${L(s.pplNote)}</p>`;
+    };
+    W.risePick = k => { W.rise = k; dbMark('data-rise', k); put('db-rise', W.riseOut(bySl('db-rise'))); };
+
+    /* blood glucose meter */
+    W.sugOut = () => {
+        const v = W.sug, f = W.sugM === 'fast', a = f ? 100 : 140, b = f ? 126 : 200, z = v < 70 ? 0 : v < a ? 1 : v < b ? 2 : 3;
+        const nm = [T('बहुत कम', 'Too low'), T('सामान्य', 'Normal'), T('प्रीडायबिटीज़ की सीमा', 'Prediabetes range'), T('डायबिटीज़ की सीमा', 'Diabetes range')][z], col = ['#0284c7', '#059669', '#d97706', '#e11d48'][z], n = Math.max(1, r0(v / 13));
+        const say = [T('काँपना, पसीना, चक्कर? तुरंत कुछ मीठा लें और मदद लें।', 'Shaky, sweaty, dizzy? Take something sweet now and get help.'), T('बढ़िया। शरीर शुगर को अच्छे से संभाल रहा है।', 'Good. Your body is handling sugar well.'), T('चेतावनी की घंटी। अभी बदलाव सबसे ज़्यादा काम करता है।', 'A warning bell. Change works best right now.'), T('डॉक्टर से मिलें। पक्का करने के लिए जाँच दोबारा होती है।', 'See a doctor. The test is repeated to confirm.')][z];
+        const pos = x => (x - 50) / 250 * 100;
+        return `<div class="db-meter" style="--c:${col}"><div class="db-read"><small>${f ? T('खाली पेट', 'Fasting') : T('ग्लूकोज़ टेस्ट के 2 घंटे बाद', '2 hours after glucose drink')}</small><b>${v}</b><span>mg/dL</span><em>${nm}</em></div>
+            <div><svg viewBox="0 0 620 170" role="img" aria-label="${T('खून में शुगर', 'Sugar in the blood')}"><rect x="8" y="14" width="604" height="142" rx="70" fill="#fecaca" stroke="#dc2626" stroke-width="6"/>${[0, 1, 2, 3, 4].map(i => `<ellipse cx="${80 + i * 115}" cy="${i % 2 ? 110 : 58}" rx="25" ry="17" fill="#ef4444" opacity=".55"/>`).join('')}${Array.from({ length: n }, (_, i) => `<rect x="${50 + (i * 97) % 510}" y="${34 + (i * 37) % 88}" width="19" height="19" rx="4" fill="#fff" stroke="#f59e0b" stroke-width="4" class="db-bob" style="--i:${i}"/>`).join('')}</svg>
+            <div class="db-zone"><i style="width:${pos(70)}%;background:#0ea5e9"></i><i style="width:${pos(a) - pos(70)}%;background:#10b981"></i><i style="width:${pos(b) - pos(a)}%;background:#f59e0b"></i><i style="flex:1;background:#e11d48"></i><u style="left:${pos(v)}%"></u></div><p class="db-ticks contrast-card-title"><span style="left:${pos(70)}%">70</span><span style="left:${pos(a)}%">${a}</span><span style="left:${pos(b)}%">${b}</span></p></div></div>
+            <p class="vs-msg contrast-card-title">${say}</p>`;
+    };
+    W.sugSet = v => { W.sug = +v; put('db-sugar', W.sugOut()); };
+    W.sugMode = k => { W.sugM = k; dbMark('data-sm', k); put('db-sugar', W.sugOut()); };
+
+    /* insulin: vessel on top, pancreas left, body cell with 4 doors right */
+    const insulinScene = o => {
+        const D = i => 448 + i * 118, cube = `<rect x="-10" y="-10" width="20" height="20" rx="4" fill="#fff" stroke="#f59e0b" stroke-width="4">`, mv = (p, d, b) => `<animateMotion dur="${d}s" begin="-${b}s" repeatCount="indefinite" path="${p}"/>`;
+        return `<svg class="db-scene" viewBox="0 0 900 390" role="img" aria-label="${o.aria}"><rect x="16" y="46" width="868" height="96" rx="48" fill="#fecaca" stroke="#dc2626" stroke-width="6"/><text x="44" y="34" class="sg-t" style="font-size:23px">🩸 ${T('खून', 'Blood')}</text>
+            <path d="M40 290c0-44 60-54 108-44s92-4 116 20-10 62-62 62-162 10-162-38z" fill="${o.tired ? '#fcd34d' : '#fbbf24'}" stroke="#b45309" stroke-width="5" class="${o.keys ? 'sg-pulse soft' : ''}"/><text x="146" y="302" text-anchor="middle" style="font-size:42px">${o.face}</text><text x="146" y="368" text-anchor="middle" class="sg-t" style="font-size:22px">${T('पैंक्रियास', 'Pancreas')}</text>
+            <rect x="380" y="204" width="490" height="136" rx="46" fill="${o.open > 2 ? '#fdba74' : o.open ? '#fed7aa' : '#e2e8f0'}" stroke="#9a3412" stroke-width="6"/><text x="625" y="372" text-anchor="middle" class="sg-t" style="font-size:22px">💪 ${T('शरीर की कोशिका', 'Body cell')}</text><text x="625" y="304" text-anchor="middle" style="font-size:38px">${o.glow ? '⚡'.repeat(o.glow) : '😴'}</text>
+            ${[0, 1, 2, 3].map(i => i < o.open ? `<rect x="${D(i) - 25}" y="194" width="50" height="22" fill="#bbf7d0"/><rect x="${D(i) - 36}" y="172" width="13" height="50" rx="4" fill="#059669"/><rect x="${D(i) + 23}" y="172" width="13" height="50" rx="4" fill="#059669"/>` : `<rect x="${D(i) - 31}" y="186" width="62" height="38" rx="8" fill="#64748b"/><text x="${D(i)}" y="214" text-anchor="middle" style="font-size:25px">🔒</text>`).join('')}
+            <g class="sg-dots">${Array.from({ length: o.sugar }, (_, i) => `${cube}${mv(`M40 ${70 + i % 3 * 24}H862`, 7, (i * 7 / o.sugar).toFixed(2))}</rect>`).join('')}${Array.from({ length: o.open }, (_, i) => `${cube}${mv(`M${D(i) - 150} 94H${D(i) - 24}Q${D(i)} 94 ${D(i)} 120V262`, 3, i * .7)}</rect>`).join('')}
+            ${Array.from({ length: o.keys }, (_, i) => `<text style="font-size:33px" text-anchor="middle">🔑${mv(`M200 258Q262 190 270 104H${D(i % 4) - 20}Q${D(i % 4)} 104 ${D(i % 4)} 176`, 4, (i * 4 / o.keys).toFixed(2))}</text>`).join('')}</g>${o.food ? `<text x="330" y="305" text-anchor="middle" class="sg-pulse" style="font-size:78px">🍛</text>` : ''}</svg>`;
+    };
+    const KEYS = [{ sugar: 3, keys: 0, open: 0, glow: 0, face: '😌', food: 1 }, { sugar: 12, keys: 0, open: 0, glow: 0, face: '😮' }, { sugar: 12, keys: 6, open: 0, glow: 0, face: '😊' }, { sugar: 7, keys: 5, open: 4, glow: 2, face: '😊' }, { sugar: 3, keys: 1, open: 4, glow: 4, face: '😌' }];
+    W.keyOut = s => { const k = s.steps[W.key]; return `<div class="accent-box db-stage">${insulinScene({ ...KEYS[W.key], aria: esc(L(k.text)) })}</div><p class="db-say"><b>${W.key + 1}</b><span>${L(k.text)}</span></p>`; };
+    const keyDraw = () => { dbMark('data-key', W.key); put('db-key', W.keyOut(bySl('db-key'))); };
+    W.keyGo = i => { clearInterval(msTimer); W.key = i; W.keyOn = false; put('db-play', '▶ ' + T('अपने आप चलाएँ', 'Play all')); keyDraw(); };
+    W.keyPlay = () => { clearInterval(msTimer); W.keyOn = !W.keyOn; put('db-play', W.keyOn ? '⏸ ' + T('रोकें', 'Pause') : '▶ ' + T('अपने आप चलाएँ', 'Play all')); if (W.keyOn) keyRun(); };
+    const keyRun = () => { msTimer = setInterval(() => { if (!document.getElementById('db-key')) return msStop(); W.key = (W.key + 1) % 5; keyDraw(); }, 4500); };
+
+    const RES = [{ sugar: 3, keys: 2, open: 4, glow: 4, face: '😊', ins: 25, glu: 25 }, { sugar: 4, keys: 7, open: 3, glow: 3, face: '😓', ins: 75, glu: 32 }, { sugar: 8, keys: 10, open: 2, glow: 2, face: '🥵', ins: 95, glu: 58 }, { sugar: 15, keys: 3, open: 1, glow: 1, face: '😵', tired: 1, ins: 40, glu: 95 }];
+    W.resOut = s => { const o = RES[W.res], k = s.stages[W.res], bar = (l, v, c) => `<div class="db-bar"><span class="contrast-card-title">${l}</span><i><b style="width:${v}%;background:${c}"></b></i></div>`; return `<div class="accent-box db-stage">${insulinScene({ ...o, aria: esc(L(k.text)) })}</div><div class="db-resrow"><div class="accent-box db-bars">${bar('🔑 ' + T('इंसुलिन', 'Insulin'), o.ins, '#7c3aed')}${bar('🍬 ' + T('ब्लड शुगर', 'Blood sugar'), o.glu, '#e11d48')}<small class="muted-text">${T('समझाने के लिए चित्र, माप नहीं', 'A picture to explain, not a measurement')}</small></div><p class="db-say"><span>${L(k.text)}</span></p></div>`; };
+    W.resGo = i => { W.res = i; dbMark('data-res', i); put('db-resist', W.resOut(bySl('db-resist'))); };
+
+    /* organs that high sugar hurts */
+    W.organOut = s => { const k = s.items[W.organ]; return `<div class="db-orgcard" style="--c:${k.hue}"><span>${k.emoji}</span><h3>${L(k.title)}</h3><p>${L(k.desc)}</p></div>`; };
+    W.organGo = i => { W.organ = i; dbMark('data-org', i); put('db-organ', W.organOut(bySl('db-body'))); };
+
+    /* belly fat: waist bands from the Indian Diabetes Risk Score */
+    W.bellyOut = () => {
+        const a = W.bSex === 'm' ? 90 : 80, w = W.belly, z = w < a ? 0 : w < a + 10 ? 1 : 2, t = Math.max(0, Math.min(1, (w - a + 20) / 45)), col = ['#059669', '#d97706', '#e11d48'][z], rx = 150 + t * 70, ry = 104 + t * 50;
+        const blobs = [[-70, -20], [-24, -44], [30, -42], [74, -14], [66, 30], [14, 42], [-40, 38], [-88, 14], [0, 0], [44, 6], [-46, 2]];
+        return `<div class="accent-box db-stage"><svg viewBox="10 2 480 340" role="img" aria-label="${T('पेट का कटा हुआ चित्र: अंगों के चारों ओर चर्बी', 'Belly cut across: fat around the organs')}"><ellipse cx="250" cy="172" rx="${rx + 14}" ry="${ry + 12}" fill="#d6a07a"/><ellipse cx="250" cy="172" rx="${rx}" ry="${ry}" fill="#fde68a"/><ellipse cx="250" cy="172" rx="134" ry="88" fill="#fca5a5" stroke="#b91c1c" stroke-width="7"/>
+            <path d="M152 148c10-42 66-56 108-40 10 22-22 48-60 56s-54 10-48-16z" fill="#9f1239"/><path d="M262 148q46-22 76 6q12 34-22 46t-58-10z" fill="#fb7185" stroke="#be123c" stroke-width="3"/><path d="M200 214q20-18 40 0t40 0t40 0" stroke="#be123c" stroke-width="13" fill="none" stroke-linecap="round"/><rect x="234" y="${172 + 88}" width="32" height="20" rx="8" fill="#fffbeb" stroke="#a8a29e" stroke-width="3"/>
+            ${blobs.slice(0, r0(t * 11)).map((p, i) => `<circle cx="${250 + p[0] * 1.15}" cy="${172 + p[1] * 1.2}" r="${14 + t * 11}" fill="#facc15" stroke="#ca8a04" stroke-width="3" class="db-bob" style="--i:${i}"/>`).join('')}<rect x="166" y="112" width="74" height="29" rx="14" fill="#4c0519"/><text x="203" y="133" text-anchor="middle" style="fill:#fff;font-weight:800;font-size:18px">${T('लिवर', 'Liver')}</text></svg><p class="sg-small muted-text">🟡 ${T('पीले गोले = अंगों के बीच छिपी चर्बी', 'Yellow balls = hidden fat between organs')}</p></div>
+            <div class="db-bside"><p class="db-zoneword" style="--c:${col}">${w} cm<small>${[T('कम जोखिम वाली कमर', 'Lower-risk waist'), T('जोखिम बढ़ने लगा', 'Risk is rising'), T('ज़्यादा जोखिम', 'High risk')][z]}</small></p>
+            <div class="db-mini">${[['🟡', T('छिपी चर्बी सीधे लिवर तक पहुँचती है', 'Hidden fat drips straight to the liver')], ['🔒', T('लिवर और मसल इंसुलिन की कम सुनते हैं', 'Liver and muscle stop listening to insulin')], ['📈', T('ब्लड शुगर चढ़ती है', 'Blood sugar climbs')]].map(x => `<p class="accent-box contrast-card-title"><span>${x[0]}</span>${x[1]}</p>`).join('')}</div></div>`;
+    };
+    W.bellySet = v => { W.belly = +v; put('db-belly', W.bellyOut()); };
+    W.bellySex = k => { W.bSex = k; dbMark('data-bs', k); put('db-belly', W.bellyOut()); };
+
+    /* remission by weight lost, DiRECT trial at 1 year */
+    W.lostOut = () => { const k = W.lost, p = k < 5 ? 7 : k < 10 ? 34 : k < 15 ? 57 : 86, band = k < 5 ? '0–5' : k < 10 ? '5–10' : k < 15 ? '10–15' : '15+'; return `<div class="accent-box db-stage">${people(i => i < p ? '#059669' : '#cbd5e1')}<p class="sg-small muted-text">🟢 ${T('जिनकी डायबिटीज़ रेमिशन में गई', 'People whose diabetes went into remission')}</p></div><div class="db-big"><b>${p}<small>/100</small></b><span>${T(`${band} किलो घटाने वालों में`, `of those who lost ${band} kg`)}</span></div>`; };
+    W.lostSet = v => { W.lost = +v; put('db-lost', W.lost); put('db-remit', W.lostOut()); };
+
+    /* two plates */
+    W.plateOut = s => {
+        const o = W.plate === 'old', k = s.plates[o ? 0 : 1], seg = (a, b, c) => { const P = t => `${(200 + 158 * Math.cos((t - .25) * 2 * Math.PI)).toFixed(1)} ${(200 + 158 * Math.sin((t - .25) * 2 * Math.PI)).toFixed(1)}`; return `<path d="M200 200L${P(a)}A158 158 0 ${b - a > .5 ? 1 : 0} 1 ${P(b)}Z" fill="${c}" stroke="#fff" stroke-width="6"/>`; };
+        const pt = (t, r) => [200 + r * Math.cos((t - .25) * 2 * Math.PI), 200 + r * Math.sin((t - .25) * 2 * Math.PI)], em = (e, t, r) => { const q = pt(t, r); return `<text x="${q[0].toFixed(0)}" y="${(q[1] + 18).toFixed(0)}" text-anchor="middle" style="font-size:54px">${e}</text>`; };
+        return `<svg viewBox="0 0 400 400" class="db-plate" role="img" aria-label="${esc(L(k.text))}"><circle cx="200" cy="200" r="192" fill="#e2e8f0" stroke="#94a3b8" stroke-width="5"/>${o ? seg(0, .75, '#fbbf24') + seg(.75, .88, '#f97316') + seg(.88, 1, '#22c55e') + em('🍚', .15, 92) + em('🫓', .36, 96) + em('🥔', .59, 96) + em('🥣', .815, 108) + `<text x="162" y="90" text-anchor="middle" style="font-size:30px">🥒</text>` : seg(0, .5, '#22c55e') + seg(.5, .75, '#f97316') + seg(.75, 1, '#fbbf24') + em('🥗', .12, 98) + em('🥦', .26, 100) + em('🥬', .4, 98) + em('🥣', .565, 100) + em('🥛', .69, 100) + em('🫓', .875, 96)}</svg>
+            <div class="db-bside"><div class="db-legend">${k.parts.map(p => `<p class="accent-box contrast-card-title"><b>${p.pct}%</b>${L(p.text)}</p>`).join('')}</div><div class="sg-curve accent-box"><p class="contrast-card-title">${T('खाने के बाद ब्लड शुगर', 'Blood sugar after the meal')}</p><svg viewBox="0 0 400 130" aria-hidden="true"><rect x="0" y="62" width="400" height="44" fill="#bbf7d0" opacity=".6"/><path pathLength="100" class="sg-line" stroke="${o ? '#e11d48' : '#059669'}" d="${o ? 'M8 98C60 98 80 12 140 12S260 78 392 88' : 'M8 98C60 98 80 56 140 56S260 92 392 98'}"/></svg><small class="muted-text">${T('समझाने के लिए चित्र, माप नहीं', 'A picture to explain, not a measurement')}</small></div></div>`;
+    };
+    W.plateGo = k => { W.plate = k; dbMark('data-pl', k); put('db-plate', W.plateOut(bySl('db-plate'))); };
+
+    /* metformin and insulin */
+    W.medOut = s => {
+        const m = W.med === 'met', k = s.meds[m ? 0 : 1], drop = (x, d) => `<rect x="${x}" y="150" width="18" height="18" rx="4" fill="#fff" stroke="#f59e0b" stroke-width="4" class="db-drop" style="--i:${d}"/>`;
+        const art = m ? `<path d="M30 92C40 24 200 2 300 42c40 18 10 78-50 92S24 156 30 92z" fill="#9f1239"/><text x="150" y="92" text-anchor="middle" style="fill:#fff;font-weight:900;font-size:26px">${T('लिवर', 'LIVER')}</text><rect x="166" y="126" width="34" height="26" fill="#64748b"/><path d="M150 128h66" stroke="#dc2626" stroke-width="13" stroke-linecap="round" class="db-tap"/>${drop(174, 0)}<text x="336" y="76" text-anchor="middle" style="font-size:66px" class="sg-pulse">💊</text>` : `<text x="76" y="118" text-anchor="middle" style="font-size:92px" class="sg-pulse">💉</text><g class="sg-dots">${[0, 1, 2].map(i => `<text style="font-size:36px" text-anchor="middle">🔑<animateMotion dur="3s" begin="-${i}s" repeatCount="indefinite" path="M110 70Q190 30 292 100"/></text>`).join('')}</g><rect x="250" y="90" width="130" height="66" rx="26" fill="#fdba74" stroke="#9a3412" stroke-width="5"/><text x="315" y="134" text-anchor="middle" style="font-size:30px">💪⚡</text>`;
+        return `<div class="accent-box db-medart"><svg viewBox="0 0 400 290" role="img" aria-label="${esc(L(k.does))}">${art}<rect x="14" y="206" width="372" height="66" rx="33" fill="#fecaca" stroke="#dc2626" stroke-width="5"/>${Array.from({ length: 5 }, (_, i) => `<rect x="${60 + i * 64}" y="${226 + i % 2 * 12}" width="18" height="18" rx="4" fill="#fff" stroke="#f59e0b" stroke-width="4" class="db-bob" style="--i:${i}"/>`).join('')}</svg></div>
+            <div class="db-medtxt"><p style="--c:#047857"><b>✅ ${T('यह क्या करती है', 'What it does')}</b>${L(k.does)}</p><p style="--c:#be123c"><b>❌ ${T('यह क्या नहीं करती', 'What it does not do')}</b>${L(k.cannot)}</p><p style="--c:#b45309"><b>⚠️ ${T('ध्यान रखें', 'Take care')}</b>${L(k.care)}</p></div>`;
+    };
+    W.medGo = k => { W.med = k; dbMark('data-med', k); put('db-med', W.medOut(bySl('db-med'))); };
+
+    /* Indian Diabetes Risk Score, MDRF 2005 */
+    W.riskOut = s => {
+        const ks = Object.keys(W.risk), sum = ks.reduce((a, q) => a + s.questions[q].options[W.risk[q]].pts, 0), done = ks.length === 4, z = sum >= 60 ? 2 : sum >= 30 ? 1 : 0, col = ['#059669', '#d97706', '#e11d48'][z];
+        return `<div class="db-risk"><div class="db-qs">${s.questions.map((q, i) => `<div class="accent-box"><p class="contrast-card-title">${q.emoji} ${L(q.label)}</p><div>${q.options.map((o, j) => `<button data-action="VWW.riskPick" data-args="[${i},${j}]" aria-pressed="${W.risk[i] === j}" class="${W.risk[i] === j ? 'on' : ''}">${L(o.text)}</button>`).join('')}</div></div>`).join('')}</div>
+            <div class="db-gauge accent-box" style="--c:${done ? col : '#64748b'}"><svg viewBox="0 0 220 128" role="img" aria-label="${T('स्कोर', 'Score')} ${sum}"><path d="M20 112A90 90 0 0 1 200 112" fill="none" stroke="#cbd5e1" stroke-width="24" stroke-linecap="round"/><path pathLength="100" d="M20 112A90 90 0 0 1 200 112" fill="none" stroke="var(--c)" stroke-width="24" stroke-linecap="round" stroke-dasharray="${sum || .1} 200" style="transition:stroke-dasharray .5s"/><text x="110" y="106" text-anchor="middle" class="sg-t" style="font-size:52px;font-weight:900">${sum}</text></svg>
+            <b>${done ? [T('कम जोखिम', 'Low risk'), T('मध्यम जोखिम', 'Medium risk'), T('ज़्यादा जोखिम', 'High risk')][z] : T(`${4 - ks.length} जवाब बाकी`, `${4 - ks.length} answers left`)}</b><p class="contrast-card-title">${done ? [T('अच्छी आदतें बनाए रखें।', 'Keep your good habits.'), T('आदतें सुधारें और शुगर की जाँच कराएँ।', 'Improve habits and get a sugar test.'), T('जल्द ब्लड शुगर की जाँच कराएँ।', 'Get a blood sugar test soon.')][z] : T('चारों सवाल चुनें', 'Answer all four')}</p>${ks.length ? `<button class="vf-btn" data-action="VWW.riskReset">↺ ${T('फिर से', 'Reset')}</button>` : ''}</div></div>`;
+    };
+    W.riskPick = (i, j) => { W.risk[i] = j; put('db-risk', W.riskOut(bySl('db-risk'))); };
+    W.riskReset = () => { W.risk = {}; put('db-risk', W.riskOut(bySl('db-risk'))); };
+
+    const FATS = typeof TOPIC !== 'undefined' && ['fats', 'fibre', 'water', 'sleep', 'sugar', 'muscles', 'diabetes'].includes(TOPIC.slug);
     if (FATS) document.body.classList.add('vf-fats');
     if (FATS && TOPIC.slug !== 'fats') document.body.classList.add('vf-fibre');
     if (typeof TOPIC !== 'undefined' && TOPIC.slug === 'testimonials') document.body.classList.add('vt-wide');
@@ -625,6 +735,44 @@
             </div>`,
 
         /* ---------- muscles class widgets (ms-*): styles in classes.css ---------- */
+        /* branding cover: no topic name, big moving service boxes */
+        'brand-vibrant': (s, c) => `<div class="bv">
+            <div class="bv-bg" aria-hidden="true"><i></i><i></i><i></i>${['🌿', '🥗', '💧', '🧘', '🍎', '💪', '🌞', '❤️'].map((e, i) => `<span style="--i:${i}">${e}</span>`).join('')}</div>
+            <div class="bv-top anim-item"><img src="${s.image}" alt="" class="bv-dish"><div><p ${c.editable(`topTagline.${currentLang}`)} class="bv-tag">${L(s.topTagline)}</p><h2 ${c.editable('brandName')} class="bv-name">${s.brandName}</h2>
+                <div class="bv-lines">${s.lines.map((l, i) => `<p style="--i:${i}">${L(l)}</p>`).join('')}</div></div></div>
+            <div class="bv-grid">${s.pillars.map((p, i) => `<div class="bv-box" style="--i:${i}"><i class="fa-solid ${p.icon}"></i><b ${c.editable(`pillars.${i}.label.${currentLang}`)}>${L(p.label)}</b></div>`).join('')}</div>
+            <div class="bv-foot anim-item anim-delay-2"><a href="https://vedikawellness.com/" target="_blank" rel="noopener noreferrer" data-edit-guard><i class="fa-solid fa-globe"></i> ${s.website}</a><a href="https://wa.me/918193989452" target="_blank" rel="noopener noreferrer" data-edit-guard><i class="fa-brands fa-whatsapp"></i> ${s.phone}</a></div></div>`,
+
+        'db-stats': (s, c) => `${head(s, c)}<div class="db-two anim-item anim-delay-1"><div class="accent-box db-stage"><p class="contrast-card-title db-h">${L(s.gridTitle)}</p>${people(i => i < 11 ? '#e11d48' : i < 26 ? '#f59e0b' : '#34d399')}<p class="ms-key"><span style="--c:#e11d48">${T('11 को डायबिटीज़', '11 have diabetes')}</span><span style="--c:#f59e0b">${T('15 को प्रीडायबिटीज़', '15 have prediabetes')}</span></p></div>
+            <div class="db-nums">${s.numbers.map((n, i) => `<p style="--c:${['#be123c', '#7c3aed', '#b45309', '#0369a1'][i]};--i:${i}"><b>${L(n.big)}</b><span>${L(n.text)}</span></p>`).join('')}</div></div>`,
+
+        'db-rise': (s, c) => `${head(s, c)}<div class="vs-toggle db-tg anim-item">${[['pct', '📈 ' + T('100 में से कितने', 'Share of adults')], ['ppl', '👥 ' + T('कितने करोड़ लोग', 'Number of people')]].map(k => `<button data-action="VWW.risePick" data-arg="${k[0]}" data-rise="${k[0]}" aria-pressed="${W.rise === k[0]}" class="${W.rise === k[0] ? 'on' : ''}">${k[1]}</button>`).join('')}</div><div id="db-rise" class="accent-box db-chart anim-item anim-delay-1">${W.riseOut(s)}</div>`,
+
+        'db-world': (s, c) => `${head(s, c)}<div class="db-world accent-box anim-item anim-delay-1">${s.countries.map((k, i) => `<div class="${k.home ? 'home' : ''}" style="--i:${i}"><span class="contrast-card-title">${L(k.name)}</span><i><b style="--w:${(k.mn / 148 * 100).toFixed(1)}%"></b></i><strong class="contrast-card-title">${(k.mn / 10).toFixed(2)} ${T('करोड़', 'crore')}<small>${k.mn} ${T('मिलियन', 'million')}</small></strong></div>`).join('')}</div><p class="vs-msg text-center contrast-card-title anim-item anim-delay-2">${L(s.takeaway)}</p>`,
+
+        'db-sugar': (s, c) => `${head(s, c)}<div class="vs-toggle db-tg anim-item">${[['fast', T('खाली पेट', 'Fasting')], ['post', T('2 घंटे बाद', '2 hours after')]].map(k => `<button data-action="VWW.sugMode" data-arg="${k[0]}" data-sm="${k[0]}" aria-pressed="${W.sugM === k[0]}" class="${W.sugM === k[0] ? 'on' : ''}">${k[1]}</button>`).join('')}</div><label class="ms-slide contrast-card-title anim-item"><span>👉 ${T('खिसकाएँ: ब्लड शुगर', 'Slide the blood sugar')}</span><input type="range" min="50" max="300" value="${W.sug}" data-input-action="VWW.sugSet" data-args='["$value"]' class="vf-range-in"></label><div id="db-sugar" class="anim-item anim-delay-1 text-center">${W.sugOut()}</div><div class="db-facts anim-item anim-delay-2">${s.points.map(p => `<p class="accent-box contrast-card-title"><span>${p.emoji}</span>${L(p.text)}</p>`).join('')}</div>`,
+
+        'db-key': (s, c) => `${head(s, c)}<div class="vs-toggle db-tg anim-item">${s.steps.map((k, i) => `<button data-action="VWW.keyGo" data-args="[${i}]" data-key="${i}" aria-pressed="${W.key === i}" class="${W.key === i ? 'on' : ''}">${i + 1}. ${L(k.title)}</button>`).join('')}<button data-action="VWW.keyPlay" id="db-play" class="db-playb">${W.keyOn ? '⏸ ' + T('रोकें', 'Pause') : '▶ ' + T('अपने आप चलाएँ', 'Play all')}</button></div><div id="db-key" class="anim-item anim-delay-1">${W.keyOut(s)}</div>`,
+
+        'db-resist': (s, c) => `${head(s, c)}<div class="vs-toggle db-tg anim-item">${s.stages.map((k, i) => `<button data-action="VWW.resGo" data-args="[${i}]" data-res="${i}" aria-pressed="${W.res === i}" class="${W.res === i ? 'on' : ''}">${i + 1}. ${L(k.title)}</button>`).join('')}</div><div id="db-resist" class="anim-item anim-delay-1">${W.resOut(s)}</div>`,
+
+        'db-reason': (s, c) => `${head(s, c)}<div class="db-reason" style="--c:${s.hue}"><div class="db-pic anim-item">${s.image ? c.renderReplaceableImage(s.image, currentSlide, 'image', esc(L(s.title))) : `<div class="db-emo">${s.scene.map((e, i) => `<span style="--i:${i}">${e}</span>`).join('')}</div>`}<b>${s.num}</b></div>
+            <div class="db-rside"><ol class="db-chain anim-item anim-delay-1">${s.chain.map((k, i) => `<li style="--i:${i}"><span>${k.emoji}</span><p>${L(k.text)}</p></li>`).join('')}</ol>
+            <div class="db-rfoot anim-item anim-delay-2"><p class="db-fact"><b>${L(s.fact.title)}</b><span>${L(s.fact.desc)}</span></p><p class="db-fix"><b>✅ ${T('आज से करें', 'Start today')}</b><span>${L(s.fix)}</span></p></div></div></div>`,
+
+        'db-belly': (s, c) => `${head(s, c)}<div class="vs-toggle db-tg anim-item">${[['m', '👨 ' + T('पुरुष', 'Man')], ['f', '👩 ' + T('महिला', 'Woman')]].map(k => `<button data-action="VWW.bellySex" data-arg="${k[0]}" data-bs="${k[0]}" aria-pressed="${W.bSex === k[0]}" class="${W.bSex === k[0] ? 'on' : ''}">${k[1]}</button>`).join('')}</div><label class="ms-slide contrast-card-title anim-item"><span>👉 ${T('खिसकाएँ: कमर का नाप', 'Slide the waist size')}</span><input type="range" min="65" max="120" value="${W.belly}" data-input-action="VWW.bellySet" data-args='["$value"]' class="vf-range-in"></label><div id="db-belly" class="db-two anim-item anim-delay-1">${W.bellyOut()}</div><div class="db-facts anim-item anim-delay-2">${s.points.map(p => `<p class="accent-box contrast-card-title"><span>${p.emoji}</span>${L(p.text)}</p>`).join('')}</div>`,
+
+        'db-body': (s, c) => `${head(s, c)}<div class="db-two anim-item anim-delay-1"><div class="accent-box db-stage db-human"><svg viewBox="0 0 300 440" role="img" aria-label="${T('शरीर का चित्र', 'Outline of a body')}"><g fill="#93c5fd"><circle cx="150" cy="52" r="40"/><path d="M128 92h44v20c44 4 62 20 66 54l14 108c2 16-20 20-24 4l-16-92v66l-10 168c-2 24-38 24-40 0l-12-132-12 132c-2 24-38 24-40 0L88 252v-66l-16 92c-4 16-26 12-24-4l14-108c4-34 22-50 66-54z"/></g>${s.items.map((k, i) => `<circle cx="${k.at[0]}" cy="${k.at[1]}" r="15" fill="${k.hue}" stroke="#fff" stroke-width="4" class="sg-pulse"/>`).join('')}</svg></div>
+            <div class="db-orgs"><div class="db-obtn">${s.items.map((k, i) => `<button data-action="VWW.organGo" data-args="[${i}]" data-org="${i}" aria-pressed="${W.organ === i}" class="${W.organ === i ? 'on' : ''}" style="--c:${k.hue}"><span>${k.emoji}</span>${L(k.name)}</button>`).join('')}</div><div id="db-organ">${W.organOut(s)}</div></div></div>`,
+
+        'db-remit': (s, c) => `${head(s, c)}<label class="ms-slide contrast-card-title anim-item"><span>👉 ${T('कितना वज़न घटा', 'Weight lost')}: <b id="db-lost">${W.lost}</b> ${T('किलो', 'kg')}</span><input type="range" min="0" max="20" value="${W.lost}" data-input-action="VWW.lostSet" data-args='["$value"]' class="vf-range-in"></label><div id="db-remit" class="db-two anim-item anim-delay-1">${W.lostOut()}</div><div class="db-facts anim-item anim-delay-2">${s.points.map(p => `<p class="accent-box contrast-card-title"><span>${p.emoji}</span>${L(p.text)}</p>`).join('')}</div>`,
+
+        'db-plate': (s, c) => `${head(s, c)}<div class="vs-toggle db-tg anim-item">${[['old', '😬'], ['new', '😍']].map((k, i) => `<button data-action="VWW.plateGo" data-arg="${k[0]}" data-pl="${k[0]}" aria-pressed="${W.plate === k[0]}" class="${W.plate === k[0] ? 'on' : ''}">${k[1]} ${L(s.plates[i].text)}</button>`).join('')}</div><div id="db-plate" class="db-two db-pl anim-item anim-delay-1">${W.plateOut(s)}</div><p class="db-tip anim-item anim-delay-2">${L(s.takeaway)}</p>`,
+
+        'db-med': (s, c) => `${head(s, c)}<div class="vs-toggle db-tg anim-item">${[['met', '💊'], ['ins', '💉']].map((k, i) => `<button data-action="VWW.medGo" data-arg="${k[0]}" data-med="${k[0]}" aria-pressed="${W.med === k[0]}" class="${W.med === k[0] ? 'on' : ''}">${k[1]} ${L(s.meds[i].title)}</button>`).join('')}</div><div id="db-med" class="db-med anim-item anim-delay-1">${W.medOut(s)}</div><p class="db-tip anim-item anim-delay-2">${L(s.takeaway)}</p>`,
+
+        'db-risk': (s, c) => `${head(s, c)}<div id="db-risk" class="anim-item anim-delay-1">${W.riskOut(s)}</div>`,
+
         'ms-auto': (s, c) => `${head(s, c)}<div id="ms-auto">${W.autoOut(s)}</div>`,
 
         'ms-arm': (s, c) => `${head(s, c)}
@@ -683,6 +831,7 @@
             if (!slide) { VWFit(); return; }
             setTimeout(VWFit, 0);
             if (slide.type === 'ms-heart') heartRun();
+            if (slide.type === 'db-key' && W.keyOn) keyRun();
             if (slide.type === 'artery') W.artery(0);
             if (slide.type === 'oil-counter') requestAnimationFrame(() => requestAnimationFrame(() => { W.oilApply(false); W.setKind(W.kind); }));
             if (slide.type === 'lipid-checker') W.lipid();

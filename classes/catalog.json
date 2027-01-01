@@ -133,6 +133,25 @@
   "url": "/classes/muscles/"
  },
  {
+  "slug": "diabetes",
+  "title": {
+   "en": "Diabetes: Understand It, Beat It",
+   "hi": "डायबिटीज़: समझें और हराएँ"
+  },
+  "summary": {
+   "en": "India’s numbers, how insulin works, 6 causes, remission, metformin and insulin, with a sugar meter and a 30-second risk score.",
+   "hi": "भारत के आँकड़े, इंसुलिन कैसे काम करता है, 6 कारण, रेमिशन, मेटफॉर्मिन और इंसुलिन: शुगर मीटर और 30 सेकंड के रिस्क स्कोर के साथ।"
+  },
+  "category": {
+   "en": "Lifestyle",
+   "hi": "जीवनशैली"
+  },
+  "minutes": 25,
+  "slides": 31,
+  "quiz": 5,
+  "url": "/classes/diabetes/"
+ },
+ {
   "slug": "sugar",
   "title": {
    "en": "Sugar: The Sweet Truth",
