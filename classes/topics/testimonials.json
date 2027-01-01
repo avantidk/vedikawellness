@@ -1,5 +1,5 @@
 {
- "theme": "theme-wellness",
+ "theme": "theme-ocean",
  "bgAnim": "bg-anim-orbs",
  "level": {
   "en": "Beginner",
@@ -46,7 +46,7 @@
  },
  "slides": [
   {
-   "type": "front-branding",
+   "type": "brand-vibrant",
    "arrangement": "default",
    "tag": {
     "en": "Welcome • Community Stories",
@@ -72,6 +72,20 @@
     "hi": "सादा भारतीय भोजन, अच्छी नींद, पर्याप्त पानी और रोज़ की सक्रियता"
    },
    "image": "/img/hero-thali.webp",
+   "lines": [
+    {
+     "en": "Simple Indian food, better sleep, enough water and daily movement",
+     "hi": "सादा भारतीय भोजन, अच्छी नींद, पर्याप्त पानी और रोज़ की सक्रियता"
+    },
+    {
+     "en": "Small steps today. A healthier you tomorrow.",
+     "hi": "आज के छोटे कदम, कल की अच्छी सेहत।"
+    },
+    {
+     "en": "Your health is your real wealth.",
+     "hi": "आपकी सेहत ही असली दौलत है।"
+    }
+   ],
    "pillars": [
     {
      "icon": "fa-weight-scale",
@@ -377,11 +391,41 @@
    "beforePhotos": [
     {
      "image": "/img/classes/testimonials/anupamanand-before-1.jpg"
+    },
+    {
+     "image": "/img/classes/testimonials/anupamanand-before-2.jpg"
+    },
+    {
+     "image": "/img/classes/testimonials/anupamanand-before-3.jpg"
+    },
+    {
+     "image": "/img/classes/testimonials/anupamanand-before-4.jpg"
+    },
+    {
+     "image": "/img/classes/testimonials/anupamanand-before-5.jpg"
+    },
+    {
+     "image": "/img/classes/testimonials/anupamanand-before-6.jpg"
     }
    ],
    "afterPhotos": [
     {
      "image": "/img/classes/testimonials/anupamanand-after-1.jpg"
+    },
+    {
+     "image": "/img/classes/testimonials/anupamanand-after-2.jpg"
+    },
+    {
+     "image": "/img/classes/testimonials/anupamanand-after-3.jpg"
+    },
+    {
+     "image": "/img/classes/testimonials/anupamanand-after-4.jpg"
+    },
+    {
+     "image": "/img/classes/testimonials/anupamanand-after-5.jpg"
+    },
+    {
+     "image": "/img/classes/testimonials/anupamanand-after-6.jpg"
     }
    ],
    "note": {

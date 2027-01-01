@@ -42,8 +42,10 @@ let viewMode = 'slides';                                  // 'slides' | 'article
 let smartStyleIndex = 0;
 
 const hasQuiz = () => Array.isArray(TOPIC.quiz) && TOPIC.quiz.length > 0;
-const totalSteps = () => slidesData.length + (hasQuiz() ? 1 : 0);
-const isQuizStep = () => hasQuiz() && currentSlide === slidesData.length;
+const PLAIN = !!CFG.plain;                                // unbranded copy for events (tools/build-offline.mjs)
+const quizAt = () => { const i = slidesData.findIndex(s => s.type === 'quiz'); return i < 0 ? slidesData.length : i; };   // the quiz comes last unless a slide of type "quiz" places it
+const totalSteps = () => slidesData.length + (hasQuiz() && quizAt() === slidesData.length ? 1 : 0);
+const isQuizStep = () => hasQuiz() && currentSlide === quizAt();
 const L2 = (obj) => (obj && typeof obj === 'object') ? (obj[currentLang] ?? obj.en ?? obj.hi ?? '') : (obj ?? '');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 /* image addresses: web, site-relative or an uploaded photo (data:image) only; anything else (e.g. javascript:) is dropped */
@@ -516,7 +518,7 @@ function buildSlideHTML(slide) {
                                     ${idx < 2 ? '<i class="fa-solid fa-arrow-right secondary-text text-xl hidden md:inline"></i>' : '<i class="fa-solid fa-check-double text-emerald-600 text-xl"></i>'}
                                 </div>
                                 <div class="bg-white/95 light-surface rounded-2xl p-2 mb-3.5 border border-gray-200/80">
-                                    ${svgVisual}
+                                    <div class="sim3 sim-mol" data-sim="mol" data-p='{"k":${Math.min(idx, 2)}}'>${svgVisual}</div>
                                 </div>
                                 <h3 ${editable(`stages.${idx}.title.${currentLang}`)} class="font-extrabold text-lg sm:text-xl lg:text-2xl primary-text mb-2">${st.title[currentLang]}</h3>
                                 <p ${editable(`stages.${idx}.desc.${currentLang}`)} class="text-sm sm:text-base lg:text-[17px] muted-text leading-relaxed mb-3.5 font-medium">${st.desc[currentLang]}</p>
@@ -1532,7 +1534,7 @@ function renderSlide() {
                        : ((slide.tag && slide.tag[currentLang]) || L2(slide.title) || '');
     tagEl.textContent = `${currentSlide + 1} / ${total} • ${label}`;
     tagEl.classList.add('anim-badge-glow');
-    topRightEl.innerHTML = `<span class="px-3 py-1 rounded-full accent-box primary-text font-bold text-xs border border-gray-200/70 shadow-sm"><i class="fa-solid ${TOPIC.icon || 'fa-dna'} mr-1 sym-float"></i> ${currentLang === 'hi' ? 'स्वास्थ्य शिक्षा' : 'Health and wellness education'}</span>`;
+    topRightEl.innerHTML = `<span class="px-3 py-1 rounded-full accent-box primary-text font-bold text-xs border border-gray-200/70 shadow-sm"><i class="fa-solid ${TOPIC.icon || 'fa-dna'} mr-1 sym-float"></i> ${currentLang === 'hi' ? 'स्वास्थ्य शिक्षा' : 'Health education'}</span>`;
     progressEl.style.width = `${((currentSlide + 1) / total) * 100}%`;
 
     contentDiv.classList.remove('animate-slide');
@@ -1580,7 +1582,7 @@ function updateNavigationUI() {
     $id('prev-btn').disabled = currentSlide === 0;
     $id('next-btn').disabled = currentSlide === total - 1;
     $id('prev-text').textContent = currentLang === 'hi' ? 'पिछली स्लाइड' : 'Previous';
-    const nextIsQuiz = hasQuiz() && currentSlide === slidesData.length - 1;
+    const nextIsQuiz = hasQuiz() && currentSlide === quizAt() - 1;
     $id('next-text').textContent = nextIsQuiz ? (currentLang === 'hi' ? 'क्विज़ शुरू करें' : 'Take the Quiz') : (currentLang === 'hi' ? 'अगली स्लाइड' : 'Next Slide');
 
     const dotsContainer = $id('slide-dots');
@@ -1589,7 +1591,7 @@ function updateNavigationUI() {
             ${index + 1}
         </button>
     `).join('');
-    if (hasQuiz()) {
+    if (hasQuiz() && quizAt() === slidesData.length) {
         dots += `<button ${vwAct('goToSlide', slidesData.length)} aria-label="Quiz" title="Quiz" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full text-[11px] font-bold transition flex items-center justify-center shrink-0 ${quiz ? 'bg-amber-500 text-white scale-110 shadow' : 'bg-amber-100 text-amber-800 hover:bg-amber-200'}"><i class="fa-solid fa-circle-question"></i></button>`;
     }
     dotsContainer.innerHTML = dots;

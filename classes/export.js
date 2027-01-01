@@ -74,8 +74,8 @@ const VWExport = (function () {
         showToast(T('HTML फ़ाइल बन रही है…', 'Building your HTML page…'));
         try {
             const b = assetBase();
-            const [tw, own, fa, eng, extra, quiz, art, ink, qr] = await Promise.all(
-                ['tailwind.css', 'classes.css', 'vendor/fa/all.min.css', 'engine.js', 'slides-extra.js', 'quiz.js', 'article.js', 'annotate.js', 'vendor/qrcode.js'].map(f => getText(b + f)));
+            const [tw, own, fa, eng, extra, quiz, art, ink, qr, sim] = await Promise.all(
+                ['tailwind.css', 'classes.css', 'vendor/fa/all.min.css', 'engine.js', 'slides-extra.js', 'quiz.js', 'article.js', 'annotate.js', 'vendor/qrcode.js', 'sim3d.js'].map(f => getText(b + f)));
             const faCss = fa.replace(/url\((['"]?)(?!data:|https?:)([^)'"]+)\1\)/g, (m, q, p) => `url(${new URL(p, b + 'vendor/fa/all.min.css').href})`);
             const state = {
                 slidesData, currentTheme, currentBgAnim, bgFxOpacity, bgFxSpeed, currentLang, fxEnabled,
@@ -103,7 +103,7 @@ const VWExport = (function () {
             head.appendChild(style);
             const cfg = { exported: true, base: b, topic, state };
             const inline = [`window.VW_CLASS=${JSON.stringify(cfg).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029')};`]
-                .concat([qr, eng.replace(/(['"])\/img\//g, `$1${new URL(b).origin}/img/`), extra, quiz, art, ink].map(safeScript));   // engine's own default photos
+                .concat([qr, eng.replace(/(['"])\/img\//g, `$1${new URL(b).origin}/img/`), extra, quiz, art, ink, sim].map(safeScript));   // engine's own default photos
             await exportPolicy(doc, inline, b);
             const [boot, ...rest] = inline.map(s => `<script>${s}<\/script>`);
             const scripts = rest.join('\n');

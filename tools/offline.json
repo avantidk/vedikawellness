@@ -1,0 +1,23 @@
+{
+  "sugar": {
+    "intro": "Anupamanand Giri",
+    "skipPhotos": [2],
+    "cover": {
+      "type": "topic-cover", "tag": {"en": "Welcome", "hi": "स्वागत है"},
+      "kicker": {"en": "Welcome", "hi": "स्वागत है"},
+      "title": {"en": "Sugar", "hi": "चीनी"}, "subtitle": {"en": "The Sweet Truth", "hi": "मीठा सच"},
+      "line": {"en": "Less sugar today. A sweeter life tomorrow.", "hi": "आज थोड़ी कम चीनी, कल ज़्यादा मीठी ज़िंदगी।"}
+    },
+    "thanks": {
+      "type": "thanks", "tag": {"en": "Thank you", "hi": "धन्यवाद"},
+      "title": {"en": "Thank you!", "hi": "धन्यवाद!"},
+      "line": {"en": "You do not have to be perfect. Just start today.", "hi": "परफेक्ट होना ज़रूरी नहीं। बस आज शुरू करें।"},
+      "points": [
+        {"emoji": "🥄", "text": {"en": "One spoon less in your chai", "hi": "चाय में एक चम्मच कम"}},
+        {"emoji": "🍎", "text": {"en": "Whole fruit, not juice", "hi": "जूस नहीं, पूरा फल"}},
+        {"emoji": "🚶", "text": {"en": "10-minute walk after meals", "hi": "खाने के बाद 10 मिनट टहलें"}}
+      ],
+      "closing": {"en": "Small steps, every day, change everything.", "hi": "रोज़ के छोटे कदम सब कुछ बदल देते हैं।"}
+    }
+  }
+}

@@ -22,7 +22,7 @@
  "icon": "fa-wheat-awn",
  "image": "/img/classes/carbohydrates-share.jpg",
  "date": "2026-12-18",
- "theme": "theme-wellness",
+ "theme": "theme-ocean",
  "bgAnim": "bg-anim-orbs",
  "symbols": [
   "fa-leaf",
@@ -34,7 +34,7 @@
  ],
  "slides": [
   {
-   "type": "front-branding",
+   "type": "brand-vibrant",
    "arrangement": "default",
    "tag": {
     "hi": "स्वागत है • Welcome",
@@ -60,69 +60,83 @@
     "en": "Simple Steps  |  Lasting Change  |  A Healthier You"
    },
    "image": "/img/photos/1490645935967-10de6ba17061-900.webp",
+   "lines": [
+    {
+     "hi": "सरल कदम  |  स्थायी बदलाव  |  एक स्वस्थ आप",
+     "en": "Simple Steps  |  Lasting Change  |  A Healthier You"
+    },
+    {
+     "en": "Small steps today. A healthier you tomorrow.",
+     "hi": "आज के छोटे कदम, कल की अच्छी सेहत।"
+    },
+    {
+     "en": "Your health is your real wealth.",
+     "hi": "आपकी सेहत ही असली दौलत है।"
+    }
+   ],
    "pillars": [
     {
      "icon": "fa-weight-scale",
-     "color": "bg-emerald-100 text-emerald-700",
+     "color": "bg-sky-100 text-sky-700",
      "label": {
-      "hi": "वजन प्रबंधन (Weight Management)",
-      "en": "Weight Management"
-     }
-    },
-    {
-     "icon": "fa-heart",
-     "color": "bg-rose-100 text-rose-700",
-     "label": {
-      "hi": "स्वास्थ्य जागरूकता (Health Awareness)",
-      "en": "Health Awareness"
+      "en": "Weight Loss / Gain",
+      "hi": "वज़न घटाना / बढ़ाना"
      }
     },
     {
      "icon": "fa-utensils",
      "color": "bg-amber-100 text-amber-700",
      "label": {
-      "hi": "सही डाइट प्लान (Diet Plan)",
-      "en": "Smart Diet Plan"
+      "en": "Diet Plan",
+      "hi": "डाइट प्लान"
+     }
+    },
+    {
+     "icon": "fa-heart-pulse",
+     "color": "bg-rose-100 text-rose-700",
+     "label": {
+      "en": "Health Awareness",
+      "hi": "स्वास्थ्य जागरूकता"
      }
     },
     {
      "icon": "fa-clipboard-check",
-     "color": "bg-sky-100 text-sky-700",
+     "color": "bg-emerald-100 text-emerald-700",
      "label": {
-      "hi": "बॉडी चेकअप (Body Check)",
-      "en": "Body Check"
-     }
-    },
-    {
-     "icon": "fa-chalkboard-user",
-     "color": "bg-purple-100 text-purple-700",
-     "label": {
-      "hi": "ऑनलाइन/ऑफलाइन क्लास",
-      "en": "Online/Offline Classes"
+      "en": "Full Body Check",
+      "hi": "फुल बॉडी चेक"
      }
     },
     {
      "icon": "fa-user-check",
      "color": "bg-teal-100 text-teal-700",
      "label": {
-      "hi": "पर्सनल कोच (Personal Coach)",
-      "en": "Personal Coach"
+      "en": "Personal Coaching",
+      "hi": "पर्सनल कोचिंग"
      }
     },
     {
-     "icon": "fa-person-walking",
+     "icon": "fa-chalkboard-user",
+     "color": "bg-purple-100 text-purple-700",
+     "label": {
+      "en": "Online / Offline Classes",
+      "hi": "ऑनलाइन / ऑफलाइन क्लास"
+     }
+    },
+    {
+     "icon": "fa-spa",
+     "color": "bg-indigo-100 text-indigo-700",
+     "label": {
+      "en": "Yoga / Naturopathy",
+      "hi": "योग / प्राकृतिक चिकित्सा"
+     }
+    },
+    {
+     "icon": "fa-leaf",
      "color": "bg-orange-100 text-orange-700",
      "label": {
-      "hi": "एक्टिव लाइफस्टाइल (Active Lifestyle)",
-      "en": "Active Lifestyle"
-     }
-    },
-    {
-     "icon": "fa-glass-water",
-     "color": "bg-lime-100 text-lime-700",
-     "label": {
-      "hi": "नेचुरल डिटॉक्स (Natural Detox)",
-      "en": "Natural Detox"
+      "en": "Body Detox",
+      "hi": "बॉडी डिटॉक्स"
      }
     }
    ]

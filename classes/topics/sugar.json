@@ -22,8 +22,8 @@
  "icon": "fa-cubes-stacked",
  "image": "/img/classes/sugar-share.jpg",
  "date": "2026-12-26",
- "theme": "theme-coral",
- "bgAnim": "bg-anim-bubbles",
+ "theme": "theme-ocean",
+ "bgAnim": "bg-anim-orbs",
  "symbols": [
   "fa-cubes-stacked",
   "fa-candy-cane",
@@ -46,7 +46,7 @@
  },
  "slides": [
   {
-   "type": "front-branding",
+   "type": "brand-vibrant",
    "arrangement": "default",
    "tag": {
     "en": "Welcome • Intro",
@@ -72,6 +72,20 @@
     "hi": "प्राकृतिक या ऐडेड? शरीर फ़र्क समझता है"
    },
    "image": "/img/sugar/cover.webp",
+   "lines": [
+    {
+     "en": "Natural or added? Your body can tell the difference",
+     "hi": "प्राकृतिक या ऐडेड? शरीर फ़र्क समझता है"
+    },
+    {
+     "en": "Small steps today. A healthier you tomorrow.",
+     "hi": "आज के छोटे कदम, कल की अच्छी सेहत।"
+    },
+    {
+     "en": "Your health is your real wealth.",
+     "hi": "आपकी सेहत ही असली दौलत है।"
+    }
+   ],
    "pillars": [
     {
      "icon": "fa-weight-scale",

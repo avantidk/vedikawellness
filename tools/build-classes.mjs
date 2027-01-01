@@ -76,6 +76,7 @@ function symbols(list, left, dur, del, inSlide) {
 
 /* Plain-text copy of the lesson, shown before engine.js draws the slides
    (and to search engines and readers without JavaScript). */
+const SEO = JSON.parse(read(T('../class-seo.json')));
 function lessonText(t) {
   const isText = o => o && typeof o === 'object' && !Array.isArray(o) && typeof o.en === 'string';
   const SKIP = new Set(['tag', 'image', 'icon', 'arrangement', 'type', 'website', 'phone', 'brandName', 'badge', 'num', 'color', 'emoji', 'aria', 'curve']);
@@ -85,15 +86,34 @@ function lessonText(t) {
     if (Array.isArray(v)) v.forEach(x => collect(x, out));
     else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) if (!SKIP.has(k)) collect(x, out);
   };
-  const parts = [`<p>${bi(t.summary)}</p>`];
+  const parts = [];
+  const list = out => { let h = '', li = []; const flush = () => { if (li.length) h += li.length > 1 ? `<ul>${li.map(x => `<li>${x}</li>`).join('')}</ul>` : `<p>${li[0]}</p>`; li = []; }; out.forEach(o => { if (o.en.length < 90) li.push(bi(o)); else { flush(); h += `<p>${bi(o)}</p>`; } }); flush(); return h; };
   t.slides.forEach(sl => {
+    if (['front-branding', 'brand-vibrant', 'disclaimer', 'community-closing', 'poll', 'hours-poll', 'sources'].includes(sl.type)) return;
     const head = [sl.title, sl.heading, sl.tag].find(isText);
     if (head) seen.add(head.en.trim());
     const out = []; collect(sl, out);
     if (!head && !out.length) return;
-    parts.push(`<section>${head ? `<h2>${bi(head)}</h2>` : ''}${out.map(o => `<p>${bi(o)}</p>`).join('')}</section>`);
+    parts.push(`<section>${head ? `<h2>${bi(head)}</h2>` : ''}${list(out)}</section>`);
   });
-  return `<div class="lesson-static">${parts.join('\n')}</div>`;
+  return parts.join('\n');
+}
+/* The same lesson as ordinary text under the player: it stays on the page, so readers
+   and search engines get every slide, plus links to the other classes. */
+/* One language per page: the Hindi waits in a comment, and build-hi.mjs swaps it in. */
+const oneLang = h => h.replace(/<span class="en">([\s\S]*?)<\/span><span class="hi" lang="hi">([\s\S]*?)<\/span>/g, (m, e, x) => `${e}<!--hi:${x.replace(/--/g, '- -')}:hi-->`);
+function lessonNotes(t, topics) {
+  const others = topics.filter(x => x !== t);
+  return oneLang(`<section id="lesson-notes" class="ln no-export" aria-label="Lesson text"><div class="ln-in">
+<nav class="ln-crumb" aria-label="Breadcrumb"><a href="../../">${bi({ en: 'Home', hi: 'होम' })}</a> › <a href="../">${bi({ en: 'Health Classes', hi: 'हेल्थ क्लास' })}</a> › <span>${bi(t.title)}</span></nav>
+<h2 class="ln-h">${bi({ en: 'Read this lesson: ' + t.title.en, hi: 'यह पाठ पढ़ें: ' + t.title.hi })}</h2>
+<p class="ln-lead">${bi(t.summary)}</p>
+<p class="ln-by">${bi({ en: 'By Nikhil Kamboj, Vedika Health and Wellness. General education, not medical advice.', hi: 'निखिल कंबोज, वेदिका हेल्थ एंड वेलनेस। सामान्य जानकारी, डॉक्टरी सलाह नहीं।' })} <time datetime="${esc(t.date || TODAY)}">${esc(t.date || TODAY)}</time></p>
+<div class="ln-body">${lessonText(t)}</div>
+<h2 class="ln-h">${bi({ en: 'More free health classes', hi: 'और फ्री हेल्थ क्लास' })}</h2>
+<ul class="ln-more">${others.map(o => `<li><a href="../${esc(o.slug)}/"><b>${esc(o.emoji || '')} ${bi(o.title)}</b><span>${bi(o.summary)}</span></a></li>`).join('')}</ul>
+<p class="ln-cta"><a href="../../book/">${bi({ en: 'Book a free consultation', hi: 'फ्री सलाह बुक करें' })}</a> <a href="../../studio/">${bi({ en: 'Try the wellness tools', hi: 'वेलनेस टूल आज़माएँ' })}</a></p>
+</div></section>`);
 }
 
 /* The first slide's photo is the biggest thing on screen, but the engine only adds it
@@ -106,19 +126,21 @@ function preloadFirstImage(t) {
 function topicPage(t, i, topics, v) {
   const next = topics[i + 1] || null;
   const url = `${SITE}/classes/${t.slug}/`;
-  const cfg = { base: '../', topic: t, next: next ? { slug: next.slug, title: next.title } : null };
-  const jsonld = {
-    '@context': 'https://schema.org', '@type': 'Article', headline: t.title.en, description: t.summary.en, image: abs(t.image),
-    inLanguage: ['en', 'hi'], dateModified: t.date || TODAY, datePublished: t.date || TODAY, mainEntityOfPage: url,
-    author: { '@type': 'Person', name: 'Nikhil Kamboj' },
-    publisher: { '@type': 'Organization', name: 'Vedika Health and Wellness', url: SITE + '/' }
-  };
+  const cfg = { base: '../', sim: hash(C('sim3d.js')), topic: t, next: next ? { slug: next.slug, title: next.title } : null };
+  const seo = SEO[t.slug] || { en: [t.title.en, t.summary.en] };
+  const jsonld = { '@context': 'https://schema.org', '@graph': [{
+    '@type': ['Article', 'LearningResource'], '@id': url + '#lesson', headline: seo.en[0], alternativeHeadline: t.title.en, description: seo.en[1], image: abs(t.image),
+    inLanguage: ['en', 'hi'], dateModified: TODAY, datePublished: t.date || TODAY, mainEntityOfPage: url, url, isAccessibleForFree: true,
+    learningResourceType: ['Presentation', 'Quiz'], educationalLevel: 'Beginner', timeRequired: `PT${t.minutes || 10}M`, about: t.title.en.split(':')[0],
+    author: { '@type': 'Person', name: 'Nikhil Kamboj', url: SITE + '/about/' },
+    publisher: { '@type': 'Organization', name: 'Vedika Health and Wellness', url: SITE + '/', logo: { '@type': 'ImageObject', url: SITE + '/img/apple-touch-icon.png' } }
+  }, { '@type': 'BreadcrumbList', itemListElement: [['Home', SITE + '/'], ['Health Classes', SITE + '/classes/'], [t.title.en, url]].map((x, n) => ({ '@type': 'ListItem', position: n + 1, name: x[0], item: x[1] })) }] };
   const syms = (t.symbols && t.symbols.length ? t.symbols : ['fa-leaf', 'fa-seedling', 'fa-heart-pulse', 'fa-bowl-food']);
   const map = {
-    TITLE_EN: esc(t.title.en), TITLE_BI: bi(t.title), DESC_EN: esc(t.summary.en), CANONICAL: url, OG_IMAGE: esc(abs(t.image)),
+    TITLE_EN: esc(t.title.en), SEO_TITLE: esc(seo.en[0]), LESSON_NOTES: lessonNotes(t, topics), TITLE_BI: bi(t.title), DESC_EN: esc(seo.en[1]), CANONICAL: url, OG_IMAGE: esc(abs(t.image)),
     JSONLD: safeJSON(jsonld), THEME_CLASS: t.theme || 'theme-wellness', ICON: esc(t.icon || 'fa-leaf'),
     PAGE_SYMBOLS: symbols(syms, PAGE_LEFT, PAGE_DUR, PAGE_DEL, false), SLIDE_SYMBOLS: symbols(syms, SLIDE_LEFT, SLIDE_DUR, SLIDE_DEL, true),
-    LESSON_TEXT: lessonText(t), CONFIG_JSON: safeJSON(cfg), PRELOAD: preloadFirstImage(t), ...v
+    LESSON_TEXT: `<div class="lesson-static"><h2>${bi(t.title)}</h2><p>${bi(t.summary)}</p></div>`, CONFIG_JSON: safeJSON(cfg), PRELOAD: preloadFirstImage(t), ...v
   };
   return read(T('topic.html')).replace(/\{\{([A-Z_]+)\}\}/g, (m, k) => { if (!(k in map)) throw new Error('Unknown placeholder ' + m); return map[k]; });
 }
@@ -152,6 +174,21 @@ function topicCard(t, prefix) {
 }
 
 /* ---------------------------------------------------------------- home page section */
+/* before/after slideshow, made from the stories in topics/testimonials.json */
+function homeStories(topics) {
+  const t = topics.find(x => x.slug === 'testimonials'); if (!t) return '';
+  const src = p => esc('/' + p.replace(/^(\.\.\/)+/, '').replace(/^\//, ''));
+  const list = t.slides.filter(s => s.type === 'transformation');
+  const side = (s, k) => { const L = s[k + 'Photos'].map(p => p.image); return `<figure class="st-side ${k}"><div class="st-ph"><img src="${src(L[0])}" alt="${esc(s.title.en)}: ${k}" width="560" height="800" loading="lazy" decoding="async">${L.slice(1).map(x => `<img data-later="${src(x)}" alt="" width="560" height="800">`).join('')}<span class="st-tag">${bi(k === 'before' ? { en: 'Before', hi: 'पहले' } : { en: 'After', hi: 'बाद में' })}</span></div><figcaption><b>${s[k].kg} ${bi({ en: 'kg', hi: 'किलो' })}</b><span>${bi(s[k].date)}</span></figcaption></figure>`; };
+  return `<!-- HOME-STORIES:START (generated by tools/build-classes.mjs from classes/topics/testimonials.json) -->
+<section class="section st-home" id="stories"><div class="container"><div class="section-head reveal"><p class="eyebrow">${bi({ en: 'Real people · Real results', hi: 'असली लोग · असली बदलाव' })}</p><h2 class="title">${bi({ en: 'Before and After: See It for Yourself', hi: 'पहले और बाद: खुद देखिए' })}</h2></div>
+<div class="st-show reveal" id="stShow" role="group" aria-roledescription="carousel" aria-label="Before and after stories">
+${list.map((s, i) => `<article class="st-one${i ? '' : ' on'}" aria-hidden="${i ? 'true' : 'false'}"><div class="st-pair">${side(s, 'before')}<div class="st-lost"><small>${bi({ en: 'Lost', hi: 'घटा' })}</small><b>${s.before.kg - s.after.kg}</b><span>${bi({ en: 'kg', hi: 'किलो' })}</span></div>${side(s, 'after')}</div>
+<div class="st-say"><h3>${bi(s.title)}</h3><p class="st-role">${bi(s.role)}</p><blockquote>${bi(s.quote)}</blockquote><ul>${s.after.items.slice(0, 3).map(x => `<li>${bi(x)}</li>`).join('')}</ul></div></article>`).join('\n')}
+<div class="st-nav"><button type="button" class="st-btn-nav" data-step="-1" aria-label="Previous story">‹</button><div class="st-dots">${list.map((s, i) => `<button type="button" data-go="${i}" aria-label="${esc(s.title.en)}"${i ? '' : ' class="on"'}></button>`).join('')}</div><button type="button" class="st-btn-nav" data-step="1" aria-label="Next story">›</button></div></div>
+<p class="st-note">${bi({ en: 'Individual results vary from person to person.', hi: 'हर व्यक्ति के परिणाम अलग होते हैं।' })} <a class="more" href="classes/testimonials/">${bi({ en: 'See all stories →', hi: 'सभी कहानियाँ देखें →' })}</a></p></div></section>
+<!-- HOME-STORIES:END -->`;
+}
 function updateHome(topics) {
   const f = path.join(ROOT, 'index.html');
   let h = read(f);
@@ -162,6 +199,8 @@ ${topics.slice(0, 6).map(t => topicCard(t, 'classes/').replace(/ data-search="[^
 </div>
 <p class="center"><a class="more" href="classes/">${bi({ en: 'Open all Health Classes →', hi: 'सभी हेल्थ क्लासेस खोलें →' })}</a></p></div></section>
 <!-- HEALTH-CLASSES:END -->`;
+  h = h.replace(/data-sim-src="[^"]*"/, `data-sim-src="/classes/sim3d.js?v=${hash(C('sim3d.js'))}"`);
+  h = h.replace(/<!-- HOME-STORIES:START[\s\S]*?HOME-STORIES:END -->\n?/, '').replace(/(<section class="hero[\s\S]*?<\/section>)\n?/, (m, a) => a + '\n' + homeStories(topics) + '\n');
   h = h.replace(/<!-- HEALTH-CLASSES:START[\s\S]*?HEALTH-CLASSES:END -->\n?/, '');
   if (!h.includes('classes/hub.css')) h = h.replace('</head>', '<link rel="stylesheet" href="classes/hub.css">\n</head>');
   const marker = '<section class="section "><div class="container"><div class="section-head reveal"><p class="eyebrow"><span class="en">Simple Nutrition Reads';

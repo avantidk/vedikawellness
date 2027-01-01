@@ -177,7 +177,7 @@ const VWQuiz = (function () {
                     <button data-action="VWQuiz.review" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white light-surface text-gray-800 border-2 border-gray-300 font-extrabold text-sm shadow-sm hover:bg-gray-50 transition"><i class="fa-solid fa-book-open"></i> ${T('स्लाइड दोबारा देखें', 'Review the slides')}</button>
                     ${next}
                 </div>
-                <div class="mt-5 p-4 rounded-2xl accent-box border border-gray-300/70 text-left sm:text-center">
+                <div class="mt-5 p-4 rounded-2xl accent-box border border-gray-300/70 text-left sm:text-center${PLAIN ? ' hidden' : ''}">
                     <p class="font-extrabold text-sm sm:text-base contrast-card-title mb-2">${T('अपने लिए पर्सनल डाइट और हेल्थ प्लान चाहिए?', 'Want a personal diet and health plan?')}</p>
                     <a href="https://wa.me/918193989452?text=${encodeURIComponent('Hi, I just finished the "' + L2(TOPIC.title) + '" class and want some help with my health plan')}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-green-700 text-white font-extrabold text-sm shadow hover:bg-green-800 transition"><i class="fa-brands fa-whatsapp text-lg"></i> ${T('फ्री 10 मिनट कॉल के लिए WhatsApp करें', 'WhatsApp us for a free 10-minute call')}</a>
                 </div>

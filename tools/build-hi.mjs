@@ -121,6 +121,7 @@ function hindiCopy(html, p) {
   // class pages: their scripts load files from CFG.base and slide photos from ../../img/
   html = html.replace(/"base":"\.\.\/"/g, '"base":"/classes/"').replace(/"\.\.\/\.\.\/img\//g, '"/img/');
   // the English half of each bilingual snippet is hidden on this page: leave it out
+  html = html.replace(/>([^<>]*)<!--hi:([\s\S]*?):hi-->/g, (m, a, x) => '>' + ((/^\S{1,8} (?=[A-Z])/u.exec(a) || [''])[0].match(/[^\x00-\x7F]/) ? a.split(' ')[0] + ' ' : '') + x);
   html = html.replace(/<span class="en">([^<]*)<\/span>(?=<span class="hi" lang="hi">)/g, '');
   // links that scripts add later are sent to the Hindi copies by hi.js
   html = html.replace('</head>', '<script src="/hi.js" defer></script>\n</head>');
@@ -158,10 +159,18 @@ const sm = path.join(ROOT, 'sitemap.xml');
 let x = read(sm).replace(/<url><loc>[^<]*\/hi\/[^<]*<\/loc>[^\n]*<\/url>\n?/g, '');
 const add = [];
 for (const p of PAGES) {
-  const m = x.match(new RegExp(`<url><loc>${SITE.replace(/\./g, '\\.')}${p.replace(/\//g, '\\/')}<\\/loc><lastmod>([^<]*)<\\/lastmod><\\/url>`));
+  const m = x.match(new RegExp(`<url><loc>${SITE.replace(/\./g, '\\.')}${p.replace(/\//g, '\\/')}<\\/loc><lastmod>([^<]*)<\\/lastmod>`));
   add.push(`<url><loc>${SITE}/hi${p}</loc>${m ? `<lastmod>${m[1]}</lastmod>` : ''}</url>`);
 }
 x = x.replace('</urlset>', add.join('\n') + '\n</urlset>');
+/* each page names its other-language copy and its main picture */
+x = x.replace(/<urlset[^>]*>/, '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">');
+x = x.replace(/<url><loc>([^<]*)<\/loc>([^\n]*)<\/url>/g, (m, loc, rest) => {
+  const p = loc.replace(SITE, '').replace(/^\/hi\//, '/');
+  rest = rest.replace(/<xhtml:link[^>]*\/>|<image:image>.*?<\/image:image>/g, '');
+  const html = fs.existsSync(file(p)) ? read(file(p)) : '', img = (html.match(/<meta property="og:image" content="([^"]*)"/) || [])[1];
+  return `<url><loc>${loc}</loc>${rest}${MIRRORED.has(p) ? [['en', p], ['hi', '/hi' + p], ['x-default', p]].map(a => `<xhtml:link rel="alternate" hreflang="${a[0]}" href="${SITE}${a[1]}"/>`).join('') : ''}${img ? `<image:image><image:loc>${img}</image:loc></image:image>` : ''}</url>`;
+});
 fs.writeFileSync(sm, x);
 console.log(`✔ Hindi pages built: ${n} page(s) under /hi/`);
 

@@ -22,7 +22,7 @@
  "icon": "fa-droplet",
  "image": "/img/classes/fats-share.jpg",
  "date": "2026-12-18",
- "theme": "theme-vedika",
+ "theme": "theme-ocean",
  "bgAnim": "bg-anim-orbs",
  "symbols": [
   "fa-droplet",
@@ -34,7 +34,7 @@
  ],
  "slides": [
   {
-   "type": "front-branding",
+   "type": "brand-vibrant",
    "arrangement": "default",
    "tag": {
     "en": "Welcome • Intro",
@@ -60,69 +60,83 @@
     "hi": "रोज़ के छोटे फैसले मज़बूत दिल बनाते हैं। आज से शुरू करें।"
    },
    "image": "/img/photos/1490645935967-10de6ba17061-900.webp",
+   "lines": [
+    {
+     "en": "Small daily choices build a strong heart. Start today.",
+     "hi": "रोज़ के छोटे फैसले मज़बूत दिल बनाते हैं। आज से शुरू करें।"
+    },
+    {
+     "en": "Small steps today. A healthier you tomorrow.",
+     "hi": "आज के छोटे कदम, कल की अच्छी सेहत।"
+    },
+    {
+     "en": "Your health is your real wealth.",
+     "hi": "आपकी सेहत ही असली दौलत है।"
+    }
+   ],
    "pillars": [
     {
-     "icon": "fa-utensils",
-     "color": "bg-emerald-100 text-emerald-700",
-     "label": {
-      "en": "Nutrition",
-      "hi": "पोषण"
-     }
-    },
-    {
-     "icon": "fa-person-running",
-     "color": "bg-orange-100 text-orange-700",
-     "label": {
-      "en": "Exercise",
-      "hi": "व्यायाम"
-     }
-    },
-    {
-     "icon": "fa-moon",
-     "color": "bg-indigo-100 text-indigo-700",
-     "label": {
-      "en": "Sleep",
-      "hi": "नींद"
-     }
-    },
-    {
-     "icon": "fa-droplet",
+     "icon": "fa-weight-scale",
      "color": "bg-sky-100 text-sky-700",
      "label": {
-      "en": "Hydration",
-      "hi": "पानी"
+      "en": "Weight Loss / Gain",
+      "hi": "वज़न घटाना / बढ़ाना"
+     }
+    },
+    {
+     "icon": "fa-utensils",
+     "color": "bg-amber-100 text-amber-700",
+     "label": {
+      "en": "Diet Plan",
+      "hi": "डाइट प्लान"
+     }
+    },
+    {
+     "icon": "fa-heart-pulse",
+     "color": "bg-rose-100 text-rose-700",
+     "label": {
+      "en": "Health Awareness",
+      "hi": "स्वास्थ्य जागरूकता"
+     }
+    },
+    {
+     "icon": "fa-clipboard-check",
+     "color": "bg-emerald-100 text-emerald-700",
+     "label": {
+      "en": "Full Body Check",
+      "hi": "फुल बॉडी चेक"
+     }
+    },
+    {
+     "icon": "fa-user-check",
+     "color": "bg-teal-100 text-teal-700",
+     "label": {
+      "en": "Personal Coaching",
+      "hi": "पर्सनल कोचिंग"
+     }
+    },
+    {
+     "icon": "fa-chalkboard-user",
+     "color": "bg-purple-100 text-purple-700",
+     "label": {
+      "en": "Online / Offline Classes",
+      "hi": "ऑनलाइन / ऑफलाइन क्लास"
      }
     },
     {
      "icon": "fa-spa",
-     "color": "bg-purple-100 text-purple-700",
+     "color": "bg-indigo-100 text-indigo-700",
      "label": {
-      "en": "Stress care",
-      "hi": "तनाव प्रबंधन"
+      "en": "Yoga / Naturopathy",
+      "hi": "योग / प्राकृतिक चिकित्सा"
      }
     },
     {
-     "icon": "fa-sun",
-     "color": "bg-amber-100 text-amber-700",
+     "icon": "fa-leaf",
+     "color": "bg-orange-100 text-orange-700",
      "label": {
-      "en": "Sunlight",
-      "hi": "धूप"
-     }
-    },
-    {
-     "icon": "fa-people-group",
-     "color": "bg-teal-100 text-teal-700",
-     "label": {
-      "en": "Community",
-      "hi": "साथ"
-     }
-    },
-    {
-     "icon": "fa-bullseye",
-     "color": "bg-rose-100 text-rose-700",
-     "label": {
-      "en": "Habits",
-      "hi": "आदतें"
+      "en": "Body Detox",
+      "hi": "बॉडी डिटॉक्स"
      }
     }
    ]

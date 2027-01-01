@@ -161,6 +161,38 @@
     hgo(0); hstart();
   }
 
+  /* ---------- Home hero: 3D scene, fetched after the page is ready ---------- */
+  var fx = $('#heroFx');
+  if (fx) {
+    var fxGo = function () { fx.setAttribute('data-sim', 'hero'); var s = document.createElement('script'); s.src = fx.getAttribute('data-sim-src'); document.head.appendChild(s); };
+    var fxWait = function () { (window.requestIdleCallback || function (f) { setTimeout(f, 300); })(fxGo, { timeout: 1500 }); };
+    var conn = navigator.connection || {};
+    if (!conn.saveData) { if (document.readyState === 'complete') fxWait(); else window.addEventListener('load', fxWait); }
+  }
+
+  /* ---------- Home before/after slideshow ---------- */
+  var show = $('#stShow');
+  if (show) {
+    var ppl = $$('.st-one', show), dots = $$('.st-dots button', show), at = 0, shot = 0, stop = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, hold = false, seen = false;
+    var photos = function () {
+      var n = 1;
+      $$('.st-ph', ppl[at]).forEach(function (ph) {
+        var im = $$('img', ph); n = Math.max(n, im.length);
+        im.forEach(function (x, k) { if (x.dataset.later && k <= shot + 1) { x.src = x.dataset.later; x.removeAttribute('data-later'); } x.classList.toggle('on', k === shot % im.length); });
+      });
+      return n;
+    };
+    var person = function (i) { at = (i + ppl.length) % ppl.length; shot = 0; ppl.forEach(function (p, k) { p.classList.toggle('on', k === at); p.setAttribute('aria-hidden', k !== at); }); dots.forEach(function (d, k) { d.classList.toggle('on', k === at); }); photos(); };
+    show.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; person(b.dataset.go !== undefined ? +b.dataset.go : at + +b.dataset.step); });
+    ['mouseenter', 'focusin'].forEach(function (n) { show.addEventListener(n, function () { hold = true; }); });
+    ['mouseleave', 'focusout'].forEach(function (n) { show.addEventListener(n, function () { hold = false; }); });
+    var tx = 0; show.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
+    show.addEventListener('touchend', function (e) { var d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 50) person(at + (d < 0 ? 1 : -1)); }, { passive: true });
+    if (window.IntersectionObserver) new IntersectionObserver(function (en) { seen = en[0].isIntersecting; }).observe(show); else seen = true;
+    person(0);
+    if (!stop) setInterval(function () { if (hold || !seen || document.hidden) return; shot++; if (shot >= Math.max(2, photos())) person(at + 1); }, 3600);
+  }
+
   /* ---------- Lead forms -> WhatsApp / email ---------- */
   function submitLead(form) {
     var f = form.elements, msg = $('.form-msg', form);

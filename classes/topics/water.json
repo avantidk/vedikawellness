@@ -22,7 +22,7 @@
  "icon": "fa-droplet",
  "image": "/img/classes/water-share.jpg",
  "date": "2026-12-22",
- "theme": "theme-wellness",
+ "theme": "theme-ocean",
  "bgAnim": "bg-anim-orbs",
  "symbols": [
   "fa-droplet",
@@ -46,7 +46,7 @@
  },
  "slides": [
   {
-   "type": "front-branding",
+   "type": "brand-vibrant",
    "arrangement": "default",
    "tag": {
     "en": "Welcome • Intro",
@@ -72,6 +72,20 @@
     "hi": "दिमाग, तापमान, जोड़, पाचन: हर कोशिका को चाहिए"
    },
    "image": "/img/blog-hydration.webp",
+   "lines": [
+    {
+     "en": "Brain, cooling, joints, digestion: every cell needs it",
+     "hi": "दिमाग, तापमान, जोड़, पाचन: हर कोशिका को चाहिए"
+    },
+    {
+     "en": "Small steps today. A healthier you tomorrow.",
+     "hi": "आज के छोटे कदम, कल की अच्छी सेहत।"
+    },
+    {
+     "en": "Your health is your real wealth.",
+     "hi": "आपकी सेहत ही असली दौलत है।"
+    }
+   ],
    "pillars": [
     {
      "icon": "fa-weight-scale",

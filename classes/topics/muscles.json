@@ -46,7 +46,7 @@
  },
  "slides": [
   {
-   "type": "front-branding",
+   "type": "brand-vibrant",
    "arrangement": "default",
    "tag": {
     "en": "Welcome • Intro",
@@ -72,6 +72,20 @@
     "hi": "वह इंजन जो आपको जवान रखता है"
    },
    "image": "/img/muscles/cover.webp",
+   "lines": [
+    {
+     "en": "The quiet engine that keeps you young",
+     "hi": "वह इंजन जो आपको जवान रखता है"
+    },
+    {
+     "en": "Small steps today. A healthier you tomorrow.",
+     "hi": "आज के छोटे कदम, कल की अच्छी सेहत।"
+    },
+    {
+     "en": "Your health is your real wealth.",
+     "hi": "आपकी सेहत ही असली दौलत है।"
+    }
+   ],
    "pillars": [
     {
      "icon": "fa-weight-scale",

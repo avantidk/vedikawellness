@@ -20,7 +20,7 @@ const VWArticle = (function () {
     const CALLOUT = new Set(['takeaway', 'closing', 'highlight', 'bottomTip', 'note', 'target', 'story', 'ctaHeading']);
     const ITEM_HEAD = ['title', 'heading', 'name', 'label', 'badge', 'myth', 'bad', 'c1', 'text'];
     // slides that are presentation furniture - they are replaced by the article header / footer
-    const FURNITURE = new Set(['front-branding', 'brand-vibrant', 'coach-results', 'disclaimer', 'community-closing']);
+    const FURNITURE = new Set(['front-branding', 'brand-vibrant', 'topic-cover', 'thanks', 'quiz', 'coach-results', 'disclaimer', 'community-closing']);
     const WIDGETS = new Set(['poll', 'artery', 'lipid-checker', 'waist-check', 'oil-counter', 'challenge']);
 
     const isLang = o => o && typeof o === 'object' && !Array.isArray(o) && (typeof o.en === 'string' || Array.isArray(o.en) || typeof o.hi === 'string');
@@ -165,13 +165,13 @@ const VWArticle = (function () {
                     <p class="vw-kicker">${CLASS_META()}${TOPIC.minutes ? ' • ' + TOPIC.minutes + ' ' + T('मिनट', 'min') : ''}</p>
                     <h1>${esc(L2(TOPIC.title))}</h1>
                     <p class="vw-lead">${esc(L2(TOPIC.summary))}</p>
-                    <p class="vw-by">${T('द्वारा कोच निखिल कंबोज • वेदिका हेल्थ एंड वेलनेस', 'By Coach Nikhil Kamboj • Vedika Health and Wellness')}</p>
+                    <p class="vw-by${PLAIN ? ' hidden' : ''}">${T('द्वारा कोच निखिल कंबोज • वेदिका हेल्थ एंड वेलनेस', 'By Coach Nikhil Kamboj • Vedika Health and Wellness')}</p>
                     <div class="vw-disclaimer"><i class="fa-solid fa-user-shield"></i> ${T('केवल शिक्षा और जागरूकता के लिए। यह डॉक्टर की सलाह का विकल्प नहीं है। स्वास्थ्य समस्या हो तो अपने डॉक्टर से मिलें।', 'For education and awareness only. Not medical advice and not a substitute for your doctor. If you have a health condition, please consult your doctor.')}</div>
                 </header>
                 <nav class="vw-toc" aria-label="${T('विषय सूची', 'Contents')}"><p>${T('इस लेख में', 'In this article')}</p>${toc}${hasQuiz() ? `<a href="#article-quiz" data-action="VWArticle.jumpQuiz" data-args='["$event"]'>${T('अभ्यास क्विज़', 'Practice quiz')}</a>` : ''}</nav>
                 ${sections}
                 ${quiz}
-                <footer class="vw-foot">
+                <footer class="vw-foot${PLAIN ? ' hidden' : ''}">
                     <p><b>${T('कोच निखिल कंबोज', 'Coach Nikhil Kamboj')}</b> • ${T('सर्टिफाइड फिटनेस ट्रेनर (NASM)', 'Certified Fitness Trainer (NASM)')}</p>
                     <a href="https://wa.me/918193989452" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> ${T('फ्री 10 मिनट कॉल', 'Free 10-minute call')}</a>
                     <a href="https://vedikawellness.com/" target="_blank" rel="noopener"><i class="fa-solid fa-globe"></i> vedikawellness.com</a>

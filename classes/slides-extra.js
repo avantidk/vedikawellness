@@ -71,11 +71,13 @@
     };
     W.waist = function () {
         const v = parseFloat((document.getElementById('vw-wv') || {}).value), hi = v >= (W.sex === 'm' ? 90 : 80);
+        if (v) simSet('.vf-belly', { t: Math.max(0, Math.min(1, +((v - (W.sex === 'm' ? 90 : 80) + 20) / 45).toFixed(3))), f: W.sex === 'm' ? 0 : 1, cm: v });
         document.getElementById('vw-res').innerHTML = v ? (hi ? tag('जोखिम रेखा से ऊपर। जाँच कराएँ।', 'Above the risk line. Consider a health check.', 'r') : tag('जोखिम रेखा से नीचे। बनाए रखें।', 'Below the risk line. Keep it up.', 'g')) : '';
     };
     W.artery = function (p) {
         const pl = document.getElementById('vw-plaque'), msg = document.getElementById('vw-artery-msg');
         if (!pl) return;
+        simSet('#slide-content', { pl: +(p / 140).toFixed(2) });
         pl.setAttribute('d', `M180 30Q300 ${30 + p} 420 30ZM180 190Q300 ${190 - p} 420 190Z`);
         msg.textContent = p < 40 ? T('खुली धमनी: खून आसानी से बहता है', 'Open artery: blood flows freely') : p < 100 ? T('प्लाक धमनी को संकरा कर रहा है', 'Plaque is narrowing the artery') : T('गंभीर रुकावट: हार्ट अटैक और स्ट्रोक का जोखिम', 'Severe narrowing: heart attack and stroke risk rises');
     };
@@ -126,7 +128,13 @@
     const TSP = 4;                                                    /* 1 level teaspoon of sugar = about 4 g */
     const one = n => (Math.round(n * 10) / 10).toString();
     const bySl = type => slidesData.find(x => x.type === type) || {};
+    /* 3D scene (classes/sim3d.js) drawn over a plain drawing, which stays for browsers without 3D */
+    const sim = (name, p, alt) => `<div class="sim3 sim-${name}" data-sim="${name}" data-p='${JSON.stringify(p)}'>${alt}</div>`;
+    const simSet = (box, p) => { const e = document.querySelector(box + ' .sim-on[data-sim]'); if (e) e.dataset.p = JSON.stringify(p); return !!e; };
     const put = (id, html) => { const e = document.getElementById(id); if (e) e.innerHTML = html; };
+    /* the 3D engine is fetched only when a slide needs it */
+    let simTag;
+    const simLoad = () => { if (simTag || window.VWSim || !document.querySelector('[data-sim]')) return; simTag = document.createElement('script'); simTag.src = (((window.VW_CLASS || {}).base) || '../') + 'sim3d.js?v=' + (((window.VW_CLASS || {}).sim) || '1'); document.head.appendChild(simTag); };
     const mark = (attr, val, cls) => document.querySelectorAll(`#slide-content [${attr}]`).forEach(b => { b.className = b.getAttribute(attr) === String(val) ? 'on ' + cls : ''; });
     const cubes = (n, warnAt, cls) => Array.from({ length: Math.ceil(n - 0.05) }, (_, i) => `<i class="sg-cube${i >= warnAt ? ' over' : ''}${n - i < 0.75 ? ' half' : ''} ${cls || ''}" style="--i:${i}"></i>`).join('');
     W.sort = {}; W.body = 'fruit'; W.lim = 1; W.dayN = {}; W.ins = 0; W.sw = 'tsp'; W.lab = {}; W.labBad = {};
@@ -150,7 +158,7 @@
         const lab = (x, y, t) => `<text x="${x}" y="${y}" text-anchor="middle" class="sg-t">${t}</text>`;
         const ends = [['M480 150C540 150 560 60 625 60', 60], ['M480 150H625', 150], ['M480 150C540 150 560 240 625 240', 240]];
         const busy = f ? 0 : 2;
-        return `<div class="sg-journey accent-box"><svg viewBox="0 0 815 300" role="img" aria-label="${esc(L(d.aria))}">
+        return `<div class="sg-journey accent-box">${sim('gut', { fruit: f ? 1 : 0 }, `<svg viewBox="0 0 815 300" role="img" aria-label="${esc(L(d.aria))}">
             <path d="${path}" class="sg-tube"/>${ends.map((e, i) => `<path d="${e[0]}" class="sg-tube thin" ${i === busy ? `style="stroke:${col};stroke-opacity:.45"` : ''}/>`).join('')}
             <circle cx="60" cy="150" r="42" fill="#fff" stroke="${col}" stroke-width="5"/><text x="60" y="166" text-anchor="middle" font-size="44">${f ? '🍎' : '🥤'}</text>
             <rect x="180" y="96" width="112" height="108" rx="44" fill="#fde68a" stroke="#d97706" stroke-width="4"/>
@@ -159,13 +167,13 @@
             ${[['💪', T('मसल', 'Muscles')], ['🫀', T('लिवर', 'Liver')], ['🟡', T('चर्बी', 'Fat store')]].map((o, i) => `<g ${i === busy ? 'class="sg-pulse"' : ''}><circle cx="650" cy="${ends[i][1]}" r="34" fill="#fff" stroke="${i === busy ? col : '#94a3b8'}" stroke-width="4"/>${i === 1 ? `<path d="M628 142q6-14 26-12q20 2 19 14q-2 16-22 19q-10 2-15 8q-10-10-8-29z" fill="#9a3412"/>` : `<text x="650" y="${ends[i][1] + 12}" text-anchor="middle" font-size="32">${o[0]}</text>`}</g><text x="692" y="${ends[i][1] + 7}" class="sg-t">${o[1]}</text>`).join('')}
             ${lab(60, 222, T('मुँह', 'Mouth'))}${lab(236, 232, f ? T('फाइबर = ब्रेक', 'Fibre = brake') : T('कोई ब्रेक नहीं', 'No brake'))}${lab(428, 226, T('खून', 'Blood'))}
             <g class="sg-dots">${Array.from({ length: n }, (_, i) => `<rect x="-7" y="-7" width="14" height="14" rx="3" fill="#fff" stroke="${col}" stroke-width="3"><animateMotion dur="${dur}s" begin="-${(i * dur / n).toFixed(2)}s" repeatCount="indefinite" path="${path}${ends[f ? i % 2 : [2, 1, 2, 0][i % 4]][0].slice(8)}"/></rect>`).join('')}</g>
-        </svg></div>
+        </svg>`)}</div>
         <div class="sg-low"><div class="sg-curve accent-box"><p class="contrast-card-title">${T('खून में शुगर, खाने के बाद', 'Blood sugar after you have it')}</p><svg viewBox="0 0 400 130" role="img" aria-label="${esc(L(d.curve))}"><rect x="0" y="62" width="400" height="44" fill="#bbf7d0" opacity=".6"/><path pathLength="100" class="sg-line" stroke="${col}" d="${f ? 'M8 98C70 98 90 64 160 64S290 92 392 96' : 'M8 98C50 98 62 10 112 10S190 118 250 116S330 100 392 98'}"/></svg><small class="muted-text">${T('समझाने के लिए चित्र, माप नहीं', 'A picture to explain, not a measurement')}</small></div>
         <div class="sg-pts">${d.points.map(p => `<p class="accent-box contrast-card-title"><span>${p.emoji}</span>${L(p.text)}</p>`).join('')}</div></div>`;
     };
 
     W.limPick = i => { W.lim = i; mark('data-l', i, 'sg-l' + i); put('sg-lim', W.limOut(bySl('sugar-limit'))); };
-    W.limOut = s => { const l = s.levels[W.lim]; return `<p class="sg-huge sg-c${W.lim}">${L(l.big)}</p><div class="sg-row">${l.tsp ? cubes(l.tsp, 6) : '<span class="sg-zero">🚫🥄</span>'}</div><p class="vs-msg contrast-card-title">${L(l.text)}</p><p class="muted-text sg-small">${T('1 डली = 1 छोटा चम्मच ≈ 4 g', '1 cube = 1 teaspoon ≈ 4 g')}</p>`; };
+    W.limOut = s => { const l = s.levels[W.lim]; return `<p class="sg-huge sg-c${W.lim}">${L(l.big)}</p>${sim('glass', { t: l.tsp || 0, id: W.lim }, `<div class="sg-row">${l.tsp ? cubes(l.tsp, 6) : '<span class="sg-zero">🚫🥄</span>'}</div>`)}<p class="vs-msg contrast-card-title">${L(l.text)}</p><p class="muted-text sg-small">${T('1 डली = 1 छोटा चम्मच ≈ 4 g', '1 cube = 1 teaspoon ≈ 4 g')}</p>`; };
 
     W.dayAdd = (i, d) => { const s = bySl('sugar-day'); W.dayN[i] = Math.max(0, Math.min(9, (W.dayN[i] || 0) + d)); put('sg-n' + i, W.dayN[i]); put('sg-jar', W.dayOut(s)); };
     W.dayOut = s => {
@@ -179,7 +187,7 @@
     W.inPick = i => { W.ins = i; mark('data-p', i, ''); put('sg-in', W.inOut(bySl('sugar-inside'))); };
     W.inOut = s => {
         const p = s.products[W.ins], g = p.per100 * p.amount / 100, t = g / TSP, day = Math.round(g / 25 * 100);
-        return `<div class="sg-see"><div class="sg-packimg"><img src="${p.image}" alt="${esc(L(p.name))}"></div><div class="sg-glass" role="img" aria-label="${one(t)} ${T('चम्मच चीनी', 'teaspoons of sugar')}"><div class="sg-heap">${cubes(t, 25 / TSP, 'drop')}</div></div></div>
+        return `<div class="sg-see"><div class="sg-packimg"><img src="${p.image}" alt="${esc(L(p.name))}"></div><div class="sg-glass" role="img" aria-label="${one(t)} ${T('चम्मच चीनी', 'teaspoons of sugar')}">${sim('glass', { t: +t.toFixed(2), id: W.ins }, `<div class="sg-heap">${cubes(t, 25 / TSP, 'drop')}</div>`)}</div></div>
             <div class="sg-facts"><h3>${L(p.name)} <small>${L(p.serve)}</small></h3><p class="sg-huge">${one(t)} <small>${T('चम्मच ऐडेड शुगर', 'tsp added sugar')}</small></p>
             <div class="sg-meter"><i style="--w:${Math.min(day, 100)}%" class="${day > 100 ? 'k2' : day > 40 ? 'k1' : 'k0'}"></i></div><p class="vs-msg">${one(g)} g = ${T(`दिन की 25 g सीमा का ${day}%`, `${day}% of the 25 g daily target`)}</p></div>`;
     };
@@ -216,22 +224,23 @@
     W.autoPick = (i, k) => { const s = bySl('ms-auto'); if (W.auto[i]) return; W.auto[i] = k; put('ms-auto', W.autoOut(s)); VWFit(); if (s.items.every((x, j) => W.auto[j] && (x.kind === 'b' || W.auto[j] === x.kind))) VWQuiz.celebrate(); };
 
     /* arm: hand is about 35 cm from the elbow, the biceps pulls about 4 cm from it, so it pulls ~9 times the load */
+    const armP = () => ({ b: W.bend / 100, kg: W.kg });
     W.armOut = () => {
         const b = W.bend / 100, th = (8 + b * 112) * Math.PI / 180, ex = 210, ey = 262, len = 178;
         const P = d => [ex + Math.sin(th) * d, ey + Math.cos(th) * d], h = P(len), ins = P(36), deg = -th * 180 / Math.PI;
         const belly = (x1, y1, x2, y2, w, fill) => { const dx = x2 - x1, dy = y2 - y1, n = Math.hypot(dx, dy), nx = -dy / n, ny = dx / n, q = (t, k) => `${(x1 + dx * t + nx * k).toFixed(1)} ${(y1 + dy * t + ny * k).toFixed(1)}`; return `<path d="M${x1} ${y1}C${q(.25, w)} ${q(.75, w)} ${x2.toFixed(1)} ${y2.toFixed(1)}C${q(.75, -w * .45)} ${q(.25, -w * .45)} ${x1} ${y1}Z" fill="${fill}" stroke="#7f1d1d" stroke-width="3"/>`; };
         const work = b * (.45 + Math.min(1, W.kg / 10) * .55), red = `hsl(${r0(4)} ${r0(45 + work * 45)}% ${r0(66 - work * 24)}%)`, plate = 13 + W.kg * 1.9;
-        return `<svg viewBox="0 0 480 470" role="img" aria-label="${T('बाजू का चित्र: बाइसेप्स और ट्राइसेप्स', 'Arm drawing: biceps and triceps')}">
+        return sim('arm', armP(), `<svg viewBox="0 0 480 470" role="img" aria-label="${T('बाजू का चित्र: बाइसेप्स और ट्राइसेप्स', 'Arm drawing: biceps and triceps')}">
             <path d="M205 60L${ex} ${ey}L${h[0].toFixed(1)} ${h[1].toFixed(1)}" fill="none" stroke="#f3c9a5" stroke-width="86" stroke-linecap="round" stroke-linejoin="round"/>
             <path d="M205 60L${ex} ${ey}" stroke="#fffbeb" stroke-width="17" stroke-linecap="round"/><path d="M${ex} ${ey}L${P(150)[0].toFixed(1)} ${P(150)[1].toFixed(1)}" stroke="#fffbeb" stroke-width="14" stroke-linecap="round"/><circle cx="${ex}" cy="${ey}" r="14" fill="#fffbeb" stroke="#d6d3d1" stroke-width="3"/>
             ${belly(ex - 14, ey + 6, 192, 66, -(30 - b * 11), `hsl(210 ${r0(70 - b * 25)}% ${r0(50 + b * 18)}%)`)}
             ${belly(220, 66, ins[0], ins[1], -(24 + b * 30), red)}
             <g transform="translate(${h[0].toFixed(1)} ${h[1].toFixed(1)}) rotate(${deg.toFixed(1)})"><circle r="24" fill="#f3c9a5" stroke="#d6a27a" stroke-width="3"/>${W.kg ? `<rect x="-46" y="-7" width="92" height="14" rx="6" fill="#475569"/><rect x="${-46 - plate / 2}" y="${-plate}" width="${plate / 1.6}" height="${plate * 2}" rx="6" fill="#1e293b"/><rect x="${46 - plate / 8}" y="${-plate}" width="${plate / 1.6}" height="${plate * 2}" rx="6" fill="#1e293b"/>` : ''}</g>
-            <text x="330" y="54" class="sg-t ms-lab" style="fill:#dc2626">${T('बाइसेप्स', 'Biceps')}</text><path d="M322 62L262 128" stroke="#dc2626" stroke-width="3"/><text x="18" y="96" class="sg-t ms-lab" style="fill:#2563eb">${T('ट्राइसेप्स', 'Triceps')}</text><path d="M100 106L166 150" stroke="#2563eb" stroke-width="3"/></svg>`;
+            <text x="330" y="54" class="sg-t ms-lab" style="fill:#dc2626">${T('बाइसेप्स', 'Biceps')}</text><path d="M322 62L262 128" stroke="#dc2626" stroke-width="3"/><text x="18" y="96" class="sg-t ms-lab" style="fill:#2563eb">${T('ट्राइसेप्स', 'Triceps')}</text><path d="M100 106L166 150" stroke="#2563eb" stroke-width="3"/></svg>`);
     };
     W.armInfo = () => { const up = W.bend > 50, pull = r0(W.kg * 35 / 4); return `<p class="ms-tag" style="--c:#dc2626">💪 ${T('बाइसेप्स', 'Biceps')}: ${up ? T('सिकुड़ा = खींच रहा है', 'SHORT = pulling') : T('लंबा और ढीला', 'long and relaxed')}</p><p class="ms-tag" style="--c:#2563eb">🦾 ${T('ट्राइसेप्स', 'Triceps')}: ${up ? T('लंबा = आराम में', 'LONG = resting') : T('बाजू सीधी करता है', 'straightens the arm')}</p>
         <div class="ms-big accent-box"><p class="contrast-card-title">${T('हाथ में', 'In your hand')} <b>${W.kg} kg</b></p><p class="contrast-card-title">${T('बाइसेप्स का खिंचाव', 'Biceps pulls like')}</p><p class="sg-huge">~${pull} kg</p><small class="muted-text">${T('हाथ लंबा लीवर है, इसलिए लगभग 9 गुना ज़ोर। सरल मॉडल।', 'Your forearm is a long lever, so about 9 times the load. Simplified model.')}</small></div>`; };
-    W.armDraw = () => { put('ms-arm', W.armOut()); put('ms-info', W.armInfo()); const r = document.getElementById('ms-bend'); if (r) r.value = W.bend; };
+    W.armDraw = () => { if (!simSet('#ms-arm', armP())) put('ms-arm', W.armOut()); put('ms-info', W.armInfo()); const r = document.getElementById('ms-bend'); if (r) r.value = W.bend; };
     W.armBend = v => { cancelAnimationFrame(msRaf); W.bend = +v; W.armDraw(); };
     W.armKg = k => { W.kg = k; mark('data-kg', k, 'sg-g'); W.armDraw(); };
     W.armGo = () => { cancelAnimationFrame(msRaf); const t0 = performance.now(), step = t => { if (!document.getElementById('ms-arm')) return; const p = (t - t0) / 1800; W.bend = p >= 3 ? 0 : r0((1 - Math.cos(p * 2 * Math.PI)) * 50); W.armDraw(); if (p < 3) msRaf = requestAnimationFrame(step); }; msRaf = requestAnimationFrame(step); };
@@ -241,12 +250,12 @@
     W.actOut = s => {
         const k = ['sit', 'walk', 'squat'].indexOf(W.act), d = s.modes[k], open = [1, 3, 5][k], col = ['#e11d48', '#d97706', '#059669'][k], X = i => 170 + i * 118, order = [2, 0, 4, 1, 3].slice(0, open);
         const cube = (path, dur, beg) => `<rect x="-9" y="-9" width="18" height="18" rx="4" fill="#fff" stroke="#f59e0b" stroke-width="4"><animateMotion dur="${dur}s" begin="-${beg}s" repeatCount="indefinite" path="${path}"/></rect>`;
-        return `<div class="sg-journey accent-box"><svg viewBox="0 0 815 330" role="img" aria-label="${esc(L(d.aria))}">
+        return `<div class="sg-journey accent-box">${sim('cell', { src: 'none', mus: 1, n: 5, open, ord: order, sugar: [14, 9, 4][k], keys: k ? 0 : 2, glow: [0, 2, 4][k] }, `<svg viewBox="0 0 815 330" role="img" aria-label="${esc(L(d.aria))}">
             <rect x="10" y="24" width="795" height="104" rx="50" fill="#fecaca" stroke="#dc2626" stroke-width="5"/><text x="32" y="16" class="sg-t">🩸 ${T('खून', 'Blood')}</text>
             <rect x="60" y="178" width="700" height="130" rx="60" fill="${['#fca5a5', '#f87171', '#ef4444'][k]}" stroke="#991b1b" stroke-width="5" class="${k ? 'sg-pulse soft' : ''}"/>${[0, 1, 2, 3].map(i => `<path d="M100 ${204 + i * 26}H720" stroke="#991b1b" stroke-width="2" opacity=".35"/>`).join('')}
             <text x="410" y="296" text-anchor="middle" class="sg-t" style="fill:#fff;font-size:24px">💪 ${T('मसल', 'MUSCLE')}</text>
             ${[0, 1, 2, 3, 4].map(i => order.includes(i) ? `<g><rect x="${X(i) - 24}" y="164" width="48" height="26" fill="#bbf7d0"/><rect x="${X(i) - 34}" y="148" width="12" height="46" rx="4" fill="#059669"/><rect x="${X(i) + 22}" y="148" width="12" height="46" rx="4" fill="#059669"/></g>` : `<rect x="${X(i) - 28}" y="164" width="56" height="26" rx="6" fill="#64748b"/>`).join('')}
-            <g class="sg-dots">${Array.from({ length: [9, 6, 3][k] }, (_, i) => cube(`M40 ${56 + i % 3 * 20}H780`, 5, (i * 5 / [9, 6, 3][k]).toFixed(2))).join('')}${order.map((o, i) => cube(`M40 76H${X(o) - 30}Q${X(o)} 76 ${X(o)} 110V225`, 3, i * .7) + cube(`M40 76H${X(o) - 30}Q${X(o)} 76 ${X(o)} 110V225`, 3, i * .7 + 1.5)).join('')}</g></svg></div>
+            <g class="sg-dots">${Array.from({ length: [9, 6, 3][k] }, (_, i) => cube(`M40 ${56 + i % 3 * 20}H780`, 5, (i * 5 / [9, 6, 3][k]).toFixed(2))).join('')}${order.map((o, i) => cube(`M40 76H${X(o) - 30}Q${X(o)} 76 ${X(o)} 110V225`, 3, i * .7) + cube(`M40 76H${X(o) - 30}Q${X(o)} 76 ${X(o)} 110V225`, 3, i * .7 + 1.5)).join('')}</g></svg>`)}</div>
         <div class="sg-low"><div class="sg-curve accent-box"><p class="contrast-card-title">${T('खाने के बाद ब्लड शुगर', 'Blood sugar after the meal')}</p><svg viewBox="0 0 400 130" role="img" aria-label="${esc(L(d.curve))}"><rect x="0" y="62" width="400" height="44" fill="#bbf7d0" opacity=".6"/><path pathLength="100" class="sg-line" stroke="${col}" d="${['M8 98C60 98 80 12 140 12S260 78 392 88', 'M8 98C60 98 80 40 140 40S260 88 392 96', 'M8 98C60 98 80 58 140 58S260 94 392 98'][k]}"/></svg><small class="muted-text">${T('समझाने के लिए चित्र, माप नहीं', 'A picture to explain, not a measurement')}</small></div>
         <div class="sg-pts">${d.points.map(p => `<p class="accent-box contrast-card-title"><span>${p.emoji}</span>${L(p.text)}</p>`).join('')}</div></div>`;
     };
@@ -267,7 +276,7 @@
             const loss = 100 - (tr ? keep(1) : (lo + hi) / 2), mr = 106 * (1 - loss * 1.8 / 100), s = tr ? (W.mAge >= 80 ? 1 : 0) : lvl, spoke = [0, 60, 120, 180, 240, 300].map(a => `<path d="M135 135L${(135 + Math.cos(a * Math.PI / 180) * mr).toFixed(1)} ${(135 + Math.sin(a * Math.PI / 180) * mr).toFixed(1)}" stroke="#fecaca" stroke-width="4"/>`).join('');
             const say = [['✅', T('आसान', 'Easy')], ['⚠️', T('मेहनत लगे', 'Takes effort')], ['❌', T('मुश्किल', 'Harder')]][s];
             return `<div class="ms-life ${tr ? 'yes' : 'no'}"><h3>${tr ? '🏋️ ' + T('हफ़्ते में 2 बार ताकत', 'Strength 2x a week') : '🛋️ ' + T('बैठे रहना', 'Mostly sitting')}</h3>
-                <svg viewBox="0 0 270 270" role="img" aria-label="${tr ? T('जाँघ: मसल ज़्यादा बची', 'Thigh: most muscle kept') : T('जाँघ: मसल कम, चर्बी ज़्यादा', 'Thigh: less muscle, more fat')}"><circle cx="135" cy="135" r="122" fill="#fde047" stroke="#e0a070" stroke-width="7"/><circle cx="135" cy="135" r="${mr.toFixed(1)}" fill="${tr || start ? '#dc2626' : '#e58a8a'}"/>${spoke}<circle cx="135" cy="135" r="20" fill="#fffbeb" stroke="#a8a29e" stroke-width="4"/></svg>
+                ${sim('thigh', { m: +(1 - loss * 1.8 / 100).toFixed(3), k: tr ? 2 : 1 }, `<svg viewBox="0 0 270 270" role="img" aria-label="${tr ? T('जाँघ: मसल ज़्यादा बची', 'Thigh: most muscle kept') : T('जाँघ: मसल कम, चर्बी ज़्यादा', 'Thigh: less muscle, more fat')}"><circle cx="135" cy="135" r="122" fill="#fde047" stroke="#e0a070" stroke-width="7"/><circle cx="135" cy="135" r="${mr.toFixed(1)}" fill="${tr || start ? '#dc2626' : '#e58a8a'}"/>${spoke}<circle cx="135" cy="135" r="20" fill="#fffbeb" stroke="#a8a29e" stroke-width="4"/></svg>`)}
                 <p class="ms-keep">${start ? T('शुरुआत: 100%', 'Start: 100%') : tr ? T('ज़्यादातर मसल बची', 'Keeps most muscle') : T(`${lo}–${hi}% मसल बची`, `${lo}–${hi}% muscle left`)}</p>
                 <ul>${[['🪜', T('सीढ़ियाँ', 'Stairs')], ['🛍️', T('भारी थैले', 'Heavy bags')], ['🪑', T('कुर्सी से उठना', 'Getting up')]].map(a => `<li><span>${a[0]} ${a[1]}</span><b>${say[0]} ${say[1]}</b></li>`).join('')}</ul></div>`;
         };
@@ -285,7 +294,7 @@
         const c = W.chair, up = c.on && c.n % 2 === 1, a = CHAIR[c.age], cut = a[c.sex === 'm' ? 1 : 2], C = 2 * Math.PI * 88;
         const body = `<svg viewBox="0 0 200 220" class="ms-sit ${c.on ? 'go' : ''}" aria-hidden="true"><path d="M52 60V206M52 134H112V206" stroke="#92400e" stroke-width="11" fill="none" stroke-linecap="round"/><g fill="none" stroke="#0f766e" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"><g class="s1"><path d="M78 122V72M78 122H132V204M80 84L112 104"/><circle cx="80" cy="42" r="16" fill="#f3c9a5" stroke="none"/></g><g class="s2"><path d="M126 118V62M126 118V204M126 76L104 108"/><circle cx="128" cy="30" r="16" fill="#f3c9a5" stroke="none"/></g></g></svg>`;
         const res = !c.done ? '' : cut ? (c.n < cut ? `<p class="vs-msg" style="color:#be123c">⚠️ ${T(`आपकी उम्र के औसत से कम (${cut} से नीचे)। पैर मज़बूत करने का समय। डॉक्टर या कोच से बात करें।`, `Below average for your age (under ${cut}). Time to build leg strength. Talk to your doctor or coach.`)}</p>` : `<p class="vs-msg" style="color:#047857">🏆 ${T(`बढ़िया! आपकी उम्र की सीमा ${cut} है।`, `Great! The line for your age is ${cut}.`)}</p>`) : `<p class="vs-msg" style="color:#047857">📝 ${T('यह आपका स्कोर है। 4 हफ़्ते बाद फिर जाँचें और इसे हराएँ।', 'This is your score. Test again in 4 weeks and beat it.')}</p>`;
-        return `<div class="accent-box ms-chairfig">${body}</div><div class="accent-box ms-chairmain"><div class="ms-ring"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="88" fill="none" stroke="rgba(148,163,184,.35)" stroke-width="16"/><circle cx="100" cy="100" r="88" fill="none" stroke="#059669" stroke-width="16" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - c.left / 30)}" transform="rotate(-90 100 100)"/></svg><p class="contrast-card-title"><b>${c.left}</b><small>${T('सेकंड', 'seconds')}</small></p></div>
+        return `<div class="accent-box ms-chairfig">${sim('chair', { on: c.on ? 1 : 0 }, body)}</div><div class="accent-box ms-chairmain"><div class="ms-ring"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="88" fill="none" stroke="rgba(148,163,184,.35)" stroke-width="16"/><circle cx="100" cy="100" r="88" fill="none" stroke="#059669" stroke-width="16" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - c.left / 30)}" transform="rotate(-90 100 100)"/></svg><p class="contrast-card-title"><b>${c.left}</b><small>${T('सेकंड', 'seconds')}</small></p></div>
             <div><p class="sg-huge sg-c1" aria-live="polite">${c.n} <small>${T('बार खड़े हुए', 'stands')}</small></p>${c.on || c.done ? `<div class="ms-cbtn"><button class="vf-btn" data-action="VWW.chairTap" data-args="[1]">+1 ${T('खड़े हुए', 'Stood up')}</button><button class="vf-btn" data-action="VWW.chairTap" data-args="[-1]" aria-label="${T('एक घटाएँ', 'Remove one')}">−1</button></div>` : ''}${c.on ? '' : `<button class="vf-btn ms-start" data-action="VWW.chairGo">▶ ${c.done ? T('फिर से', 'Try again') : T('30 सेकंड शुरू करें', 'Start 30 seconds')}</button>`}</div>${res}</div>`;
     };
     W.chairTap = d => { W.chair.n = Math.max(0, W.chair.n + d); put('ms-chair', W.chairOut()); };
@@ -335,7 +344,7 @@
         const say = [T('काँपना, पसीना, चक्कर? तुरंत कुछ मीठा लें और मदद लें।', 'Shaky, sweaty, dizzy? Take something sweet now and get help.'), T('बढ़िया। शरीर शुगर को अच्छे से संभाल रहा है।', 'Good. Your body is handling sugar well.'), T('चेतावनी की घंटी। अभी बदलाव सबसे ज़्यादा काम करता है।', 'A warning bell. Change works best right now.'), T('डॉक्टर से मिलें। पक्का करने के लिए जाँच दोबारा होती है।', 'See a doctor. The test is repeated to confirm.')][z];
         const pos = x => (x - 50) / 250 * 100;
         return `<div class="db-meter" style="--c:${col}"><div class="db-read"><small>${f ? T('खाली पेट', 'Fasting') : T('ग्लूकोज़ टेस्ट के 2 घंटे बाद', '2 hours after glucose drink')}</small><b>${v}</b><span>mg/dL</span><em>${nm}</em></div>
-            <div><svg viewBox="0 0 620 170" role="img" aria-label="${T('खून में शुगर', 'Sugar in the blood')}"><rect x="8" y="14" width="604" height="142" rx="70" fill="#fecaca" stroke="#dc2626" stroke-width="6"/>${[0, 1, 2, 3, 4].map(i => `<ellipse cx="${80 + i * 115}" cy="${i % 2 ? 110 : 58}" rx="25" ry="17" fill="#ef4444" opacity=".55"/>`).join('')}${Array.from({ length: n }, (_, i) => `<rect x="${50 + (i * 97) % 510}" y="${34 + (i * 37) % 88}" width="19" height="19" rx="4" fill="#fff" stroke="#f59e0b" stroke-width="4" class="db-bob" style="--i:${i}"/>`).join('')}</svg>
+            <div>${sim('vessel', { g: v }, `<svg viewBox="0 0 620 170" role="img" aria-label="${T('खून में शुगर', 'Sugar in the blood')}"><rect x="8" y="14" width="604" height="142" rx="70" fill="#fecaca" stroke="#dc2626" stroke-width="6"/>${[0, 1, 2, 3, 4].map(i => `<ellipse cx="${80 + i * 115}" cy="${i % 2 ? 110 : 58}" rx="25" ry="17" fill="#ef4444" opacity=".55"/>`).join('')}${Array.from({ length: n }, (_, i) => `<rect x="${50 + (i * 97) % 510}" y="${34 + (i * 37) % 88}" width="19" height="19" rx="4" fill="#fff" stroke="#f59e0b" stroke-width="4" class="db-bob" style="--i:${i}"/>`).join('')}</svg>`)}
             <div class="db-zone"><i style="width:${pos(70)}%;background:#0ea5e9"></i><i style="width:${pos(a) - pos(70)}%;background:#10b981"></i><i style="width:${pos(b) - pos(a)}%;background:#f59e0b"></i><i style="flex:1;background:#e11d48"></i><u style="left:${pos(v)}%"></u></div><p class="db-ticks contrast-card-title"><span style="left:${pos(70)}%">70</span><span style="left:${pos(a)}%">${a}</span><span style="left:${pos(b)}%">${b}</span></p></div></div>
             <p class="vs-msg contrast-card-title">${say}</p>`;
     };
@@ -345,12 +354,12 @@
     /* insulin: vessel on top, pancreas left, body cell with 4 doors right */
     const insulinScene = o => {
         const D = i => 448 + i * 118, cube = `<rect x="-10" y="-10" width="20" height="20" rx="4" fill="#fff" stroke="#f59e0b" stroke-width="4">`, mv = (p, d, b) => `<animateMotion dur="${d}s" begin="-${b}s" repeatCount="indefinite" path="${p}"/>`;
-        return `<svg class="db-scene" viewBox="0 0 900 390" role="img" aria-label="${o.aria}"><rect x="16" y="46" width="868" height="96" rx="48" fill="#fecaca" stroke="#dc2626" stroke-width="6"/><text x="44" y="34" class="sg-t" style="font-size:23px">🩸 ${T('खून', 'Blood')}</text>
+        return sim('cell', { sugar: o.sugar, keys: o.keys, open: o.open, glow: o.glow, food: o.food || 0, tired: o.tired || 0, jam: o.keys > 5 && o.open < 4 ? 1 : 0, src: 'pan' }, `<svg class="db-scene" viewBox="0 0 900 390" role="img" aria-label="${o.aria}"><rect x="16" y="46" width="868" height="96" rx="48" fill="#fecaca" stroke="#dc2626" stroke-width="6"/><text x="44" y="34" class="sg-t" style="font-size:23px">🩸 ${T('खून', 'Blood')}</text>
             <path d="M40 290c0-44 60-54 108-44s92-4 116 20-10 62-62 62-162 10-162-38z" fill="${o.tired ? '#fcd34d' : '#fbbf24'}" stroke="#b45309" stroke-width="5" class="${o.keys ? 'sg-pulse soft' : ''}"/><text x="146" y="302" text-anchor="middle" style="font-size:42px">${o.face}</text><text x="146" y="368" text-anchor="middle" class="sg-t" style="font-size:22px">${T('पैंक्रियास', 'Pancreas')}</text>
             <rect x="380" y="204" width="490" height="136" rx="46" fill="${o.open > 2 ? '#fdba74' : o.open ? '#fed7aa' : '#e2e8f0'}" stroke="#9a3412" stroke-width="6"/><text x="625" y="372" text-anchor="middle" class="sg-t" style="font-size:22px">💪 ${T('शरीर की कोशिका', 'Body cell')}</text><text x="625" y="304" text-anchor="middle" style="font-size:38px">${o.glow ? '⚡'.repeat(o.glow) : '😴'}</text>
             ${[0, 1, 2, 3].map(i => i < o.open ? `<rect x="${D(i) - 25}" y="194" width="50" height="22" fill="#bbf7d0"/><rect x="${D(i) - 36}" y="172" width="13" height="50" rx="4" fill="#059669"/><rect x="${D(i) + 23}" y="172" width="13" height="50" rx="4" fill="#059669"/>` : `<rect x="${D(i) - 31}" y="186" width="62" height="38" rx="8" fill="#64748b"/><text x="${D(i)}" y="214" text-anchor="middle" style="font-size:25px">🔒</text>`).join('')}
             <g class="sg-dots">${Array.from({ length: o.sugar }, (_, i) => `${cube}${mv(`M40 ${70 + i % 3 * 24}H862`, 7, (i * 7 / o.sugar).toFixed(2))}</rect>`).join('')}${Array.from({ length: o.open }, (_, i) => `${cube}${mv(`M${D(i) - 150} 94H${D(i) - 24}Q${D(i)} 94 ${D(i)} 120V262`, 3, i * .7)}</rect>`).join('')}
-            ${Array.from({ length: o.keys }, (_, i) => `<text style="font-size:33px" text-anchor="middle">🔑${mv(`M200 258Q262 190 270 104H${D(i % 4) - 20}Q${D(i % 4)} 104 ${D(i % 4)} 176`, 4, (i * 4 / o.keys).toFixed(2))}</text>`).join('')}</g>${o.food ? `<text x="330" y="305" text-anchor="middle" class="sg-pulse" style="font-size:78px">🍛</text>` : ''}</svg>`;
+            ${Array.from({ length: o.keys }, (_, i) => `<text style="font-size:33px" text-anchor="middle">🔑${mv(`M200 258Q262 190 270 104H${D(i % 4) - 20}Q${D(i % 4)} 104 ${D(i % 4)} 176`, 4, (i * 4 / o.keys).toFixed(2))}</text>`).join('')}</g>${o.food ? `<text x="330" y="305" text-anchor="middle" class="sg-pulse" style="font-size:78px">🍛</text>` : ''}</svg>`);
     };
     const KEYS = [{ sugar: 3, keys: 0, open: 0, glow: 0, face: '😌', food: 1 }, { sugar: 12, keys: 0, open: 0, glow: 0, face: '😮' }, { sugar: 12, keys: 6, open: 0, glow: 0, face: '😊' }, { sugar: 7, keys: 5, open: 4, glow: 2, face: '😊' }, { sugar: 3, keys: 1, open: 4, glow: 4, face: '😌' }];
     W.keyOut = s => { const k = s.steps[W.key]; return `<div class="accent-box db-stage">${insulinScene({ ...KEYS[W.key], aria: esc(L(k.text)) })}</div><p class="db-say"><b>${W.key + 1}</b><span>${L(k.text)}</span></p>`; };
@@ -365,15 +374,15 @@
 
     /* organs that high sugar hurts */
     W.organOut = s => { const k = s.items[W.organ]; return `<div class="db-orgcard" style="--c:${k.hue}"><span>${k.emoji}</span><h3>${L(k.title)}</h3><p>${L(k.desc)}</p></div>`; };
-    W.organGo = i => { W.organ = i; dbMark('data-org', i); put('db-organ', W.organOut(bySl('db-body'))); };
+    W.organGo = i => { W.organ = i; simSet('.db-human', { i, z: 1 }); dbMark('data-org', i); put('db-organ', W.organOut(bySl('db-body'))); };
 
     /* belly fat: waist bands from the Indian Diabetes Risk Score */
     W.bellyOut = () => {
         const a = W.bSex === 'm' ? 90 : 80, w = W.belly, z = w < a ? 0 : w < a + 10 ? 1 : 2, t = Math.max(0, Math.min(1, (w - a + 20) / 45)), col = ['#059669', '#d97706', '#e11d48'][z], rx = 150 + t * 70, ry = 104 + t * 50;
         const blobs = [[-70, -20], [-24, -44], [30, -42], [74, -14], [66, 30], [14, 42], [-40, 38], [-88, 14], [0, 0], [44, 6], [-46, 2]];
-        return `<div class="accent-box db-stage"><svg viewBox="10 2 480 340" role="img" aria-label="${T('पेट का कटा हुआ चित्र: अंगों के चारों ओर चर्बी', 'Belly cut across: fat around the organs')}"><ellipse cx="250" cy="172" rx="${rx + 14}" ry="${ry + 12}" fill="#d6a07a"/><ellipse cx="250" cy="172" rx="${rx}" ry="${ry}" fill="#fde68a"/><ellipse cx="250" cy="172" rx="134" ry="88" fill="#fca5a5" stroke="#b91c1c" stroke-width="7"/>
+        return `<div class="accent-box db-stage">${sim('belly', { t: +t.toFixed(3), f: W.bSex === 'f' ? 1 : 0, cm: w }, `<svg viewBox="10 2 480 340" role="img" aria-label="${T('पेट का कटा हुआ चित्र: अंगों के चारों ओर चर्बी', 'Belly cut across: fat around the organs')}"><ellipse cx="250" cy="172" rx="${rx + 14}" ry="${ry + 12}" fill="#d6a07a"/><ellipse cx="250" cy="172" rx="${rx}" ry="${ry}" fill="#fde68a"/><ellipse cx="250" cy="172" rx="134" ry="88" fill="#fca5a5" stroke="#b91c1c" stroke-width="7"/>
             <path d="M152 148c10-42 66-56 108-40 10 22-22 48-60 56s-54 10-48-16z" fill="#9f1239"/><path d="M262 148q46-22 76 6q12 34-22 46t-58-10z" fill="#fb7185" stroke="#be123c" stroke-width="3"/><path d="M200 214q20-18 40 0t40 0t40 0" stroke="#be123c" stroke-width="13" fill="none" stroke-linecap="round"/><rect x="234" y="${172 + 88}" width="32" height="20" rx="8" fill="#fffbeb" stroke="#a8a29e" stroke-width="3"/>
-            ${blobs.slice(0, r0(t * 11)).map((p, i) => `<circle cx="${250 + p[0] * 1.15}" cy="${172 + p[1] * 1.2}" r="${14 + t * 11}" fill="#facc15" stroke="#ca8a04" stroke-width="3" class="db-bob" style="--i:${i}"/>`).join('')}<rect x="166" y="112" width="74" height="29" rx="14" fill="#4c0519"/><text x="203" y="133" text-anchor="middle" style="fill:#fff;font-weight:800;font-size:18px">${T('लिवर', 'Liver')}</text></svg><p class="sg-small muted-text">🟡 ${T('पीले गोले = अंगों के बीच छिपी चर्बी', 'Yellow balls = hidden fat between organs')}</p></div>
+            ${blobs.slice(0, r0(t * 11)).map((p, i) => `<circle cx="${250 + p[0] * 1.15}" cy="${172 + p[1] * 1.2}" r="${14 + t * 11}" fill="#facc15" stroke="#ca8a04" stroke-width="3" class="db-bob" style="--i:${i}"/>`).join('')}<rect x="166" y="112" width="74" height="29" rx="14" fill="#4c0519"/><text x="203" y="133" text-anchor="middle" style="fill:#fff;font-weight:800;font-size:18px">${T('लिवर', 'Liver')}</text></svg>`)}<p class="sg-small muted-text">🟡 ${T('पीले गोले = अंगों के बीच छिपी चर्बी', 'Yellow balls = hidden fat between organs')}</p></div>
             <div class="db-bside"><p class="db-zoneword" style="--c:${col}">${w} cm<small>${[T('कम जोखिम वाली कमर', 'Lower-risk waist'), T('जोखिम बढ़ने लगा', 'Risk is rising'), T('ज़्यादा जोखिम', 'High risk')][z]}</small></p>
             <div class="db-mini">${[['🟡', T('छिपी चर्बी सीधे लिवर तक पहुँचती है', 'Hidden fat drips straight to the liver')], ['🔒', T('लिवर और मसल इंसुलिन की कम सुनते हैं', 'Liver and muscle stop listening to insulin')], ['📈', T('ब्लड शुगर चढ़ती है', 'Blood sugar climbs')]].map(x => `<p class="accent-box contrast-card-title"><span>${x[0]}</span>${x[1]}</p>`).join('')}</div></div>`;
     };
@@ -397,7 +406,7 @@
     W.medOut = s => {
         const m = W.med === 'met', k = s.meds[m ? 0 : 1], drop = (x, d) => `<rect x="${x}" y="150" width="18" height="18" rx="4" fill="#fff" stroke="#f59e0b" stroke-width="4" class="db-drop" style="--i:${d}"/>`;
         const art = m ? `<path d="M30 92C40 24 200 2 300 42c40 18 10 78-50 92S24 156 30 92z" fill="#9f1239"/><text x="150" y="92" text-anchor="middle" style="fill:#fff;font-weight:900;font-size:26px">${T('लिवर', 'LIVER')}</text><rect x="166" y="126" width="34" height="26" fill="#64748b"/><path d="M150 128h66" stroke="#dc2626" stroke-width="13" stroke-linecap="round" class="db-tap"/>${drop(174, 0)}<text x="336" y="76" text-anchor="middle" style="font-size:66px" class="sg-pulse">💊</text>` : `<text x="76" y="118" text-anchor="middle" style="font-size:92px" class="sg-pulse">💉</text><g class="sg-dots">${[0, 1, 2].map(i => `<text style="font-size:36px" text-anchor="middle">🔑<animateMotion dur="3s" begin="-${i}s" repeatCount="indefinite" path="M110 70Q190 30 292 100"/></text>`).join('')}</g><rect x="250" y="90" width="130" height="66" rx="26" fill="#fdba74" stroke="#9a3412" stroke-width="5"/><text x="315" y="134" text-anchor="middle" style="font-size:30px">💪⚡</text>`;
-        return `<div class="accent-box db-medart"><svg viewBox="0 0 400 290" role="img" aria-label="${esc(L(k.does))}">${art}<rect x="14" y="206" width="372" height="66" rx="33" fill="#fecaca" stroke="#dc2626" stroke-width="5"/>${Array.from({ length: 5 }, (_, i) => `<rect x="${60 + i * 64}" y="${226 + i % 2 * 12}" width="18" height="18" rx="4" fill="#fff" stroke="#f59e0b" stroke-width="4" class="db-bob" style="--i:${i}"/>`).join('')}</svg></div>
+        return `<div class="accent-box db-medart">${sim(m ? 'liver' : 'cell', m ? {} : { src: 'syr', sugar: 7, keys: 6, open: 4, glow: 3, k: 'med' }, `<svg viewBox="0 0 400 290" role="img" aria-label="${esc(L(k.does))}">${art}<rect x="14" y="206" width="372" height="66" rx="33" fill="#fecaca" stroke="#dc2626" stroke-width="5"/>${Array.from({ length: 5 }, (_, i) => `<rect x="${60 + i * 64}" y="${226 + i % 2 * 12}" width="18" height="18" rx="4" fill="#fff" stroke="#f59e0b" stroke-width="4" class="db-bob" style="--i:${i}"/>`).join('')}</svg>`)}</div>
             <div class="db-medtxt"><p style="--c:#047857"><b>✅ ${T('यह क्या करती है', 'What it does')}</b>${L(k.does)}</p><p style="--c:#be123c"><b>❌ ${T('यह क्या नहीं करती', 'What it does not do')}</b>${L(k.cannot)}</p><p style="--c:#b45309"><b>⚠️ ${T('ध्यान रखें', 'Take care')}</b>${L(k.care)}</p></div>`;
     };
     W.medGo = k => { W.med = k; dbMark('data-med', k); put('db-med', W.medOut(bySl('db-med'))); };
@@ -412,14 +421,26 @@
     W.riskPick = (i, j) => { W.risk[i] = j; put('db-risk', W.riskOut(bySl('db-risk'))); };
     W.riskReset = () => { W.risk = {}; put('db-risk', W.riskOut(bySl('db-risk'))); };
 
-    const FATS = typeof TOPIC !== 'undefined' && ['fats', 'fibre', 'water', 'sleep', 'sugar', 'muscles', 'diabetes'].includes(TOPIC.slug);
+    const FATS = typeof TOPIC !== 'undefined' && TOPIC.slug !== 'testimonials';
     if (FATS) document.body.classList.add('vf-fats');
     if (FATS && TOPIC.slug !== 'fats') document.body.classList.add('vf-fibre');
     if (typeof TOPIC !== 'undefined' && TOPIC.slug === 'testimonials') document.body.classList.add('vt-wide');
+    /* wide screens: put the slide's buttons beside a short title, so the picture gets the height */
     function VWFit() {
+        const tg = document.querySelector('#slide-content > .vs-toggle'), h = tg && tg.previousElementSibling;
+        if (!tg || !h || !FATS) return fitBox();
+        tg.classList.remove('tg-up');
+        if (window.innerWidth >= 1024) tg.classList.add('tg-up');
+        fitBox();
+        if (!tg.classList.contains('tg-up')) return;
+        const left = tg.getBoundingClientRect().left, r = document.createRange(); r.selectNodeContents(h);
+        if ([...r.getClientRects()].some(x => x.right > left - 14 && x.width < h.getBoundingClientRect().width - 2) || tg.getBoundingClientRect().height > 1.6 * tg.firstElementChild.getBoundingClientRect().height) { tg.classList.remove('tg-up'); fitBox(); }
+    }
+    function fitBox() {
         const box = document.getElementById('slide-content');
         if (!FATS || !box) return;
         box.style.zoom = '';
+        if (document.body.classList.contains('vt-wide')) return;
         if (box.querySelector('img[src*="/img/classes/water/"], img[src*="/img/classes/sleep/"]')) return; /* infographic slides are sized in CSS */
         const kids = [...box.children].filter(k => k.offsetParent !== null || k.getBoundingClientRect().height);
         if (window.innerWidth < 1024 || typeof isEditMode !== 'undefined' && isEditMode || !kids.length || !slide_ok(kids)) return;
@@ -539,12 +560,12 @@
         'artery': (s, c) => `${head(s, c)}
             <div class="max-w-4xl mx-auto w-full anim-item anim-delay-1">
                 <div class="rounded-3xl overflow-hidden border-4 border-white/80 shadow-xl bg-rose-100 light-surface">
-                    <svg viewBox="0 0 600 220" class="w-full max-h-[340px]" role="img" aria-label="${T('धमनी का चित्र', 'Artery illustration')}">
+                    ${sim('artery', { pl: 0 }, `<svg viewBox="0 0 600 220" class="w-full max-h-[340px]" role="img" aria-label="${T('धमनी का चित्र', 'Artery illustration')}">
                         <rect y="30" width="600" height="160" fill="#fecaca"/>
                         ${[0, 1, 2, 3, 4].map(i => `<circle class="vw-ldl" style="animation-delay:-${i * .8}s" cy="${75 + i % 3 * 30}" r="11" fill="#eab308"/><circle class="vw-hdl" style="animation-delay:-${i}s" cy="${90 + i % 2 * 35}" r="7" fill="#16a34a"/>`).join('')}
                         <path id="vw-plaque" fill="#ca8a04" d=""/>
                         <path d="M0 30H600M0 190H600" stroke="#b91c1c" stroke-width="12"/>
-                    </svg>
+                    </svg>`)}
                 </div>
                 <p class="text-center font-bold mt-2">🟡 LDL &nbsp; 🟢 HDL</p>
                 <p class="text-center my-2"><input type="range" min="0" max="140" value="0" aria-label="${T('प्लाक', 'Plaque')}" data-input-action="VWW.artery" data-args='["$num"]' class="w-full max-w-md accent-amber-600 cursor-pointer"></p>
@@ -582,8 +603,8 @@
                     <div id="vw-res" class="mt-3 p-4 rounded-2xl accent-box border border-gray-300/70 shadow-sm"></div>
                 </div>
                 <div class="anim-item anim-delay-2">
-                    <div class="vf-photo rounded-3xl overflow-hidden shadow-xl border-4 border-white/80 w-full h-full min-h-[260px] relative">
-                        ${s.image ? c.renderReplaceableImage(s.image, currentSlide, 'image', 'Man measuring his waist') : ''}
+                    <div class="vf-photo vf-belly rounded-3xl overflow-hidden shadow-xl border-4 border-white/80 w-full h-full min-h-[260px] relative">
+                        ${sim('belly', { t: .3, f: W.sex === 'm' ? 0 : 1, cm: 85 }, s.image ? c.renderReplaceableImage(s.image, currentSlide, 'image', 'Man measuring his waist') : '')}
                         <span class="vf-photo-cap">${T('टेप को नाभि के स्तर पर, सीधा रखें', 'Tape level with the navel, snug but not tight')}</span>
                     </div>
                 </div>
@@ -718,7 +739,7 @@
                 <div class="sg-shelf">${s.products.map((p, i) => `<button data-action="VWW.inPick" data-args="[${i}]" data-p="${i}" class="${W.ins === i ? 'on' : ''}" aria-label="${esc(L(p.name))}"><img src="${p.image}" alt="" loading="lazy"><span>${L(p.name)}</span></button>`).join('')}</div>
                 <div id="sg-in" class="sg-window" aria-live="polite">${W.inOut(s)}</div>
             </div>
-            <p class="sg-more"><a href="https://vedikawellness.com${currentLang === 'hi' ? '/hi' : ''}/studio/whats-inside/" target="_blank" rel="noopener" class="vf-btn">🔍 ${T('हर सामग्री देखें: “अंदर क्या है” टूल', 'See every ingredient: open “What’s Inside”')}</a></p>`,
+            <p class="sg-more${PLAIN ? ' hidden' : ''}"><a href="https://vedikawellness.com${currentLang === 'hi' ? '/hi' : ''}/studio/whats-inside/" target="_blank" rel="noopener" class="vf-btn">🔍 ${T('हर सामग्री देखें: “अंदर क्या है” टूल', 'See every ingredient: open “What’s Inside”')}</a></p>`,
 
         'sugar-compare': (s, c) => `${head(s, c)}
             <div class="vs-toggle anim-item">
@@ -738,10 +759,20 @@
         /* branding cover: no topic name, big moving service boxes */
         'brand-vibrant': (s, c) => `<div class="bv">
             <div class="bv-bg" aria-hidden="true"><i></i><i></i><i></i>${['🌿', '🥗', '💧', '🧘', '🍎', '💪', '🌞', '❤️'].map((e, i) => `<span style="--i:${i}">${e}</span>`).join('')}</div>
-            <div class="bv-top anim-item"><img src="${s.image}" alt="" class="bv-dish"><div><p ${c.editable(`topTagline.${currentLang}`)} class="bv-tag">${L(s.topTagline)}</p><h2 ${c.editable('brandName')} class="bv-name">${s.brandName}</h2>
+            <div class="bv-top anim-item"><img src="${s.image}" alt="" class="bv-dish"><div><p ${c.editable(`topTagline.${currentLang}`)} class="bv-tag">${L(s.topTagline)}</p>${s.mainHeadline ? `<p class="bv-brand" ${c.editable('brandName')}>${s.brandName}</p><h2 class="bv-name"><span ${c.editable(`mainHeadline.${currentLang}`)}>${L(s.mainHeadline)}</span> <span ${c.editable(`subHeadline.${currentLang}`)}>${L(s.subHeadline)}</span></h2>` : `<h2 ${c.editable('brandName')} class="bv-name">${s.brandName}</h2>`}
                 <div class="bv-lines">${s.lines.map((l, i) => `<p style="--i:${i}">${L(l)}</p>`).join('')}</div></div></div>
             <div class="bv-grid">${s.pillars.map((p, i) => `<div class="bv-box" style="--i:${i}"><i class="fa-solid ${p.icon}"></i><b ${c.editable(`pillars.${i}.label.${currentLang}`)}>${L(p.label)}</b></div>`).join('')}</div>
             <div class="bv-foot anim-item anim-delay-2"><a href="https://vedikawellness.com/" target="_blank" rel="noopener noreferrer" data-edit-guard><i class="fa-solid fa-globe"></i> ${s.website}</a><a href="https://wa.me/918193989452" target="_blank" rel="noopener noreferrer" data-edit-guard><i class="fa-brands fa-whatsapp"></i> ${s.phone}</a></div></div>`,
+
+        /* big animated topic title, no brand: for events */
+        'topic-cover': (s, c) => {
+            const split = (t, k) => currentLang === 'hi' ? t.split(' ').map((w, i) => `<span class="tc-w" style="--i:${k + i * 3}">${w}</span>`).join(' ') : t.split(' ').map(w => `<span class="tc-word">${[...w].map(ch => `<span class="tc-w" style="--i:${k++}">${ch}</span>`).join('')}</span>`).join(' ');
+            return `<div class="tc">${sim('sweet', {}, `<div class="bv-bg" aria-hidden="true"><i></i><i></i><i></i>${['🧊', '🍬', '🍯', '🍭', '🍎', '🧁', '🍫', '🍇'].map((e, i) => `<span style="--i:${i}">${e}</span>`).join('')}</div>`)}
+                <div class="tc-in"><p class="tc-k">${L(s.kicker)}</p><h2 class="tc-t" aria-label="${esc(L(s.title) + ' ' + L(s.subtitle))}"><span class="tc-a">${split(L(s.title), 0)}</span><span class="tc-b">${split(L(s.subtitle), 7)}</span></h2>
+                <p class="tc-l">${L(s.line)}</p></div></div>`; },
+        'thanks': (s, c) => `<div class="tc tc-end">${sim('sweet', { end: 1 }, `<div class="bv-bg" aria-hidden="true"><i></i><i></i><i></i>${['💚', '🍎', '🥗', '💧', '🏃', '😊', '🌿', '⭐'].map((e, i) => `<span style="--i:${i}">${e}</span>`).join('')}</div>`)}
+                <div class="tc-in"><h2 class="tc-t"><span class="tc-a">${L(s.title).split(' ').map((w, i) => `<span class="tc-w" style="--i:${i * 4}">${w}</span>`).join(' ')}</span></h2><p class="tc-l">${L(s.line)}</p>
+                <div class="tc-p">${s.points.map((p, i) => `<p style="--i:${i}"><span>${p.emoji}</span>${L(p.text)}</p>`).join('')}</div><p class="tc-q">${L(s.closing)}</p></div></div>`,
 
         'db-stats': (s, c) => `${head(s, c)}<div class="db-two anim-item anim-delay-1"><div class="accent-box db-stage"><p class="contrast-card-title db-h">${L(s.gridTitle)}</p>${people(i => i < 11 ? '#e11d48' : i < 26 ? '#f59e0b' : '#34d399')}<p class="ms-key"><span style="--c:#e11d48">${T('11 को डायबिटीज़', '11 have diabetes')}</span><span style="--c:#f59e0b">${T('15 को प्रीडायबिटीज़', '15 have prediabetes')}</span></p></div>
             <div class="db-nums">${s.numbers.map((n, i) => `<p style="--c:${['#be123c', '#7c3aed', '#b45309', '#0369a1'][i]};--i:${i}"><b>${L(n.big)}</b><span>${L(n.text)}</span></p>`).join('')}</div></div>`,
@@ -762,7 +793,7 @@
 
         'db-belly': (s, c) => `${head(s, c)}<div class="vs-toggle db-tg anim-item">${[['m', '👨 ' + T('पुरुष', 'Man')], ['f', '👩 ' + T('महिला', 'Woman')]].map(k => `<button data-action="VWW.bellySex" data-arg="${k[0]}" data-bs="${k[0]}" aria-pressed="${W.bSex === k[0]}" class="${W.bSex === k[0] ? 'on' : ''}">${k[1]}</button>`).join('')}</div><label class="ms-slide contrast-card-title anim-item"><span>👉 ${T('खिसकाएँ: कमर का नाप', 'Slide the waist size')}</span><input type="range" min="65" max="120" value="${W.belly}" data-input-action="VWW.bellySet" data-args='["$value"]' class="vf-range-in"></label><div id="db-belly" class="db-two anim-item anim-delay-1">${W.bellyOut()}</div><div class="db-facts anim-item anim-delay-2">${s.points.map(p => `<p class="accent-box contrast-card-title"><span>${p.emoji}</span>${L(p.text)}</p>`).join('')}</div>`,
 
-        'db-body': (s, c) => `${head(s, c)}<div class="db-two anim-item anim-delay-1"><div class="accent-box db-stage db-human"><svg viewBox="0 0 300 440" role="img" aria-label="${T('शरीर का चित्र', 'Outline of a body')}"><g fill="#93c5fd"><circle cx="150" cy="52" r="40"/><path d="M128 92h44v20c44 4 62 20 66 54l14 108c2 16-20 20-24 4l-16-92v66l-10 168c-2 24-38 24-40 0l-12-132-12 132c-2 24-38 24-40 0L88 252v-66l-16 92c-4 16-26 12-24-4l14-108c4-34 22-50 66-54z"/></g>${s.items.map((k, i) => `<circle cx="${k.at[0]}" cy="${k.at[1]}" r="15" fill="${k.hue}" stroke="#fff" stroke-width="4" class="sg-pulse"/>`).join('')}</svg></div>
+        'db-body': (s, c) => `${head(s, c)}<div class="db-two anim-item anim-delay-1"><div class="accent-box db-stage db-human">${sim('organs', { i: W.organ, z: 1 }, `<svg viewBox="0 0 300 440" role="img" aria-label="${T('शरीर का चित्र', 'Outline of a body')}"><g fill="#93c5fd"><circle cx="150" cy="52" r="40"/><path d="M128 92h44v20c44 4 62 20 66 54l14 108c2 16-20 20-24 4l-16-92v66l-10 168c-2 24-38 24-40 0l-12-132-12 132c-2 24-38 24-40 0L88 252v-66l-16 92c-4 16-26 12-24-4l14-108c4-34 22-50 66-54z"/></g>${s.items.map((k, i) => `<circle cx="${k.at[0]}" cy="${k.at[1]}" r="15" fill="${k.hue}" stroke="#fff" stroke-width="4" class="sg-pulse"/>`).join('')}</svg>`)}</div>
             <div class="db-orgs"><div class="db-obtn">${s.items.map((k, i) => `<button data-action="VWW.organGo" data-args="[${i}]" data-org="${i}" aria-pressed="${W.organ === i}" class="${W.organ === i ? 'on' : ''}" style="--c:${k.hue}"><span>${k.emoji}</span>${L(k.name)}</button>`).join('')}</div><div id="db-organ">${W.organOut(s)}</div></div></div>`,
 
         'db-remit': (s, c) => `${head(s, c)}<label class="ms-slide contrast-card-title anim-item"><span>👉 ${T('कितना वज़न घटा', 'Weight lost')}: <b id="db-lost">${W.lost}</b> ${T('किलो', 'kg')}</span><input type="range" min="0" max="20" value="${W.lost}" data-input-action="VWW.lostSet" data-args='["$value"]' class="vf-range-in"></label><div id="db-remit" class="db-two anim-item anim-delay-1">${W.lostOut()}</div><div class="db-facts anim-item anim-delay-2">${s.points.map(p => `<p class="accent-box contrast-card-title"><span>${p.emoji}</span>${L(p.text)}</p>`).join('')}</div>`,
@@ -786,7 +817,7 @@
             <div id="ms-sponge" class="ms-sponge anim-item anim-delay-1">${W.actOut(s)}</div>`,
 
         'ms-heart': (s, c) => `${head(s, c)}
-            <div class="ms-two anim-item anim-delay-1"><div class="ms-heartbox"><svg viewBox="0 0 200 190" class="ms-heart" role="img" aria-label="${T('धड़कता दिल', 'Beating heart')}"><path d="M100 178C20 120 8 84 12 54C18 12 76 4 100 46C124 4 182 12 188 54C192 84 180 120 100 178Z" fill="#e11d48"/><path d="M38 58c2-18 16-26 30-22" stroke="#fff" stroke-width="9" stroke-linecap="round" fill="none" opacity=".6"/></svg><p><b id="ms-live">0</b> ${T('धड़कनें, जब से यह स्लाइड खुली', 'beats since this slide opened')}</p></div>
+            <div class="ms-two anim-item anim-delay-1"><div class="ms-heartbox">${sim('heart', {}, `<svg viewBox="0 0 200 190" class="ms-heart" role="img" aria-label="${T('धड़कता दिल', 'Beating heart')}"><path d="M100 178C20 120 8 84 12 54C18 12 76 4 100 46C124 4 182 12 188 54C192 84 180 120 100 178Z" fill="#e11d48"/><path d="M38 58c2-18 16-26 30-22" stroke="#fff" stroke-width="9" stroke-linecap="round" fill="none" opacity=".6"/></svg>`)}<p><b id="ms-live">0</b> ${T('धड़कनें, जब से यह स्लाइड खुली', 'beats since this slide opened')}</p></div>
                 <div class="ms-side"><label class="ms-slide contrast-card-title"><span>${T('आपकी उम्र', 'Your age')}: <b id="ms-hage">${W.hAge}</b></span><input type="range" min="1" max="90" value="${W.hAge}" data-input-action="VWW.heartAge" data-args='["$value"]' class="vf-range-in"></label><div id="ms-hout">${W.heartOut()}</div><p class="muted-text sg-small">${T('1 खाना = 1 ओलंपिक पूल (25 लाख लीटर)। हिसाब: दिन में 1,00,000 धड़कन, हर बार 70 ml।', '1 tile = 1 Olympic pool (2.5 million litres). Maths: 100,000 beats a day, 70 ml each.')}</p></div></div>`,
 
         'ms-age': (s, c) => `${head(s, c)}
@@ -819,13 +850,16 @@
                     <div class="sm:col-span-2 text-center font-extrabold primary-text">${n} / ${days.length} ${T('दिन पूरे', 'days done')} ${n === days.length && n ? '🏆' : ''}</div>
                 </div>
                 <div class="lg:col-span-4 p-4 rounded-3xl accent-box border border-gray-300/70 shadow-md text-center anim-item anim-delay-2">
-                    <h3 class="font-extrabold text-base contrast-card-title mb-2">${T('WhatsApp पर जुड़ने के लिए स्कैन करें', 'Scan to join on WhatsApp')}</h3>
-                    <div id="vw-qr" class="bg-white p-3 rounded-2xl inline-block"></div>
+                    ${PLAIN ? `<p class="vx-cup" aria-hidden="true">🏆</p><h3 class="font-extrabold text-xl contrast-card-title">${T('7 दिन। एक छोटी जीत रोज़।', '7 days. One small win a day.')}</h3>` : ''}
+                    <h3 class="font-extrabold text-base contrast-card-title mb-2${PLAIN ? ' hidden' : ''}">${T('WhatsApp पर जुड़ने के लिए स्कैन करें', 'Scan to join on WhatsApp')}</h3>
+                    <div id="vw-qr" class="bg-white p-3 rounded-2xl ${PLAIN ? 'hidden' : 'inline-block'}"></div>
                 </div>
             </div>`;
         },
 
         _after: function (slide) {
+            simLoad();
+            if (PLAIN) document.body.classList.toggle('vt-wide', !!slide && slide.type === 'transformation');
             vtStop(); msStop();
             if (slide && slide.type === 'transformation') vtStart();
             if (!slide) { VWFit(); return; }
