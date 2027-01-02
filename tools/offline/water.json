@@ -1,8 +1,8 @@
 {
  "anim": "bg-anim-sea",
  "summary": {
-  "en": "How much you need, thirst and urine colour, how ORS works, weight and energy, myths and easy daily habits.",
-  "hi": "कितना पानी चाहिए, प्यास और मूत्र का रंग, ORS कैसे काम करता है, वज़न और ऊर्जा, भ्रम और आसान रोज़ की आदतें।"
+  "en": "How much you need, thirst and urine colour, weight and energy, myths and easy daily habits.",
+  "hi": "कितना पानी चाहिए, प्यास और मूत्र का रंग, वज़न और ऊर्जा, भ्रम और आसान रोज़ की आदतें।"
  },
  "slides": [
   {
@@ -54,13 +54,6 @@
      }
     },
     {
-     "emoji": "🧂",
-     "label": {
-      "en": "How ORS works",
-      "hi": "ORS कैसे काम करता है"
-     }
-    },
-    {
      "emoji": "⚖️",
      "label": {
       "en": "Weight & energy",
@@ -105,8 +98,8 @@
     "hi": "क्या आप प्यास लगने पर ही पीते हैं?"
    },
    "subtitle": {
-    "en": "Be honest. Every vote fills the glass.",
-    "hi": "सच बताइए। हर वोट से गिलास भरेगा।"
+    "en": "Be honest. Raise your hand!",
+    "hi": "सच बताइए। हाथ उठाइए!"
    },
    "options": [
     {
@@ -136,8 +129,8 @@
     "hi": "आप किससे बने हैं?"
    },
    "subtitle": {
-    "en": "Mostly water. Tap each circle to fill it.",
-    "hi": "ज़्यादातर पानी। भरने के लिए हर गोले पर टैप करें।"
+    "en": "Mostly water!",
+    "hi": "ज़्यादातर पानी!"
    },
    "people": [
     {
@@ -205,8 +198,8 @@
     "hi": "रोज़ 2–2.5 लीटर पानी निकलता है"
    },
    "subtitle": {
-    "en": "Even without exercise. Run the day, then refill the tank.",
-    "hi": "बिना कसरत के भी। दिन चलाएँ, फिर टंकी भरें।"
+    "en": "Even without exercise. So we must fill the tank again.",
+    "hi": "बिना कसरत के भी। इसलिए टंकी फिर भरनी पड़ती है।"
    },
    "outs": [
     {
@@ -243,8 +236,8 @@
     "hi": "दिन भर पेय और भोजन से इसे वापस भरें।"
    },
    "foot": {
-    "en": "Typical adult values. Hot day and workout are rough examples; sweat varies a lot.",
-    "hi": "सामान्य वयस्क के आँकड़े। गर्मी और कसरत के आँकड़े मोटे उदाहरण हैं।"
+    "en": "Typical adult values. Heat and exercise add more.",
+    "hi": "सामान्य वयस्क के आँकड़े। गर्मी और कसरत में ज़्यादा।"
    }
   },
   {
@@ -258,8 +251,8 @@
     "hi": "पानी आपके लिए क्या करता है"
    },
    "subtitle": {
-    "en": "Tap a job and watch it work",
-    "hi": "एक काम चुनें और देखें"
+    "en": "Three big jobs, every day",
+    "hi": "हर दिन तीन बड़े काम"
    },
    "jobs": [
     {
@@ -389,111 +382,6 @@
    }
   },
   {
-   "type": "wt-ors",
-   "tag": {
-    "en": "ORS Made Simple",
-    "hi": "ORS आसान भाषा में"
-   },
-   "title": {
-    "en": "Why ORS works when plain water can’t",
-    "hi": "जहाँ सादा पानी कम पड़े, वहाँ ORS क्यों?"
-   },
-   "subtitle": {
-    "en": "Loose motions: the gut is a locked gate. What opens it?",
-    "hi": "दस्त में आँत एक बंद गेट जैसी है। इसे कौन खोलता है?"
-   },
-   "modes": [
-    {
-     "emoji": "💧",
-     "label": {
-      "en": "Only water",
-      "hi": "सिर्फ़ पानी"
-     },
-     "title": {
-      "en": "No ticket. Gate stays shut.",
-      "hi": "टिकट नहीं। गेट बंद।"
-     },
-     "text": {
-      "en": "In loose motions most of the water runs straight out. The lost salt is not replaced.",
-      "hi": "दस्त में ज़्यादातर पानी सीधे बाहर निकल जाता है। घटा हुआ नमक वापस नहीं मिलता।"
-     }
-    },
-    {
-     "emoji": "🧂",
-     "label": {
-      "en": "Water + salt",
-      "hi": "पानी + नमक"
-     },
-     "title": {
-      "en": "Half a ticket. Gate barely moves.",
-      "hi": "आधा टिकट। गेट मुश्किल से हिला।"
-     },
-     "text": {
-      "en": "Salt waits at the gate for its partner. Only a little water gets in.",
-      "hi": "नमक गेट पर अपने साथी का इंतज़ार करता है। थोड़ा ही पानी अंदर जाता है।"
-     }
-    },
-    {
-     "emoji": "✅",
-     "label": {
-      "en": "ORS: water + salt + sugar",
-      "hi": "ORS: पानी + नमक + चीनी"
-     },
-     "title": {
-      "en": "Full ticket. Gate opens!",
-      "hi": "पूरा टिकट। गेट खुल गया!"
-     },
-     "text": {
-      "en": "Salt and sugar enter together, like two friends on one ticket. Water follows them into the blood.",
-      "hi": "नमक और चीनी साथ अंदर जाते हैं, जैसे एक टिकट पर दो दोस्त। पानी उनके पीछे-पीछे खून में पहुँचता है।"
-     }
-    }
-   ],
-   "how": [
-    {
-     "emoji": "🕐",
-     "title": {
-      "en": "When?",
-      "hi": "कब?"
-     },
-     "text": {
-      "en": "Loose motions, vomiting, or heavy sweating in heat. Not a daily drink.",
-      "hi": "दस्त, उल्टी या गर्मी में बहुत पसीना। यह रोज़ का पेय नहीं है।"
-     }
-    },
-    {
-     "emoji": "🥤",
-     "title": {
-      "en": "How?",
-      "hi": "कैसे?"
-     },
-     "text": {
-      "en": "One full packet in the exact clean water written on it. Small sips. Use within 24 hours.",
-      "hi": "पूरा पैकेट, उतने ही साफ़ पानी में जितना उस पर लिखा है। घूँट-घूँट। 24 घंटे में खत्म करें।"
-     }
-    },
-    {
-     "emoji": "🚑",
-     "title": {
-      "en": "Doctor now",
-      "hi": "तुरंत डॉक्टर"
-     },
-     "text": {
-      "en": "Blood in stool, no urine, very sleepy, cannot drink, or a small baby.",
-      "hi": "मल में खून, मूत्र बंद, बहुत सुस्ती, पी न पाना, या छोटा शिशु।"
-     }
-    }
-   ],
-   "story": {
-    "en": "True story, 1971: in a refugee camp in West Bengal drips ran short. Dr. Dilip Mahalanabis gave this drink. Deaths: about 3%, against 20–30% elsewhere.",
-    "hi": "सच्ची कहानी, 1971: पश्चिम बंगाल के शरणार्थी शिविर में ड्रिप कम पड़ी। डॉ. दिलीप महालनबीस ने यही घोल पिलाया। मृत्यु दर लगभग 3%, बाकी जगह 20–30%।"
-   },
-   "source": {
-    "en": "WHO/UNICEF ORS formula. The picture is simplified.",
-    "hi": "WHO/UNICEF ORS फॉर्मूला। चित्र सरल किया गया है।"
-   }
-  },
-  {
    "type": "wt-much",
    "tag": {
     "en": "How Much?",
@@ -554,8 +442,8 @@
     "hi": "ऊर्जा और वज़न का साथी"
    },
    "subtitle": {
-    "en": "Small habit, real help. Swap the glass and see.",
-    "hi": "छोटी आदत, असली मदद। गिलास बदलकर देखें।"
+    "en": "Small habit, real help. Look at the two glasses.",
+    "hi": "छोटी आदत, असली मदद। दोनों गिलास देखिए।"
    },
    "drinks": [
     {
@@ -693,8 +581,8 @@
     "hi": "पानी खाया भी जाता है"
    },
    "subtitle": {
-    "en": "Food gives about 20–30% of daily water. Guess first, then tap.",
-    "hi": "रोज़ का 20–30% पानी भोजन से। पहले अंदाज़ा लगाएँ, फिर टैप करें।"
+    "en": "Food gives about 20–30% of daily water. Can you guess how much?",
+    "hi": "रोज़ का 20–30% पानी भोजन से। अंदाज़ा लगाइए, कितना?"
    },
    "items": [
     {
@@ -822,5 +710,36 @@
     "hi": "बूँद-बूँद से सागर भरता है।"
    }
   }
- ]
+ ],
+ "quiz": {
+  "2": {
+   "q": {
+    "en": "Losing weight, in hot weather or doing workout: what is the minimum?",
+    "hi": "वज़न घटाना, गर्मी या कसरत: कम से कम कितना पानी?"
+   },
+   "options": [
+    {
+     "en": "1 litre",
+     "hi": "1 लीटर"
+    },
+    {
+     "en": "2 litres",
+     "hi": "2 लीटर"
+    },
+    {
+     "en": "3 litres",
+     "hi": "3 लीटर"
+    },
+    {
+     "en": "8 litres",
+     "hi": "8 लीटर"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "en": "3 to 4 litres is a good range. Spread it over the day.",
+    "hi": "3 से 4 लीटर अच्छी मात्रा है। दिन भर में बाँटकर पिएँ।"
+   }
+  }
+ }
 }

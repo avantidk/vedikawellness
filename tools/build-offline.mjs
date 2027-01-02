@@ -28,6 +28,7 @@ const skip = new Set(['front-branding', 'brand-vibrant', 'community-closing']);
 topic.slides = own ? own.slides.map(s => s.intro ? person(s.intro, s.skipPhotos, s.tag) : s.from ? fromTopic(s) : s)
   : [extra.cover, person(extra.intro, extra.skipPhotos), ...topic.slides.filter(s => !skip.has(s.type)), { type: 'quiz', tag: { en: 'Practice Quiz', hi: 'अभ्यास क्विज़' } }, extra.thanks];
 if (own?.summary) topic.summary = own.summary;
+for (const [i, q] of Object.entries(own?.quiz || {})) topic.quiz[i] = q;
 const ANIM = own?.anim || 'bg-anim-orbs';
 topic.theme = 'theme-ocean'; topic.image = '';
 
