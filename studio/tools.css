@@ -516,3 +516,7 @@ html.pv-lock,html.pv-lock body{overflow:hidden}
 #insideThali.is-full .ti-svg{height:min(70vh,640px)}#insideThali.is-full .ti-main{flex:1}#insideThali.is-full .ti-stage{align-items:center}#insideThali.is-full .ti-tags{align-self:center;height:min(70vh,640px)}
 @media(max-width:560px){.ti-svg{height:min(92vw,340px)}.ti-stage{padding:.8rem .3rem}.ti-tag{font-size:.78rem}.ti-tags{min-width:8.4rem}}
 .ti-dot{display:inline-block!important;width:14px!important;height:14px!important;border-radius:4px!important;border:1px solid rgba(0,0,0,.25)!important}
+
+/* What's Inside shown in a frame inside a class: only the tool itself */
+.in-embed :is(.timebar,.topbar,.site-header,.st-head,.st-switch,.cta-band,.footer,.wa-float,.skip,.st-disc,.in-cmpc,.in-bcard,.in-mixc),.in-embed body>aside{display:none!important}
+.in-embed body{background:none;padding:0}.in-embed .st{padding:0}.in-embed .st>.container{max-width:none;padding:.5rem}.in-embed .in-card{margin:0}

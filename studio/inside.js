@@ -539,7 +539,9 @@
   function saveDay() { try { localStorage.setItem('vw-day', JSON.stringify(day)); } catch (e) { } }
   try { var sv = JSON.parse(localStorage.getItem('vw-inside')); if (sv && P[sv.p]) st.p = sv.p; } catch (e) { }
   ORDER.forEach(function (k) { st.ml[k] = P[k].def; });
-  function save() { try { localStorage.setItem('vw-inside', JSON.stringify({ p: st.p })); } catch (e) { } }
+  /* links from the classes: ?p=coke opens that product, &embed=1 shows only the tool (for a frame inside a slide) */
+  var EMBED = false; try { var qs = new URLSearchParams(location.search); EMBED = qs.get('embed') === '1'; if (P[qs.get('p')]) st.p = qs.get('p'); if (EMBED) document.documentElement.classList.add('in-embed'); } catch (e) { }
+  function save() { if (EMBED) return; try { localStorage.setItem('vw-inside', JSON.stringify({ p: st.p })); } catch (e) { } }
 
   /* ---- bottle drawing (viewBox 0 0 140 320) ---- */
   var BOT = 'M58 24 H82 V44 C82 54 86 60 96 68 C112 80 118 92 118 110 V280 C118 296 108 304 92 304 H48 C32 304 22 296 22 280 V110 C22 92 28 80 44 68 C54 60 58 54 58 44 Z';

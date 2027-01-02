@@ -125,11 +125,12 @@ const VWExport = (function () {
         root.className = kind === 'slides' ? 'print-slides' : 'print-article';
         const savedSlide = currentSlide;
         if (kind === 'slides') {
+            window.VWPrint = true;                                       // slides with hidden answers show them on paper
             root.innerHTML = slidesData.map((s, i) => {
                 currentSlide = i;
                 return `<section class="print-slide"><div class="print-slide-tag">${i + 1} / ${slidesData.length} • ${esc((s.tag && s.tag[currentLang]) || '')}</div><div class="print-slide-body">${buildSlideHTML(s)}</div></section>`;
             }).join('');
-            currentSlide = savedSlide;
+            currentSlide = savedSlide; window.VWPrint = false;
         } else {
             root.innerHTML = VWArticle.html().replace(/<section class="vw-sec vw-quiz-sec">[\s\S]*?<\/section>/, '');
         }

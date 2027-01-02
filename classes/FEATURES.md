@@ -5,7 +5,7 @@ All of this lives in shared files. A topic file only holds content.
 | File | What it does |
 |---|---|
 | `classes/engine.js` | Slide renderer (all slide types), navigation, language toggle, themes, motion backgrounds, present mode, owner editing |
-| `classes/slides-extra.js` | Interactive widgets (poll, artery, lipid checker, waist check, oil counter, challenge QR) |
+| `classes/slides-extra.js` | Interactive widgets (food label set `fl-*`: 3D pack, servings slider, order game, front/back reveal, What’s Inside embed, pack checker, adverts, news; poll, artery, lipid checker, waist check, oil counter, challenge QR) |
 | `classes/article.js` | Article view, built automatically from the slides |
 | `classes/quiz.js` | 5-question quiz, confetti, score ring, explanations, progress |
 | `classes/export.js` | HTML, PDF and PowerPoint downloads |

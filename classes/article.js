@@ -14,7 +14,8 @@ const VWArticle = (function () {
     const SKIP = new Set(['sim', 'kind', 'aria', 'curve', 'type', 'arrangement', 'icon', 'color', 'badgeColor', 'accentTheme', 'tag', 'id', 'image', 'beforeImg', 'afterImg',
         'goodImg', 'badImg', 'goodEmoji', 'badEmoji', 'emoji', 'category', 'status', 'num', 'step', 'foods', 'stats', 'barKey', 'barMax',
         'noMacroBar', 'brandName', 'website', 'phone', 'pillars', 'credentials', 'coachName', 'beforeLabel', 'afterLabel', 'tone', 'key',
-        'min', 'max', 'unit', 'article', 'widget', 'scene', 'hue', 'at', 'urban', 'rural', 'pts', 'mn', 'home', 'pct', 'people']);
+        'min', 'max', 'unit', 'article', 'widget', 'scene', 'hue', 'at', 'urban', 'rural', 'pts', 'mn', 'home', 'pct', 'people',
+        'yt', 'frontTag', 'backTag', 'p', 'c', 'year', 'when', 'samples', 'picks', 'bars', 'eat', 'front', 'top']);
     const TITLE_KEYS = ['title', 'heading', 'mainHeadline', 'badge'];
     const LEAD_KEYS = ['subtitle', 'subCaption', 'motivation'];
     const CALLOUT = new Set(['takeaway', 'closing', 'highlight', 'bottomTip', 'note', 'target', 'story', 'ctaHeading']);

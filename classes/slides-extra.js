@@ -7,7 +7,8 @@
      sugar-label, sources,
      ms-auto, ms-arm, ms-sponge, ms-heart, ms-age, ms-chair, ms-protein
      brand-vibrant (cover), db-stats, db-rise, db-world, db-sugar, db-key, db-resist, db-reason, db-belly,
-     db-body, db-remit, db-plate, db-med, db-risk
+     db-body, db-remit, db-plate, db-med, db-risk,
+     fl-sim (3D picture with steps), fl-serve, fl-order, fl-reveal, fl-inside, fl-check, fl-videos, fl-news
    Any of these slides can carry a "source" text: it is printed under the slide.
    Each one is a function (slide, ctx) -> html, registered on VW_EXTRA.
    Add a new interactive slide type here once and every topic can use it.
@@ -171,6 +172,9 @@
         'ms-sponge': btns('[data-act]', 8000), 'ms-arm': () => [0, 2, 5, 10].map(k => [() => { W.armKg(k); W.armGo(); }, 6600]),
         'ms-heart': () => [...slide2(v => W.heartAge(v), 20, 80, 14, 5), wait(5000)], 'ms-age': () => [...slide2(v => W.agePick(v), 30, 90, 16, 5), wait(5000)],
         'oil-counter': () => [...slide2(v => W.oil(v), 0, 12, 16, 1), wait(4000), ...slide2(v => W.oil(v), 12, 3, 4, 3), wait(6000)],
+        'fl-sim': btns('[data-ft]', 8000), 'fl-news': btns('[data-fn]', 12000),
+        'fl-serve': () => slidesData[currentSlide].items.flatMap((x, i) => [[() => W.flServPick(i), 2500], ...Array.from({ length: flMax(x) }, (_, n) => [() => { W.flServ(n + 1); const r = document.querySelector('#slide-content input[type=range]'); if (r) r.value = n + 1; }, 2600]), wait(3000)]),
+        'fl-reveal': () => slidesData[currentSlide].items.flatMap((x, i) => [[() => W.flRev(i), 3500], [() => W.flTurn(), 9500]]),
         'sleep-cycle': btns('.vs-seg', 7500), 'sleep-compare': btns('[data-cmp]', 7000),
         'caffeine': () => [...slide2(v => W.caf(v), 6, 22, 14, 1), wait(4000)]
     };
@@ -185,7 +189,7 @@
         if (ap.at !== s) { ap.at = s; ap.on = !still; ap.i = 0; }
         if (!ap.steps || !ap.steps.length) { ap.steps = null; apPill(); return; }
         const root = document.getElementById('slide-content'), r = root.querySelector('input[type=range]');
-        const box = root.querySelector('.sp-btns,.vs-toggle,.vf-ctl') || (r && r.parentElement) || root.querySelector('.vs-track') || root.firstElementChild;
+        const box = root.querySelector('.sp-btns,.vs-toggle,.vf-ctl,.fl-steps') || (r && r.parentElement) || root.querySelector('.vs-track') || root.firstElementChild;
         const b = document.createElement('button'); b.type = 'button'; b.className = 'auto-pill'; b.dataset.action = 'VWW.autoGo'; (box.tagName === 'LABEL' || box.classList.contains('vs-track') ? box.parentElement.insertBefore(b, box) : box.appendChild(b)); apPill();
         ap.t = setTimeout(apRun, pics.length || own && s.type !== 'artery' ? 900 : 1600);
     };
@@ -264,6 +268,81 @@
 
     W.labPick = i => { const s = bySl('sugar-label'); if (s.words[i].sugar) W.lab[i] = 1; else W.labBad[i] = 1; put('sg-lab', W.labOut(s)); if (s.words.every((w, j) => !w.sugar || W.lab[j]) && s.words[i].sugar) VWQuiz.celebrate(); };
     W.labOut = s => { const all = s.words.filter(w => w.sugar).length, n = Object.keys(W.lab).length; return `<p class="sg-pt">🍪 ${L(s.packTitle)}</p><p class="sg-ing"><b>${T('सामग्री', 'INGREDIENTS')}:</b> ${s.words.map((w, i) => `<button data-action="VWW.labPick" data-args="[${i}]" class="${W.lab[i] ? 'hit' : W.labBad[i] ? 'miss' : ''}">${L(w)}</button>`).join(' ')}</p><p class="sg-score">🔎 ${n} / ${all} ${T('छिपी शुगर मिली', 'hidden sugars found')} ${n === all ? '🏆' : ''}</p>`; };
+
+    /* ---------- food label class: state and drawing (fl-*). Every slide keeps its own state, so a type can be used more than once ---------- */
+    W.fl = {};
+    const flS = () => slidesData[currentSlide], flD = d => (W.fl[currentSlide] = W.fl[currentSlide] || Object.assign({}, d));
+    const flTabs = (list, on, fn) => `<div class="vs-toggle db-tg anim-item">${list.map((t, i) => `<button data-action="VWW.${fn}" data-args="[${i}]" data-ft="${i}" aria-pressed="${on === i}" class="${on === i ? 'on' : ''}">${t}</button>`).join('')}</div>`;
+    const flMark = i => document.querySelectorAll('#slide-content [data-ft]').forEach((b, j) => { b.classList.toggle('on', j === i); b.setAttribute('aria-pressed', j === i); });
+    const flSay = x => `<h3 class="contrast-card-title">${x.emoji ? `<span>${x.emoji}</span>` : ''}${L(x.title)}</h3>${x.big ? `<p class="fl-big t-${x.tone || 'g'}">${L(x.big)}</p>` : ''}<p class="muted-text">${L(x.text)}</p>${x.key ? `<p class="fl-key">${x.key.map(k => `<span style="--c:${k.c}">${L(k)}</span>`).join('')}</p>` : ''}`;
+    /* 3D picture with steps */
+    W.flStep = i => { const s = flS(), d = flD({ i: 0 }); d.i = i; flMark(i); put('fl-say', flSay(s.steps[i])); const e = document.querySelector('#slide-content .fl-stage [data-sim]'); if (e) e.dataset.p = JSON.stringify(s.steps[i].p); };
+    /* servings */
+    const flNice = n => (n >= 10 ? Math.round(n) : one(n)), flMax = x => Math.min(7, Math.max(1, Math.ceil(x.pack / x.serve - .05)));
+    const flServP = (x, on) => ({ n: +(x.pack / x.serve).toFixed(2), on, c: x.c, dry: x.dry ? 1 : 0, q: +((x.dry ? x.fat / 4.5 : x.sugar / TSP) * x.serve / 100).toFixed(2) });
+    W.flServOut = (x, n) => {
+        const all = n >= flMax(x), amt = all ? x.pack : n * x.serve, k = amt / 100, g = (x.dry ? x.fat : x.sugar) * k, cap = x.dry ? 67 : 50, pct = Math.round(g / cap * 100), u = x.unit;
+        return `<p class="fl-amt contrast-card-title">${all ? T('पूरा पैक', 'The whole pack') : T(`${n} सर्विंग`, `${n} serving${n > 1 ? 's' : ''}`)}: ${amt} ${u}</p>
+            <div class="fl-trio"><p><b>${Math.round(x.kcal * k)}</b><span>kcal</span></p><p class="hot"><b>${flNice(g)} g</b><span>${x.dry ? T('वसा', 'fat') : T('ऊपर की चीनी', 'added sugar')}</span></p><p><b>${x.dry ? flNice(x.salt * k) + ' g' : flNice(g / TSP)}</b><span>${x.dry ? T('नमक', 'salt') : T('चम्मच चीनी', 'spoons of sugar')}</span></p></div>
+            <p class="fl-cap"><span>${T(`दिन के ${cap} g का (लेबल वाला पैमाना)`, `Of the ${cap} g a day used on Indian labels`)}</span><b>${pct}%</b></p><div class="vs-bar"><i style="width:${Math.min(100, pct)}%;background:${pct > 100 ? '#be123c' : pct > 50 ? '#b45309' : '#047857'}"></i></div>
+            <p class="vs-msg">${n === 1 && !all ? T('लेबल पर छपा % बस इतने का है।', 'The % printed on the label is only for this much.') : all ? L(x.note) : T('अब लेबल का % भी इतने गुना।', `Now multiply the label’s % by ${n}.`)}</p>`;
+    };
+    W.flServ = n => { const d = flD({ i: 0, n: 1 }), x = flS().items[d.i]; d.n = +n; put('fl-serv', W.flServOut(x, d.n)); simPut('#slide-content', flServP(x, d.n)); };
+    W.flServPick = i => { const d = flD({ i: 0, n: 1 }); d.i = i; d.n = 1; renderSlide(); };
+    /* tap the first three */
+    W.flOrdOut = (s, d) => {
+        const x = s.packs[d.i], pr = window.VWPrint, done = pr || d.pick.length >= 3, ok = d.pick.filter(j => x.picks[j].n).length;
+        return `<div class="fl-two"><div class="fl-front accent-box">${x.image ? `<img src="${x.image}" alt="${esc(L(x.name))}" loading="lazy">` : `<span class="fl-emo">${x.emoji}</span>`}<div><b class="contrast-card-title">${L(x.name)}</b><p class="muted-text">${L(x.ask)}</p></div></div>
+            <div>${done ? `<div class="fl-stage fl-pod">${sim('podium', { k: 'q', n: 3, c: [1, 2, 3].map(r => x.picks.find(w => w.n === r).c), t: [1, 2, 3].map(r => { const w = x.picks.find(q => q.n === r); return [w.en, w.hi]; }) }, `<ol class="fl-plain">${[1, 2, 3].map(r => `<li>${L(x.picks.find(w => w.n === r))}</li>`).join('')}</ol>`)}</div>
+                <p class="db-say">${pr ? '' : `${ok === 3 ? '🏆' : '🔎'} ${ok} / 3. `}${L(x.why)}</p>` : `<p class="fl-how contrast-card-title">${T('कौन सी 3 चीज़ें सबसे ज़्यादा हैं? 3 चुनें।', 'Which 3 are in it the most? Pick 3.')} (${d.pick.length}/3)</p><div class="fl-chips">${x.picks.map((w, j) => `<button data-action="VWW.flOrd" data-args="[${j}]" aria-pressed="${d.pick.includes(j)}" class="${d.pick.includes(j) ? 'on' : ''}"><i style="--c:${w.c}"></i>${L(w)}</button>`).join('')}</div>`}</div></div>`;
+    };
+    W.flOrd = j => { const s = flS(), d = flD({ i: 0, pick: [] }); d.pick = d.pick.includes(j) ? d.pick.filter(q => q !== j) : d.pick.concat(j); put('fl-ord', W.flOrdOut(s, d)); simLoad(); VWFit(); if (d.pick.length === 3 && d.pick.every(q => s.packs[d.i].picks[q].n)) VWQuiz.celebrate(); };
+    W.flOrdGo = i => { const d = flD({ i: 0, pick: [] }); d.i = i; d.pick = []; flMark(i); put('fl-ord', W.flOrdOut(flS(), d)); VWFit(); };
+    /* front of the pack against the back */
+    W.flRevOut = (s, d) => {
+        const x = s.items[d.i], open = d.open || window.VWPrint, sp = x.eat && x.eat.sugar ? x.eat.sugar / TSP : 0;
+        return `<div class="fl-rev"><div class="fl-front2 accent-box"><p class="fl-tagp y">👀 ${T('सामने दिखता है', 'The front shows')}</p>${x.image ? `<img src="${x.image}" alt="${esc(L(x.name))}" loading="lazy">` : `<span class="fl-emo">${x.emoji}</span>`}<div class="fl-says">${x.front.map(f => `<span>${L(f)}</span>`).join('')}</div></div>
+            <div class="fl-back accent-box ${open ? 'open' : ''}"><p class="fl-tagp ${x.good ? 'g' : 'r'}">🔍 ${T('पीछे लिखा है', 'The back says')}</p>
+            ${open ? `<div class="fl-in"><p class="fl-top3">${x.top.map((t, i) => `<span><b>${['🥇', '🥈', '🥉'][i]}</b>${L(t)}</span>`).join('')}</p>
+                <div class="fl-bars">${x.bars.map((b, i) => `<div style="--i:${i}"><span class="contrast-card-title">${L(b.name)}</span><i><u style="width:${Math.max(.8, Math.min(100, b.v / s.max * 100))}%;background:${b.c}"></u></i><b class="contrast-card-title">${b.v} g</b></div>`).join('')}<small class="muted-text">${T('हर 100 ' + (s.unit || 'g') + ' में, पैक पर छपे आँकड़े', 'In every 100 ' + (s.unit || 'g') + ', figures printed on the pack')}</small></div>
+                ${x.eat ? `<p class="fl-eat contrast-card-title">${L(x.eat)}${sp ? ` <span class="fl-sp" role="img" aria-label="${one(sp)} ${T('चम्मच चीनी', 'spoons of sugar')}">${Array.from({ length: Math.min(20, Math.ceil(sp - .15)) }, (_, i) => `<i class="${sp - i < .75 ? 'half' : ''}" style="--i:${i}"></i>`).join('')}</span><b>≈ ${one(sp)} ${T('चम्मच ऊपर की चीनी', 'spoons of added sugar')}</b>` : ''}</p>` : ''}
+                <p class="fl-catch ${x.good ? 'g' : ''}">${x.good ? '👍' : '💡'} ${L(x.catch)}</p>${x.p ? `<button class="vf-btn fl-open" data-action="VWW.flOpen" data-arg="${x.p}">🔍 ${T('हर सामग्री अलग करके देखें', 'See every ingredient separated')}</button>` : ''}</div>`
+            : `<button class="fl-turn" data-fo data-action="VWW.flTurn"><span aria-hidden="true">🔄</span>${T('पैक पलटें', 'Turn the pack over')}</button>`}</div></div>`;
+    };
+    W.flRev = i => { const d = flD({ i: 0, open: 0 }); d.i = i; d.open = 0; flMark(i); put('fl-rev', W.flRevOut(flS(), d)); VWFit(); };
+    W.flTurn = () => { const d = flD({ i: 0, open: 0 }); d.open = 1; put('fl-rev', W.flRevOut(flS(), d)); VWFit(); };
+    /* What's Inside tool: live in a frame on the website, a link in downloaded copies */
+    const flTool = (p, embed) => `${EXPORTED ? 'https://vedikawellness.com' : ''}${currentLang === 'hi' ? '/hi' : ''}/studio/whats-inside/?${embed ? 'embed=1&' : ''}p=${p}`;
+    W.flOpen = p => {
+        if (EXPORTED) { window.open(flTool(p), '_blank', 'noopener'); return; }
+        W.flClose(); const o = document.createElement('div'), back = document.activeElement; o.id = 'fl-over'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', T('अंदर क्या है', 'What’s Inside'));
+        o.innerHTML = `<div><p>🔍 ${T('अंदर क्या है', 'What’s Inside')}<button type="button" data-action="VWW.flClose" aria-label="${T('बंद करें', 'Close')}">✕</button></p><iframe src="${flTool(p, 1)}" title="${T('अंदर क्या है', 'What’s Inside')}"></iframe></div>`;
+        o.addEventListener('click', e => { if (e.target === o) W.flClose(); }); o._back = back; (document.fullscreenElement || document.body).appendChild(o); o.querySelector('button').focus();
+    };
+    W.flClose = () => { const o = document.getElementById('fl-over'); if (o) { o.remove(); if (o._back && o._back.isConnected) o._back.focus(); } };
+    document.addEventListener('keydown', e => { const o = document.getElementById('fl-over'); if (!o) return; if (e.key === 'Escape') W.flClose(); if (e.key !== 'Tab') { e.stopPropagation(); if (/^(Arrow|Page| $|Escape)/.test(e.key)) e.preventDefault(); } }, true);
+    W.flIn = i => { const d = flD({ i: 0 }), x = flS().items[i]; d.i = i; flMark(i); const f = document.querySelector('#slide-content .fl-frame iframe'); if (f) f.src = flTool(x.p, 1); const a = document.getElementById('fl-full'); if (a) a.href = flTool(x.p); };
+    /* check your own pack: UK traffic-light cut-offs, per 100 g or 100 ml */
+    const LIM = { food: { sugar: [5, 22.5], sat: [1.5, 5], salt: [.3, 1.5] }, drink: { sugar: [2.5, 11.25], sat: [.75, 2.5], salt: [.3, .75] } };
+    W.flCheckOut = d => {
+        const v = k => (d[k] === '' || d[k] == null || isNaN(+d[k]) || +d[k] < 0 ? null : +d[k]), lim = LIM[d.kind], na = v('na'), pack = v('pack'), sug = v('sugar'), u = d.kind === 'drink' ? 'ml' : 'g';
+        const row = (nm, x, l, un, per) => { const z = x == null ? 3 : x > l[1] ? 2 : x > l[0] ? 1 : 0; return `<div class="fl-light z${z}"><i aria-hidden="true"></i><span>${nm}</span><b>${x == null ? T('भरें', 'fill in') : [T('कम', 'LOW'), T('मध्यम', 'MEDIUM'), T('ज़्यादा', 'HIGH')][z]}</b>${per && x != null && pack ? `<small>${per}</small>` : ''}</div>`; };
+        const g = sug != null && pack ? sug * pack / 100 : 0;
+        return row(T('चीनी', 'Sugar'), sug, lim.sugar, 'g', T(`पूरे पैक में ${flNice(g)} g ≈ ${flNice(g / TSP)} चम्मच`, `Whole pack: ${flNice(g)} g ≈ ${flNice(g / TSP)} spoons`)) + row(T('सैचुरेटेड वसा', 'Saturated fat'), v('sat'), lim.sat, 'g', T(`पूरे पैक में ${flNice(v('sat') * pack / 100)} g`, `Whole pack: ${flNice(v('sat') * pack / 100)} g`)) + row(T('नमक', 'Salt'), na == null ? null : na * 2.5 / 1000, lim.salt, 'g', T(`सोडियम ${na} mg = नमक ${one((na || 0) * .0025)} g प्रति 100 ${u}`, `Sodium ${na} mg = ${one((na || 0) * .0025)} g salt per 100 ${u}`));
+    };
+    const FC = { kind: 'food', sugar: '', sat: '', na: '', pack: '' };
+    W.flCheck = (k, v) => { const d = flD(FC); d[k] = v; put('fl-check', W.flCheckOut(d)); };
+    W.flKind = k => { const d = flD(FC); d.kind = k; document.querySelectorAll('#slide-content [data-fk]').forEach(b => { b.classList.toggle('on', b.dataset.fk === k); b.setAttribute('aria-pressed', b.dataset.fk === k); }); put('fl-check', W.flCheckOut(d)); };
+    W.flSample = i => { const d = flD(FC), x = flS().samples[i]; Object.assign(d, x.v, { s: i }); ['sugar', 'sat', 'na', 'pack'].forEach(k => { const e = document.getElementById('fl-' + k); if (e) e.value = d[k]; }); document.querySelectorAll('#slide-content [data-fs]').forEach((b, j) => b.classList.toggle('on', j === i)); W.flKind(d.kind); };
+    /* advertisement beside the label: the player loads only after a tap */
+    const ytThumb = x => `<button class="fl-play" data-action="VWW.flPlay"><span class="fl-tv" aria-hidden="true">${x.emoji}</span><b>▶ ${T('विज्ञापन चलाएँ', 'Play the video')}</b><small>${L(x.video)}</small></button>`;
+    W.flVidOut = x => `<div class="fl-two fl-vid"><div><div id="fl-tube" class="fl-tube">${ytThumb(x)}</div><p class="fl-yt"><a href="https://www.youtube.com/watch?v=${x.yt}" target="_blank" rel="noopener" data-edit-guard>↗ ${T('YouTube पर देखें', 'Watch on YouTube')}</a> <span class="muted-text">${L(x.by)}</span></p></div>
+        <div class="fl-vs"><div class="accent-box"><p class="fl-tagp y">📺 ${T('विज्ञापन और सामने का पैक', 'The advert and the front')}</p><p class="contrast-card-title">${L(x.claim)}</p></div><div class="accent-box"><p class="fl-tagp r">🔍 ${T('लेबल', 'The label')}</p><p class="contrast-card-title">${L(x.label)}</p></div><p class="db-tip">${L(x.lesson)}</p></div></div>`;
+    W.flVid = i => { flD({ i: 0 }).i = i; flMark(i); put('fl-vid', W.flVidOut(flS().items[i])); VWFit(); };
+    W.flPlay = () => { const x = flS().items[flD({ i: 0 }).i]; if (EXPORTED || !navigator.onLine) { window.open('https://www.youtube.com/watch?v=' + x.yt, '_blank', 'noopener'); return; } put('fl-tube', `<iframe src="https://www.youtube-nocookie.com/embed/${x.yt}?autoplay=1&rel=0" title="${esc(L(x.video))}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`); };
+    /* news board */
+    W.flNewsOut = x => `<div class="fl-case accent-box"><h3 class="contrast-card-title"><span>${x.emoji}</span>${L(x.name)} <small>${L(x.when)}</small></h3><div class="fl-3">${[['📣', T('मामला क्या था', 'What it was about'), x.claim], ['⚖️', T('क्या हुआ', 'What happened'), x.happened], ['📍', T('अब कहाँ है', 'Where it stands'), x.now]].map((r, i) => `<div style="--i:${i}"><b>${r[0]} ${r[1]}</b><p class="contrast-card-title">${L(r[2])}</p></div>`).join('')}</div><p class="db-tip">👉 ${L(x.lesson)}</p><p class="fl-src muted-text">📚 ${x.links.map(k => `<a href="${esc(k.url)}" target="_blank" rel="noopener" data-edit-guard>${esc(k.org)}</a>`).join(' • ')}</p></div>`;
+    W.flNews = i => { flD({ i: 0 }).i = i; document.querySelectorAll('#slide-content [data-fn]').forEach((b, j) => { b.classList.toggle('on', j === i); b.setAttribute('aria-pressed', j === i); }); put('fl-news', W.flNewsOut(flS().cases[i])); VWFit(); };
 
     /* ---------- fats class only: scale each slide up (or down) to fill the stage ---------- */
     /* ---------- muscles class: state and drawing (ms-*) ---------- */
@@ -616,7 +695,7 @@
 
         'flip-cards': (s, c) => `${head(s, c)}
             <div class="vs-flips anim-item anim-delay-1">
-                ${s.myths.map((m, i) => `<button data-action="VWW.flipCard" data-args="[${i}]" aria-pressed="${!!W.flip[i]}" class="vs-flip ${W.flip[i] ? 'fact' : ''}"><em>${W.flip[i] ? '✅ ' + T('सच', 'Fact') : '❌ ' + T('भ्रम', 'Myth')}</em><span>${L(W.flip[i] ? m.fact : m.myth)}</span></button>`).join('')}
+                ${s.myths.map((m, i) => `<button data-action="VWW.flipCard" data-args="[${i}]" aria-pressed="${!!W.flip[i]}" class="vs-flip ${W.flip[i] ? 'fact' : ''}"><em>${W.flip[i] ? '✅ ' + (s.backTag ? L(s.backTag) : T('सच', 'Fact')) : s.frontTag ? L(s.frontTag) : '❌ ' + T('भ्रम', 'Myth')}</em><span>${L(W.flip[i] ? m.fact : m.myth)}</span></button>`).join('')}
             </div>`,
 
         'artery': (s, c) => `${head(s, c)}
@@ -896,6 +975,20 @@
             <div class="ms-pctl anim-item"><label class="ms-slide contrast-card-title"><span>${T('वज़न', 'Weight')}: <b id="ms-kg">${W.pKg} kg</b></span><input type="range" min="35" max="110" value="${W.pKg}" data-input-action="VWW.pSet" data-args='["pKg","$value"]' class="vf-range-in"></label><div class="vs-toggle">${[T('60 से कम', 'Under 60'), T('60 या ज़्यादा', '60 or older')].map((l, i) => `<button data-action="VWW.pSet" data-args='["pOld",${i}]' data-old="${i}" class="${W.pOld === i ? 'on sg-g' : ''}">${l}</button>`).join('')}</div></div>
             <div class="ms-pgrid anim-item anim-delay-1"><div id="ms-prot" class="sg-panel accent-box" aria-live="polite">${W.pOut(s)}</div>
             <div class="ms-foods">${s.foods.map((f, i) => `<button class="accent-box" data-action="VWW.pTap" data-args="[${i}]"><img src="${f.image}" alt="" loading="lazy"><b class="contrast-card-title">${L(f.name)}</b><small class="muted-text">${L(f.serve)} • <strong>${f.g} g</strong></small></button>`).join('')}</div></div>`,
+
+        /* ---------- food label class (fl-*): styles at the end of classes.css ---------- */
+        'fl-sim': (s, c) => { const d = flD({ i: 0 }), x = s.steps[d.i]; return `${head(s, c)}<div class="fl-two fl-simw"><div class="fl-stage anim-item">${sim(s.scene, Object.assign({}, x.p), `<div class="sp-emo">${s.emoji || '🔍'}</div>`)}</div>
+            <div class="fl-side anim-item anim-delay-1"><div class="fl-steps">${s.steps.map((k, i) => `<button data-action="VWW.flStep" data-args="[${i}]" data-ft="${i}" aria-pressed="${d.i === i}" class="${d.i === i ? 'on' : ''}">${k.emoji ? k.emoji + ' ' : ''}${L(k.label)}</button>`).join('')}</div><div id="fl-say" class="accent-box fl-sayb">${flSay(x)}</div></div></div>`; },
+        'fl-serve': (s, c) => { const d = flD({ i: 0, n: 1 }), x = s.items[d.i], m = flMax(x); return `${head(s, c)}${flTabs(s.items.map(k => `${k.emoji} ${L(k.name)}`), d.i, 'flServPick')}<label class="ms-slide contrast-card-title anim-item"><span>👉 ${T('आपने कितना लिया?', 'How much did you have?')}</span><input type="range" min="1" max="${m}" value="${d.n}" data-input-action="VWW.flServ" data-args='["$value"]' class="vf-range-in"></label>
+            <div class="fl-two anim-item anim-delay-1"><div class="fl-stage">${sim('serve', flServP(x, d.n), `<div class="sp-emo">${x.emoji}</div>`)}</div><div id="fl-serv" class="accent-box fl-sayb">${W.flServOut(x, d.n)}</div></div>`; },
+        'fl-order': (s, c) => { const d = flD({ i: 0, pick: [] }); return `${head(s, c)}${flTabs(s.packs.map(k => `${k.emoji} ${L(k.name)}`), d.i, 'flOrdGo')}<div id="fl-ord" class="anim-item anim-delay-1">${W.flOrdOut(s, d)}</div>`; },
+        'fl-reveal': (s, c) => { const d = flD({ i: 0, open: 0 }); return `${head(s, c)}${flTabs(s.items.map(k => `${k.emoji} ${L(k.name)}`), d.i, 'flRev')}<div id="fl-rev" class="anim-item anim-delay-1">${W.flRevOut(s, d)}</div>`; },
+        'fl-inside': (s, c) => { const d = flD({ i: 0 }), x = s.items[d.i]; return `${head(s, c)}${flTabs(s.items.map(k => `${k.emoji} ${L(k.name)}`), d.i, 'flIn')}${EXPORTED ? `<div class="fl-off accent-box anim-item"><span>🔍</span><p class="contrast-card-title">${T('यह टूल वेबसाइट पर चलता है।', 'This tool runs on the website.')}</p></div>` : `<div class="fl-frame anim-item anim-delay-1"><iframe src="${flTool(x.p, 1)}" title="${T('अंदर क्या है', 'What’s Inside')}" loading="lazy"></iframe></div>`}<p class="text-center mt-2"><a id="fl-full" class="vf-btn" href="${flTool(x.p)}" target="_blank" rel="noopener" data-edit-guard>↗ ${T('पूरा टूल खोलें: 50+ चीज़ें', 'Open the full tool')}</a></p>`; },
+        'fl-check': (s, c) => { const d = flD(FC), f = (k, l, ph) => `<label class="contrast-card-title">${l}<input type="number" inputmode="decimal" min="0" id="fl-${k}" value="${esc(String(d[k]))}" placeholder="${ph}" data-input-action="VWW.flCheck" data-args='["${k}","$value"]'></label>`; return `${head(s, c)}<div class="fl-two fl-chk anim-item anim-delay-1"><div><div class="vs-seg2">${[['food', '🍪 ' + T('खाना', 'Food')], ['drink', '🥤 ' + T('ड्रिंक', 'Drink')]].map(k => `<button data-action="VWW.flKind" data-arg="${k[0]}" data-fk="${k[0]}" aria-pressed="${d.kind === k[0]}" class="${d.kind === k[0] ? 'on' : ''}">${k[1]}</button>`).join('')}</div>
+            <div class="fl-form accent-box">${f('sugar', T('कुल चीनी, g प्रति 100', 'Total sugars, g per 100'), '24')}${f('sat', T('सैचुरेटेड वसा, g प्रति 100', 'Saturated fat, g per 100'), '10')}${f('na', T('सोडियम, mg प्रति 100', 'Sodium, mg per 100'), '380')}${f('pack', T('पूरे पैक का वज़न, g या ml', 'Whole pack, g or ml'), '100')}</div>
+            <p class="fl-try contrast-card-title">${T('या नमूना भरें:', 'Or try one:')} ${s.samples.map((x, i) => `<button data-action="VWW.flSample" data-args="[${i}]" data-fs="${i}" class="${d.s === i ? 'on' : ''}">${x.emoji} ${L(x.name)}</button>`).join('')}</p></div><div id="fl-check" class="fl-lights" aria-live="polite">${W.flCheckOut(d)}</div></div><p class="sg-small muted-text text-center mt-2">${L(s.about)}</p>`; },
+        'fl-videos': (s, c) => { const d = flD({ i: 0 }); return `${head(s, c)}${flTabs(s.items.map(k => `${k.emoji} ${L(k.name)}`), d.i, 'flVid')}<div id="fl-vid" class="anim-item anim-delay-1">${W.flVidOut(s.items[d.i])}</div>`; },
+        'fl-news': (s, c) => { const d = flD({ i: 0 }); return `${head(s, c)}<div class="fl-line anim-item">${s.cases.map((x, i) => `<button data-action="VWW.flNews" data-args="[${i}]" data-fn="${i}" aria-pressed="${d.i === i}" class="${d.i === i ? 'on' : ''}"><span>${x.emoji}</span><b>${L(x.name)}</b><small>${x.year}</small></button>`).join('')}</div><div id="fl-news" class="anim-item anim-delay-1">${W.flNewsOut(s.cases[d.i])}</div>`; },
 
         'sources': (s, c) => `${head(s, c)}
             <div class="sg-srcs anim-item anim-delay-1">${s.items.map(x => `<a class="accent-box" href="${esc(x.url)}" target="_blank" rel="noopener"><b class="primary-text">${esc(x.org)}</b><span class="contrast-card-title">${L(x.title)}</span></a>`).join('')}</div>`,

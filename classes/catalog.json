@@ -152,6 +152,25 @@
   "url": "/classes/diabetes/"
  },
  {
+  "slug": "food-labels",
+  "title": {
+   "en": "Food Labels: Read Before You Eat",
+   "hi": "फ़ूड लेबल: खाने से पहले पढ़ें"
+  },
+  "summary": {
+   "en": "Servings, first three ingredients and the nutrition table. Compare the front and back of famous Indian chocolates, biscuits and drinks.",
+   "hi": "सर्विंग, पहली तीन सामग्री और पोषण तालिका। मशहूर भारतीय चॉकलेट, बिस्किट और ड्रिंक का सामने और पीछे का सच।"
+  },
+  "category": {
+   "en": "Smart Shopping",
+   "hi": "समझदार ख़रीदारी"
+  },
+  "minutes": 25,
+  "slides": 26,
+  "quiz": 5,
+  "url": "/classes/food-labels/"
+ },
+ {
   "slug": "sugar",
   "title": {
    "en": "Sugar: The Sweet Truth",

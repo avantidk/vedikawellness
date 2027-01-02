@@ -19,8 +19,10 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SKIP_DIRS = new Set(['node_modules', 'tools', '.git', 'vendor']);
 
 const IMG = "'self' data: blob: https://images.unsplash.com https://placehold.co";
-const policy = scriptSrc => [
+const policy = (scriptSrc, video) => [
   "default-src 'self'",
+  // only class pages with videos may load the YouTube player
+  ...(video ? ["frame-src 'self' https://www.youtube-nocookie.com"] : []),
   `script-src ${scriptSrc}`,
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' data: https://fonts.gstatic.com",
@@ -62,7 +64,7 @@ for (const f of pages(ROOT)) {
     hashes.add(`'sha256-${crypto.createHash('sha256').update(m[2], 'utf8').digest('base64')}'`);
   }
   if (hashes.size) scriptSrc += ' ' + [...hashes].join(' ');
-  html = html.replace(/(<meta charset="utf-8">)\n?/i, `$1\n<meta http-equiv="Content-Security-Policy" content="${policy(scriptSrc)}">\n`);
+  html = html.replace(/(<meta charset="utf-8">)\n?/i, `$1\n<meta http-equiv="Content-Security-Policy" content="${policy(scriptSrc, html.includes('"type":"fl-videos"'))}">\n`);
   fs.writeFileSync(f, html);
   n++;
 }
