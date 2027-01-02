@@ -234,6 +234,9 @@ function renderReplaceableImage(imgUrl, slideIdx, fieldPath, altText, extraClass
                 <i class="fa-solid fa-camera"></i>
                 <span>${btnLabel}</span>
             </button>`;
+    /* a slide can show a live 3D scene in place of this photo (see "sim" in the topic JSON); the photo stays as the fallback */
+    const live = window.VWW && VWW.simPic && !isEditMode && VWW.simPic(slidesData[slideIdx], fieldPath, `<img src="${esc(safeImg(imgUrl))}" alt="${esc(altText)}" class="${extraClasses}">`);
+    if (live) return live;
     return `
         <div class="img-wrapper w-full h-full">
             <img src="${esc(safeImg(imgUrl))}" alt="${esc(altText)}" data-fallback="https://placehold.co/800x600/0369a1/ffffff?text=Vedika+Health+and+Wellness" class="${extraClasses}">
@@ -1420,6 +1423,7 @@ function closePhotoModal() { document.getElementById('photo-modal').classList.ad
 
 function setNestedImage(slideIdx, path, newSrc) {
     updateNestedField(slideIdx, path, newSrc);
+    const sl = slidesData[slideIdx]; if (sl && sl.sim) { sl.sim = [].concat(sl.sim).filter(x => (x.at || 'image') !== path); saveStateToBrowser(); } /* the new photo takes the place of the 3D scene */
     renderSlide();
     closePhotoModal();
     showToast(currentLang === 'hi' ? 'फोटो सफलतापूर्वक बदल दी गई!' : 'Photo updated & auto-saved!');

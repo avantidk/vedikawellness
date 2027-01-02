@@ -297,7 +297,42 @@
       "hi": "शुगर की रफ़्तार धीमी"
      }
     }
-   ]
+   ],
+   "sim": {
+    "name": "bowel",
+    "secs": 9,
+    "modes": [
+     {
+      "label": {
+       "en": "Broom",
+       "hi": "झाड़ू"
+      },
+      "text": {
+       "en": "Rough fibre sweeps the gut and keeps it moving",
+       "hi": "मोटा फाइबर आँत में झाड़ू लगाता है"
+      },
+      "tone": "y",
+      "p": {
+       "straw": 1
+      }
+     },
+     {
+      "label": {
+       "en": "Traffic police",
+       "hi": "ट्रैफ़िक पुलिस"
+      },
+      "text": {
+       "en": "Soft gel slows the sugar rush",
+       "hi": "मुलायम जेल शुगर की रफ़्तार घटाता है"
+      },
+      "tone": "g",
+      "p": {
+       "gel": 1,
+       "sugar": 1
+      }
+     }
+    ]
+   }
   },
   {
    "type": "split",
@@ -515,7 +550,43 @@
       "hi": "चावल-रोटी से पहले सलाद या दाल शुगर का उछाल कम कर सकती है।"
      }
     }
-   ]
+   ],
+   "sim": {
+    "name": "bowel",
+    "secs": 9,
+    "modes": [
+     {
+      "label": {
+       "en": "Without fibre",
+       "hi": "बिना फाइबर"
+      },
+      "text": {
+       "en": "Sugar goes in fast. Hunger returns soon.",
+       "hi": "शुगर तेज़ी से जाती है। भूख जल्दी लौटती है।"
+      },
+      "tone": "r",
+      "p": {
+       "sugar": 1,
+       "gel": 0
+      }
+     },
+     {
+      "label": {
+       "en": "With fibre",
+       "hi": "फाइबर के साथ"
+      },
+      "text": {
+       "en": "Gel slows it down. You stay full longer.",
+       "hi": "जेल रफ़्तार घटाता है। पेट देर तक भरा।"
+      },
+      "tone": "g",
+      "p": {
+       "sugar": 1,
+       "gel": 1
+      }
+     }
+    ]
+   }
   },
   {
    "type": "vf-image-list",
@@ -570,7 +641,41 @@
       "hi": "अच्छी तरह पोषित पेट रोग-प्रतिरोधक क्षमता को सहारा देता है।"
      }
     }
-   ]
+   ],
+   "sim": {
+    "name": "microbes",
+    "secs": 10,
+    "modes": [
+     {
+      "label": {
+       "en": "No fibre",
+       "hi": "फाइबर नहीं"
+      },
+      "text": {
+       "en": "Few bacteria, and they are hungry",
+       "hi": "कम बैक्टीरिया, और वे भूखे हैं"
+      },
+      "tone": "r",
+      "p": {
+       "fed": 0
+      }
+     },
+     {
+      "label": {
+       "en": "With fibre",
+       "hi": "फाइबर मिला"
+      },
+      "text": {
+       "en": "They eat, grow and give back good acids",
+       "hi": "वे खाते हैं, बढ़ते हैं और अच्छे एसिड देते हैं"
+      },
+      "tone": "g",
+      "p": {
+       "fed": 1
+      }
+     }
+    ]
+   }
   },
   {
    "type": "vf-image-list",
@@ -625,7 +730,43 @@
       "hi": "नया पित्त बनाने के लिए लिवर खून से और कोलेस्ट्रॉल खींचता है।"
      }
     }
-   ]
+   ],
+   "sim": {
+    "name": "bowel",
+    "secs": 10,
+    "modes": [
+     {
+      "label": {
+       "en": "Without fibre",
+       "hi": "बिना फाइबर"
+      },
+      "text": {
+       "en": "Bile goes back to the liver and is used again",
+       "hi": "पित्त वापस लिवर में जाकर फिर काम आता है"
+      },
+      "tone": "r",
+      "p": {
+       "bile": 1,
+       "gel": 0
+      }
+     },
+     {
+      "label": {
+       "en": "With fibre",
+       "hi": "फाइबर के साथ"
+      },
+      "text": {
+       "en": "Gel catches some bile and carries it out",
+       "hi": "जेल कुछ पित्त पकड़कर बाहर ले जाता है"
+      },
+      "tone": "g",
+      "p": {
+       "bile": 1,
+       "gel": 1
+      }
+     }
+    ]
+   }
   },
   {
    "type": "vf-cards",
@@ -979,7 +1120,42 @@
       "hi": "जूस में ज़्यादातर फाइबर निकल जाता है, इसलिए शुगर तेज़ी से पहुँचती है।"
      }
     }
-   ]
+   ],
+   "sim": {
+    "name": "gut",
+    "secs": 10,
+    "modes": [
+     {
+      "label": {
+       "en": "Juice",
+       "hi": "जूस"
+      },
+      "text": {
+       "en": "Little fibre: sugar arrives fast",
+       "hi": "फाइबर कम: शुगर तेज़ी से आती है"
+      },
+      "tone": "r",
+      "p": {
+       "fruit": 0,
+       "juice": 1
+      }
+     },
+     {
+      "label": {
+       "en": "Whole fruit",
+       "hi": "पूरा फल"
+      },
+      "text": {
+       "en": "Fibre net: sugar arrives slowly",
+       "hi": "फाइबर की जाली: शुगर धीरे आती है"
+      },
+      "tone": "g",
+      "p": {
+       "fruit": 1
+      }
+     }
+    ]
+   }
   },
   {
    "type": "myths-facts",
@@ -1188,7 +1364,43 @@
       "hi": "किडनी या दिल की बीमारी हो तो डॉक्टर की बताई पानी की सीमा मानें।"
      }
     }
-   ]
+   ],
+   "sim": {
+    "name": "bowel",
+    "secs": 9,
+    "modes": [
+     {
+      "label": {
+       "en": "Too little water",
+       "hi": "पानी कम"
+      },
+      "text": {
+       "en": "Dry and stuck: a traffic jam",
+       "hi": "सूखा और अटका: ट्रैफ़िक जाम"
+      },
+      "tone": "r",
+      "p": {
+       "lump": 1,
+       "wet": 0
+      }
+     },
+     {
+      "label": {
+       "en": "Enough water",
+       "hi": "पूरा पानी"
+      },
+      "text": {
+       "en": "Soft and moving easily",
+       "hi": "नरम, और आसानी से चलता हुआ"
+      },
+      "tone": "b",
+      "p": {
+       "lump": 1,
+       "wet": 1
+      }
+     }
+    ]
+   }
   },
   {
    "type": "conclusion",

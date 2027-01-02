@@ -47,9 +47,13 @@
     W.vote = k => { W[k]++; renderSlide(); };
     W.hrs = null; W.stage = 0; W.cmp = 'short'; W.drink = 0; W.hour = 16; W.flip = {};
     W.pickHours = i => { W.hrs = +i; renderSlide(); };
-    W.pickStage = i => { W.stage = +i; renderSlide(); };
-    W.pickCmp = k => { W.cmp = k; renderSlide(); };
-    W.pickDrink = i => { W.drink = +i; renderSlide(); };
+    W.pickStage = i => { W.stage = +i; document.querySelectorAll('#slide-content .vs-seg').forEach((b, j) => { b.classList.toggle('on', j === W.stage); b.setAttribute('aria-pressed', j === W.stage); }); const s = bySl('sleep-cycle'); put('vs-stage', stageText(s)); simPut('#slide-content', BRAIN[W.stage]); };
+    const BRAIN = [{ act: .45, amp: .35, fq: 4, c: '#7dd3fc' }, { act: .35, amp: .5, fq: 3, sp: 1, c: '#818cf8' }, { act: .14, amp: 1, fq: 1, c: '#34d399' }, { act: .95, amp: .3, fq: 5, c: '#f472b6' }];
+    const stageText = s => { const k = s.stages[W.stage]; return `<h3 class="contrast-card-title">${L(k.title)}</h3><p>${L(k.desc)}</p><p class="vs-chip">🛠️ ${L(k.repair)}</p>`; };
+    const cmpOut = s => s.meters.map(m => `<div class="vs-meter"><span class="contrast-card-title">${L(m.label)}</span><div class="vs-bar"><i style="width:${m[W.cmp]}%;background:${W.cmp === 'short' ? '#be123c' : '#047857'}"></i></div><b>${L(m[W.cmp + 'Text'])}</b></div>`).join('');
+    W.pickCmp = k => { W.cmp = k; document.querySelectorAll('#slide-content [data-cmp]').forEach(b => { b.className = b.dataset.cmp === k ? 'on ' + (k === 'short' ? 'bad' : 'good') : ''; }); const s = bySl('sleep-compare'); document.querySelectorAll('#vs-cmp .vs-meter').forEach((e, i) => { const m = s.meters[i], b = e.querySelector('i'); b.style.width = m[k] + '%'; b.style.background = k === 'short' ? '#be123c' : '#047857'; e.querySelector('b').textContent = L(m[k + 'Text']); }); };
+    const cafP = () => ({ f: +Math.pow(.5, (23 - W.hour) / 5).toFixed(3), k: W.drink ? 1 : 0 });
+    W.pickDrink = i => { W.drink = +i; document.querySelectorAll('#slide-content [data-dr]').forEach(b => { b.className = +b.dataset.dr === W.drink ? 'on good' : ''; }); W.caf(W.hour); };
     W.flipCard = i => { W.flip[i] = !W.flip[i]; renderSlide(); };
     const clock = h => currentLang === 'hi' ? `${h < 12 ? 'सुबह' : h < 16 ? 'दोपहर' : h < 20 ? 'शाम' : 'रात'} ${h % 12 || 12} बजे` : `${h % 12 || 12} ${h < 12 ? 'AM' : 'PM'}`;
     W.cafOut = () => {
@@ -58,7 +62,7 @@
             <div class="vs-bar"><i style="width:${f * 100}%;background:${f > .4 ? '#be123c' : f > .2 ? '#b45309' : '#047857'}"></i></div>
             <p class="vs-msg">${d.emoji} ${clock(W.hour)}: ${f > .4 ? T('बहुत बाकी है। नींद हल्की हो सकती है।', 'A lot is left. Sleep may be lighter.') : f > .2 ? T('कुछ बाकी है। थोड़ा पहले पिएँ।', 'Some is left. Try drinking earlier.') : T('बेहतर समय।', 'A kinder time to drink it.')}</p>`;
     };
-    W.caf = v => { W.hour = +v; const o = document.getElementById('vs-caf'); if (o) o.innerHTML = W.cafOut(); const l = document.getElementById('vs-time'); if (l) l.textContent = clock(W.hour); };
+    W.caf = v => { W.hour = +v; const o = document.getElementById('vs-caf'); if (o) o.innerHTML = W.cafOut(); const l = document.getElementById('vs-time'); if (l) l.textContent = clock(W.hour); simPut('#slide-content', cafP()); };
     W.setSex = v => { W.sex = v; if (document.getElementById('vw-wv')) W.waist(); else W.lipid(); };
     W.lipid = function () {
         const v = id => parseFloat((document.getElementById(id) || {}).value), m = W.sex === 'm';
@@ -92,6 +96,7 @@
         const t = W.tsp, $ = id => document.getElementById(id);
         const jar = $('vf-jar-oil'); if (!jar) return;
         const y = 192 * (1 - t / 12);
+        simPut('#vf-oil', { t, g: W.kind === 'ghee' ? 1 : 0 });
         jar.style.transform = `translateY(${y}px)`;
         $('vf-pan-oil').style.transform = `scale(${Math.sqrt(t / 12).toFixed(3)})`;
         $('vf-pan-sheen').style.opacity = t ? 1 : 0;
@@ -110,6 +115,7 @@
     W.setKind = k => {
         W.kind = k;
         const box = document.getElementById('vf-oil'); if (!box) return;
+        simPut('#vf-oil', { t: W.tsp, g: k === 'ghee' ? 1 : 0 });
         box.style.setProperty('--oil', k === 'ghee' ? '#f3cf6b' : '#f2a900');
         box.querySelectorAll('[data-kind]').forEach(b => b.classList.toggle('on', b.dataset.kind === k));
     };
@@ -131,6 +137,62 @@
     /* 3D scene (classes/sim3d.js) drawn over a plain drawing, which stays for browsers without 3D */
     const sim = (name, p, alt) => `<div class="sim3 sim-${name}" data-sim="${name}" data-p='${JSON.stringify(p)}'>${alt}</div>`;
     const simSet = (box, p) => { const e = document.querySelector(box + ' .sim-on[data-sim]'); if (e) e.dataset.p = JSON.stringify(p); return !!e; };
+    /* like simSet, but also before the 3D engine has started */
+    const simPut = (box, p) => { const e = document.querySelector(box + ' [data-sim]'); if (e) e.dataset.p = JSON.stringify(Object.assign(JSON.parse(e.dataset.p), p)); };
+
+    /* ---------- live 3D picture: slide.sim = { name, at, p, secs, modes: [{ label, text, tone, p }] } ---------- */
+    const SP = {}, simList = s => [].concat((s && s.sim) || []), spP = (x, m) => Object.assign({ k: x.key }, x.p, m && m.p);
+    W.simPic = (s, path, alt) => {
+        const n = simList(s).findIndex(x => (x.at || 'image') === path); if (n < 0) return '';
+        const x = simList(s)[n], ms = x.modes || [], i = SP.slide === s ? SP[n] || 0 : 0;
+        const q = Object.assign({ key: n + '-' + x.name }, x);
+        return `<div class="sp" data-sp="${n}"><div class="sim3 sim-${x.name}" data-sim="${x.name}" data-p='${esc(JSON.stringify(spP(q, ms[i])))}'>${alt}</div>${ms.length ? `<div class="sp-bar"><p class="sp-text">${L(ms[i].text)}</p><div class="sp-btns">${ms.map((m, j) => `<button data-action="VWW.spGo" data-args="[${n},${j}]" aria-pressed="${i === j}" class="sp-b ${i === j ? 'on' : ''} t-${m.tone || 'g'}">${L(m.label)}</button>`).join('')}</div></div>` : ''}</div>`;
+    };
+    W.spGo = (n, i) => {
+        const s = slidesData[currentSlide], x = simList(s)[n], e = document.querySelector(`#slide-content [data-sp="${n}"]`); if (!x || !e) return;
+        SP.slide = s; SP[n] = i; e.querySelector('[data-sim]').dataset.p = JSON.stringify(spP(Object.assign({ key: n + '-' + x.name }, x), x.modes[i]));
+        const t = e.querySelector('.sp-text'); t.textContent = L(x.modes[i].text); t.style.animation = 'none'; void t.offsetWidth; t.style.animation = '';
+        e.querySelectorAll('.sp-b').forEach((b, j) => { b.classList.toggle('on', j === i); b.setAttribute('aria-pressed', j === i); });
+    };
+
+    /* ---------- autopilot: simulators play by themselves; any tap or drag hands over control ---------- */
+    const still = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
+    const ap = { t: 0, i: 0, on: !still, steps: null, at: null };
+    const btns = (sel, ms) => () => Array.from(document.querySelectorAll('#slide-content ' + sel), (_, i) => [() => { const b = document.querySelectorAll('#slide-content ' + sel)[i]; if (b) b.click(); }, ms]);
+    const slide2 = (fn, from, to, secs, by) => { const n = Math.round(Math.abs(to - from) / by), a = []; for (let i = 0; i <= n; i++) { const v = from + (to - from) * i / n; a.push([() => { fn(Math.round(v)); const r = document.querySelector('#slide-content input[type=range]'); if (r) r.value = Math.round(v); }, secs * 1000 / (n + 1)]); } return a; };
+    const wait = ms => [() => {}, ms];
+    const AUTO = {
+        'artery': () => [...slide2(v => W.artery(v), 0, 140, 11, 2), wait(3500), ...slide2(v => W.artery(v), 140, 0, 4, 4), wait(2000)],
+        'sugar-body': btns('[data-b]', 10000), 'sugar-limit': btns('[data-l]', 6000), 'sugar-inside': btns('button[data-p]', 6000), 'sugar-compare': btns('[data-m]', 7000),
+        'db-rise': btns('[data-rise]', 7000), 'db-resist': btns('[data-res]', 8000), 'db-body': btns('[data-org]', 5500), 'db-plate': btns('[data-pl]', 8000), 'db-med': btns('[data-med]', 10000),
+        'db-sugar': () => [...slide2(v => W.sugSet(v), 85, 260, 12, 2.5), wait(3500), ...slide2(v => W.sugSet(v), 260, 85, 4, 5), wait(2500)],
+        'db-belly': () => ['m', 'f'].flatMap(k => [[() => W.bellySex(k), 600], ...slide2(v => W.bellySet(v), 72, 112, 9, 1), wait(3000)]),
+        'db-remit': () => [...slide2(v => W.lostSet(v), 0, 20, 12, 1), wait(5000)],
+        'ms-sponge': btns('[data-act]', 8000), 'ms-arm': () => [0, 2, 5, 10].map(k => [() => { W.armKg(k); W.armGo(); }, 6600]),
+        'ms-heart': () => [...slide2(v => W.heartAge(v), 20, 80, 14, 5), wait(5000)], 'ms-age': () => [...slide2(v => W.agePick(v), 30, 90, 16, 5), wait(5000)],
+        'oil-counter': () => [...slide2(v => W.oil(v), 0, 12, 16, 1), wait(4000), ...slide2(v => W.oil(v), 12, 3, 4, 3), wait(6000)],
+        'sleep-cycle': btns('.vs-seg', 7500), 'sleep-compare': btns('[data-cmp]', 7000),
+        'caffeine': () => [...slide2(v => W.caf(v), 6, 22, 14, 1), wait(4000)]
+    };
+    const apStop = () => { clearTimeout(ap.t); ap.t = 0; };
+    const apRun = () => { apStop(); if (!ap.on || !ap.steps || !ap.steps.length || document.hidden) return; const x = ap.steps[ap.i++ % ap.steps.length]; x[0](); ap.t = setTimeout(apRun, x[1]); };
+    const apPill = () => { const b = document.querySelector('#slide-content .auto-pill'); if (b) { b.innerHTML = ap.on ? `<i aria-hidden="true"></i>⏸ ${T('अपने आप', 'Auto')}` : `▶ ${T('अपने आप चलाएँ', 'Play')}`; b.classList.toggle('live', ap.on); b.setAttribute('aria-label', ap.on ? T('अपने आप चलना रोकें', 'Stop auto play') : T('अपने आप चलाएँ', 'Start auto play')); } const c = document.getElementById('slide-content'); if (c) c.setAttribute('aria-live', ap.on && ap.steps ? 'off' : 'polite'); };
+    W.autoGo = () => { ap.on = !ap.on; apPill(); apStop(); if (ap.on) apRun(); };
+    const apStart = s => {
+        apStop(); ap.steps = null; if (!s || (typeof isEditMode !== 'undefined' && isEditMode)) { apPill(); return; }
+        const own = AUTO[s.type], pics = simList(s).map((x, n) => [x, n]).filter(q => (q[0].modes || []).length > 1);
+        if (own) ap.steps = own(); else if (pics.length) { const m = Math.max(...pics.map(q => q[0].modes.length)); ap.steps = Array.from({ length: m }, (_, i) => [() => pics.forEach(([x, n]) => W.spGo(n, i % x.modes.length)), (pics[0][0].secs || 8) * 1000]); }
+        if (ap.at !== s) { ap.at = s; ap.on = !still; ap.i = 0; }
+        if (!ap.steps || !ap.steps.length) { ap.steps = null; apPill(); return; }
+        const root = document.getElementById('slide-content'), r = root.querySelector('input[type=range]');
+        const box = root.querySelector('.sp-btns,.vs-toggle,.vf-ctl') || (r && r.parentElement) || root.querySelector('.vs-track') || root.firstElementChild;
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'auto-pill'; b.dataset.action = 'VWW.autoGo'; (box.tagName === 'LABEL' || box.classList.contains('vs-track') ? box.parentElement.insertBefore(b, box) : box.appendChild(b)); apPill();
+        ap.t = setTimeout(apRun, pics.length || own && s.type !== 'artery' ? 900 : 1600);
+    };
+    const mine = e => { const t = e.target; if (e.isTrusted && ap.on && ap.steps && t.closest && t.closest('#slide-content') && t.closest('button,input,select') && !t.closest('.auto-pill')) { ap.on = false; apStop(); apPill(); } };
+    ['click', 'input'].forEach(k => document.addEventListener(k, mine, true));
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && ap.on && ap.steps) apRun(); });
+    document.addEventListener('vwsim', () => { clearTimeout(ap.f); ap.f = setTimeout(() => window.VWFit && VWFit(), 60); });
     const put = (id, html) => { const e = document.getElementById(id); if (e) e.innerHTML = html; };
     /* the 3D engine is fetched only when a slide needs it */
     let simTag;
@@ -397,7 +459,7 @@
     W.plateOut = s => {
         const o = W.plate === 'old', k = s.plates[o ? 0 : 1], seg = (a, b, c) => { const P = t => `${(200 + 158 * Math.cos((t - .25) * 2 * Math.PI)).toFixed(1)} ${(200 + 158 * Math.sin((t - .25) * 2 * Math.PI)).toFixed(1)}`; return `<path d="M200 200L${P(a)}A158 158 0 ${b - a > .5 ? 1 : 0} 1 ${P(b)}Z" fill="${c}" stroke="#fff" stroke-width="6"/>`; };
         const pt = (t, r) => [200 + r * Math.cos((t - .25) * 2 * Math.PI), 200 + r * Math.sin((t - .25) * 2 * Math.PI)], em = (e, t, r) => { const q = pt(t, r); return `<text x="${q[0].toFixed(0)}" y="${(q[1] + 18).toFixed(0)}" text-anchor="middle" style="font-size:54px">${e}</text>`; };
-        return `<svg viewBox="0 0 400 400" class="db-plate" role="img" aria-label="${esc(L(k.text))}"><circle cx="200" cy="200" r="192" fill="#e2e8f0" stroke="#94a3b8" stroke-width="5"/>${o ? seg(0, .75, '#fbbf24') + seg(.75, .88, '#f97316') + seg(.88, 1, '#22c55e') + em('🍚', .15, 92) + em('🫓', .36, 96) + em('🥔', .59, 96) + em('🥣', .815, 108) + `<text x="162" y="90" text-anchor="middle" style="font-size:30px">🥒</text>` : seg(0, .5, '#22c55e') + seg(.5, .75, '#f97316') + seg(.75, 1, '#fbbf24') + em('🥗', .12, 98) + em('🥦', .26, 100) + em('🥬', .4, 98) + em('🥣', .565, 100) + em('🥛', .69, 100) + em('🫓', .875, 96)}</svg>
+        return `<div class="db-thali">${sim('thali', { smart: o ? 0 : 1 }, `<svg viewBox="0 0 400 400" class="db-plate" role="img" aria-label="${esc(L(k.text))}"><circle cx="200" cy="200" r="192" fill="#e2e8f0" stroke="#94a3b8" stroke-width="5"/>${o ? seg(0, .75, '#fbbf24') + seg(.75, .88, '#f97316') + seg(.88, 1, '#22c55e') + em('🍚', .15, 92) + em('🫓', .36, 96) + em('🥔', .59, 96) + em('🥣', .815, 108) + `<text x="162" y="90" text-anchor="middle" style="font-size:30px">🥒</text>` : seg(0, .5, '#22c55e') + seg(.5, .75, '#f97316') + seg(.75, 1, '#fbbf24') + em('🥗', .12, 98) + em('🥦', .26, 100) + em('🥬', .4, 98) + em('🥣', .565, 100) + em('🥛', .69, 100) + em('🫓', .875, 96)}</svg>`)}</div>
             <div class="db-bside"><div class="db-legend">${k.parts.map(p => `<p class="accent-box contrast-card-title"><b>${p.pct}%</b>${L(p.text)}</p>`).join('')}</div><div class="sg-curve accent-box"><p class="contrast-card-title">${T('खाने के बाद ब्लड शुगर', 'Blood sugar after the meal')}</p><svg viewBox="0 0 400 130" aria-hidden="true"><rect x="0" y="62" width="400" height="44" fill="#bbf7d0" opacity=".6"/><path pathLength="100" class="sg-line" stroke="${o ? '#e11d48' : '#059669'}" d="${o ? 'M8 98C60 98 80 12 140 12S260 78 392 88' : 'M8 98C60 98 80 56 140 56S260 92 392 98'}"/></svg><small class="muted-text">${T('समझाने के लिए चित्र, माप नहीं', 'A picture to explain, not a measurement')}</small></div></div>`;
     };
     W.plateGo = k => { W.plate = k; dbMark('data-pl', k); put('db-plate', W.plateOut(bySl('db-plate'))); };
@@ -438,23 +500,25 @@
     }
     function fitBox() {
         const box = document.getElementById('slide-content');
-        if (!FATS || !box) return;
+        if (!box) return;
         box.style.zoom = '';
-        if (document.body.classList.contains('vt-wide')) return;
+        if (box.querySelector('.vt-card')) return; /* before/after photos are sized in CSS */
         if (box.querySelector('img[src*="/img/classes/water/"], img[src*="/img/classes/sleep/"]')) return; /* infographic slides are sized in CSS */
         const kids = [...box.children].filter(k => k.offsetParent !== null || k.getBoundingClientRect().height);
         if (window.innerWidth < 1024 || typeof isEditMode !== 'undefined' && isEditMode || !kids.length || !slide_ok(kids)) return;
         const cs = getComputedStyle(box), pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
         const avail = box.clientHeight - pad - 6;
         const prev = box.style.justifyContent; box.style.justifyContent = 'flex-start';
-        const need = z => { box.style.zoom = z; const a = kids[0].getBoundingClientRect(), b = kids[kids.length - 1].getBoundingClientRect(); return (b.bottom - a.top) / z; };
-        let lo = 0.7, hi = 1.7;
+        /* layout boxes, not getBoundingClientRect: the entrance animation must not change the result */
+        const flat = kids.every(k => typeof k.offsetTop === 'number');
+        const need = z => { box.style.zoom = z; const a = kids[0], b = kids[kids.length - 1]; if (flat) return b.offsetTop + b.offsetHeight - a.offsetTop; const p = a.getBoundingClientRect(), q = b.getBoundingClientRect(); return (q.bottom - p.top) / z; };
+        let lo = 0.62, hi = FATS ? 1.7 : 1;
         for (let i = 0; i < 9; i++) { const m = (lo + hi) / 2; if (need(m) * m <= avail) lo = m; else hi = m; }
         box.style.justifyContent = prev;
         box.style.zoom = lo.toFixed(3);
     }
     const slide_ok = kids => kids.length;
-    let vfT; window.addEventListener('resize', () => { clearTimeout(vfT); vfT = setTimeout(() => { if (typeof renderSlide === 'function' && FATS) VWFit(); }, 150); });
+    let vfT; window.addEventListener('resize', () => { clearTimeout(vfT); vfT = setTimeout(() => { if (typeof renderSlide === 'function') VWFit(); }, 150); });
     window.VWFit = VWFit;
 
     /* ---------- before / after testimonial: auto slideshow ---------- */
@@ -527,29 +591,27 @@
             </div>
             <p class="vs-react primary-text">${W.hrs === null ? '👆' : L(s.options[W.hrs].reaction)}</p>`,
 
-        'sleep-cycle': (s, c) => { const k = s.stages[W.stage]; return `${head(s, c)}
+        'sleep-cycle': (s, c) => `${head(s, c)}
             <div class="vs-track anim-item anim-delay-1">
                 ${s.stages.map((x, i) => `<button data-action="VWW.pickStage" data-args="[${i}]" aria-pressed="${W.stage === i}" class="vs-seg vs-c${i} ${W.stage === i ? 'on' : ''}" style="flex:${Math.max(parseInt(x.share, 10), 14)}"><b>${x.short}</b><span>${x.share}</span></button>`).join('')}
             </div>
-            <div class="vs-panel accent-box anim-item anim-delay-2"><h3 class="contrast-card-title">${L(k.title)}</h3><p>${L(k.desc)}</p><p class="vs-chip">🛠️ ${L(k.repair)}</p></div>`; },
+            <div class="vs-duo anim-item anim-delay-2"><div class="sp-solo">${sim('brain', BRAIN[W.stage], '<span class="sp-emo" aria-hidden="true">🧠</span>')}</div><div class="vs-panel accent-box" id="vs-stage">${stageText(s)}</div></div>`,
 
         'sleep-compare': (s, c) => `${head(s, c)}
             <div class="vs-toggle anim-item">
-                <button data-action="VWW.pickCmp" data-arg="short" class="${W.cmp === 'short' ? 'on bad' : ''}">😵 ${T('5.5 घंटे', '5.5 hours')}</button>
-                <button data-action="VWW.pickCmp" data-arg="full" class="${W.cmp === 'full' ? 'on good' : ''}">😴 ${T('8.5 घंटे', '8.5 hours')}</button>
+                <button data-action="VWW.pickCmp" data-arg="short" data-cmp="short" class="${W.cmp === 'short' ? 'on bad' : ''}">😵 ${T('5.5 घंटे', '5.5 hours')}</button>
+                <button data-action="VWW.pickCmp" data-arg="full" data-cmp="full" class="${W.cmp === 'full' ? 'on good' : ''}">😴 ${T('8.5 घंटे', '8.5 hours')}</button>
             </div>
-            <div class="vs-meters anim-item anim-delay-1">
-                ${s.meters.map(m => `<div class="vs-meter"><span class="contrast-card-title">${L(m.label)}</span><div class="vs-bar"><i style="width:${m[W.cmp]}%;background:${W.cmp === 'short' ? '#be123c' : '#047857'}"></i></div><b>${L(m[W.cmp + 'Text'])}</b></div>`).join('')}
-            </div>
+            <div id="vs-cmp" class="vs-meters anim-item anim-delay-1">${cmpOut(s)}</div>
             <p class="text-center text-sm muted-text font-semibold mt-2">${L(s.note)}</p>`,
 
         'caffeine': (s, c) => `${head(s, c)}
-            <div class="vs-caf accent-box anim-item anim-delay-1">
-                <div class="vs-toggle">${s.drinks.map((d, i) => `<button data-action="VWW.pickDrink" data-args="[${i}]" class="${W.drink === i ? 'on good' : ''}">${d.emoji} ${L(d.label)}</button>`).join('')}</div>
+            <div class="vs-duo anim-item anim-delay-1"><div class="sp-solo">${sim('cup', cafP(), '<span class="sp-emo" aria-hidden="true">☕</span>')}</div><div class="vs-caf accent-box">
+                <div class="vs-toggle">${s.drinks.map((d, i) => `<button data-action="VWW.pickDrink" data-args="[${i}]" data-dr="${i}" class="${W.drink === i ? 'on good' : ''}">${d.emoji} ${L(d.label)}</button>`).join('')}</div>
                 <p class="vs-msg">${T('कब पी?', 'When did you drink it?')} <b id="vs-time">${clock(W.hour)}</b></p>
                 <input type="range" min="6" max="22" value="${W.hour}" aria-label="${T('समय', 'Time')}" data-input-action="VWW.caf" data-args='["$value"]' class="vs-slider">
                 <div id="vs-caf">${W.cafOut()}</div>
-            </div>
+            </div></div>
             <p class="text-center text-sm muted-text font-semibold mt-2">${L(s.note)}</p>`,
 
         'flip-cards': (s, c) => `${head(s, c)}
@@ -615,7 +677,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div class="vf-scene">
                         <p class="vf-cap">${T('रसोई: जार और कढ़ाई', 'Kitchen: jar and pan')}</p>
-                        <div class="flex items-end justify-center gap-2 sm:gap-4">
+                        ${sim('oil', { t: W.tsp, g: W.kind === 'ghee' ? 1 : 0 }, `<div class="flex items-end justify-center gap-2 sm:gap-4">
                             <svg id="vf-jar-svg" viewBox="0 0 230 300" class="vf-jar" role="img" aria-label="${T('तेल का जार', 'Oil jar')}">
                                 <defs><clipPath id="vf-jc"><rect x="44" y="74" width="132" height="192" rx="22"/></clipPath>
                                 <linearGradient id="vf-og" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--oil)"/><stop offset="1" stop-color="var(--oil)" stop-opacity=".78"/></linearGradient></defs>
@@ -637,7 +699,7 @@
                                 <circle id="vf-pan-oil" class="vf-pan-oil" cx="100" cy="100" r="72" fill="var(--oil)" opacity=".92"/>
                                 <g id="vf-pan-sheen" class="vf-pan-sheen"><ellipse cx="78" cy="78" rx="26" ry="12" fill="#fff" opacity=".45" transform="rotate(-35 78 78)"/></g>
                             </svg>
-                        </div>
+                        </div>`)}
                     </div>
                     <div class="vf-table">
                         <p class="vf-cap" style="color:#fde68a">${T('मेज़ पर आपके चम्मच', 'Your spoons on the table')} <b id="vf-table-n" style="color:#fff"></b></p>
@@ -787,7 +849,7 @@
 
         'db-resist': (s, c) => `${head(s, c)}<div class="vs-toggle db-tg anim-item">${s.stages.map((k, i) => `<button data-action="VWW.resGo" data-args="[${i}]" data-res="${i}" aria-pressed="${W.res === i}" class="${W.res === i ? 'on' : ''}">${i + 1}. ${L(k.title)}</button>`).join('')}</div><div id="db-resist" class="anim-item anim-delay-1">${W.resOut(s)}</div>`,
 
-        'db-reason': (s, c) => `${head(s, c)}<div class="db-reason" style="--c:${s.hue}"><div class="db-pic anim-item">${s.image ? c.renderReplaceableImage(s.image, currentSlide, 'image', esc(L(s.title))) : `<div class="db-emo">${s.scene.map((e, i) => `<span style="--i:${i}">${e}</span>`).join('')}</div>`}<b>${s.num}</b></div>
+        'db-reason': (s, c) => `${head(s, c)}<div class="db-reason" style="--c:${s.hue}"><div class="db-pic anim-item">${s.image ? c.renderReplaceableImage(s.image, currentSlide, 'image', esc(L(s.title))) : (e => W.simPic(s, 'image', e) || e)(`<div class="db-emo">${s.scene.map((e, i) => `<span style="--i:${i}">${e}</span>`).join('')}</div>`)}<b>${s.num}</b></div>
             <div class="db-rside"><ol class="db-chain anim-item anim-delay-1">${s.chain.map((k, i) => `<li style="--i:${i}"><span>${k.emoji}</span><p>${L(k.text)}</p></li>`).join('')}</ol>
             <div class="db-rfoot anim-item anim-delay-2"><p class="db-fact"><b>${L(s.fact.title)}</b><span>${L(s.fact.desc)}</span></p><p class="db-fix"><b>✅ ${T('आज से करें', 'Start today')}</b><span>${L(s.fix)}</span></p></div></div></div>`,
 
@@ -860,7 +922,7 @@
         _after: function (slide) {
             simLoad();
             if (PLAIN) document.body.classList.toggle('vt-wide', !!slide && slide.type === 'transformation');
-            vtStop(); msStop();
+            vtStop(); msStop(); apStart(slide);
             if (slide && slide.type === 'transformation') vtStart();
             if (!slide) { VWFit(); return; }
             setTimeout(VWFit, 0);

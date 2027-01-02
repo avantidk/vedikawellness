@@ -1,20 +1,20 @@
 import { T, V, clamp, mix, ss, rnd, ease, calm, wet, glowMat, halo, add, smin, smax, caps, ell, sdfMesh, tube, Human, SCENES } from './core.js';
-const TAU = Math.PI * 2, M = new T.Matrix4(), Q = new T.Quaternion(), E3 = new T.Euler(), S3 = V(1, 1, 1), P3 = V(0, 0, 0);
-const put = (im, i, x, y, z, rx, ry, rz, s) => { E3.set(rx, ry, rz); Q.setFromEuler(E3); M.compose(P3.set(x, y, z), Q, S3.setScalar(Math.max(s, 1e-4))); im.setMatrixAt(i, M); };
-const instanced = (sc, geo, mat, n) => { const m = new T.InstancedMesh(geo, mat, n); m.frustumCulled = false; for (let i = 0; i < n; i++) put(m, i, 0, -99, 0, 0, 0, 0, 0); sc.add(m); return m; };
+export const TAU = Math.PI * 2; const M = new T.Matrix4(), Q = new T.Quaternion(), E3 = new T.Euler(), S3 = V(1, 1, 1), P3 = V(0, 0, 0);
+export const put = (im, i, x, y, z, rx, ry, rz, s) => { E3.set(rx, ry, rz); Q.setFromEuler(E3); M.compose(P3.set(x, y, z), Q, S3.setScalar(Math.max(s, 1e-4))); im.setMatrixAt(i, M); };
+export const instanced = (sc, geo, mat, n) => { const m = new T.InstancedMesh(geo, mat, n); m.frustumCulled = false; for (let i = 0; i < n; i++) put(m, i, 0, -99, 0, 0, 0, 0, 0); sc.add(m); return m; };
 
 /* ---------- small parts ---------- */
-const rbcGeo = () => { const p = [], N = 16, th = r => .5 * Math.sqrt(Math.max(0, 1 - r * r)) * (.207 + 2.003 * r * r - 1.123 * r ** 4); for (let i = 0; i <= N; i++) { const r = Math.sin(i / N * Math.PI / 2); p.push(new T.Vector2(Math.max(r, .0001), -th(r))); } for (let i = N - 1; i >= 0; i--) { const r = Math.sin(i / N * Math.PI / 2); p.push(new T.Vector2(Math.max(r, .0001), th(r))); } return new T.LatheGeometry(p, 26); };
-const rbcMat = () => new T.MeshPhysicalMaterial({ color: '#c8101c', roughness: .42, clearcoat: .5, clearcoatRoughness: .35, sheen: 1, sheenColor: new T.Color('#ff6b5e'), sheenRoughness: .45, emissive: '#4a0206', emissiveIntensity: .6 });
+export const rbcGeo = () => { const p = [], N = 16, th = r => .5 * Math.sqrt(Math.max(0, 1 - r * r)) * (.207 + 2.003 * r * r - 1.123 * r ** 4); for (let i = 0; i <= N; i++) { const r = Math.sin(i / N * Math.PI / 2); p.push(new T.Vector2(Math.max(r, .0001), -th(r))); } for (let i = N - 1; i >= 0; i--) { const r = Math.sin(i / N * Math.PI / 2); p.push(new T.Vector2(Math.max(r, .0001), th(r))); } return new T.LatheGeometry(p, 26); };
+export const rbcMat = () => new T.MeshPhysicalMaterial({ color: '#c8101c', roughness: .42, clearcoat: .5, clearcoatRoughness: .35, sheen: 1, sheenColor: new T.Color('#ff6b5e'), sheenRoughness: .45, emissive: '#4a0206', emissiveIntensity: .6 });
 /* glucose: a six-sided ring with small side balls */
-const merge = gs => { const P = [], N = [], I = []; gs.forEach(g => { g = g.index ? g : g; const b = P.length / 3, p = g.attributes.position.array, n = g.attributes.normal.array; for (let i = 0; i < p.length; i++) { P.push(p[i]); N.push(n[i]); } const ix = g.index ? g.index.array : Array.from({ length: p.length / 3 }, (_, i) => i); for (const i of ix) I.push(i + b); }); const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); g.setIndex(I); return g; };
-const gluGeo = () => { const a = []; for (let i = 0; i < 6; i++) { const t = i * TAU / 6, s = new T.IcosahedronGeometry(.44, 2); s.translate(Math.cos(t) * .7, Math.sin(t) * .7, i % 2 ? .14 : -.14); a.push(s); } return merge(a); };
-const gluMat = () => new T.MeshPhysicalMaterial({ color: '#ffd873', emissive: '#f08c00', emissiveIntensity: .7, roughness: .2, clearcoat: 1 });
+export const merge = gs => { const P = [], N = [], I = []; gs.forEach(g => { g = g.index ? g : g; const b = P.length / 3, p = g.attributes.position.array, n = g.attributes.normal.array; for (let i = 0; i < p.length; i++) { P.push(p[i]); N.push(n[i]); } const ix = g.index ? g.index.array : Array.from({ length: p.length / 3 }, (_, i) => i); for (const i of ix) I.push(i + b); }); const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); g.setIndex(I); return g; };
+export const gluGeo = () => { const a = []; for (let i = 0; i < 6; i++) { const t = i * TAU / 6, s = new T.IcosahedronGeometry(.44, 2); s.translate(Math.cos(t) * .7, Math.sin(t) * .7, i % 2 ? .14 : -.14); a.push(s); } return merge(a); };
+export const gluMat = () => new T.MeshPhysicalMaterial({ color: '#ffd873', emissive: '#f08c00', emissiveIntensity: .7, roughness: .2, clearcoat: 1 });
 const keyGeo = () => { const t = new T.TorusGeometry(.42, .15, 10, 24), s = new T.CylinderGeometry(.12, .12, 1.3, 10), b = new T.BoxGeometry(.34, .14, .16), b2 = b.clone(), c = new T.TorusGeometry(.16, .06, 8, 16); s.translate(0, -.95, 0); b.translate(.2, -1.2, 0); b2.translate(.2, -1.48, 0); c.translate(0, .62, 0); return merge([t, s, b, b2, c]); };
 const keyMat = () => new T.MeshStandardMaterial({ color: '#ffd24a', metalness: .85, roughness: .22, emissive: '#b45309', emissiveIntensity: .5 });
 
 /* ---------- blood vessel cut open along its length ---------- */
-class Vessel {
+export class Vessel {
     constructor(sc, { L = 7, R = 1.5, n = 60, y = 0, glu = 110, thick = .24, seg = 90 } = {}) {
         Object.assign(this, { L, R, n, y, thick, seg, pl: -1 }); this.g = new T.Group(); this.g.position.y = y; sc.add(this.g);
         this.wall = new T.Mesh(new T.BufferGeometry(), new T.MeshPhysicalMaterial({ vertexColors: true, roughness: .42, clearcoat: .6, clearcoatRoughness: .3, side: T.DoubleSide })); this.g.add(this.wall); this.build(0);
@@ -45,7 +45,7 @@ class Vessel {
 /* ---------- organs ---------- */
 const G = {}, memo = (k, f) => G[k] || (G[k] = f()); /* geometry cache (never disposed data, rebuilt by three when needed) */
 const n3 = (x, y, z) => Math.sin(x * 1.7 + y * 2.3) * Math.sin(y * 1.9 - z * 2.1) * Math.sin(z * 1.6 + x * 1.3);
-const organ = {
+export const organ = {
     liver: (q = .05) => memo('liver' + q, () => sdfMesh((x, y, z) => { let d = smin(ell(x, y, z, [-.42, -.02, 0], [.82, .62, .5]), ell(x, y, z, [.5, .16, .06], [.74, .3, .3]), .3); d = smax(d, -(y + .34 + .42 * (x + .1) * -.55 + z * .12), .16); d = smax(d, -caps(x, y, z, [.13, .9, .55], [.16, -.6, .42], .035), .07); return d + n3(x * 2, y * 2, z * 2) * .015; }, [-1.5, -.95, -.75], [1.45, .85, .75], q, (x, y, z, a, b) => (b < -.35 ? '#7c2318' : n3(x * 9, y * 9, z * 9) > .2 ? '#98331f' : '#8c2b1c'))),
     gall: () => memo('gall', () => sdfMesh((x, y, z) => smin(ell(x, y, z, [0, 0, 0], [.13, .24, .13]), caps(x, y, z, [0, .2, 0], [.08, .36, -.05], .04), .1), [-.3, -.4, -.3], [.3, .5, .3], .035)),
     pancreas: () => memo('pan', () => sdfMesh((x, y, z) => { let d = caps(x, y, z, [-1, -.18, 0], [-.45, .02, .1], .42, .3); d = smin(d, caps(x, y, z, [-.45, .02, .1], [.45, .16, .04], .3, .26), .2); d = smin(d, caps(x, y, z, [.45, .16, .04], [1.3, .36, -.1], .26, .15), .2); d = smin(d, caps(x, y, z, [-1.05, -.3, 0], [-.72, -.62, 0], .3, .2), .2); return d - .05 * Math.abs(Math.sin(x * 10 + y * 3) * Math.sin(y * 11 - x * 2) * Math.sin(z * 10 + x * 4)) - .02 * Math.sin(x * 23) * Math.sin(y * 21) * Math.sin(z * 22); }, [-1.7, -1.05, -.65], [1.65, .8, .65], .048, (x, y, z) => (Math.sin(x * 10 + y * 3) * Math.sin(y * 11 - x * 2) * Math.sin(z * 10 + x * 4) ** 2 > .1 ? '#f6bd84' : '#e39a5f'))),
@@ -124,8 +124,8 @@ SCENES.cell = sc => {
 };
 
 /* ---------- 3. inside the body ---------- */
-const glass = (o = {}) => new Human({ base: '#1b4d6b', dark: '#02111d', rim: '#8fe3ff', ...o, u: { uGhost: 1, uMus: .35, uAlpha: .1, ...(o.u || {}) } });
-function insides(sc) {
+export const glass = (o = {}) => new Human({ base: '#1b4d6b', dark: '#02111d', rim: '#8fe3ff', ...o, u: { uGhost: 1, uMus: .35, uAlpha: .1, ...(o.u || {}) } });
+export function insides(sc) {
     const g = new T.Group(); sc.add(g); const o = {}, q = (k, geo, col, x, y, z, s, e = {}) => { const m = o[k] = add(g, geo, wet(col, e), x, y, z); m.scale.setScalar(s); m.userData.s = s; return m; }, vc = { vertexColors: true };
     q('brain', organ.brain(), '#ffffff', 0, 1.715, .012, .115, vc); q('heart', organ.heart(.06), '#ffffff', .022, 1.3, .03, .062, vc); q('liver', organ.liver(.07), '#ffffff', -.035, 1.155, .028, .112, vc); q('stomach', organ.stomach(), '#ffffff', .035, 1.125, .034, .1, vc); q('gut', organ.gut(), '#f2a7a0', 0, 1.0, .028, .125); q('colon', organ.colon(), '#d98a7c', 0, 1.0, .03, .128);
     q('kidL', organ.kidney(), '#ffffff', .066, 1.09, -.045, .09, vc); q('kidR', organ.kidney(), '#ffffff', -.066, 1.08, -.045, .09, vc).rotation.y = Math.PI; o.pan = q('pan', organ.pancreas(), '#ffffff', .01, 1.085, -.012, .052, vc);
@@ -178,7 +178,7 @@ SCENES.gut = sc => {
             const num = p.fruit ? 16 : 60, sp = p.fruit ? .07 : .2; for (let i = 0; i < n; i++) { on[i] = ease(on[i], i < num ? 1 : 0, dt, 3); const u = (t * sp + i / num) % 1, w = p.fruit ? i % 2 : [2, 1, 2, 2, 0][i % 5], a = u < .55 ? inP.getPoint(u / .55) : outP[w].getPoint((u - .55) / .45); put(gl, i, a.x + (rnd(i) - .5) * .024, a.y + (rnd(i + 3) - .5) * .024, a.z + (rnd(i + 6) - .5) * .024, t + i, t * 2, 0, .0085 * on[i] * ss(0, .03, u) * ss(1, .96, u)); } gl.instanceMatrix.needsUpdate = true;
             const P = p.fruit ? [.9, .6, 0] : [.15, .7, 1]; gh.forEach((h, i) => { h.material.opacity = ease(h.material.opacity, P[i] * (.6 + .3 * Math.sin(t * 4 + i)), dt, 4); h.scale.setScalar(i === 2 ? .3 : .2); }); o.liver.material.emissive.set('#f97316'); o.liver.material.emissiveIntensity = (1 - f) * .25;
         },
-        labels: p => [{ p: V(-.3, 1.42, .15), en: p.fruit ? 'Whole fruit' : 'Sugary drink', hi: p.fruit ? 'पूरा फल' : 'मीठी ड्रिंक', c: '#fff' }, { p: V(.34, 1.13, .1), en: p.fruit ? 'Fibre = brake' : 'No brake', hi: p.fruit ? 'फाइबर = ब्रेक' : 'कोई ब्रेक नहीं', c: p.fruit ? '#86efac' : '#fca5a5' }, { p: arm.clone().add(V(.13, .06, 0)), en: 'Muscles', hi: 'मसल्स', c: '#86efac' }, { p: V(-.3, 1.17, .1), en: 'Liver', hi: 'लिवर', c: '#fdba74' }, { p: V(-.3, .95, .1), en: 'Fat store', hi: 'चर्बी', c: '#fde047', o: p.fruit ? .45 : 1 }]
+        labels: p => [{ p: V(-.3, 1.42, .15), en: p.fruit ? 'Whole fruit' : p.juice ? 'Fruit juice' : 'Sugary drink', hi: p.fruit ? 'पूरा फल' : p.juice ? 'फलों का जूस' : 'मीठी ड्रिंक', c: '#fff' }, { p: V(.34, 1.13, .1), en: p.fruit ? 'Fibre = brake' : 'No brake', hi: p.fruit ? 'फाइबर = ब्रेक' : 'कोई ब्रेक नहीं', c: p.fruit ? '#86efac' : '#fca5a5' }, { p: arm.clone().add(V(.13, .06, 0)), en: 'Muscles', hi: 'मसल्स', c: '#86efac' }, { p: V(-.3, 1.17, .1), en: 'Liver', hi: 'लिवर', c: '#fdba74' }, { p: V(-.3, .95, .1), en: 'Fat store', hi: 'चर्बी', c: '#fde047', o: p.fruit ? .45 : 1 }]
     };
 };
 /* metformin calms the liver */
@@ -189,7 +189,7 @@ SCENES.liver = sc => {
 };
 
 /* ---------- 4. muscles ---------- */
-const flesh = (o = {}) => new Human({ base: '#c2392f', dark: '#3a0709', rim: '#ffb39c', ...o, u: { uReal: 1, uMus: 1, ...(o.u || {}) } });
+export const flesh = (o = {}) => new Human({ base: '#c2392f', dark: '#3a0709', rim: '#ffb39c', ...o, u: { uReal: 1, uMus: 1, ...(o.u || {}) } });
 SCENES.arm = sc => {
     const H = flesh({ shape: { strong: 1.5 }, u: { uHi: 5, uHi2: 6.5 } }); sc.add(H.root); H.u.uBase.value.set('#9c4a42');
     const db = new T.Group(); sc.add(db); const met = new T.MeshStandardMaterial({ color: '#cbd5e1', metalness: .95, roughness: .25 }), blk = new T.MeshStandardMaterial({ color: '#1f2937', roughness: .5, metalness: .4 }); const bar = add(db, new T.CylinderGeometry(.013, .013, .3, 20), met); bar.rotation.z = Math.PI / 2; const pl = [-1, 1].flatMap(s => [0, 1, 2].map(j => { const m = add(db, new T.CylinderGeometry(.062, .062, .022, 6 + 34), blk, s * (.085 + j * .024)); m.rotation.z = Math.PI / 2; return m; })); let b = .2, kg = 5;
@@ -204,7 +204,7 @@ SCENES.arm = sc => {
 };
 SCENES.chair = sc => {
     const H = flesh({ shape: { strong: 1 }, u: { uHi: 23, uHi2: 24.5 } }); sc.add(H.root); H.u.uBase.value.set('#b04a40'); H.u.uHi2C.value.set('#ff3b1f'); const wood = new T.MeshStandardMaterial({ color: '#a8703a', roughness: .5 }), ch = new T.Group(); sc.add(ch); add(ch, new T.BoxGeometry(.44, .04, .42), wood, 0, .43, -.34); add(ch, new T.BoxGeometry(.44, .34, .035), wood, 0, .82, -.55); [[-.2, -.15], [.2, -.15], [-.2, -.54], [.2, -.54]].forEach(([x, z], i) => add(ch, new T.BoxGeometry(.035, i > 1 ? .98 : .43, .035), wood, x, i > 1 ? .49 : .215, z)); const fl = add(sc, new T.CircleGeometry(.75, 50), new T.MeshStandardMaterial({ color: '#0f766e', transparent: true, opacity: .35, roughness: .8 }), 0, .001, -.1); fl.rotation.x = -Math.PI / 2; let u = 0;
-    return { fov: 24, view: () => [1.35, 1.98, 0, .92, -.95, .08], tick(p, dt, t) { const tgt = p.on ? .5 - .5 * Math.cos(t * 2.1) : .5 - .5 * Math.cos(t * 1.1); u = ss(.05, .95, tgt); const k = 1 - u, B = H.bones, lean = Math.sin(k * Math.PI) * .55 + k * .08; B.Pelvis.position.set(0, mix(56, 89.5, u), mix(-34, 0, u)); H.rot('Spine', lean, 0, 0); H.rot('Head', -lean * .5, 0, 0); for (const s of [1, -1]) { const q = new T.Quaternion().setFromEuler(new T.Euler(-lean, 0, 0)); void q; H.leg(s, V(s * 11.5, 10.2, -1.5), V(s * .12, .1, 1)); H.arm(s, B.Pelvis.position.clone().add(V(-s * 11, mix(38, 40, u), 24 + lean * 24)), V(s * .9, -.6, -.1)); } const w = Math.sin(k * Math.PI); H.u.uHiK.value = H.u.uHi2K.value = .25 + .75 * w; H.u.uT.value = t; }, labels: () => [{ p: H.at('R_Thigh').lerp(H.at('R_Calf'), .5).add(V(-.22, .05, .1)), en: 'Thigh muscles', hi: 'जाँघ की मसल्स', c: '#fca5a5' }] };
+    return { fov: 24, view: () => [1.35, 1.98, 0, .92, -.95, .08], tick(p, dt, t) { const tgt = p.sit ? 0 : p.on ? .5 - .5 * Math.cos(t * 2.1) : .5 - .5 * Math.cos(t * 1.1); u = ss(.05, .95, tgt); const k = 1 - u, B = H.bones, lean = Math.sin(k * Math.PI) * .55 + k * .08; B.Pelvis.position.set(0, mix(56, 89.5, u), mix(-34, 0, u)); H.rot('Spine', lean, 0, 0); H.rot('Head', -lean * .5, 0, 0); for (const s of [1, -1]) { const q = new T.Quaternion().setFromEuler(new T.Euler(-lean, 0, 0)); void q; H.leg(s, V(s * 11.5, 10.2, -1.5), V(s * .12, .1, 1)); H.arm(s, B.Pelvis.position.clone().add(V(-s * 11, mix(38, 40, u), 24 + lean * 24)), V(s * .9, -.6, -.1)); } const w = Math.sin(k * Math.PI); H.u.uHiK.value = H.u.uHi2K.value = .25 + .75 * w; H.u.uT.value = t; }, labels: () => [{ p: H.at('R_Thigh').lerp(H.at('R_Calf'), .5).add(V(-.22, .05, .1)), en: 'Thigh muscles', hi: 'जाँघ की मसल्स', c: '#fca5a5' }] };
 };
 SCENES.heart = sc => {
     const g = new T.Group(); sc.add(g); const mt = wet('#ffffff', { vertexColors: true, roughness: .3, clearcoat: 1 }), ve = new T.Group(), m = add(ve, organ.heart(), mt); g.add(ve); coron().forEach((q, i) => add(ve, q, wet(i % 3 === 2 ? '#3b62a8' : '#e04848'))); const h = halo('#ff2d3d', 5, .3); h.position.z = -1; sc.add(h); const pos = m.geometry.attributes.position; void pos; const n = 50, cells = instanced(sc, rbcGeo(), rbcMat(), n), ao = new T.CatmullRomCurve3([V(-.02, .9, .12), V(0, 1.28, -.02), V(.26, 1.38, -.12), V(.9, 1.6, .2), V(2.6, 1.3, .6)]), vi = new T.CatmullRomCurve3([V(-2.7, 1.9, .5), V(-1.3, 1.9, .2), V(-.62, 1.7, .02), V(-.64, .9, .1)]);

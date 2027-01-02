@@ -806,6 +806,60 @@
    "takeaway": {
     "en": "Spot exercises alone do not remove belly fat",
     "hi": "सिर्फ पेट की कसरत से पेट की चर्बी नहीं घटती"
+   },
+   "sim": {
+    "name": "belly",
+    "secs": 6,
+    "modes": [
+     {
+      "label": {
+       "en": "Slim waist",
+       "hi": "पतली कमर"
+      },
+      "text": {
+       "en": "Little fat around the organs",
+       "hi": "अंगों के आसपास कम चर्बी"
+      },
+      "tone": "g",
+      "p": {
+       "t": 0.15,
+       "f": 0,
+       "cm": 80
+      }
+     },
+     {
+      "label": {
+       "en": "Risk line",
+       "hi": "जोखिम रेखा"
+      },
+      "text": {
+       "en": "Fat starts to wrap the liver and gut",
+       "hi": "चर्बी लिवर और आँतों को घेरने लगती है"
+      },
+      "tone": "y",
+      "p": {
+       "t": 0.5,
+       "f": 0,
+       "cm": 92
+      }
+     },
+     {
+      "label": {
+       "en": "High risk",
+       "hi": "ज़्यादा जोखिम"
+      },
+      "text": {
+       "en": "Hidden fat presses on every organ",
+       "hi": "छिपी चर्बी अंगों पर दबाव डालती है"
+      },
+      "tone": "r",
+      "p": {
+       "t": 1,
+       "f": 0,
+       "cm": 112
+      }
+     }
+    ]
    }
   },
   {

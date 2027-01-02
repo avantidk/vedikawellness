@@ -327,7 +327,53 @@
       "hi": "एक कदम में साथ काम करती हैं"
      }
     }
-   ]
+   ],
+   "sim": {
+    "name": "mbody",
+    "secs": 8,
+    "modes": [
+     {
+      "label": {
+       "en": "Walk",
+       "hi": "चलना"
+      },
+      "text": {
+       "en": "About 200 muscles work in one step",
+       "hi": "एक कदम में करीब 200 मसल काम करती हैं"
+      },
+      "tone": "g",
+      "p": {
+       "walk": 1
+      }
+     },
+     {
+      "label": {
+       "en": "Front",
+       "hi": "सामने"
+      },
+      "text": {
+       "en": "Big muscles in front",
+       "hi": "सामने की बड़ी मसल"
+      },
+      "tone": "b",
+      "p": {}
+     },
+     {
+      "label": {
+       "en": "Back",
+       "hi": "पीछे"
+      },
+      "text": {
+       "en": "Back and hips hold you upright",
+       "hi": "पीठ और कूल्हे आपको सीधा रखते हैं"
+      },
+      "tone": "b",
+      "p": {
+       "back": 1
+      }
+     }
+    ]
+   }
   },
   {
    "type": "vf-cards",

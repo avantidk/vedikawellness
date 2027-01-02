@@ -79,7 +79,7 @@ function symbols(list, left, dur, del, inSlide) {
 const SEO = JSON.parse(read(T('../class-seo.json')));
 function lessonText(t) {
   const isText = o => o && typeof o === 'object' && !Array.isArray(o) && typeof o.en === 'string';
-  const SKIP = new Set(['tag', 'image', 'icon', 'arrangement', 'type', 'website', 'phone', 'brandName', 'badge', 'num', 'color', 'emoji', 'aria', 'curve']);
+  const SKIP = new Set(['sim', 'tag', 'image', 'icon', 'arrangement', 'type', 'website', 'phone', 'brandName', 'badge', 'num', 'color', 'emoji', 'aria', 'curve']);
   const seen = new Set();
   const collect = (v, out) => {
     if (isText(v)) { const k = v.en.trim(); if (k && !seen.has(k)) { seen.add(k); out.push(v); } return; }

@@ -206,7 +206,7 @@ function loop(t) {
 }
 export function mount(el) {
     if (live.has(el) || !gl()) return; const name = el.dataset.sim; if (!SCENES[name]) return; let p = {}; try { p = JSON.parse(el.dataset.p || '{}'); } catch (e) { /* keep defaults */ }
-    const s = inst(name, p.k ?? ''), c = document.createElement('canvas'), l = document.createElement('div'); c.className = 'sim-c'; c.setAttribute('aria-hidden', 'true'); l.className = 'sim-l'; l.setAttribute('aria-hidden', 'true'); el.append(c, l); el.classList.add('sim-on');
+    const s = inst(name, p.k ?? ''), c = document.createElement('canvas'), l = document.createElement('div'); c.className = 'sim-c'; c.setAttribute('aria-hidden', 'true'); l.className = 'sim-l'; l.setAttribute('aria-hidden', 'true'); el.append(c, l); el.classList.add('sim-on'); document.dispatchEvent(new Event('vwsim'));
     const h = { el, p, raw: el.dataset.p, s, c, l, id: name + '|' + (p.k ?? '') }; live.set(el, h); draw(h, 0); if (window.VWFit) { clearTimeout(window.VWSimFit); window.VWSimFit = setTimeout(window.VWFit, 0); } if (!raf) { last = performance.now(); raf = requestAnimationFrame(loop); }
 }
 export function scan(root) { (root || document).querySelectorAll('[data-sim]').forEach(el => { if (!live.has(el)) mount(el); }); }

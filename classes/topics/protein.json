@@ -253,7 +253,13 @@
       "en": "0.8 to 1.6g per kg body weight"
      }
     }
-   ]
+   ],
+   "sim": {
+    "name": "mbody",
+    "p": {
+     "walk": 1
+    }
+   }
   },
   {
    "type": "protein-hierarchy",
@@ -923,6 +929,9 @@
    "takeaway": {
     "hi": "याद रखें: कोलेजन त्वचा व जोड़ों के लिए शानदार है, लेकिन रोज़ के प्रोटीन टारगेट की जगह नहीं ले सकता!",
     "en": "Remember: Collagen is great for skin & joints, but it does NOT replace your daily complete protein intake!"
+   },
+   "sim": {
+    "name": "collagen"
    }
   },
   {
@@ -1603,7 +1612,69 @@
       "en": "Spread 20–30g protein evenly across 3–4 meals instead of eating it all in one meal."
      }
     }
-   ]
+   ],
+   "sim": {
+    "name": "repair",
+    "secs": 7,
+    "modes": [
+     {
+      "label": {
+       "en": "Muscle",
+       "hi": "मसल"
+      },
+      "text": {
+       "en": "Muscle is a bundle of fibres",
+       "hi": "मसल रेशों का गुच्छा है"
+      },
+      "tone": "b",
+      "p": {}
+     },
+     {
+      "label": {
+       "en": "Exercise",
+       "hi": "कसरत"
+      },
+      "text": {
+       "en": "Hard work makes tiny tears",
+       "hi": "मेहनत से बारीक दरारें आती हैं"
+      },
+      "tone": "r",
+      "p": {
+       "tear": 1
+      }
+     },
+     {
+      "label": {
+       "en": "Protein",
+       "hi": "प्रोटीन"
+      },
+      "text": {
+       "en": "Amino acids fill the gaps",
+       "hi": "अमीनो एसिड दरारें भरते हैं"
+      },
+      "tone": "y",
+      "p": {
+       "tear": 1,
+       "fill": 1
+      }
+     },
+     {
+      "label": {
+       "en": "Stronger",
+       "hi": "मज़बूत"
+      },
+      "text": {
+       "en": "Fibres join again, a little thicker",
+       "hi": "रेशे फिर जुड़ते हैं, थोड़े मोटे होकर"
+      },
+      "tone": "g",
+      "p": {
+       "grow": 1,
+       "fill": 1
+      }
+     }
+    ]
+   }
   },
   {
    "type": "life-stages",
@@ -2032,6 +2103,39 @@
    "closing": {
     "hi": "धन्यवाद! मजबूत बनें, स्वस्थ रहें • आपके सवालों का स्वागत है",
     "en": "Thank You! Stay Strong, Stay Healthy • Questions Welcome"
+   },
+   "sim": {
+    "name": "thali",
+    "modes": [
+     {
+      "label": {
+       "en": "Usual plate",
+       "hi": "आम थाली"
+      },
+      "text": {
+       "en": "Mostly rice, roti and potato",
+       "hi": "ज़्यादातर चावल, रोटी और आलू"
+      },
+      "tone": "r",
+      "p": {
+       "smart": 0
+      }
+     },
+     {
+      "label": {
+       "en": "Smart plate",
+       "hi": "स्मार्ट थाली"
+      },
+      "text": {
+       "en": "Half sabzi and salad, a quarter protein, a quarter grain",
+       "hi": "आधी सब्ज़ी और सलाद, चौथाई प्रोटीन, चौथाई अनाज"
+      },
+      "tone": "g",
+      "p": {
+       "smart": 1
+      }
+     }
+    ]
    }
   },
   {

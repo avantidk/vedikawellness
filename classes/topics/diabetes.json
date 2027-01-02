@@ -910,7 +910,40 @@
     "📱",
     "📺",
     "🍟"
-   ]
+   ],
+   "sim": {
+    "name": "chair",
+    "modes": [
+     {
+      "label": {
+       "en": "Sitting",
+       "hi": "बैठे रहना"
+      },
+      "text": {
+       "en": "Leg muscles rest. They take in little sugar.",
+       "hi": "पैरों की मसल आराम में। शुगर कम लेती हैं।"
+      },
+      "tone": "r",
+      "p": {
+       "sit": 1
+      }
+     },
+     {
+      "label": {
+       "en": "Moving",
+       "hi": "हिलना-डुलना"
+      },
+      "text": {
+       "en": "Working muscles pull sugar from the blood",
+       "hi": "काम करती मसल खून से शुगर खींचती है"
+      },
+      "tone": "g",
+      "p": {
+       "on": 1
+      }
+     }
+    ]
+   }
   },
   {
    "type": "db-reason",
@@ -982,7 +1015,47 @@
     "💼",
     "⏰",
     "💸"
-   ]
+   ],
+   "sim": {
+    "name": "brain",
+    "modes": [
+     {
+      "label": {
+       "en": "Stress",
+       "hi": "तनाव"
+      },
+      "text": {
+       "en": "Alarm! The stress hormone rises",
+       "hi": "अलार्म! तनाव का हार्मोन बढ़ता है"
+      },
+      "tone": "r",
+      "p": {
+       "act": 1,
+       "fq": 6,
+       "amp": 0.55,
+       "red": 1,
+       "c": "#ef4444"
+      }
+     },
+     {
+      "label": {
+       "en": "Slow breath",
+       "hi": "धीमी साँस"
+      },
+      "text": {
+       "en": "The alarm settles down",
+       "hi": "अलार्म शांत होता है"
+      },
+      "tone": "g",
+      "p": {
+       "act": 0.35,
+       "fq": 1.5,
+       "amp": 0.5,
+       "c": "#34d399"
+      }
+     }
+    ]
+   }
   },
   {
    "type": "db-reason",
@@ -1049,7 +1122,13 @@
     "en": "ICMR-INDIAB, Nature Medicine 2025",
     "hi": "ICMR-INDIAB, नेचर मेडिसिन 2025"
    },
-   "image": "/img/photos/1586201375761-83865001e31c-800.webp"
+   "image": "/img/photos/1586201375761-83865001e31c-800.webp",
+   "sim": {
+    "name": "thali",
+    "p": {
+     "smart": 0
+    }
+   }
   },
   {
    "type": "db-reason",
@@ -1215,7 +1294,41 @@
     "en": "Srikanthan & Karlamangla, JCEM 2011. A link, not proof of cause.",
     "hi": "श्रीकांतन और कार्लामंगला, JCEM 2011। यह संबंध है, कारण का सबूत नहीं।"
    },
-   "image": "/img/photos/1517836357463-d25dfeac3438-800.webp"
+   "image": "/img/photos/1517836357463-d25dfeac3438-800.webp",
+   "sim": {
+    "name": "thigh",
+    "secs": 6,
+    "modes": [
+     {
+      "label": {
+       "en": "Strong",
+       "hi": "मज़बूत"
+      },
+      "text": {
+       "en": "Big muscle: a big sugar store",
+       "hi": "बड़ी मसल: शुगर का बड़ा गोदाम"
+      },
+      "tone": "g",
+      "p": {
+       "m": 1
+      }
+     },
+     {
+      "label": {
+       "en": "Not used",
+       "hi": "काम नहीं"
+      },
+      "text": {
+       "en": "Small muscle: sugar stays in the blood",
+       "hi": "छोटी मसल: शुगर खून में ही रहती है"
+      },
+      "tone": "r",
+      "p": {
+       "m": 0.6
+      }
+     }
+    ]
+   }
   },
   {
    "type": "db-body",

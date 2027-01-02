@@ -330,7 +330,54 @@
       "hi": "कम नींद में डाइट मुश्किल होती है।"
      }
     }
-   ]
+   ],
+   "sim": {
+    "name": "sleeper",
+    "modes": [
+     {
+      "label": {
+       "en": "Immunity",
+       "hi": "इम्युनिटी"
+      },
+      "text": {
+       "en": "Your defences recharge",
+       "hi": "शरीर की सुरक्षा ताक़त भरती है"
+      },
+      "tone": "g",
+      "p": {
+       "h": 1
+      }
+     },
+     {
+      "label": {
+       "en": "Memory",
+       "hi": "याददाश्त"
+      },
+      "text": {
+       "en": "The day’s learning gets stored",
+       "hi": "दिन भर का सीखा हुआ जमा होता है"
+      },
+      "tone": "b",
+      "p": {
+       "h": 2
+      }
+     },
+     {
+      "label": {
+       "en": "Appetite",
+       "hi": "भूख और वज़न"
+      },
+      "text": {
+       "en": "Hunger signals stay in balance",
+       "hi": "भूख के संकेत संतुलन में रहते हैं"
+      },
+      "tone": "y",
+      "p": {
+       "h": 3
+      }
+     }
+    ]
+   }
   },
   {
    "type": "sleep-cycle",
@@ -455,7 +502,50 @@
       "hi": "2024 के एक अध्ययन में नींद में सफ़ाई कम मिली। शोध जारी है।"
      }
     }
-   ]
+   ],
+   "sim": {
+    "name": "brain",
+    "secs": 10,
+    "modes": [
+     {
+      "label": {
+       "en": "Daytime",
+       "hi": "दिन में"
+      },
+      "text": {
+       "en": "A busy brain makes waste",
+       "hi": "काम करता दिमाग गंदगी भी बनाता है"
+      },
+      "tone": "y",
+      "p": {
+       "act": 0.85,
+       "waste": 0.9,
+       "flow": 0,
+       "fq": 5,
+       "c": "#fbbf24"
+      }
+     },
+     {
+      "label": {
+       "en": "Night shift",
+       "hi": "रात की पाली"
+      },
+      "text": {
+       "en": "The idea: fluid washes waste out during sleep",
+       "hi": "विचार यह है: नींद में तरल गंदगी धो देता है"
+      },
+      "tone": "b",
+      "p": {
+       "act": 0.15,
+       "waste": 0.5,
+       "flow": 1,
+       "amp": 1,
+       "fq": 1,
+       "c": "#22b8f5"
+      }
+     }
+    ]
+   }
   },
   {
    "type": "sleep-compare",
@@ -1255,6 +1345,9 @@
    "closing": {
     "en": "“Sleep is that golden chain that ties health and our bodies together.” Thomas Dekker, 1609",
     "hi": "“नींद वह सुनहरी ज़ंजीर है जो सेहत और शरीर को जोड़े रखती है।” थॉमस डेकर, 1609"
+   },
+   "sim": {
+    "name": "sleeper"
    }
   },
   {

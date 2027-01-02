@@ -299,7 +299,42 @@
       "hi": "पानी हर जगह है।"
      }
     }
-   ]
+   ],
+   "sim": {
+    "name": "wbody",
+    "secs": 8,
+    "modes": [
+     {
+      "label": {
+       "en": "Man",
+       "hi": "पुरुष"
+      },
+      "text": {
+       "en": "About 60% water",
+       "hi": "लगभग 60% पानी"
+      },
+      "tone": "b",
+      "p": {
+       "w": 60
+      }
+     },
+     {
+      "label": {
+       "en": "Woman",
+       "hi": "महिला"
+      },
+      "text": {
+       "en": "About 55% water",
+       "hi": "लगभग 55% पानी"
+      },
+      "tone": "b",
+      "p": {
+       "w": 55,
+       "fem": 1
+      }
+     }
+    ]
+   }
   },
   {
    "type": "vf-image-list",
@@ -342,7 +377,41 @@
       "hi": "दिन भर पेय और भोजन से।"
      }
     }
-   ]
+   ],
+   "sim": {
+    "name": "bottle",
+    "secs": 9,
+    "modes": [
+     {
+      "label": {
+       "en": "It goes out",
+       "hi": "बाहर जाता है"
+      },
+      "text": {
+       "en": "Urine, sweat, breath, stool: about 2.5 L a day",
+       "hi": "मूत्र, पसीना, साँस, मल: रोज़ करीब 2.5 लीटर"
+      },
+      "tone": "y",
+      "p": {
+       "l": 0
+      }
+     },
+     {
+      "label": {
+       "en": "Put it back",
+       "hi": "वापस भरें"
+      },
+      "text": {
+       "en": "Fill it again with drinks and food",
+       "hi": "पेय और भोजन से फिर भरें"
+      },
+      "tone": "b",
+      "p": {
+       "l": 2.5
+      }
+     }
+    ]
+   }
   },
   {
    "type": "vf-cards",
@@ -416,6 +485,23 @@
       "/img/photos/1509440159596-0249088772ff-800.webp"
      ]
     }
+   ],
+   "sim": [
+    {
+     "name": "wbody",
+     "at": "cards.0.images.0",
+     "p": {
+      "w": 60,
+      "hot": 1
+     }
+    },
+    {
+     "name": "vessel",
+     "at": "cards.1.images.0",
+     "p": {
+      "g": 90
+     }
+    }
    ]
   },
   {
@@ -468,7 +554,58 @@
       "hi": "बुज़ुर्ग, बच्चे, धूप में काम करने वाले और गर्मी या बुखार वाले लोग।"
      }
     }
-   ]
+   ],
+   "sim": {
+    "name": "wbody",
+    "secs": 6,
+    "modes": [
+     {
+      "label": {
+       "en": "Full",
+       "hi": "टंकी भरी"
+      },
+      "text": {
+       "en": "Fresh, active, clear head",
+       "hi": "ताज़ा, चुस्त, साफ़ दिमाग"
+      },
+      "tone": "b",
+      "p": {
+       "w": 60,
+       "t": 0
+      }
+     },
+     {
+      "label": {
+       "en": "Thirst rings",
+       "hi": "प्यास लगी"
+      },
+      "text": {
+       "en": "Already a little short (level exaggerated)",
+       "hi": "पानी थोड़ा घट चुका है (स्तर बढ़ाकर दिखाया है)"
+      },
+      "tone": "y",
+      "p": {
+       "w": 48,
+       "t": 0.3
+      }
+     },
+     {
+      "label": {
+       "en": "Low battery",
+       "hi": "लो बैटरी"
+      },
+      "text": {
+       "en": "Tired, headache, poor focus (level exaggerated)",
+       "hi": "थकान, सिरदर्द, ध्यान की कमी (स्तर बढ़ाकर दिखाया है)"
+      },
+      "tone": "r",
+      "p": {
+       "w": 34,
+       "t": 1
+      }
+     }
+    ]
+   }
   },
   {
    "type": "split",
@@ -627,7 +764,44 @@
       "hi": "पानी में कैलोरी शून्य है।"
      }
     }
-   ]
+   ],
+   "sim": {
+    "name": "wglass",
+    "secs": 8,
+    "modes": [
+     {
+      "label": {
+       "en": "Cola",
+       "hi": "कोला"
+      },
+      "text": {
+       "en": "One glass: about 8 spoons of sugar",
+       "hi": "एक गिलास: लगभग 8 चम्मच चीनी"
+      },
+      "tone": "r",
+      "p": {
+       "t": 8,
+       "id": 1
+      }
+     },
+     {
+      "label": {
+       "en": "Water",
+       "hi": "पानी"
+      },
+      "text": {
+       "en": "0 sugar, 0 calories",
+       "hi": "0 चीनी, 0 कैलोरी"
+      },
+      "tone": "b",
+      "p": {
+       "t": 0,
+       "id": 1,
+       "water": 1
+      }
+     }
+    ]
+   }
   },
   {
    "type": "vf-cards",

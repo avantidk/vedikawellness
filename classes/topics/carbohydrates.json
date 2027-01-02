@@ -305,7 +305,41 @@
       "en": "Roti, rice, fruits, veggies, and dals—all have carbs."
      }
     }
-   ]
+   ],
+   "sim": {
+    "name": "carb",
+    "secs": 9,
+    "modes": [
+     {
+      "label": {
+       "en": "Sugar",
+       "hi": "चीनी"
+      },
+      "text": {
+       "en": "Sugar is loose single units. It is ready at once.",
+       "hi": "चीनी के दाने खुले होते हैं, तुरंत तैयार।"
+      },
+      "tone": "y",
+      "p": {
+       "m": 0
+      }
+     },
+     {
+      "label": {
+       "en": "Starch",
+       "hi": "स्टार्च"
+      },
+      "text": {
+       "en": "Starch is a long chain. The body opens it slowly.",
+       "hi": "स्टार्च लंबी कड़ी है। शरीर इसे धीरे-धीरे खोलता है।"
+      },
+      "tone": "g",
+      "p": {
+       "m": 1
+      }
+     }
+    ]
+   }
   },
   {
    "type": "comparison-intro",
@@ -353,7 +387,23 @@
      "hi": "यह कोयले की आंच की तरह हैं—धीरे-धीरे और देर तक ऊर्जा देते हैं। पेट लंबे समय तक भरा रहता है।",
      "en": "Like slow-burning coal—gives steady energy for hours and keeps you full."
     }
-   }
+   },
+   "sim": [
+    {
+     "name": "fuel",
+     "at": "leftCard.image",
+     "p": {
+      "coal": 0
+     }
+    },
+    {
+     "name": "fuel",
+     "at": "rightCard.image",
+     "p": {
+      "coal": 1
+     }
+    }
+   ]
   },
   {
    "type": "split",
@@ -405,7 +455,54 @@
       "en": "Fresh fruits have natural sweetness along with healthy fiber."
      }
     }
-   ]
+   ],
+   "sim": {
+    "name": "vessel",
+    "modes": [
+     {
+      "label": {
+       "en": "Before eating",
+       "hi": "खाने से पहले"
+      },
+      "text": {
+       "en": "A little sugar in the blood",
+       "hi": "खून में थोड़ी शुगर"
+      },
+      "tone": "g",
+      "p": {
+       "g": 70
+      }
+     },
+     {
+      "label": {
+       "en": "Just after sweets",
+       "hi": "मीठा खाते ही"
+      },
+      "text": {
+       "en": "Sudden rush of sugar",
+       "hi": "अचानक शुगर की बाढ़"
+      },
+      "tone": "r",
+      "p": {
+       "g": 280
+      }
+     },
+     {
+      "label": {
+       "en": "An hour later",
+       "hi": "एक घंटे बाद"
+      },
+      "text": {
+       "en": "Sugar falls. You feel sleepy and lazy.",
+       "hi": "शुगर गिरी। नींद और सुस्ती आती है।"
+      },
+      "tone": "y",
+      "p": {
+       "g": 50
+      }
+     }
+    ]
+   }
   },
   {
    "type": "photo-grid",
@@ -547,7 +644,42 @@
       "en": "Best choice for weight loss and keeping sugar balanced."
      }
     }
-   ]
+   ],
+   "sim": {
+    "name": "bowel",
+    "modes": [
+     {
+      "label": {
+       "en": "Maida, sugar",
+       "hi": "मैदा, चीनी"
+      },
+      "text": {
+       "en": "No fibre: sugar rushes into the blood",
+       "hi": "फाइबर नहीं: शुगर तेज़ी से खून में"
+      },
+      "tone": "r",
+      "p": {
+       "sugar": 1,
+       "gel": 0
+      }
+     },
+     {
+      "label": {
+       "en": "Whole grain",
+       "hi": "साबुत अनाज"
+      },
+      "text": {
+       "en": "Fibre holds sugar and lets it in slowly",
+       "hi": "फाइबर शुगर को पकड़कर धीरे छोड़ता है"
+      },
+      "tone": "g",
+      "p": {
+       "sugar": 1,
+       "gel": 1
+      }
+     }
+    ]
+   }
   },
   {
    "type": "photo-grid",
@@ -844,6 +976,39 @@
    "closing": {
     "hi": "धन्यवाद! स्वस्थ रहें, मुस्कुराते रहें • आपके सवालों का स्वागत है",
     "en": "Thank You! Stay Healthy, Keep Smiling • Questions Welcome"
+   },
+   "sim": {
+    "name": "thali",
+    "modes": [
+     {
+      "label": {
+       "en": "Usual plate",
+       "hi": "आम थाली"
+      },
+      "text": {
+       "en": "Mostly rice, roti and potato",
+       "hi": "ज़्यादातर चावल, रोटी और आलू"
+      },
+      "tone": "r",
+      "p": {
+       "smart": 0
+      }
+     },
+     {
+      "label": {
+       "en": "Smart plate",
+       "hi": "स्मार्ट थाली"
+      },
+      "text": {
+       "en": "Half sabzi and salad, a quarter protein, a quarter grain",
+       "hi": "आधी सब्ज़ी और सलाद, चौथाई प्रोटीन, चौथाई अनाज"
+      },
+      "tone": "g",
+      "p": {
+       "smart": 1
+      }
+     }
+    ]
    }
   },
   {
