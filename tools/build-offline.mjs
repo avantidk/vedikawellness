@@ -6,17 +6,29 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { transformSync } from 'esbuild';
+import { transformSync, buildSync } from 'esbuild';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), rd = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const [slug = 'sugar', out = 'offline.html'] = process.argv.slice(2);
 const topic = JSON.parse(rd(`classes/topics/${slug}.json`)), people = JSON.parse(rd('classes/topics/testimonials.json')), extra = JSON.parse(rd('tools/offline.json'))[slug];
+/* a deck can have its own slides, style, script and 3D scenes in tools/offline/<slug>.* */
+const own = fs.existsSync(path.join(ROOT, `tools/offline/${slug}.json`)) ? JSON.parse(rd(`tools/offline/${slug}.json`)) : null;
 
 /* slides: animated title, introduction, the lesson, quiz, thanks */
-const intro = structuredClone(people.slides.find(s => s.title && s.title.en === extra.intro));
-intro.tag = { en: 'Introduction', hi: 'परिचय' };
-for (const k of ['beforePhotos', 'afterPhotos']) intro[k] = intro[k].filter((_, i) => !(extra.skipPhotos || []).includes(i));
+const person = (name, skipPhotos = [], tag = { en: 'Introduction', hi: 'परिचय' }) => {
+  const p = structuredClone(people.slides.find(s => s.title && s.title.en === name)); p.tag = tag;
+  for (const k of ['beforePhotos', 'afterPhotos']) p[k] = p[k].filter((_, i) => !skipPhotos.includes(i));
+  return p;
+};
+const fromTopic = ({ from, set }) => {
+  const s = structuredClone(topic.slides.find(x => x.type === from));
+  for (const [k, v] of Object.entries(set || {})) { const a = k.split('.'), l = a.pop(); a.reduce((o, x) => o[x], s)[l] = v; }
+  return s;
+};
 const skip = new Set(['front-branding', 'brand-vibrant', 'community-closing']);
-topic.slides = [extra.cover, intro, ...topic.slides.filter(s => !skip.has(s.type)), { type: 'quiz', tag: { en: 'Practice Quiz', hi: 'अभ्यास क्विज़' } }, extra.thanks];
+topic.slides = own ? own.slides.map(s => s.intro ? person(s.intro, s.skipPhotos, s.tag) : s.from ? fromTopic(s) : s)
+  : [extra.cover, person(extra.intro, extra.skipPhotos), ...topic.slides.filter(s => !skip.has(s.type)), { type: 'quiz', tag: { en: 'Practice Quiz', hi: 'अभ्यास क्विज़' } }, extra.thanks];
+if (own?.summary) topic.summary = own.summary;
+const ANIM = own?.anim || 'bg-anim-orbs';
 topic.theme = 'theme-ocean'; topic.image = '';
 
 const MIME = { '.webp': 'image/webp', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
@@ -30,18 +42,20 @@ const fa = rd('classes/vendor/fa/all.min.css').replace(/url\((['"]?)(?!data:)([^
 const noBrand = s => s.replace(/theme-vedika/g, 'theme-amber').replace(/https:\/\/vedikawellness\.com/g, '').replace(/https:\/\/wa\.me\/918193989452/g, '#').replace(/vedikawellness\.com/g, '').replace(/\?text=Vedika\+Health\+and\+Wellness/g, '').replace(/Vedika Health and Wellness/g, '').replace(/वेदिका हेल्थ एंड वेलनेस/g, '').replace(/(By )?Coach Nikhil Kamboj( • )?/g, '').replace(/(द्वारा )?कोच निखिल कंबोज( • )?/g, '');
 const css = s => transformSync(s, { loader: 'css', minify: true }).code;
 const js = s => transformSync(s, { loader: 'js', minifyWhitespace: true, minifySyntax: true, legalComments: 'none' }).code.replace(/<\/script/gi, '<\\/script');
-const styles = fonts + css(rd('classes/tailwind.css')) + fa + css(rd('classes/classes.css').replace(/url\((['"]?)(\.\.\/|\/)img\/[^)]*\)/g, 'none'));
-const scripts = ['vendor/qrcode.js', 'engine.js', 'slides-extra.js', 'quiz.js', 'article.js', 'annotate.js', 'sim3d.js'].map(f => js(rd('classes/' + f).replace(/(['"`])\/img\/photos\/[^'"`]+\1/g, '$1data:,$1')));
-const cfg = { exported: true, plain: true, base: '', topic: inl(topic), next: null, state: { slidesData: undefined, currentTheme: 'theme-ocean', currentBgAnim: 'bg-anim-orbs', currentLang: process.argv[4] || 'en', fxEnabled: true } };
-cfg.state = { currentTheme: 'theme-ocean', currentBgAnim: 'bg-anim-orbs', currentLang: process.argv[4] || 'en', fxEnabled: true };
+const styles = fonts + css(rd('classes/tailwind.css')) + fa + css(rd('classes/classes.css').replace(/url\((['"]?)(\.\.\/|\/)img\/[^)]*\)/g, 'none')) + (own ? css(rd(`tools/offline/${slug}.css`)) : '');
+const scripts = ['vendor/qrcode.js', 'engine.js', 'slides-extra.js', 'quiz.js', 'article.js', 'annotate.js', ...(own ? [] : ['sim3d.js'])].map(f => js(rd('classes/' + f).replace(/(['"`])\/img\/photos\/[^'"`]+\1/g, '$1data:,$1')));
+if (own) scripts.push(js(rd(`tools/offline/${slug}.js`)), buildSync({ entryPoints: [path.join(ROOT, `tools/offline/${slug}-sim.js`)], bundle: true, minify: true, format: 'iife', target: 'es2020', legalComments: 'none', write: false }).outputFiles[0].text.replace(/<\/script/gi, '<\\/script'));
+const cfg = { exported: true, plain: true, base: '', topic: inl(topic), next: null, state: { slidesData: undefined, currentTheme: 'theme-ocean', currentBgAnim: ANIM, currentLang: process.argv[4] || 'en', fxEnabled: true } };
+cfg.state = { currentTheme: 'theme-ocean', currentBgAnim: ANIM, currentLang: process.argv[4] || 'en', fxEnabled: true };
 
 let body = rd(`classes/${slug}/index.html`).match(/<body[\s\S]*<\/body>/)[0];
 body = body.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<noscript>[\s\S]*?<\/noscript>/g, '').replace(/<section id="lesson-notes"[\s\S]*?<\/section>\s*(?=<!-- Present)/, '').replace(/<!--[\s\S]*?-->/g, '')
   .replace(/<a href="\.\.\/"[\s\S]*?<\/a>/, '').replace(/<a href="\.\.\/\.\.\/"[^>]*>[^<]*<\/a>/g, '').replace(/<button data-action="VWExport\.openModal"[\s\S]*?<\/button>/, '');
+if (own) body = body.replace(/(<button data-action="setBgAnimation" data-arg=")bg-anim-orbs("[^>]*>)[^<]*<\/button>/, (m, a, b) => `${a}bg-anim-sea${b}🌊 Live Sea</button>${a}bg-anim-rain${b}🌧️ Sea + Rain</button>${m}`);
 const title = `${topic.title.en}`;
 const html = noBrand(`<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>${title}</title>
-<link rel="icon" href="data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">🍬</text></svg>')}">
+<link rel="icon" href="data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">${topic.emoji || "💧"}</text></svg>')}">
 <style>${styles}</style></head>
 ${body.replace('</body>', '')}<script>window.VW_CLASS=${JSON.stringify(cfg).replace(/</g, '\\u003c')}</script>
 ${scripts.map(s => `<script>${s}</script>`).join('\n')}

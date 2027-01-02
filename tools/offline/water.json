@@ -1,0 +1,826 @@
+{
+ "anim": "bg-anim-sea",
+ "summary": {
+  "en": "How much you need, thirst and urine colour, how ORS works, weight and energy, myths and easy daily habits.",
+  "hi": "कितना पानी चाहिए, प्यास और मूत्र का रंग, ORS कैसे काम करता है, वज़न और ऊर्जा, भ्रम और आसान रोज़ की आदतें।"
+ },
+ "slides": [
+  {
+   "type": "topic-cover",
+   "scene": "deep",
+   "tag": {
+    "en": "Welcome",
+    "hi": "स्वागत है"
+   },
+   "kicker": {
+    "en": "Welcome",
+    "hi": "स्वागत है"
+   },
+   "title": {
+    "en": "Water",
+    "hi": "पानी"
+   },
+   "subtitle": {
+    "en": "The Forgotten Nutrient",
+    "hi": "भूला हुआ पोषक तत्व"
+   },
+   "lines": [
+    {
+     "en": "Every sip is a small gift to your body.",
+     "hi": "हर घूँट आपके शरीर के लिए एक छोटा तोहफ़ा है।"
+    },
+    {
+     "en": "Don’t wait for thirst. Start with one glass.",
+     "hi": "प्यास का इंतज़ार न करें। एक गिलास से शुरू करें।"
+    },
+    {
+     "en": "Small habit today. More energy tomorrow.",
+     "hi": "आज छोटी आदत, कल ज़्यादा ऊर्जा।"
+    }
+   ],
+   "topics": [
+    {
+     "emoji": "🧍",
+     "label": {
+      "en": "Your body",
+      "hi": "आपका शरीर"
+     }
+    },
+    {
+     "emoji": "🥛",
+     "label": {
+      "en": "How much?",
+      "hi": "कितना पिएँ?"
+     }
+    },
+    {
+     "emoji": "🧂",
+     "label": {
+      "en": "How ORS works",
+      "hi": "ORS कैसे काम करता है"
+     }
+    },
+    {
+     "emoji": "⚖️",
+     "label": {
+      "en": "Weight & energy",
+      "hi": "वज़न और ऊर्जा"
+     }
+    },
+    {
+     "emoji": "❌",
+     "label": {
+      "en": "Myths",
+      "hi": "भ्रम"
+     }
+    }
+   ]
+  },
+  {
+   "intro": "Anupamanand Giri",
+   "skipPhotos": [],
+   "tag": {
+    "en": "Introduction",
+    "hi": "परिचय"
+   }
+  },
+  {
+   "from": "disclaimer",
+   "set": {
+    "points.0.desc": {
+     "en": "I share what I have learnt and lived. I am not a licensed medical doctor.",
+     "hi": "मैं अपना सीखा और जिया हुआ अनुभव बाँटता हूँ। मैं लाइसेंस प्राप्त डॉक्टर नहीं हूँ।"
+    }
+   }
+  },
+  {
+   "type": "wt-poll",
+   "scene": "rain",
+   "tag": {
+    "en": "Quick Poll • Warm-up",
+    "hi": "झटपट पोल • शुरुआत"
+   },
+   "title": {
+    "en": "Do you drink only when thirsty?",
+    "hi": "क्या आप प्यास लगने पर ही पीते हैं?"
+   },
+   "subtitle": {
+    "en": "Be honest. Every vote fills the glass.",
+    "hi": "सच बताइए। हर वोट से गिलास भरेगा।"
+   },
+   "options": [
+    {
+     "emoji": "🙋",
+     "label": {
+      "en": "Only when thirsty",
+      "hi": "प्यास लगने पर"
+     }
+    },
+    {
+     "emoji": "⏰",
+     "label": {
+      "en": "Through the day",
+      "hi": "दिन भर थोड़ा-थोड़ा"
+     }
+    }
+   ]
+  },
+  {
+   "type": "wt-body",
+   "tag": {
+    "en": "The Numbers",
+    "hi": "आँकड़े"
+   },
+   "title": {
+    "en": "What are you made of?",
+    "hi": "आप किससे बने हैं?"
+   },
+   "subtitle": {
+    "en": "Mostly water. Tap each circle to fill it.",
+    "hi": "ज़्यादातर पानी। भरने के लिए हर गोले पर टैप करें।"
+   },
+   "people": [
+    {
+     "w": 60,
+     "label": {
+      "en": "Man",
+      "hi": "पुरुष"
+     }
+    },
+    {
+     "w": 55,
+     "label": {
+      "en": "Woman",
+      "hi": "महिला"
+     }
+    }
+   ],
+   "items": [
+    {
+     "w": 75,
+     "emoji": "👶",
+     "title": {
+      "en": "Babies: about 75%",
+      "hi": "शिशु: लगभग 75%"
+     }
+    },
+    {
+     "w": 73,
+     "emoji": "🧠",
+     "title": {
+      "en": "Brain: about 73%",
+      "hi": "दिमाग: लगभग 73%"
+     }
+    },
+    {
+     "w": 79,
+     "emoji": "💪",
+     "title": {
+      "en": "Muscles: about 79%",
+      "hi": "मांसपेशियाँ: लगभग 79%"
+     }
+    },
+    {
+     "w": 31,
+     "emoji": "🦴",
+     "title": {
+      "en": "Even bones: 31%",
+      "hi": "हड्डियों में भी: 31%"
+     }
+    }
+   ],
+   "source": {
+    "en": "USGS Water Science School. Values are averages.",
+    "hi": "USGS वॉटर साइंस स्कूल। आँकड़े औसत हैं।"
+   }
+  },
+  {
+   "type": "wt-leak",
+   "tag": {
+    "en": "The Daily Leak",
+    "hi": "रोज़ का रिसाव"
+   },
+   "title": {
+    "en": "You lose 2–2.5 litres a day",
+    "hi": "रोज़ 2–2.5 लीटर पानी निकलता है"
+   },
+   "subtitle": {
+    "en": "Even without exercise. Run the day, then refill the tank.",
+    "hi": "बिना कसरत के भी। दिन चलाएँ, फिर टंकी भरें।"
+   },
+   "outs": [
+    {
+     "emoji": "🚽",
+     "label": {
+      "en": "Urine",
+      "hi": "मूत्र"
+     }
+    },
+    {
+     "emoji": "💦",
+     "label": {
+      "en": "Skin and sweat",
+      "hi": "त्वचा और पसीना"
+     }
+    },
+    {
+     "emoji": "🌬️",
+     "label": {
+      "en": "Breath",
+      "hi": "साँस"
+     }
+    },
+    {
+     "emoji": "🧻",
+     "label": {
+      "en": "Stool",
+      "hi": "मल"
+     }
+    }
+   ],
+   "note": {
+    "en": "Put it back through drinks and food, all day long.",
+    "hi": "दिन भर पेय और भोजन से इसे वापस भरें।"
+   },
+   "foot": {
+    "en": "Typical adult values. Hot day and workout are rough examples; sweat varies a lot.",
+    "hi": "सामान्य वयस्क के आँकड़े। गर्मी और कसरत के आँकड़े मोटे उदाहरण हैं।"
+   }
+  },
+  {
+   "type": "wt-jobs",
+   "tag": {
+    "en": "Easy Analogies",
+    "hi": "आसान उदाहरण"
+   },
+   "title": {
+    "en": "What water does for you",
+    "hi": "पानी आपके लिए क्या करता है"
+   },
+   "subtitle": {
+    "en": "Tap a job and watch it work",
+    "hi": "एक काम चुनें और देखें"
+   },
+   "jobs": [
+    {
+     "emoji": "🚗",
+     "title": {
+      "en": "Engine coolant",
+      "hi": "इंजन का कूलेंट"
+     },
+     "text": {
+      "en": "Like the coolant in your car, sweat carries heat out so your body does not overheat.",
+      "hi": "गाड़ी के कूलेंट की तरह पसीना गर्मी बाहर निकालता है, ताकि शरीर ज़्यादा गरम न हो।"
+     }
+    },
+    {
+     "emoji": "🛣️",
+     "title": {
+      "en": "Delivery road",
+      "hi": "सामान पहुँचाने की सड़क"
+     },
+     "text": {
+      "en": "Blood plasma is about 90% water. It carries nutrients and takes waste to the kidneys.",
+      "hi": "खून का प्लाज़्मा लगभग 90% पानी है। यह पोषण पहुँचाता है और गंदगी किडनी तक ले जाता है।"
+     }
+    },
+    {
+     "emoji": "🧽",
+     "title": {
+      "en": "Fibre’s partner",
+      "hi": "फाइबर का साथी"
+     },
+     "text": {
+      "en": "Fibre is like a sponge. With water it turns soft and moves. Without water it can make constipation worse.",
+      "hi": "फाइबर स्पंज जैसा है। पानी के साथ नरम होकर चलता है। पानी के बिना कब्ज़ बढ़ा सकता है।"
+     }
+    }
+   ]
+  },
+  {
+   "type": "wt-thirst",
+   "tag": {
+    "en": "Thirst Signal",
+    "hi": "प्यास का संकेत"
+   },
+   "title": {
+    "en": "Don’t wait till you are parched",
+    "hi": "गला सूखने तक इंतज़ार न करें"
+   },
+   "subtitle": {
+    "en": "Poll answer: sip through the day. Thirst can ring late.",
+    "hi": "पोल का जवाब: दिन भर थोड़ा-थोड़ा पिएँ। प्यास की घंटी देर से बज सकती है।"
+   },
+   "stages": [
+    {
+     "emoji": "😊",
+     "title": {
+      "en": "Full tank",
+      "hi": "टंकी भरी है"
+     },
+     "text": {
+      "en": "Fresh, active, clear head.",
+      "hi": "ताज़ा, चुस्त, साफ़ दिमाग।"
+     }
+    },
+    {
+     "emoji": "😐",
+     "title": {
+      "en": "Thirst begins",
+      "hi": "प्यास शुरू"
+     },
+     "text": {
+      "en": "The bell rings, but you are already a little short.",
+      "hi": "घंटी बजी, पर पानी पहले ही थोड़ा घट चुका है।"
+     }
+    },
+    {
+     "emoji": "🥱",
+     "title": {
+      "en": "Low battery",
+      "hi": "लो बैटरी"
+     },
+     "text": {
+      "en": "Tiredness, headache, poor focus.",
+      "hi": "थकान, सिरदर्द, ध्यान की कमी।"
+     }
+    },
+    {
+     "emoji": "😓",
+     "title": {
+      "en": "Everything feels harder",
+      "hi": "हर काम भारी"
+     },
+     "text": {
+      "en": "Dry mouth, weak workout, low mood.",
+      "hi": "सूखा मुँह, कमज़ोर कसरत, खराब मूड।"
+     }
+    },
+    {
+     "emoji": "😵",
+     "title": {
+      "en": "Dizzy",
+      "hi": "चक्कर"
+     },
+     "text": {
+      "en": "Fast heartbeat, little and dark urine. Drink, rest in shade.",
+      "hi": "तेज़ धड़कन, कम और गहरा मूत्र। पानी पिएँ, छाया में आराम करें।"
+     }
+    },
+    {
+     "emoji": "🚑",
+     "title": {
+      "en": "Danger",
+      "hi": "खतरा"
+     },
+     "text": {
+      "en": "Confusion or fainting. Get medical help now.",
+      "hi": "भ्रम या बेहोशी। तुरंत डॉक्टर के पास जाएँ।"
+     }
+    }
+   ],
+   "care": {
+    "en": "Extra care: older people, children, outdoor workers, fever, summer heat.",
+    "hi": "खास ध्यान: बुज़ुर्ग, बच्चे, धूप में काम करने वाले, बुखार, तेज़ गर्मी।"
+   },
+   "foot": {
+    "en": "% of body weight lost as water. Signs differ from person to person.",
+    "hi": "% = शरीर के वज़न का कितना पानी घटा। लक्षण हर व्यक्ति में अलग हो सकते हैं।"
+   }
+  },
+  {
+   "type": "wt-ors",
+   "tag": {
+    "en": "ORS Made Simple",
+    "hi": "ORS आसान भाषा में"
+   },
+   "title": {
+    "en": "Why ORS works when plain water can’t",
+    "hi": "जहाँ सादा पानी कम पड़े, वहाँ ORS क्यों?"
+   },
+   "subtitle": {
+    "en": "Loose motions: the gut is a locked gate. What opens it?",
+    "hi": "दस्त में आँत एक बंद गेट जैसी है। इसे कौन खोलता है?"
+   },
+   "modes": [
+    {
+     "emoji": "💧",
+     "label": {
+      "en": "Only water",
+      "hi": "सिर्फ़ पानी"
+     },
+     "title": {
+      "en": "No ticket. Gate stays shut.",
+      "hi": "टिकट नहीं। गेट बंद।"
+     },
+     "text": {
+      "en": "In loose motions most of the water runs straight out. The lost salt is not replaced.",
+      "hi": "दस्त में ज़्यादातर पानी सीधे बाहर निकल जाता है। घटा हुआ नमक वापस नहीं मिलता।"
+     }
+    },
+    {
+     "emoji": "🧂",
+     "label": {
+      "en": "Water + salt",
+      "hi": "पानी + नमक"
+     },
+     "title": {
+      "en": "Half a ticket. Gate barely moves.",
+      "hi": "आधा टिकट। गेट मुश्किल से हिला।"
+     },
+     "text": {
+      "en": "Salt waits at the gate for its partner. Only a little water gets in.",
+      "hi": "नमक गेट पर अपने साथी का इंतज़ार करता है। थोड़ा ही पानी अंदर जाता है।"
+     }
+    },
+    {
+     "emoji": "✅",
+     "label": {
+      "en": "ORS: water + salt + sugar",
+      "hi": "ORS: पानी + नमक + चीनी"
+     },
+     "title": {
+      "en": "Full ticket. Gate opens!",
+      "hi": "पूरा टिकट। गेट खुल गया!"
+     },
+     "text": {
+      "en": "Salt and sugar enter together, like two friends on one ticket. Water follows them into the blood.",
+      "hi": "नमक और चीनी साथ अंदर जाते हैं, जैसे एक टिकट पर दो दोस्त। पानी उनके पीछे-पीछे खून में पहुँचता है।"
+     }
+    }
+   ],
+   "how": [
+    {
+     "emoji": "🕐",
+     "title": {
+      "en": "When?",
+      "hi": "कब?"
+     },
+     "text": {
+      "en": "Loose motions, vomiting, or heavy sweating in heat. Not a daily drink.",
+      "hi": "दस्त, उल्टी या गर्मी में बहुत पसीना। यह रोज़ का पेय नहीं है।"
+     }
+    },
+    {
+     "emoji": "🥤",
+     "title": {
+      "en": "How?",
+      "hi": "कैसे?"
+     },
+     "text": {
+      "en": "One full packet in the exact clean water written on it. Small sips. Use within 24 hours.",
+      "hi": "पूरा पैकेट, उतने ही साफ़ पानी में जितना उस पर लिखा है। घूँट-घूँट। 24 घंटे में खत्म करें।"
+     }
+    },
+    {
+     "emoji": "🚑",
+     "title": {
+      "en": "Doctor now",
+      "hi": "तुरंत डॉक्टर"
+     },
+     "text": {
+      "en": "Blood in stool, no urine, very sleepy, cannot drink, or a small baby.",
+      "hi": "मल में खून, मूत्र बंद, बहुत सुस्ती, पी न पाना, या छोटा शिशु।"
+     }
+    }
+   ],
+   "story": {
+    "en": "True story, 1971: in a refugee camp in West Bengal drips ran short. Dr. Dilip Mahalanabis gave this drink. Deaths: about 3%, against 20–30% elsewhere.",
+    "hi": "सच्ची कहानी, 1971: पश्चिम बंगाल के शरणार्थी शिविर में ड्रिप कम पड़ी। डॉ. दिलीप महालनबीस ने यही घोल पिलाया। मृत्यु दर लगभग 3%, बाकी जगह 20–30%।"
+   },
+   "source": {
+    "en": "WHO/UNICEF ORS formula. The picture is simplified.",
+    "hi": "WHO/UNICEF ORS फॉर्मूला। चित्र सरल किया गया है।"
+   }
+  },
+  {
+   "type": "wt-much",
+   "tag": {
+    "en": "How Much?",
+    "hi": "कितना पानी?"
+   },
+   "title": {
+    "en": "How much should you drink?",
+    "hi": "कितना पानी पिएँ?"
+   },
+   "subtitle": {
+    "en": "2.1–2.5 litres is the bare minimum. 3–4 litres is a good range.",
+    "hi": "2.1–2.5 लीटर कम से कम है। 3–4 लीटर अच्छी मात्रा है।"
+   },
+   "whys": [
+    {
+     "emoji": "⚖️",
+     "label": {
+      "en": "Weight loss journey",
+      "hi": "वज़न घटा रहे हैं"
+     }
+    },
+    {
+     "emoji": "☀️",
+     "label": {
+      "en": "Hot climate",
+      "hi": "गर्म मौसम"
+     }
+    },
+    {
+     "emoji": "🏋️",
+     "label": {
+      "en": "Doing workout",
+      "hi": "कसरत करते हैं"
+     }
+    }
+   ],
+   "rule": {
+    "en": "If any one of these is you: minimum 3 litres.",
+    "hi": "इनमें से एक भी आप पर लागू है: कम से कम 3 लीटर।"
+   },
+   "spread": {
+    "en": "Spread it over the day. Never gulp litres at once. Kidney, heart or liver disease: ask your doctor for your limit.",
+    "hi": "दिन भर में बाँटकर पिएँ। एक साथ कई लीटर न पिएँ। किडनी, दिल या लिवर की बीमारी हो तो डॉक्टर से मात्रा पूछें।"
+   },
+   "source": {
+    "en": "EFSA 2010: women 2.0 L, men 2.5 L. US National Academies 2004: women 2.7 L, men 3.7 L, more in heat and exercise. Water from food and drinks together.",
+    "hi": "EFSA 2010: महिला 2.0 L, पुरुष 2.5 L. US National Academies 2004: महिला 2.7 L, पुरुष 3.7 L, गर्मी और कसरत में ज़्यादा। भोजन और पेय का पानी मिलाकर।"
+   }
+  },
+  {
+   "type": "wt-swap",
+   "tag": {
+    "en": "Weight & Energy",
+    "hi": "वज़न और ऊर्जा"
+   },
+   "title": {
+    "en": "Your energy and weight helper",
+    "hi": "ऊर्जा और वज़न का साथी"
+   },
+   "subtitle": {
+    "en": "Small habit, real help. Swap the glass and see.",
+    "hi": "छोटी आदत, असली मदद। गिलास बदलकर देखें।"
+   },
+   "drinks": [
+    {
+     "emoji": "🥤",
+     "label": {
+      "en": "Cola, 300 ml",
+      "hi": "कोला, 300 ml"
+     },
+     "big": {
+      "en": "About 8 spoons of sugar",
+      "hi": "लगभग 8 चम्मच चीनी"
+     },
+     "text": {
+      "en": "One every day: about 240 spoons in a month.",
+      "hi": "रोज़ एक: महीने में लगभग 240 चम्मच।"
+     }
+    },
+    {
+     "emoji": "💧",
+     "label": {
+      "en": "Water, 300 ml",
+      "hi": "पानी, 300 ml"
+     },
+     "big": {
+      "en": "0 sugar, 0 calories",
+      "hi": "0 चीनी, 0 कैलोरी"
+     },
+     "text": {
+      "en": "The easiest swap for your weight.",
+      "hi": "वज़न के लिए सबसे आसान बदलाव।"
+     }
+    }
+   ],
+   "points": [
+    {
+     "emoji": "😋",
+     "title": {
+      "en": "Hungry or thirsty?",
+      "hi": "भूख या प्यास?"
+     },
+     "text": {
+      "en": "Sometimes a snack craving fades after a glass of water. Try it first.",
+      "hi": "कभी-कभी एक गिलास पानी से नाश्ते की तलब कम हो जाती है। पहले पानी आज़माएँ।"
+     }
+    },
+    {
+     "emoji": "🍽️",
+     "title": {
+      "en": "Before meals",
+      "hi": "खाने से पहले"
+     },
+     "text": {
+      "en": "500 ml, 30 minutes before, can help you feel fuller.",
+      "hi": "30 मिनट पहले 500 ml पानी से पेट भरा लग सकता है।"
+     }
+    }
+   ],
+   "source": {
+    "en": "Cola label: 31.8 g sugar in 300 ml; 1 spoon = 4 g",
+    "hi": "कोला लेबल: 300 ml में 31.8 g चीनी; 1 चम्मच = 4 g"
+   }
+  },
+  {
+   "type": "wt-study",
+   "scene": "rain",
+   "tag": {
+    "en": "Research",
+    "hi": "रिसर्च"
+   },
+   "title": {
+    "en": "What the studies found",
+    "hi": "अध्ययनों में क्या मिला"
+   },
+   "studies": [
+    {
+     "title": {
+      "en": "NIH study, 2023",
+      "hi": "NIH अध्ययन, 2023"
+     },
+     "meta": {
+      "en": "25+ years",
+      "hi": "25+ साल"
+     },
+     "text": {
+      "en": "adults followed. Higher blood sodium, a sign of low fluid intake, was linked with faster ageing and more chronic disease.",
+      "hi": "वयस्कों पर नज़र रखी गई। खून में ज़्यादा सोडियम (कम पानी का संकेत) तेज़ बुढ़ापे और ज़्यादा पुरानी बीमारियों से जुड़ा था।"
+     }
+    },
+    {
+     "title": {
+      "en": "Water before meals, 2010",
+      "hi": "खाने से पहले पानी, 2010"
+     },
+     "meta": {
+      "en": "12 weeks",
+      "hi": "12 हफ़्ते"
+     },
+     "text": {
+      "en": "48 adults aged 55–75 on a low-calorie diet. 500 ml before meals: about 2 kg more weight lost.",
+      "hi": "कम कैलोरी डाइट पर 55–75 साल के 48 लोग। खाने से पहले 500 ml पानी: करीब 2 किलो ज़्यादा वज़न घटा।"
+     }
+    }
+   ],
+   "bars": [
+    {
+     "label": {
+      "en": "Diet only",
+      "hi": "सिर्फ़ डाइट"
+     }
+    },
+    {
+     "label": {
+      "en": "Diet + water",
+      "hi": "डाइट + पानी"
+     }
+    }
+   ],
+   "takeaway": {
+    "en": "The first shows a link, not proof. The second was small. Water helps; it is not a cure.",
+    "hi": "पहला अध्ययन सिर्फ संबंध दिखाता है, सबूत नहीं। दूसरा छोटा था। पानी मदद करता है, इलाज नहीं है।"
+   },
+   "source": {
+    "en": "eBioMedicine 2023; Obesity 2010",
+    "hi": "eBioMedicine 2023; Obesity 2010"
+   }
+  },
+  {
+   "type": "wt-food",
+   "tag": {
+    "en": "Food Counts",
+    "hi": "भोजन भी गिनें"
+   },
+   "title": {
+    "en": "You can eat your water too",
+    "hi": "पानी खाया भी जाता है"
+   },
+   "subtitle": {
+    "en": "Food gives about 20–30% of daily water. Guess first, then tap.",
+    "hi": "रोज़ का 20–30% पानी भोजन से। पहले अंदाज़ा लगाएँ, फिर टैप करें।"
+   },
+   "items": [
+    {
+     "w": 95,
+     "emoji": "🥒",
+     "title": {
+      "en": "Cucumber",
+      "hi": "खीरा"
+     }
+    },
+    {
+     "w": 95,
+     "emoji": "🍅",
+     "title": {
+      "en": "Tomato",
+      "hi": "टमाटर"
+     }
+    },
+    {
+     "w": 91,
+     "emoji": "🍉",
+     "title": {
+      "en": "Watermelon",
+      "hi": "तरबूज़"
+     }
+    },
+    {
+     "w": 88,
+     "emoji": "🥣",
+     "title": {
+      "en": "Curd",
+      "hi": "दही"
+     }
+    },
+    {
+     "w": 68,
+     "emoji": "🍚",
+     "title": {
+      "en": "Cooked rice",
+      "hi": "पके चावल"
+     }
+    },
+    {
+     "w": 4,
+     "emoji": "🍪",
+     "title": {
+      "en": "Biscuit",
+      "hi": "बिस्कुट"
+     }
+    }
+   ],
+   "takeaway": {
+    "en": "Salad, fruit, curd, dal and sabzi all add water to your day.",
+    "hi": "सलाद, फल, दही, दाल और सब्ज़ी सब पानी देते हैं।"
+   },
+   "source": {
+    "en": "USDA FoodData Central, water by weight, rounded",
+    "hi": "USDA FoodData Central, वज़न के हिसाब से पानी, लगभग"
+   }
+  },
+  {
+   "from": "myths-facts",
+   "set": {
+    "type": "wt-myths",
+    "subtitle": {
+     "en": "True or false? Decide first, then tap to see the fact.",
+     "hi": "सच या भ्रम? पहले सोचें, फिर सच देखने के लिए टैप करें।"
+    }
+   }
+  },
+  {
+   "from": "conclusion",
+   "set": {
+    "image": "",
+    "type": "wt-rules"
+   }
+  },
+  {
+   "type": "quiz",
+   "tag": {
+    "en": "Practice Quiz",
+    "hi": "अभ्यास क्विज़"
+   }
+  },
+  {
+   "type": "thanks",
+   "scene": "gold",
+   "tag": {
+    "en": "Thank you",
+    "hi": "धन्यवाद"
+   },
+   "title": {
+    "en": "Thank you!",
+    "hi": "धन्यवाद!"
+   },
+   "line": {
+    "en": "Your next glass is the best place to start.",
+    "hi": "शुरुआत के लिए अगला गिलास ही सबसे अच्छा है।"
+   },
+   "points": [
+    {
+     "emoji": "🌅",
+     "text": {
+      "en": "One glass after waking",
+      "hi": "उठते ही एक गिलास"
+     }
+    },
+    {
+     "emoji": "🍶",
+     "text": {
+      "en": "Bottle always in sight",
+      "hi": "बोतल हमेशा सामने"
+     }
+    },
+    {
+     "emoji": "🥤",
+     "text": {
+      "en": "Water before sugary drinks",
+      "hi": "मीठे पेय से पहले पानी"
+     }
+    }
+   ],
+   "closing": {
+    "en": "Drop by drop, the ocean is filled.",
+    "hi": "बूँद-बूँद से सागर भरता है।"
+   }
+  }
+ ]
+}
