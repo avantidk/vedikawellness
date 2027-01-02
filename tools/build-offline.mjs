@@ -55,7 +55,7 @@ if (own) body = body.replace(/(<button data-action="setBgAnimation" data-arg=")b
 const title = `${topic.title.en}`;
 const html = noBrand(`<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>${title}</title>
-<link rel="icon" href="data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">${topic.emoji || "💧"}</text></svg>')}">
+<link rel="icon" href="data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">${topic.emoji || "💧"}</text></svg>`)}">
 <style>${styles}</style></head>
 ${body.replace('</body>', '')}<script>window.VW_CLASS=${JSON.stringify(cfg).replace(/</g, '\\u003c')}</script>
 ${scripts.map(s => `<script>${s}</script>`).join('\n')}
